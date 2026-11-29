@@ -298,3 +298,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-row-depth-replay-v1/** -text
 /benchmarks/results/role-training-frontier-v1/** -text
 /benchmarks/results/role-training-frontier-replay-v1/** -text
+/benchmarks/results/role-final-checkpoint-v1/** -text
+/benchmarks/results/role-final-checkpoint-replay-v1/** -text

@@ -39,6 +39,8 @@ jobs:
           python -O -B -m scripts.replay_role_row_depth > "$RUNNER_TEMP/compact-row-depth-optimized.json"
           python -B -m scripts.replay_role_training_frontier > "$RUNNER_TEMP/compact-storage-frontier-normal.json"
           python -O -B -m scripts.replay_role_training_frontier > "$RUNNER_TEMP/compact-storage-frontier-optimized.json"
+          python -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-normal.json"
+          python -O -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-optimized.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
@@ -49,6 +51,25 @@ jobs:
           python -B -m scripts.build_compact_role_storage --target role-storage-compact --output-dir "$RUNNER_TEMP/compact-compact-build" ${{ matrix.flags }}
           python -B -m scripts.build_compact_role_storage --target role-storage-controls --output-dir "$RUNNER_TEMP/compact-controls-build" ${{ matrix.flags }}
           python -B -m scripts.build_frozen_role_walk --target opponent-role-four-street --output-dir "$RUNNER_TEMP/compact-default-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_final_checkpoint --output-dir "$RUNNER_TEMP/compact-checkpoint-build" ${{ matrix.flags }}
+      - name: Verify final compact checkpoint and all raw transcripts
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python "${flags[@]}" -B -m scripts.run_role_final_checkpoint_matrix "$RUNNER_TEMP/compact-checkpoint-build/native-role-final-checkpoint$suffix" "../compact-checkpoint-$mode" > "$RUNNER_TEMP/compact-storage-checkpoint-$mode.jsonl"
+          done
+          python -B - <<'PY'
+          from pathlib import Path
+          from scripts.run_frozen_role_walk_matrix import cases
+          root=Path.cwd().parent
+          for label,_,_,_ in cases():
+              relative=Path(label)/'checkpoint/stdout.bin'
+              if (root/'compact-checkpoint-normal'/relative).read_bytes() != (root/'compact-checkpoint-optimized'/relative).read_bytes():
+                  raise ValueError('final checkpoint paired-mode wire differs: '+label)
+          PY
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -76,7 +97,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized'):
+              if (root/name).is_dir():shutil.copytree(root/name,out/name)
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()
