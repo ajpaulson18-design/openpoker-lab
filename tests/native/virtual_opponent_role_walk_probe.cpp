@@ -47,14 +47,18 @@ public:
     void end() const{t::require(at_==raw_.size(),"role input trailing bytes");}
 };
 class Output final {
+    const std::size_t capacity_;
     std::vector<unsigned char> data_;
 public:
-    Output(){data_.reserve(f::output_upper);}
+    explicit Output(std::size_t capacity=f::output_upper) : capacity_(capacity) {
+        t::require(capacity_<=f::output_upper,"role output reservation");
+        data_.reserve(capacity_);
+    }
     void word(std::uint64_t value) {
-        t::require(data_.size()+8<=f::output_upper,"role private output bound");
+        t::require(data_.size()+8<=capacity_,"role private output bound");
         for(unsigned i=0;i<8;++i)data_.push_back(static_cast<unsigned char>(value>>(8*i)));
     }
-    void magic(const char* text){for(unsigned i=0;i<8;++i){t::require(data_.size()<f::output_upper,"role output magic bound");data_.push_back(static_cast<unsigned char>(text[i]));}}
+    void magic(const char* text){for(unsigned i=0;i<8;++i){t::require(data_.size()<capacity_,"role output magic bound");data_.push_back(static_cast<unsigned char>(text[i]));}}
     void integer(const Integer& value,std::size_t words,bool signed_value) {
         t::require((signed_value || value>=0) && r::e::magnitude_bits(value)<=64*words-static_cast<unsigned>(signed_value),"role output integer extent");
         const bool negative=value<0;const Integer magnitude=negative?-value:value;std::array<std::uint64_t,11> raw{};

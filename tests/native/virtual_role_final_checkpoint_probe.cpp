@@ -18,10 +18,13 @@ static_assert(checkpoint_upper<=2*512+3*816*(64+98));
 void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
                       r::h::History& history,p::PreparedPublicChance& chance,std::uint64_t& parent) {
     const auto& saved=owner.storage_receipt();
-    t::require(saved.commits==2 && saved.export_calls==0 && saved.current_rows<=408 && saved.current_slots<=1632,
-        "final checkpoint requires two committed epochs and no earlier export");
-    out.magic("OPLRCP01");
-    words(out,std::array<std::uint64_t,6>{2,saved.current_rows,saved.current_slots,365,52,t::grid});
+    const bool resumed=saved.restored_rows!=0;
+    t::require(saved.commits==2 && saved.export_calls==0 &&
+        saved.current_rows<=(resumed?2*r::e::role_resume_rows:408) &&
+        saved.current_slots<=(resumed?2*r::e::role_resume_slots:1632),
+        "final checkpoint requires two local commits and no earlier export");
+    out.magic(resumed?"OPLRCP02":"OPLRCP01");
+    words(out,std::array<std::uint64_t,6>{resumed?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
     owner.visit_committed([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,std::span<const std::uint64_t> units) {
         const auto info=catalog.view(id);++rows;slots+=units.size();parent+=128;
@@ -30,8 +33,9 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
         words(out,std::array<std::uint64_t,5>{info.actor,info.holding_index,info.public_ordinal,info.source_menu_ref,units.size()});
         for(std::size_t a=0;a<units.size();++a) {
             parent+=64;
-            t::require(r::e::magnitude_bits(rr[a])<=371 && aa[a]>=0 && r::e::magnitude_bits(aa[a])<=54 && units[a]<=t::grid,
-                "final checkpoint fixed T2 compact scales and widths");
+            t::require(r::e::magnitude_bits(rr[a])<=371U+resumed && aa[a]>=0 &&
+                r::e::magnitude_bits(aa[a])<=54U+resumed && units[a]<=t::grid,
+                "final checkpoint compact scales and widths");
             out.integer(rr[a],6,true);out.integer(aa[a],1,false);out.word(units[a]);
         }
     });
@@ -46,8 +50,8 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
 using Selectors=std::array<std::array<std::uint64_t,2>,2>;
 inline constexpr std::array<std::uint64_t,2> normalizers{1624350,25908876};
 
-template<class Schedule>
-void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selectors& selectors,Schedule& schedule) {
+template<class Callback>
+void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callback&& callback) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
@@ -62,7 +66,14 @@ void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selec
         r::h::Limits history_limits;history_limits.work=model.history;history_limits.nodes=1105;history_limits.entries=32*1105+1;
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
         r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{1326,1326},model.catalog);
-        r::Store owner(catalog,history,chance,{1326,1326},model.role_limits);Output out;
+        r::Store owner(catalog,history,chance,{1326,1326},model.role_limits);
+        callback(source,history,catalog,chance,owner);
+}
+
+template<class Schedule>
+void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selectors& selectors,Schedule& schedule) {
+    with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
+        Output out;
         schedule.prefix(out);
         out.magic("OPLRFC01");words(out,std::array<std::uint64_t,28>{3,profile,52,1326,1326,2,t::grid,365,52,625,364,704,181,
             model.work,model.entries,model.payload,model.output,f::input_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
@@ -89,6 +100,7 @@ void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selec
         t::require(_setmode(_fileno(stdout),_O_BINARY)!=-1,"checkpoint binary stdout mode");
 #endif
         out.publish();
+    });
 }
 
 #ifdef OPENPOKER_ROLE_SEEDED
@@ -149,7 +161,10 @@ struct SuppliedSchedule {
 #endif
 }
 
-int main(int argc,char** argv) {
+#ifndef OPENPOKER_ROLE_FINAL_CHECKPOINT_ENTRY
+#define OPENPOKER_ROLE_FINAL_CHECKPOINT_ENTRY main
+#endif
+int OPENPOKER_ROLE_FINAL_CHECKPOINT_ENTRY(int argc,char** argv) {
     try {
         t::require(argc==2,"one explicit bounded final-checkpoint request file required");
         const auto model=f::domain(r::PersistentCarrier::compact,true);

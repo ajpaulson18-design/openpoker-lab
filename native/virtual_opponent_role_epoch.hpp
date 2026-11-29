@@ -16,7 +16,7 @@ using Integer=e::Integer;
 using Certificate=p::PreparedPublicChance::JointTicketCertificate;
 using Key=std::tuple<std::size_t,std::size_t,std::size_t>;
 inline constexpr std::size_t maximum_rows=204,maximum_slots=816,maximum_encounters=204;
-enum class PersistentCarrier { canonical, compact };
+enum class PersistentCarrier { canonical, compact, compact_resume };
 
 struct Limits {
     std::size_t rows=maximum_rows,slots=maximum_slots,encounters=maximum_encounters;
@@ -36,16 +36,23 @@ inline void require(bool condition,const char* message) {
 }
 inline std::uint64_t observe_work(std::size_t rows) {return 512+64*std::bit_width(rows+1);}
 inline Forecast forecast(Limits l) {
+    const bool resume=l.persistent==PersistentCarrier::compact_resume;
     require(l.rows && l.rows<=maximum_rows && l.slots>=2 && l.slots<=maximum_slots &&
-        l.encounters>=2 && l.encounters<=maximum_encounters && l.catalog_blocks && l.catalog_blocks<=408 &&
+        l.encounters>=2 && l.encounters<=maximum_encounters && l.catalog_blocks &&
+        l.catalog_blocks<=(resume?2*e::role_resume_rows:408) &&
         l.holding_count && l.holding_count<=1326 && l.work && l.work<=e::work_cap &&
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
-        (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact),
+        (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || resume) &&
+        (!resume || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots && l.holding_count==1326)),
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;s.max_rows_touched=2*l.rows;s.max_slots_touched=2*l.slots;
     s.policy_reads_per_row=1;s.max_reads=2*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
     s.catalog_max_holding_count=l.holding_count;s.max_work=l.work;s.max_entries=l.entries;s.max_payload_bits=l.payload_bits;
+    if (resume) {
+        s.max_restored_rows=e::role_resume_rows;s.max_restored_slots=e::role_resume_slots;
+        s.max_rows_touched+=s.max_restored_rows;s.max_slots_touched+=s.max_restored_slots;
+    }
     f.storage=e::forecast(s);
     // Per step: begin, every observed role, stage + directory release, two
     // target seals, one raw seal and commit. Exports are separately bounded.
@@ -108,6 +115,7 @@ private:
         require(hands[0] && hands[1] && hands[0]<=l.holding_count && hands[1]<=l.holding_count &&
             !catalog.failed() && catalog.owns_identity(history,hands) && !chance.failed() &&
             chance.purpose()==p::Purpose::joint_tickets_v1 && chance.declared_hand_counts()==hands &&
+            (l.persistent!=PersistentCarrier::compact_resume || hands==std::array<std::size_t,2>{1326,1326}) &&
             catalog.admitted_limits().seen_storage==c::Limits::SeenStorage::eager_bitmap,
             "role epoch same eager Catalog/History/range owner required");
         return l;
@@ -116,19 +124,26 @@ private:
     void charge(std::uint64_t amount) {
         require(amount<=forecast_.own_work-receipt_.own_work,"role epoch own work exhausted");receipt_.own_work+=amount;
     }
+    static e::ArithmeticContract arithmetic(PersistentCarrier carrier) {
+        switch (carrier) {
+        case PersistentCarrier::canonical: return e::ArithmeticContract::weighted_joint_single_pass;
+        case PersistentCarrier::compact: return e::ArithmeticContract::weighted_joint_role_compact;
+        case PersistentCarrier::compact_resume: return e::ArithmeticContract::weighted_joint_role_resume;
+        }
+        throw std::logic_error("unknown role persistent carrier");
+    }
 public:
     Store(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits limits={})
         :limits_(admit(catalog,history,chance,hands,limits)),forecast_(forecast(limits_)),history_(history),chance_(chance),hands_(hands),
          identity_(std::make_shared<Identity>()),
-         storage_(catalog,history,hands,forecast_.storage_limits,
-            limits_.persistent==PersistentCarrier::compact?e::ArithmeticContract::weighted_joint_role_compact:
-                e::ArithmeticContract::weighted_joint_single_pass) {charge(512);}
+         storage_(catalog,history,hands,forecast_.storage_limits,arithmetic(limits_.persistent)) {charge(512);}
     Store(const Store&)=delete;Store& operator=(const Store&)=delete;
     [[nodiscard]] bool failed() const {return failed_ || storage_.failed() || chance_.failed();}
     [[nodiscard]] const Receipt& receipt() const {return receipt_;}
     [[nodiscard]] const e::Receipt& storage_receipt() const {return storage_.receipt();}
     [[nodiscard]] const Forecast& admitted_forecast() const {return forecast_;}
     [[nodiscard]] const std::array<std::size_t,2>& declared_hand_counts() const {return hands_;}
+    inline void restore_checkpoint(std::span<const unsigned char> image);
 
     class Epoch final {
         friend class Store;
@@ -228,7 +243,7 @@ public:
                 require(dot==0,"role epoch regret not centered");
                 std::array<Integer,4> rr{},aa{};
                 for(std::size_t a=0;a<k;++a) {
-                    if(owner_.limits_.persistent==PersistentCarrier::compact){rr[a]=regrets[a];aa[a]=averages[a];}
+                    if(owner_.limits_.persistent!=PersistentCarrier::canonical){rr[a]=regrets[a];aa[a]=averages[a];}
                     else {rr[a]=regrets[a]<<260;aa[a]=Integer(averages[a])<<312;}
                 }
                 lease_.stage(token.id_,std::span(rr).first(k),std::span(aa).first(k),
@@ -248,7 +263,9 @@ public:
     template<class Callback> void apply_world(std::uint64_t private_ticket,std::uint64_t board_rank,Callback&& callback) {
         static_assert(std::is_void_v<std::invoke_result_t<Callback,Epoch&,const Certificate&>>,"role epoch callback returns no borrowed state");
         try {
-            healthy();require(!active_ && !visiting_ && storage_.committed_epochs()<2,"role epoch active/reentrant/lifetime");
+            healthy();require(!active_ && !visiting_ && storage_.committed_epochs()<2 &&
+                (limits_.persistent!=PersistentCarrier::compact_resume || storage_.receipt().restored_rows),
+                "role epoch active/reentrant/lifetime or missing checkpoint");
             charge(256);++generation_;active_=true;
             // The bound chance owner creates the only admissible certificate.
             // Neither the certificate nor a movable lease leaves this callback.

@@ -1,0 +1,101 @@
+#pragma once
+
+#include "virtual_opponent_role_walk_forecast.hpp"
+#include "virtual_role_checkpoint_image.hpp"
+#include "virtual_role_seeded_tickets.hpp"
+
+namespace openpoker::virtual_opponent_role_epoch {
+inline void Store::restore_checkpoint(std::span<const unsigned char> image) {
+    try {
+        healthy();
+        require(!active_ && !visiting_ && limits_.persistent==PersistentCarrier::compact_resume,
+                "role checkpoint restore requires the continuation carrier");
+        storage_.restore_role_checkpoint(image);
+    } catch (...) {
+        failed_=true;
+        throw;
+    }
+}
+} // namespace openpoker::virtual_opponent_role_epoch
+
+namespace openpoker::virtual_role_checkpoint_resume {
+namespace forecast = virtual_opponent_role_walk_forecast;
+namespace checkpoint = virtual_role_checkpoint_image;
+namespace state = virtual_sparse_strategy_epoch;
+namespace role = virtual_opponent_role_epoch;
+namespace ticket = role_ticket_stream;
+namespace seeded = virtual_role_seeded_tickets;
+namespace training = virtual_dyadic_training;
+
+inline constexpr std::size_t rows=2*state::role_resume_rows, slots=2*state::role_resume_slots;
+inline constexpr std::size_t menus=388;
+inline constexpr std::size_t tickets_per_world=129;
+inline constexpr std::size_t input_header_bytes=72;
+inline constexpr std::size_t input_cap=input_header_bytes+checkpoint::header_bytes+
+    checkpoint::row_bytes*state::role_resume_rows+checkpoint::slot_bytes*state::role_resume_slots;
+inline constexpr std::size_t output_upper=200+
+    2*(432+48*state::role_resume_stage_rows+72*state::role_resume_stage_slots+64*tickets_per_world+32)+
+    checkpoint::header_bytes+checkpoint::row_bytes*rows+checkpoint::slot_bytes*slots+296+32+88+24;
+static_assert(input_cap==86256 && output_upper==288504 && output_upper<=forecast::output_upper);
+
+// BLAKE2b-256 over the bounded request, including the checkpoint's identity.
+// The expected digest is supplied separately by the caller that verified it.
+using Digest=std::array<std::uint64_t,4>;
+inline constexpr std::uint64_t digest_work(std::size_t size) {
+    return 1024+8*size+2048*((size+127)/128);
+}
+inline Digest digest(std::span<const unsigned char> bytes) {
+    training::require(!bytes.empty() && bytes.size()<=input_cap,"role resume digest byte cap");
+    auto hash=ticket::detail::iv;
+    hash[0]^=0x01010020; // Digest bytes 32, key bytes 0, fanout 1, depth 1.
+    std::size_t offset=0;
+    while (offset<bytes.size()) {
+        ticket::Block block{};
+        const auto count=std::min<std::size_t>(128,bytes.size()-offset);
+        for (std::size_t i=0;i<count;++i)
+            block[i/8]|=std::uint64_t{bytes[offset+i]}<<(8*(i%8));
+        offset+=count;
+        ticket::detail::compress(hash,block,offset,offset==bytes.size());
+    }
+    return {hash[0],hash[1],hash[2],hash[3]};
+}
+
+inline forecast::Forecast admit() {
+    auto model=forecast::domain(role::PersistentCarrier::compact,true);
+    const auto former_catalog=model.catalog;
+    const auto former_role=model.role;
+    model.role_limits.persistent=role::PersistentCarrier::compact_resume;
+    model.role_limits.rows=state::role_resume_stage_rows;
+    model.role_limits.slots=state::role_resume_stage_slots;
+    model.role_limits.catalog_blocks=rows;
+    model.role=role::forecast(model.role_limits);
+    auto& catalog=model.catalog;
+    catalog.max_public_blocks=rows;
+    catalog.max_information_rows_seen=rows;
+    catalog.max_action_slots_seen=slots;
+    catalog.max_menus=menus;
+    catalog.max_lookups=2*state::role_resume_rows+3*2*model.role_limits.rows+rows;
+    catalog.max_work=role::c::Catalog::work_forecast(catalog);
+    catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
+    catalog.max_metadata_payload_bits=64*catalog.max_metadata_entries;
+    model.history=model.history-former_role.storage.history_read_work+model.role.storage.history_read_work;
+    model.component=model.role.storage.component_work+model.role.own_work;
+    model.parent=1'044'096+2*model.raw.work()+512+128*rows+64*slots+seeded::t2_work+digest_work(input_cap);
+    // The request buffer and typed decoder temporaries live alongside the
+    // training owners. The output buffer uses the tighter continuation bound.
+    constexpr auto decode_scratch_entries=1024;
+    model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+
+        catalog.max_metadata_entries+model.role.entries+input_cap+decode_scratch_entries+output_upper;
+    model.payload=model.payload-former_catalog.max_metadata_payload_bits-former_role.payload_bits-64*forecast::input_cap-8*model.output+
+        catalog.max_metadata_payload_bits+model.role.payload_bits+64*(input_cap+decode_scratch_entries)+8*output_upper;
+    model.output=output_upper;
+    model.work=training::template_cap+catalog.max_work+model.history+model.chance+model.component+
+        model.parent+16*(model.output+input_cap);
+    training::require(catalog.max_work<=42'000'000 && model.history<=training::history_cap &&
+        model.chance<=training::chance_cap && model.component<=training::state_cap &&
+        model.parent<=training::parent_cap && model.work<=training::work_cap &&
+        model.entries<=training::entries_cap && model.payload<=training::payload_cap,
+        "role checkpoint continuation exceeds unchanged caps");
+    return model;
+}
+} // namespace openpoker::virtual_role_checkpoint_resume

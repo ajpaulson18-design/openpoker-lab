@@ -97,6 +97,12 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
           python -B -m scripts.run_role_checkpoint_image_matrix "$RUNNER_TEMP/compact-image-build/native-role-checkpoint-image$suffix" ../compact-image-normal > "$RUNNER_TEMP/compact-storage-image-native.jsonl"
+      - name: Resume native checkpoints and compare the uninterrupted reference
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_checkpoint_resume --output-dir "$RUNNER_TEMP/compact-resume-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_checkpoint_resume_matrix "$RUNNER_TEMP/compact-resume-build/native-role-checkpoint-resume$suffix" ../compact-resume-normal > "$RUNNER_TEMP/compact-storage-resume-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -124,9 +130,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

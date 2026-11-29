@@ -2,6 +2,7 @@
 
 #include "virtual_sparse_strategy_epoch.hpp"
 #include <boost/multiprecision/cpp_int/import_export.hpp>
+#include <iterator>
 #include <string_view>
 
 namespace openpoker::virtual_role_checkpoint_image {
@@ -13,7 +14,7 @@ namespace policy = dyadic_policy;
 inline constexpr std::size_t max_rows = 408, max_slots = 1632, max_actions = 4;
 inline constexpr std::size_t header_bytes = 56, row_bytes = 40, slot_bytes = 64;
 inline constexpr std::size_t image_cap = header_bytes + row_bytes*max_rows + slot_bytes*max_slots;
-inline constexpr std::uint64_t history_row_work = 1800;
+inline constexpr auto history_row_work = state::role_restore_history_row_work;
 inline constexpr std::uint64_t quantizer_row_work = 12000;
 inline constexpr std::uint64_t image_decode_work = 1024 + 8*image_cap + 256*max_rows + 512*max_slots;
 inline constexpr std::uint64_t history_setup_work = 1280 + 4096*1105;
@@ -108,7 +109,8 @@ inline policy::Limits policy_limits() {
 // terminal receipt must precede any exposure of staged values or RowIds.
 template<class Visitor>
 Receipt validate(history::History& histories,catalog::Catalog& catalog_owner,policy::Quantizer& quantizer,
-                 std::span<const unsigned char> image,Visitor&& visitor) {
+                 std::span<const unsigned char> image,Visitor&& visitor,
+                 std::size_t row_limit=max_rows,std::size_t slot_limit=max_slots) {
     require(catalog_owner.owns_identity(histories,{1326,1326}) &&
             histories.supports_deck(full_deck_public_chance::DeckDefinition::full52()) &&
             histories.receipt().nodes==1105 && histories.receipt().max_depth<=15 &&
@@ -118,7 +120,8 @@ Receipt validate(history::History& histories,catalog::Catalog& catalog_owner,pol
     reader.magic();
     const auto commits=reader.word(), rows=reader.word(), slots=reader.word();
     const auto dr=reader.word(), da=reader.word(), grid=reader.word();
-    require(commits==2 && rows && rows<=max_rows && 2*rows<=slots && slots<=4*rows && slots<=max_slots &&
+    require(commits==2 && rows && rows<=max_rows && rows<=row_limit &&
+            2*rows<=slots && slots<=4*rows && slots<=max_slots && slots<=slot_limit &&
             dr==365 && da==52 && grid==policy::grid_units && image.size()==header_bytes+row_bytes*rows+slot_bytes*slots,
             "checkpoint image header, carriers and complete byte extent");
     Receipt receipt;
@@ -183,3 +186,48 @@ Receipt validate(history::History& histories,catalog::Catalog& catalog_owner,pol
     return receipt;
 }
 } // namespace openpoker::virtual_role_checkpoint_image
+
+namespace openpoker::virtual_sparse_strategy_epoch {
+inline void Store::restore_role_checkpoint(std::span<const unsigned char> image) {
+    namespace checkpoint = virtual_role_checkpoint_image;
+    try {
+        healthy();
+        if (!role_resume() || active_ || visitor_active_ || generation_ || receipt_.restored_rows || pending_ready_)
+            reject(ErrorKind::active_lease,"sparse role restore requires a fresh continuation owner");
+        const auto restored=checkpoint::validate(*history_,*catalog_,quantizer_,image,
+            [&](RowId id,checkpoint::Row& row,const auto&,const auto&,auto) {
+                const auto k=static_cast<std::size_t>(row.actions);
+                Entry entry;
+                entry.regrets.assign(std::make_move_iterator(row.regrets.begin()),
+                                     std::make_move_iterator(row.regrets.begin()+k));
+                entry.averages.assign(row.averages.begin(),row.averages.begin()+k);
+                entry.units.assign(row.units.begin(),row.units.begin()+k);
+                validate_entry(entry,k);
+                entry.payload_bits=entry_payload_bits(entry);
+                pending_payload_bits_+=entry.payload_bits;
+                pending_slots_+=k;
+                if (!pending_.emplace(id,std::move(entry)).second)
+                    reject(ErrorKind::duplicate_stage,"duplicate sparse restored row");
+            },limits_.max_restored_rows,limits_.max_restored_slots);
+        const auto work=restored.work+restored.rows*restore_row_work(limits_.max_restored_rows);
+        if (work>forecast_.restore_work || pending_.size()!=restored.rows || pending_slots_!=restored.slots ||
+            pending_payload_bits_>limits_.max_payload_bits)
+            reject(ErrorKind::resource_limit,"sparse role restore exceeds its reservation");
+        charge(work);
+        receipt_.restore_work=work;
+        receipt_.quantized_rows=quantizer_.receipt().rows;
+        receipt_.quantizer_work=quantizer_.receipt().work;
+        receipt_.restored_rows=restored.rows;
+        receipt_.restored_slots=restored.slots;
+        current_.swap(pending_);
+        current_slots_=std::exchange(pending_slots_,0);
+        current_payload_bits_=std::exchange(pending_payload_bits_,0);
+        refresh_receipt();
+    } catch (...) {
+        pending_.clear();
+        pending_slots_=pending_payload_bits_=0;
+        poisoned_=true;
+        throw;
+    }
+}
+} // namespace openpoker::virtual_sparse_strategy_epoch
