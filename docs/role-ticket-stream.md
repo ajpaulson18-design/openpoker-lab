@@ -14,6 +14,15 @@ uses its own encounter stream and an earlier pass cannot advance the other
 pass's ticket index. The format and personalization string are fixed in
 `scripts.role_ticket_stream`.
 
+The native component specializes the two compression calls for the fixed
+key and address sizes. It computes the padded key block once and reuses
+that state. Each address then needs one final compression. This follows
+the [BLAKE2b compression specification](https://www.rfc-editor.org/rfc/rfc7693.html#section-3)
+and the [BLAKE2b personalization layout](https://github.com/BLAKE2/BLAKE2/blob/master/ref/blake2.h).
+It exposes selectors and bounded blocks of eight action lanes to a future
+training owner. Its comparison reference uses Python's independent
+standard-library implementation.
+
 Each chance selector takes the first low-bit candidate below its exact
 bound, with 64 attempts. There is no modulo reduction. For a domain of
 size `n` and `M = 2^ceil(log2(n))`, each ticket has probability
@@ -30,7 +39,12 @@ implemented stream is deterministic and supports exact replay.
 The Python reference rederives the current block for each action call.
 A future bounded native reader can retain one 64-byte action block per
 active role, enforce the combined 204-encounter reservation, and charge
-the complete chance rejection envelope before entering the epoch. It must
+the complete chance rejection envelope before entering the epoch. Across
+both targets, at most 204 successive encounters from index zero require
+at most 27 action blocks, including the split between the two seats.
+Chance needs at most 16 blocks. A cached reader can therefore budget
+one keyed compression at setup and at most 43 address compressions per
+world. This is a structural count for the future reader. It must
 bind the seed, format, source/range profile and next absolute epoch to a
 validated checkpoint. Count only committed epochs in a published image and
 fail a whole requested transition on exhausted chance words. Validate
@@ -42,3 +56,20 @@ domain and recover 21 occurrences of each ticket plus one exhaustion.
 They also cover the 64th attempt, complete exhaustion, unsigned boundaries,
 source encodings and exact reproducibility vectors for both named profiles.
 Run `python -m unittest tests.test_role_ticket_stream -v`.
+
+The two original native controls at `f57ce0383bd4b6ed9278a2e2042d25e6d5dcde92`
+pass 48 chance-selector coordinates and 960 action tickets, plus 192 unused
+tail lanes and two refusal guards. They cover three seeds, both range
+profiles and four epoch addresses through the last unsigned 64-bit epoch.
+Both raw native streams are identical. Each comparison captures 20
+complete source files and the executed build captures eight. A first
+compiled build at `ad9dddb` remains unexecuted after tightening the source
+adapter to require eight words per block.
+
+The [packet](../benchmarks/results/role-ticket-stream-v1/manifest.json)
+retains both builds, two native processes, both complete source captures,
+Python controls and exact streams. Its 1,455-byte manifest SHA256 is
+`9df90218d94a4094bac09c78a7f3f061f189f0e5ba4708273ee28d1fb3d1d6c0`.
+It stores 21 pooled objects and 2,041,839 expanded bytes. Run
+`python -m scripts.replay_role_ticket_stream` to authenticate original
+processes and sources before current independent recomputation.

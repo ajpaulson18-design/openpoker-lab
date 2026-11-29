@@ -41,9 +41,12 @@ jobs:
           python -O -B -m scripts.replay_role_training_frontier > "$RUNNER_TEMP/compact-storage-frontier-optimized.json"
           python -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-normal.json"
           python -O -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-optimized.json"
+          python -B -m scripts.replay_role_ticket_stream > "$RUNNER_TEMP/compact-storage-tickets-normal.json"
+          python -O -B -m scripts.replay_role_ticket_stream > "$RUNNER_TEMP/compact-storage-tickets-optimized.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
+          python -B -m unittest tests.test_role_ticket_stream -v
       - name: Build explicit same-Store variants and untouched default protocol
         shell: bash
         run: |
@@ -52,6 +55,12 @@ jobs:
           python -B -m scripts.build_compact_role_storage --target role-storage-controls --output-dir "$RUNNER_TEMP/compact-controls-build" ${{ matrix.flags }}
           python -B -m scripts.build_frozen_role_walk --target opponent-role-four-street --output-dir "$RUNNER_TEMP/compact-default-build" ${{ matrix.flags }}
           python -B -m scripts.build_role_final_checkpoint --output-dir "$RUNNER_TEMP/compact-checkpoint-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_ticket_stream --output-dir "$RUNNER_TEMP/compact-ticket-build" ${{ matrix.flags }}
+      - name: Compare native ticket words to the independent reference
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_ticket_stream_controls "$RUNNER_TEMP/compact-ticket-build/native-role-ticket-stream-controls$suffix" ../compact-ticket-normal > "$RUNNER_TEMP/compact-storage-ticket-native.json"
       - name: Verify final compact checkpoint and all raw transcripts
         shell: bash
         run: |
@@ -97,9 +106,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

@@ -16,6 +16,10 @@ chance, board chance and each target's action draws by absolute epoch.
 It bounds chance rejection to 64 attempts and supports exact seed replay.
 Its uniformity argument is for an ideal independent-word source. The
 deterministic reference requires a separately checked native integration.
+The independent native component now matches all 48 selector and 960
+ticket coordinates in both Python modes. It precomputes the keyed state
+and uses one compression per address. A seeded native training entry point
+still needs bounded source accounting, state binding and full-policy replay.
 
 The [longer-run frontier](../role-training-frontier.md) now independently
 reproduces current framing/width/Catalog bounds with zero preparation.
