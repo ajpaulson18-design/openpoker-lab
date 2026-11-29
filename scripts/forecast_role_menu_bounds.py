@@ -136,7 +136,9 @@ def project(census):
         slot_bytes=8*((regret_bits+1+63)//64+(average_bits+63)//64+1)
         # At an assumed future one-shot envelope. Restoring a checkpoint and
         # starting from its retained rows would require its own input model.
-        output=880+epochs*(432+48*rows+72*slots+64*tickets+32+40*rows+slot_bytes*slots)
+        # The source receipt adds two chance and two action block words per
+        # epoch. Its fixed magic and two aggregate words stay in the header.
+        output=816+epochs*(32+432+48*rows+72*slots+64*tickets+32+40*rows+slot_bytes*slots)
         blocks=epochs*rows
         catalog=1024+16*blocks+4*blocks*(512+256*20+32*(blocks+1).bit_length()+8*21)
         source=1024+(1+epochs*(16+(tickets+14)//8))*2048+epochs*tickets*16
@@ -155,7 +157,7 @@ def project(census):
                     'reference_candidate_created_bits':refined_bits,
                     'reference_candidate_bits_fit':refined_bits<=16000000000,'complete_native_admission':False})
     four=out[2]
-    need((four['rows_upper'],four['slots_upper'],four['wire_bytes_upper'])==(812,2184,404240) and
+    need((four['rows_upper'],four['slots_upper'],four['wire_bytes_upper'])==(812,2184,404304) and
          four['generic_store_geometry_fits'] and not out[3]['generic_store_geometry_fits'] and
          four['reference_old_work_fits'] and not four['reference_old_bits_fit'] and four['reference_candidate_bits_fit'],
          'role census checked T4 frontier')
