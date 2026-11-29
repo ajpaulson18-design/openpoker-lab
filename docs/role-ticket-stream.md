@@ -5,6 +5,10 @@ tickets reproducible by absolute epoch. Shortening or resuming a chunk
 does not shift the addresses for an unchanged trajectory. The current native
 producer still uses supplied tapes.
 
+The [seeded checkpoint target](role-seeded-checkpoint.md) now consumes the
+same stream through the shared native walk and checks its complete source
+ledger. The historical supplied-tape target remains available for parity.
+
 The reference uses a 32-byte experiment seed and a fixed profile. Keyed
 BLAKE2b maps a 16-byte little-endian address to eight 64-bit words.
 The address contains the profile, purpose, two reserved zero bytes, absolute

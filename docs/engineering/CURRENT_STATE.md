@@ -2,6 +2,15 @@
 
 ## Unified solver foundation in development
 
+The [seeded native checkpoint](../role-seeded-checkpoint.md) now performs
+both full52 role walks from a 72-byte seed request through the shared
+update kernel. Twelve matched cases in both Python modes reproduce 12,270
+raw/intermediate/final coordinates and every supplied core wire. The
+historical supplied checkpoint regression also reproduces all twelve
+original wires. The complete replay authenticates 83 original native
+processes and passes both modes. Checkpoint import and longer lifetimes
+still require their own resource and correctness proofs.
+
 The [final compact checkpoint](../role-final-checkpoint.md) retains both raw
 transcripts and emits a single same-Store final state after two commits.
 Across the twelve fixed full52 requests, output drops from 329,360 to
