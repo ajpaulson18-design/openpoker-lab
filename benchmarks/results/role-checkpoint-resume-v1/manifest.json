@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 332296,
+      "expanded_bytes": 1218394,
+      "file": "observations.zip",
+      "manifest_sha256": "c9f1fc892b60c9d362d5e5c9d77b2758b8781f482e0fde4ec7b756e3d4d71ab1",
+      "members": 565,
+      "sha256": "87db34cba43afbc3eac7afe0476de71da951e98b9f0d25716133821a4bfcfcaf"
+    },
+    {
+      "bytes": 42714,
+      "expanded_bytes": 77675,
+      "file": "builds.zip",
+      "manifest_sha256": "015b3579651fc954e5f7b40615f4be698800a80ae271e1daffd384f4f191ca50",
+      "members": 56,
+      "sha256": "f400d0995cf7560ced5d9fbd7fb550bc24f953e3f5ab49fddfcbcfc28f539036"
+    },
+    {
+      "bytes": 1014779,
+      "expanded_bytes": 2557978,
+      "file": "objects.zip",
+      "manifest_sha256": "c59d673904f1be7bb4661c5aba14e219525dbd2ea7971c6acac6036a5d203df0",
+      "members": 128,
+      "sha256": "aa8c150f8609932a0a0d6ad0359f989b367ffd36c933f64b0593c36c00600638"
+    }
+  ],
+  "exact_shared_objects": 127,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "66397ec30f0b08874930f46dd6c19f026aa79ee937c17580d56da67b93bddbc8",
+  "scope": "Ten exact two-epoch native continuations and fifteen private refusals per reference mode. Four-epoch scope for the fixed full52 menu and two archived range profiles. No policy quality or unbounded continuation admission.",
+  "stored_expanded_bytes": 3854047,
+  "version": "role-checkpoint-resume-package-v1"
+}
