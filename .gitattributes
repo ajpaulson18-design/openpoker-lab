@@ -302,4 +302,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-final-checkpoint-v2/** -text
 /benchmarks/results/role-final-checkpoint-replay-v1/** -text
 /benchmarks/results/role-ticket-stream-v1/** -text
+/benchmarks/results/role-ticket-stream-v2/** -text
 /benchmarks/results/role-ticket-stream-replay-v1/** -text

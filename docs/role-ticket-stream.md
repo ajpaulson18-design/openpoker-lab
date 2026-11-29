@@ -66,10 +66,14 @@ complete source files and the executed build captures eight. A first
 compiled build at `ad9dddb` remains unexecuted after tightening the source
 adapter to require eight words per block.
 
-The [packet](../benchmarks/results/role-ticket-stream-v1/manifest.json)
+The [packet](../benchmarks/results/role-ticket-stream-v2/manifest.json)
 retains both builds, two native processes, both complete source captures,
-Python controls and exact streams. Its 1,455-byte manifest SHA256 is
-`9df90218d94a4094bac09c78a7f3f061f189f0e5ba4708273ee28d1fb3d1d6c0`.
-It stores 21 pooled objects and 2,041,839 expanded bytes. Run
+Python controls and exact streams. Its 1,450-byte manifest SHA256 is
+`d6e2b87e6e71bbf686484a6e6ea3c7fc372b2983dfbde367c62a55b2a1f9f51d`.
+It stores 22 pooled objects and 879,985 expanded bytes. The
+[first packet](../benchmarks/results/role-ticket-stream-v1/manifest.json)
+placed build sources outside the declared archive subtree. The corrected
+packet retains those same source bytes and runs with the intended layout.
+Run
 `python -m scripts.replay_role_ticket_stream` to authenticate original
 processes and sources before current independent recomputation.

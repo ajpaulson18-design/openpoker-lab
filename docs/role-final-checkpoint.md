@@ -74,6 +74,9 @@ modes with report SHA256
 `f23867043b09e0243a1ad326b0020d4b3067fdc932789310a5fd8b93e1b1ea1a`.
 The [replay receipts](../benchmarks/results/role-final-checkpoint-replay-v1/replay-scope.json)
 retain the two initial metadata failures and both successful replays.
+At `8390e24`, [CI run 46295880899](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/46295880899)
+passes the fresh Windows, Linux and ASan/UBSan executions and saved replays.
+The three jobs are 141449624780, 141449625118 and 141449625167.
 
 This target covers deterministic, fixed-template two-epoch export.
 Checkpoint import, longer training, reproducible random streams,

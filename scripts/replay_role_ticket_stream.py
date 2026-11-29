@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKET = ROOT/'benchmarks/results/role-ticket-stream-v1'
-PIN = (1455, '9df90218d94a4094bac09c78a7f3f061f189f0e5ba4708273ee28d1fb3d1d6c0')
+PACKET = ROOT/'benchmarks/results/role-ticket-stream-v2'
+PIN = (1450, 'd6e2b87e6e71bbf686484a6e6ea3c7fc372b2983dfbde367c62a55b2a1f9f51d')
 STUDY = 'f57ce0383bd4b6ed9278a2e2042d25e6d5dcde92'
 FIRST = 'ad9dddb7834483537565b20977c8ada24b10b3db'
 
