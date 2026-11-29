@@ -13,6 +13,7 @@ inline constexpr std::uint64_t input_cap=4096,summary_cap=16384;
 inline constexpr std::uint64_t output_upper=512+2*(768+64*204+72*816+64*204)+40*612+144*2448+512;
 inline constexpr std::uint64_t raw_entries=56*204+8*204+1105+64*19+64;
 inline constexpr std::uint64_t raw_payload=3'140'970;
+inline constexpr std::uint64_t history_per_world=48*actions+80*reveals+16+8*visits+8*decisions;
 // Exact maximum for the unchanged canonical snapshot layout plus explicit
 // representation header, two storage observations and extended parent footer.
 inline constexpr std::uint64_t storage_wire_upper=280+48+2*(432+48*204+72*816+64*204+32+32+296+64)+
@@ -50,7 +51,7 @@ inline Forecast domain(r::PersistentCarrier persistent=r::PersistentCarrier::can
     x.walk=512+256*visits+decisions*(256+16*4)+8*1105;
     // Existing complete History construction + both literal target routes,
     // source identity checks, raw-directory checks, and the role/Store reads.
-    f.history=4096*1105+1280+2*(48*actions+80*reveals+16+8*visits+8*decisions)+
+    f.history=4096*1105+1280+2*history_per_world+
         f.role.extra_history_work+f.role.storage.history_read_work;
     using Prepared=t::prepared::PreparedPublicChance;
     f.chance=Prepared::weighted_joint_setup_work_bound(1326,1326)+2*Prepared::weighted_joint_ticket_work_bound(1326,1326);

@@ -31,6 +31,7 @@ using Cursor = History::Cursor;
 inline constexpr std::uint64_t grid = policy::grid_units;
 inline constexpr std::size_t action_limit = 4;
 inline constexpr std::size_t epoch_limit = 2;
+inline constexpr std::size_t role_continuous_epochs = 4;
 inline constexpr std::size_t role_resume_stage_rows = 203, role_resume_stage_slots = 546;
 inline constexpr std::size_t role_resume_rows = epoch_limit * role_resume_stage_rows;
 inline constexpr std::size_t role_resume_slots = epoch_limit * role_resume_stage_slots;
@@ -45,7 +46,8 @@ enum class ErrorKind { invalid_limits, owner_mismatch, failed_owner, active_leas
                        lease_generation, incomplete_walk, row_or_menu, duplicate_stage,
                        epoch_limit, arithmetic, resource_limit, quantizer };
 enum class ArithmeticContract { uniform_public_proof9, true_joint_proof9, weighted_joint_fixed_tree,
-                                weighted_joint_single_pass, weighted_joint_role_compact, weighted_joint_role_resume };
+                                weighted_joint_single_pass, weighted_joint_role_compact, weighted_joint_role_resume,
+                                weighted_joint_role_continuous };
 enum class ProposalLaw { uniform_public, weighted_river, true_joint };
 class Error final : public std::runtime_error {
     ErrorKind kind_;
@@ -55,7 +57,7 @@ public:
 };
 
 struct Limits {
-    std::size_t max_rows_touched = 1'060;       // cumulative across two transitions
+    std::size_t max_rows_touched = 1'060;       // cumulative across the admitted transitions
     std::size_t max_slots_touched = 2'564;
     std::size_t max_stage_rows = 530;           // per transition
     std::size_t max_stage_slots = 1'282;
@@ -138,6 +140,9 @@ inline constexpr std::uint64_t row_map_work(std::size_t rows) {
 inline constexpr std::uint64_t restore_row_work(std::size_t rows) {
     return 512 + row_map_work(rows);
 }
+inline constexpr std::size_t cumulative_exports(std::size_t epochs) {
+    return epochs*(epochs+1)/2;
+}
 
 inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
     if (!count || count > action_limit) throw Error(ErrorKind::row_or_menu, "sparse row action count");
@@ -149,14 +154,15 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 }
 
 inline Forecast forecast(const Limits& limits) {
-    if (limits.max_epochs != epoch_limit || !limits.max_rows_touched ||
+    if ((limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs) ||
+        !limits.max_rows_touched ||
         limits.max_rows_touched > 1'060 || !limits.max_slots_touched || limits.max_slots_touched > 2'564 ||
         !limits.max_stage_rows || limits.max_stage_rows > 530 ||
         !limits.max_stage_slots || limits.max_stage_slots > 1'282 ||
         limits.max_restored_rows > role_resume_rows || limits.max_restored_slots > role_resume_slots ||
         ((!limits.max_restored_rows) != (!limits.max_restored_slots)) ||
-        2 * limits.max_stage_rows + limits.max_restored_rows > limits.max_rows_touched ||
-        2 * limits.max_stage_slots + limits.max_restored_slots > limits.max_slots_touched ||
+        limits.max_epochs * limits.max_stage_rows + limits.max_restored_rows > limits.max_rows_touched ||
+        limits.max_epochs * limits.max_stage_slots + limits.max_restored_slots > limits.max_slots_touched ||
         (limits.policy_reads_per_row!=1 && limits.policy_reads_per_row!=2) ||
         (limits.catalog_seen_storage!=catalog::Limits::SeenStorage::eager_bitmap &&
          limits.catalog_seen_storage!=catalog::Limits::SeenStorage::first_holding_inline) ||
@@ -180,7 +186,8 @@ inline Forecast forecast(const Limits& limits) {
         (256 + row_map_work(limits.max_rows_touched) + 32 * action_limit + 256));
     f.enumeration_work = limits.max_epochs * limits.max_stage_rows *
         (256 + row_map_work(limits.max_stage_rows));
-    f.export_work = 256 + (3 * limits.max_stage_rows + 2 * limits.max_restored_rows) *
+    f.export_work = 128 * limits.max_epochs +
+        (cumulative_exports(limits.max_epochs) * limits.max_stage_rows + limits.max_epochs * limits.max_restored_rows) *
         (256 + action_limit * (copy_cost(649) + copy_cost(382) + 8));
     f.max_quantized_rows = limits.max_epochs * limits.max_stage_rows + limits.max_restored_rows;
     if (limits.max_restored_rows) {
@@ -289,13 +296,16 @@ private:
             arithmetic!=ArithmeticContract::weighted_joint_fixed_tree &&
             arithmetic!=ArithmeticContract::weighted_joint_single_pass &&
             arithmetic!=ArithmeticContract::weighted_joint_role_compact &&
-            arithmetic!=ArithmeticContract::weighted_joint_role_resume)
+            arithmetic!=ArithmeticContract::weighted_joint_role_resume &&
+            arithmetic!=ArithmeticContract::weighted_joint_role_continuous)
             throw Error(ErrorKind::invalid_limits,"unknown sparse arithmetic contract");
         const bool resume=arithmetic==ArithmeticContract::weighted_joint_role_resume;
+        const bool continuous=arithmetic==ArithmeticContract::weighted_joint_role_continuous;
         const auto expected=(arithmetic==ArithmeticContract::weighted_joint_single_pass ||
-            arithmetic==ArithmeticContract::weighted_joint_role_compact || resume)?1U:2U;
+            arithmetic==ArithmeticContract::weighted_joint_role_compact || resume || continuous)?1U:2U;
         if (limits.policy_reads_per_row!=expected || resume!=(limits.max_restored_rows!=0) ||
-            (resume && (limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)))
+            limits.max_epochs!=(continuous?role_continuous_epochs:epoch_limit) ||
+            ((resume || continuous) && (limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)))
             throw Error(ErrorKind::invalid_limits,"sparse read count differs from arithmetic contract");
         return arithmetic;
     }
@@ -357,13 +367,17 @@ private:
             current_payload_bits_ + pending_payload_bits_ + 2'048 * (staged_ids_.size()));
     }
     [[nodiscard]] bool compact_role() const noexcept {
-        return arithmetic_==ArithmeticContract::weighted_joint_role_compact || role_resume();
+        return arithmetic_==ArithmeticContract::weighted_joint_role_compact || role_resume() ||
+            arithmetic_==ArithmeticContract::weighted_joint_role_continuous;
     }
     [[nodiscard]] bool role_resume() const noexcept {
         return arithmetic_==ArithmeticContract::weighted_joint_role_resume;
     }
-    [[nodiscard]] std::size_t regret_width() const noexcept {return compact_role()?371+role_resume():649;}
-    [[nodiscard]] std::size_t average_width() const noexcept {return compact_role()?54+role_resume():382;}
+    [[nodiscard]] bool four_epoch_role() const noexcept {
+        return role_resume() || arithmetic_==ArithmeticContract::weighted_joint_role_continuous;
+    }
+    [[nodiscard]] std::size_t regret_width() const noexcept {return compact_role()?371+four_epoch_role():649;}
+    [[nodiscard]] std::size_t average_width() const noexcept {return compact_role()?54+four_epoch_role():382;}
     void validate_entry(const Entry& entry, std::size_t actions) const {
         if (entry.regrets.size() != actions || entry.averages.size() != actions ||
             entry.units.size() != actions || !actions || actions > action_limit)
@@ -625,8 +639,9 @@ public:
             reject(ErrorKind::active_lease, "sparse committed image export is out of phase");
         const auto rows = current_.size();
         const auto slots = current_slots_;
-        if (receipt_.export_rows + rows > 3 * limits_.max_stage_rows + 2 * receipt_.restored_rows ||
-            receipt_.export_slots + slots > 3 * limits_.max_stage_slots + 2 * receipt_.restored_slots)
+        const auto factor = cumulative_exports(limits_.max_epochs);
+        if (receipt_.export_rows + rows > factor * limits_.max_stage_rows + limits_.max_epochs * receipt_.restored_rows ||
+            receipt_.export_slots + slots > factor * limits_.max_stage_slots + limits_.max_epochs * receipt_.restored_slots)
             reject(ErrorKind::resource_limit, "sparse committed export census exceeded");
         const auto work = 128 + rows * 256 + slots * (copy_cost(649) + copy_cost(382) + 8);
         charge(work);
@@ -649,7 +664,7 @@ public:
         if (law != expected)
             reject(ErrorKind::invalid_limits, "sparse proposal law differs from constructor-bound arithmetic");
         if (active_ || visitor_active_) reject(ErrorKind::active_lease, "one sparse epoch owner operation is already active");
-        if (committed_epochs_ >= epoch_limit || pending_ready_ || (role_resume() && !receipt_.restored_rows))
+        if (committed_epochs_ >= limits_.max_epochs || pending_ready_ || (role_resume() && !receipt_.restored_rows))
             reject(ErrorKind::epoch_limit, "sparse strategy epoch transition unavailable");
         charge(128);
         if (++generation_ == 0) reject(ErrorKind::lease_generation, "sparse epoch generation exhausted");
@@ -674,7 +689,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                               const Integer& raw_regret_denominator) {
     check_epoch(lease);
     try {
-        if (!lease.raw_complete_ || committed_epochs_ >= epoch_limit || raw_regrets.empty() ||
+        if (!lease.raw_complete_ || committed_epochs_ >= limits_.max_epochs || raw_regrets.empty() ||
             raw_regrets.size() != raw_averages.size() || raw_regrets.size() > action_limit)
             reject(ErrorKind::incomplete_walk, "sparse stage requires a complete walk and bounded row");
         const auto actions=raw_regrets.size();
@@ -793,7 +808,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
 
 inline void Store::commit_impl() {
     try {
-        if (!pending_ready_ || committed_epochs_ >= epoch_limit || staged_ids_.empty())
+        if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || staged_ids_.empty())
             reject(ErrorKind::epoch_limit, "sparse commit requires a staged complete epoch");
         charge(2'048 + pending_.size() *
             (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128) +

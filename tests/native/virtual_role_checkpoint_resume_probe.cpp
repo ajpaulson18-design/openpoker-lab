@@ -36,6 +36,48 @@ std::vector<unsigned char> read_request(const std::filesystem::path& path) {
     return bytes;
 }
 
+void write_model(Output& out,const f::Forecast& model,std::uint64_t profile,std::uint64_t first,std::size_t request_cap) {
+    words(out,std::array<std::uint64_t,20>{1,profile,first,first+4,model.work,model.entries,model.payload,model.output,
+        request_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
+        model.raw.work(),model.role.storage.restore_work,model.role_limits.rows,model.role_limits.slots,
+        resume::rows,resume::slots});
+}
+
+template<std::size_t Epochs,class Template>
+void write_seeded_worlds(Output& out,const Template& source,r::h::History& history,r::Store& owner,
+        const f::Forecast& model,SeededSchedule<Epochs>& schedule,std::uint64_t& parent,unsigned first_record) {
+    for (unsigned i=0;i<Epochs;++i) {
+        const auto selectors=schedule.worlds[i].selectors;
+        owner.apply_world(selectors[0],selectors[1],[&](r::Store::Epoch& epoch,const r::Certificate& sample) {
+            auto tickets=schedule.tickets(i);
+            w::BasicWalk<decltype(tickets)> walk(source,history,epoch,sample,std::move(tickets),model.raw);
+            walk.run();
+            t::require(walk.rows().size()<=model.role_limits.rows && walk.slots()<=model.role_limits.slots &&
+                walk.choices().size()<=resume::tickets_per_world,"four-epoch role world census");
+            schedule.observe(i,walk.complete_ticket_source());
+            raw_world(out,i+first_record,sample,walk);
+            for (const auto work:walk.actual_work()) parent+=work;
+        });
+    }
+}
+
+void publish_four_epochs(Output& out,const f::Forecast& model,r::Store& owner,r::h::History& history,
+        r::c::Catalog& catalog,p::PreparedPublicChance& chance,std::uint64_t parent,const char* footer) {
+    const auto& saved=owner.storage_receipt();
+    t::require(!owner.failed() && parent<=model.parent && history.receipt().work<=model.history &&
+        catalog.receipt().work<=model.catalog.max_work && chance.receipt().modeled_work==model.chance &&
+        saved.work+saved.quantizer_work+owner.receipt().own_work<=model.component,
+        "four-epoch role complete actual owner ledgers");
+    out.magic(footer);
+    out.word(parent);
+    out.word(out.size()+8);
+    t::require(out.size()<=model.output,"four-epoch role complete output bound");
+#ifdef _WIN32
+    t::require(_setmode(_fileno(stdout),_O_BINARY)!=-1,"four-epoch role binary stdout mode");
+#endif
+    out.publish();
+}
+
 void continue_checkpoint(std::span<const unsigned char> request,const resume::Digest& digest,const f::Forecast& model) {
     const auto read=[&](std::size_t offset) {
         std::uint64_t value=0;
@@ -49,52 +91,29 @@ void continue_checkpoint(std::span<const unsigned char> request,const resume::Di
     t::require(version==1 && profile<2 && first<=std::numeric_limits<std::uint64_t>::max()-4 &&
         image.size()==read(32),"role resume version/profile/absolute lifetime or image extent");
     const std::array<std::uint64_t,4> seed{read(40),read(48),read(56),read(64)};
-    SeededSchedule schedule(profile,first+2,seed);
+    SeededSchedule<2> schedule(profile,first+2,seed);
     with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
         owner.restore_checkpoint(image);
         Output out(model.output);
         out.magic("OPLRRE01");
-        words(out,std::array<std::uint64_t,20>{1,profile,first,first+4,model.work,model.entries,model.payload,model.output,
-            resume::input_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
-            model.raw.work(),model.role.storage.restore_work,model.role_limits.rows,model.role_limits.slots,
-            resume::rows,resume::slots});
+        write_model(out,model,profile,first,resume::input_cap);
         words(out,digest);
         std::uint64_t parent=1'044'096+resume::digest_work(request.size());
-        for (unsigned i=0;i<2;++i) {
-            const auto selectors=schedule.worlds[i].selectors;
-            owner.apply_world(selectors[0],selectors[1],[&](r::Store::Epoch& epoch,const r::Certificate& sample) {
-                auto tickets=schedule.tickets(i);
-                w::BasicWalk<decltype(tickets)> walk(source,history,epoch,sample,std::move(tickets),model.raw);
-                walk.run();
-                t::require(walk.rows().size()<=model.role_limits.rows && walk.slots()<=model.role_limits.slots &&
-                    walk.choices().size()<=resume::tickets_per_world,"role resume world census");
-                schedule.observe(i,walk.complete_ticket_source());
-                raw_world(out,i+3,sample,walk);
-                for (const auto work:walk.actual_work()) parent+=work;
-            });
-        }
+        write_seeded_worlds(out,source,history,owner,model,schedule,parent,3);
         final_checkpoint(out,owner,catalog,history,chance,parent);
         const auto& saved=owner.storage_receipt();
         out.magic("OPLRRS01");
         words(out,std::array<std::uint64_t,3>{saved.restored_rows,saved.restored_slots,saved.restore_work});
         parent+=schedule.receipt(out);
-        t::require(!owner.failed() && parent<=model.parent && history.receipt().work<=model.history &&
-            catalog.receipt().work<=model.catalog.max_work && chance.receipt().modeled_work==model.chance &&
-            saved.work+saved.quantizer_work+owner.receipt().own_work<=model.component,
-            "role resume complete actual owner ledgers");
-        out.magic("OPLRRF01");
-        out.word(parent);
-        out.word(out.size()+8);
-        t::require(out.size()<=resume::output_upper,"role resume complete output bound");
-#ifdef _WIN32
-        t::require(_setmode(_fileno(stdout),_O_BINARY)!=-1,"role resume binary stdout mode");
-#endif
-        out.publish();
+        publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLRRF01");
     });
 }
 } // namespace
 
-int main(int argc,char** argv) {
+#ifndef OPENPOKER_ROLE_RESUME_ENTRY
+#define OPENPOKER_ROLE_RESUME_ENTRY main
+#endif
+int OPENPOKER_ROLE_RESUME_ENTRY(int argc,char** argv) {
     try {
         t::require(argc==3,"role resume requires a bounded request file and its trusted expected digest");
         const auto model=resume::admit();

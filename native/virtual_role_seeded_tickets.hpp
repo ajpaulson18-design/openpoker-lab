@@ -11,7 +11,10 @@ namespace stream = role_ticket_stream;
 inline constexpr std::uint64_t compression_work = 2048;
 inline constexpr std::uint64_t ticket_work = 16;
 inline constexpr std::uint64_t setup_work = 1024;
-inline constexpr std::uint64_t t2_work = setup_work + (1+2*(16+27))*compression_work + 2*204*ticket_work;
+inline constexpr std::uint64_t work_bound(std::size_t epochs) {
+    return setup_work+(1+epochs*(16+27))*compression_work+epochs*204*ticket_work;
+}
+inline constexpr std::uint64_t t2_work = work_bound(2);
 // One keyed state, two action windows, one address/working block at a time,
 // selector/request metadata and small outcome receipts fit the existing input
 // reserve after replacing the four raw ticket vectors.

@@ -16,15 +16,16 @@ static_assert(checkpoint_wire_upper==285600 && checkpoint_wire_upper<=f::output_
 static_assert(checkpoint_upper<=2*512+3*816*(64+98));
 
 void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
-                      r::h::History& history,p::PreparedPublicChance& chance,std::uint64_t& parent) {
+                      r::h::History& history,p::PreparedPublicChance& chance,std::uint64_t& parent,
+                      std::size_t local_epochs=2) {
     const auto& saved=owner.storage_receipt();
-    const bool resumed=saved.restored_rows!=0;
-    t::require(saved.commits==2 && saved.export_calls==0 &&
-        saved.current_rows<=(resumed?2*r::e::role_resume_rows:408) &&
-        saved.current_slots<=(resumed?2*r::e::role_resume_slots:1632),
-        "final checkpoint requires two local commits and no earlier export");
-    out.magic(resumed?"OPLRCP02":"OPLRCP01");
-    words(out,std::array<std::uint64_t,6>{resumed?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
+    const bool cumulative_four=saved.restored_rows!=0 || local_epochs==r::e::role_continuous_epochs;
+    t::require(saved.commits==local_epochs && saved.export_calls==0 &&
+        saved.current_rows<=(cumulative_four?2*r::e::role_resume_rows:408) &&
+        saved.current_slots<=(cumulative_four?2*r::e::role_resume_slots:1632),
+        "final checkpoint requires all local commits and no earlier export");
+    out.magic(cumulative_four?"OPLRCP02":"OPLRCP01");
+    words(out,std::array<std::uint64_t,6>{cumulative_four?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
     owner.visit_committed([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,std::span<const std::uint64_t> units) {
         const auto info=catalog.view(id);++rows;slots+=units.size();parent+=128;
@@ -33,8 +34,8 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
         words(out,std::array<std::uint64_t,5>{info.actor,info.holding_index,info.public_ordinal,info.source_menu_ref,units.size()});
         for(std::size_t a=0;a<units.size();++a) {
             parent+=64;
-            t::require(r::e::magnitude_bits(rr[a])<=371U+resumed && aa[a]>=0 &&
-                r::e::magnitude_bits(aa[a])<=54U+resumed && units[a]<=t::grid,
+            t::require(r::e::magnitude_bits(rr[a])<=371U+cumulative_four && aa[a]>=0 &&
+                r::e::magnitude_bits(aa[a])<=54U+cumulative_four && units[a]<=t::grid,
                 "final checkpoint compact scales and widths");
             out.integer(rr[a],6,true);out.integer(aa[a],1,false);out.word(units[a]);
         }
@@ -105,15 +106,17 @@ void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selec
 
 #ifdef OPENPOKER_ROLE_SEEDED
 namespace seeded=openpoker::virtual_role_seeded_tickets;
+template<std::size_t Epochs>
 struct SeededSchedule {
+    static_assert(Epochs==2 || Epochs==r::e::role_continuous_epochs);
     static constexpr std::uint64_t wire_extension=176;
     static_assert(checkpoint_wire_upper+wire_extension<=f::output_upper);
     static_assert(checkpoint_upper+seeded::t2_work<=2*512+3*816*(64+98));
     const std::uint64_t profile,first;
     const std::array<std::uint64_t,4> seed_words;
     const seeded::stream::Stream stream;
-    std::array<seeded::stream::WorldDraw,2> worlds;
-    std::array<std::array<std::size_t,2>,2> action_blocks{};
+    std::array<seeded::stream::WorldDraw,Epochs> worlds{};
+    std::array<std::array<std::size_t,2>,Epochs> action_blocks{};
     std::uint64_t total_tickets=0;
     static seeded::stream::Seed seed_bytes(const std::array<std::uint64_t,4>& source) {
         seeded::stream::Seed seed{};
@@ -121,8 +124,9 @@ struct SeededSchedule {
         return seed;
     }
     SeededSchedule(std::uint64_t p,std::uint64_t start,std::array<std::uint64_t,4> seed)
-        :profile(p),first(start),seed_words(seed),stream(seed_bytes(seed),static_cast<unsigned>(p)),
-         worlds{stream.world_with_census(first),stream.world_with_census(first+1)} {}
+        :profile(p),first(start),seed_words(seed),stream(seed_bytes(seed),static_cast<unsigned>(p)) {
+        for (std::size_t i=0;i<Epochs;++i) worlds[i]=stream.world_with_census(first+i);
+    }
     void prefix(Output& out) const {
         out.magic("OPLRSE01");words(out,std::array<std::uint64_t,10>{1,profile,2,first,first+2,
               seed_words[0],seed_words[1],seed_words[2],seed_words[3],seeded::t2_work});
@@ -136,15 +140,17 @@ struct SeededSchedule {
     }
     std::uint64_t receipt(Output& out) const {
         std::uint64_t blocks=1;
-        for(std::size_t i=0;i<2;++i) {
+        for(std::size_t i=0;i<Epochs;++i) {
             for(const auto n:worlds[i].blocks){t::require(n>=1 && n<=8,"seeded chance block receipt");blocks+=n;}
             for(const auto n:action_blocks[i])blocks+=n;
         }
         const auto actual=seeded::setup_work+blocks*seeded::compression_work+total_tickets*seeded::ticket_work;
-        t::require(blocks<=87 && total_tickets<=408 && actual<=seeded::t2_work,"seeded complete source ledger");
-        out.magic("OPLRSR01");words(out,std::array<std::uint64_t,10>{worlds[0].blocks[0],worlds[0].blocks[1],
-              worlds[1].blocks[0],worlds[1].blocks[1],action_blocks[0][0],action_blocks[0][1],
-              action_blocks[1][0],action_blocks[1][1],total_tickets,actual});
+        t::require(blocks<=1+43*Epochs && total_tickets<=204*Epochs && actual<=seeded::work_bound(Epochs),
+            "seeded complete source ledger");
+        out.magic(Epochs==2?"OPLRSR01":"OPLRSR02");
+        for (const auto& world:worlds) words(out,world.blocks);
+        for (const auto& counts:action_blocks) words(out,counts);
+        out.word(total_tickets);out.word(actual);
         return actual;
     }
     static constexpr std::uint64_t extra_bytes(){return wire_extension;}
@@ -178,7 +184,7 @@ int OPENPOKER_ROLE_FINAL_CHECKPOINT_ENTRY(int argc,char** argv) {
         std::array<std::uint64_t,4> seed{};
         for(auto& word:seed)word=input.word();
         input.end();
-        SeededSchedule schedule(profile,first,seed);
+        SeededSchedule<2> schedule(profile,first,seed);
         for(std::size_t i=0;i<2;++i)selectors[i]=schedule.worlds[i].selectors;
 #else
         input.magic();
