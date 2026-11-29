@@ -46,6 +46,8 @@ jobs:
           python -B -m scripts.replay_role_seeded_checkpoint > "$RUNNER_TEMP/compact-storage-seeded-normal.json"
           python -O -B -m scripts.replay_role_seeded_checkpoint > "$RUNNER_TEMP/compact-storage-seeded-optimized.json"
           python -B -m scripts.replay_role_menu_bounds > "$RUNNER_TEMP/compact-storage-menu-bounds.json"
+          python -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-normal.json"
+          python -O -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-optimized.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
@@ -60,6 +62,7 @@ jobs:
           python -B -m scripts.build_role_final_checkpoint --output-dir "$RUNNER_TEMP/compact-checkpoint-build" ${{ matrix.flags }}
           python -B -m scripts.build_role_ticket_stream --output-dir "$RUNNER_TEMP/compact-ticket-build" ${{ matrix.flags }}
           python -B -m scripts.build_role_seeded_checkpoint --output-dir "$RUNNER_TEMP/compact-seeded-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_checkpoint_image --output-dir "$RUNNER_TEMP/compact-image-build" ${{ matrix.flags }}
       - name: Compare native ticket words to the independent reference
         shell: bash
         run: |
@@ -88,6 +91,11 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
           python -B -m scripts.run_role_seeded_checkpoint_matrix "$RUNNER_TEMP/compact-seeded-build/native-role-seeded-checkpoint$suffix" "$RUNNER_TEMP/compact-checkpoint-build/native-role-final-checkpoint$suffix" ../compact-seeded-normal > "$RUNNER_TEMP/compact-storage-seeded-native.jsonl"
+      - name: Validate imported compact rows, full history and exact policies
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_checkpoint_image_matrix "$RUNNER_TEMP/compact-image-build/native-role-checkpoint-image$suffix" ../compact-image-normal > "$RUNNER_TEMP/compact-storage-image-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -115,9 +123,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

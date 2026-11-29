@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 338837,
+      "expanded_bytes": 1413152,
+      "file": "observations.zip",
+      "manifest_sha256": "f677e7e633c1b75debbfc90884a8fb2e8ff99ec426223280d54e677474df9485",
+      "members": 583,
+      "sha256": "70dfde32198d9a49cc26b30a523d71f75dcf19eb11acc1e99ea765c623142b76"
+    },
+    {
+      "bytes": 36269,
+      "expanded_bytes": 66131,
+      "file": "builds.zip",
+      "manifest_sha256": "b3e3112aee3b5aeea5e0ae645b0310f2b77223e0a63d48426a68f9036c798944",
+      "members": 47,
+      "sha256": "4aceb62aa69732a0905995cc25b89ec6b41284d6e5fe3a7536d430aa251ddb44"
+    },
+    {
+      "bytes": 967247,
+      "expanded_bytes": 2331375,
+      "file": "objects.zip",
+      "manifest_sha256": "ac37508967fe8c177bdcf83c37fce7d59b1a737c718d2208a9ff88d5b8940e04",
+      "members": 119,
+      "sha256": "d5fd1082f373440cb9170bee42f52597134267e238a249ed8f00742a35d77716"
+    }
+  ],
+  "exact_shared_objects": 118,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "cb8ba02026fdc1265d28a2bef7d4cb5a28d9a87d8ab2b96a388d61853e686e97",
+  "scope": "Native validation of twelve original compact images against independent literal rows, with all original failures and receipts. No Store installation, longer training or quality admission.",
+  "stored_expanded_bytes": 3810658,
+  "version": "role-checkpoint-image-package-v1"
+}
