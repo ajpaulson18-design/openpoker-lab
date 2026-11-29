@@ -35,8 +35,8 @@ public:
         std::ifstream stream(path,std::ios::binary);t::require(bool(stream),"role input unreadable");char c;
         while(stream.get(c)){t::require(raw_.size()<f::input_cap,"role input file grew beyond cap");raw_.push_back(static_cast<unsigned char>(c));}
     }
-    void magic() {
-        t::require(raw_.size()>=8,"role input truncated magic");constexpr char expected[]="OPLRIN01";
+    void magic(const char* expected="OPLRIN01") {
+        t::require(raw_.size()>=8,"role input truncated magic");
         for(std::size_t i=0;i<8;++i)t::require(raw_[at_++]==static_cast<unsigned char>(expected[i]),"role input version magic");
     }
     std::uint64_t word() {
@@ -69,7 +69,8 @@ public:
     }
 };
 template<class Values> void words(Output& out,const Values& values){for(const auto n:values)out.word(n);}
-void raw_world(Output& out,unsigned epoch,const r::Certificate& sample,const w::Walk& walk) {
+template<class TicketSource>
+void raw_world(Output& out,unsigned epoch,const r::Certificate& sample,const w::BasicWalk<TicketSource>& walk) {
     out.magic("OPLRWO01");out.word(epoch);out.word(sample.private_ticket());out.word(sample.board_rank());
     words(out,sample.holding_indices());
     for(const auto hand:sample.holdings()){out.word(hand.first);out.word(hand.second);}

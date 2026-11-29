@@ -3,6 +3,9 @@
 #define main openpoker_preserved_role_probe_main
 #include "virtual_opponent_role_compact_probe.cpp"
 #undef main
+#ifdef OPENPOKER_ROLE_SEEDED
+#include "../../native/virtual_role_seeded_tickets.hpp"
+#endif
 
 namespace {
 inline constexpr std::uint64_t checkpoint_upper=512+128*408+64*1632;
@@ -40,29 +43,11 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
     words(out,std::array<std::uint64_t,8>{c.work,c.lookups,c.public_blocks,c.information_rows_seen,c.action_slots_seen,c.menus,c.metadata_entries,c.metadata_payload_bits});
     out.word(history.receipt().work);const auto& q=chance.receipt();words(out,std::array<std::uint64_t,3>{q.modeled_work,q.rank_calls,q.joint_ticket_queries});
 }
-}
+using Selectors=std::array<std::array<std::uint64_t,2>,2>;
+inline constexpr std::array<std::uint64_t,2> normalizers{1624350,25908876};
 
-int main(int argc,char** argv) {
-    try {
-        t::require(argc==2,"one explicit bounded final-checkpoint ticket file required");
-        // Keep the complete old conservative reservation, including two
-        // canonical observer exports. Their 398,624 additional parent units
-        // cover this final-only encoder's 157,184 worst units. No ceiling rises.
-        const auto model=f::domain(r::PersistentCarrier::compact,true);
-        Input input{std::filesystem::path(argv[1])};input.magic();
-        const auto version=input.word(),profile=input.word(),epochs=input.word();
-        t::require(version==1 && profile<2 && epochs==2,"unsupported checkpoint profile/version/lifetime");
-        const std::array<std::uint64_t,2> normalizers{1624350,25908876};
-        std::array<std::array<std::uint64_t,2>,2> selectors{};
-        for(auto& pair:selectors){pair={input.word(),input.word()};t::require(pair[0]<normalizers[profile] && pair[1]<34246080,"checkpoint selector domain");}
-        std::array<std::array<std::uint64_t,2>,2> sizes{};
-        for(auto& pair:sizes){pair={input.word(),input.word()};t::require(pair[0]<=204 && pair[1]<=204 && pair[0]+pair[1]<=204,"checkpoint complete ticket extent");}
-        std::array<std::array<std::vector<std::uint64_t>,2>,2> tapes;
-        for(std::size_t i=0;i<2;++i)for(std::size_t target=0;target<2;++target) {
-            tapes[i][target].reserve(static_cast<std::size_t>(sizes[i][target]));
-            for(std::uint64_t n=0;n<sizes[i][target];++n){const auto value=input.word();t::require(value<t::grid,"checkpoint Q52 ticket");tapes[i][target].push_back(value);}
-        }
-        input.end();
+template<class Schedule>
+void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selectors& selectors,Schedule& schedule) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
@@ -78,6 +63,7 @@ int main(int argc,char** argv) {
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
         r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{1326,1326},model.catalog);
         r::Store owner(catalog,history,chance,{1326,1326},model.role_limits);Output out;
+        schedule.prefix(out);
         out.magic("OPLRFC01");words(out,std::array<std::uint64_t,28>{3,profile,52,1326,1326,2,t::grid,365,52,625,364,704,181,
             model.work,model.entries,model.payload,model.output,f::input_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
             model.catalog.max_lookups,model.catalog.max_metadata_entries,model.role.own_work,model.role.storage.component_work,model.role.work});
@@ -85,18 +71,116 @@ int main(int argc,char** argv) {
         words(out,std::array<std::uint64_t,6>{1,2,365,52,371,54});
         std::uint64_t parent=1044096;
         for(unsigned i=0;i<2;++i)owner.apply_world(selectors[i][0],selectors[i][1],[&](r::Store::Epoch& epoch,const r::Certificate& sample) {
-            w::Walk walk(source,history,epoch,sample,{tapes[i][0],tapes[i][1]},model.raw);walk.run();raw_world(out,i+1,sample,walk);
+            auto tickets=schedule.tickets(i);
+            w::BasicWalk<decltype(tickets)> walk(source,history,epoch,sample,std::move(tickets),model.raw);
+            walk.run();
+            schedule.observe(i,walk.complete_ticket_source());
+            raw_world(out,i+1,sample,walk);
             for(const auto value:walk.actual_work())parent+=value;
         });
         final_checkpoint(out,owner,catalog,history,chance,parent);
+        parent+=schedule.receipt(out);
         t::require(!owner.failed() && parent<=model.parent && history.receipt().work<=model.history && catalog.receipt().work<=model.catalog.max_work &&
             chance.receipt().modeled_work==model.chance && owner.storage_receipt().work+owner.storage_receipt().quantizer_work+owner.receipt().own_work<=model.component,
             "final checkpoint complete actual owner ledgers");
         out.magic("OPLRCF01");out.word(parent);out.word(out.size()+8);
-        t::require(out.size()<=checkpoint_wire_upper,"final checkpoint complete wire bound");
+        t::require(out.size()<=checkpoint_wire_upper+schedule.extra_bytes(),"final checkpoint complete wire bound");
 #ifdef _WIN32
         t::require(_setmode(_fileno(stdout),_O_BINARY)!=-1,"checkpoint binary stdout mode");
 #endif
-        out.publish();return 0;
+        out.publish();
+}
+
+#ifdef OPENPOKER_ROLE_SEEDED
+namespace seeded=openpoker::virtual_role_seeded_tickets;
+struct SeededSchedule {
+    static constexpr std::uint64_t wire_extension=176;
+    static_assert(checkpoint_wire_upper+wire_extension<=f::output_upper);
+    static_assert(checkpoint_upper+seeded::t2_work<=2*512+3*816*(64+98));
+    const std::uint64_t profile,first;
+    const std::array<std::uint64_t,4> seed_words;
+    const seeded::stream::Stream stream;
+    std::array<seeded::stream::WorldDraw,2> worlds;
+    std::array<std::array<std::size_t,2>,2> action_blocks{};
+    std::uint64_t total_tickets=0;
+    static seeded::stream::Seed seed_bytes(const std::array<std::uint64_t,4>& source) {
+        seeded::stream::Seed seed{};
+        for(std::size_t i=0;i<seed.size();++i)seed[i]=static_cast<std::uint8_t>(source[i/8]>>(8*(i%8)));
+        return seed;
+    }
+    SeededSchedule(std::uint64_t p,std::uint64_t start,std::array<std::uint64_t,4> seed)
+        :profile(p),first(start),seed_words(seed),stream(seed_bytes(seed),static_cast<unsigned>(p)),
+         worlds{stream.world_with_census(first),stream.world_with_census(first+1)} {}
+    void prefix(Output& out) const {
+        out.magic("OPLRSE01");words(out,std::array<std::uint64_t,10>{1,profile,2,first,first+2,
+              seed_words[0],seed_words[1],seed_words[2],seed_words[3],seeded::t2_work});
+    }
+    seeded::Tickets tickets(std::size_t i) const {
+        return {stream,first+i,worlds[i].selectors};
+    }
+    void observe(std::size_t i,const seeded::Tickets& value) {
+        action_blocks[i]=value.blocks();
+        total_tickets+=value.count();
+    }
+    std::uint64_t receipt(Output& out) const {
+        std::uint64_t blocks=1;
+        for(std::size_t i=0;i<2;++i) {
+            for(const auto n:worlds[i].blocks){t::require(n>=1 && n<=8,"seeded chance block receipt");blocks+=n;}
+            for(const auto n:action_blocks[i])blocks+=n;
+        }
+        const auto actual=seeded::setup_work+blocks*seeded::compression_work+total_tickets*seeded::ticket_work;
+        t::require(blocks<=87 && total_tickets<=408 && actual<=seeded::t2_work,"seeded complete source ledger");
+        out.magic("OPLRSR01");words(out,std::array<std::uint64_t,10>{worlds[0].blocks[0],worlds[0].blocks[1],
+              worlds[1].blocks[0],worlds[1].blocks[1],action_blocks[0][0],action_blocks[0][1],
+              action_blocks[1][0],action_blocks[1][1],total_tickets,actual});
+        return actual;
+    }
+    static constexpr std::uint64_t extra_bytes(){return wire_extension;}
+};
+#else
+struct SuppliedSchedule {
+    std::array<std::array<std::vector<std::uint64_t>,2>,2> tapes;
+    void prefix(Output&) const {}
+    w::TapeTickets tickets(std::size_t i) const {return {tapes[i][0],tapes[i][1]};}
+    void observe(std::size_t,const w::TapeTickets&) const {}
+    std::uint64_t receipt(Output&) const {return 0;}
+    static constexpr std::uint64_t extra_bytes(){return 0;}
+};
+#endif
+}
+
+int main(int argc,char** argv) {
+    try {
+        t::require(argc==2,"one explicit bounded final-checkpoint request file required");
+        const auto model=f::domain(r::PersistentCarrier::compact,true);
+        Input input{std::filesystem::path(argv[1])};
+        Selectors selectors{};
+#ifdef OPENPOKER_ROLE_SEEDED
+        input.magic("OPLRSI01");
+        const auto version=input.word(),profile=input.word(),epochs=input.word(),first=input.word();
+        t::require(version==1 && profile<2 && epochs==2 && first<=std::numeric_limits<std::uint64_t>::max()-2,
+                   "unsupported seeded checkpoint version/profile/lifetime/absolute epoch");
+        std::array<std::uint64_t,4> seed{};
+        for(auto& word:seed)word=input.word();
+        input.end();
+        SeededSchedule schedule(profile,first,seed);
+        for(std::size_t i=0;i<2;++i)selectors[i]=schedule.worlds[i].selectors;
+#else
+        input.magic();
+        const auto version=input.word(),profile=input.word(),epochs=input.word();
+        t::require(version==1 && profile<2 && epochs==2,"unsupported checkpoint profile/version/lifetime");
+        for(auto& pair:selectors){pair={input.word(),input.word()};t::require(pair[0]<normalizers[profile] && pair[1]<34246080,"checkpoint selector domain");}
+        std::array<std::array<std::uint64_t,2>,2> sizes{};
+        for(auto& pair:sizes){pair={input.word(),input.word()};t::require(pair[0]<=204 && pair[1]<=204 && pair[0]+pair[1]<=204,"checkpoint complete ticket extent");}
+        SuppliedSchedule schedule;
+        for(std::size_t i=0;i<2;++i)for(std::size_t target=0;target<2;++target) {
+            auto& tape=schedule.tapes[i][target];
+            tape.reserve(static_cast<std::size_t>(sizes[i][target]));
+            for(std::uint64_t n=0;n<sizes[i][target];++n){const auto value=input.word();t::require(value<t::grid,"checkpoint Q52 ticket");tape.push_back(value);}
+        }
+        input.end();
+#endif
+        train_checkpoint(model,profile,selectors,schedule);
+        return 0;
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 2;}
 }

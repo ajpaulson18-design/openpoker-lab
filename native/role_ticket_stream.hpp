@@ -19,6 +19,10 @@ inline constexpr std::size_t encounters = 204;
 inline constexpr Word grid = Word{1} << 52;
 inline constexpr Word board_count = 34'246'080;
 inline constexpr std::array<Word, 2> normalizers{1'624'350, 25'908'876};
+struct WorldDraw {
+    std::array<Word, 2> selectors{};
+    std::array<std::size_t, 2> blocks{};
+};
 
 namespace detail {
 // BLAKE2b word constants and round schedule, RFC 7693 sections 2.6 and 2.7.
@@ -125,9 +129,21 @@ class Stream final {
 public:
     Stream(const Seed& seed, unsigned range_profile) : profile_(profile(range_profile)), keyed_(detail::keyed_state(seed)) {}
 
+    [[nodiscard]] WorldDraw world_with_census(Word epoch) const {
+        WorldDraw draw;
+        draw.selectors[0] = bounded_ticket(normalizers[profile_], [&](std::size_t i) {
+            ++draw.blocks[0];
+            return block(epoch, 0, i);
+        });
+        draw.selectors[1] = bounded_ticket(board_count, [&](std::size_t i) {
+            ++draw.blocks[1];
+            return block(epoch, 1, i);
+        });
+        return draw;
+    }
+
     [[nodiscard]] std::array<Word, 2> world(Word epoch) const {
-        return {bounded_ticket(normalizers[profile_], [&](std::size_t i) { return block(epoch, 0, i); }),
-                bounded_ticket(board_count, [&](std::size_t i) { return block(epoch, 1, i); })};
+        return world_with_census(epoch).selectors;
     }
 
     [[nodiscard]] Words action_block(Word epoch, unsigned target, std::size_t index) const {

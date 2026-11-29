@@ -1,5 +1,5 @@
 #pragma once
-// Two literal target walks with supplied Q52 tickets. No RNG or reach product.
+// Two literal target walks sharing one update kernel and a bounded ticket source.
 #include "virtual_opponent_role_walk_forecast.hpp"
 #include <boost/multiprecision/cpp_int/import_export.hpp>
 
@@ -45,12 +45,30 @@ struct Counts {
     std::array<std::uint64_t,2> visits{},actions{},reveals{},terminals{},decisions{},own_rows{},tickets{};
 };
 enum class Family:std::size_t{scale,mix,regret,average,stage,walk};
-class Walk final {
+class TapeTickets final {
+    std::array<std::span<const std::uint64_t>,2> tapes_;
+public:
+    TapeTickets(std::span<const std::uint64_t> first,std::span<const std::uint64_t> second) : tapes_{first,second} {}
+    void require_world(const r::Certificate&) const {
+        t::require(tapes_[0].size()+tapes_[1].size()<=204,"role raw tape admission");
+        for(const auto tape:tapes_)for(const auto ticket:tape)t::require(ticket<t::grid,"role raw ticket width");
+    }
+    [[nodiscard]] std::uint64_t take(std::size_t target,std::size_t index) const {
+        t::require(index<tapes_[target].size(),"role raw action tape exhausted");
+        return tapes_[target][index];
+    }
+    void finish(std::size_t target,std::size_t count) const {
+        t::require(count==tapes_[target].size(),"role raw incomplete tape census");
+    }
+};
+
+template<class TicketSource>
+class BasicWalk final {
     const b::Template& source_;
     r::h::History& history_;
     r::Store::Epoch& epoch_;
     const r::Certificate& world_;
-    const std::array<std::span<const std::uint64_t>,2> tapes_;
+    TicketSource tickets_;
     const std::array<std::uint64_t,6> limits_;
     std::array<std::uint64_t,6> actual_{};
     std::array<std::int16_t,1105> directory_{};
@@ -102,7 +120,8 @@ class Walk final {
         row.roles|=std::uint64_t{1}<<target;t::require(row.roles==view.roles,"role raw/facade target role agreement");
         if(actor!=target) {
             charge(Family::average,64+16*k);const auto at=counts_.tickets[target];
-            t::require(at<tapes_[target].size() && choices_.size()<204,"role raw action tape exhausted");const auto ticket=tapes_[target][at];
+            t::require(choices_.size()<204,"role raw combined action ticket ceiling");
+            const auto ticket=tickets_.take(target,at);
             const auto action=select(view.units,ticket);++counts_.tickets[target];
             std::copy(view.units.begin(),view.units.end(),row.averages.begin());
             choices_.push_back({target,actor,row.holding,row.ordinal,source,action,ticket,view.units[action]});
@@ -129,20 +148,21 @@ class Walk final {
         return mixed;
     }
 public:
-    Walk(const b::Template& source,r::h::History& history,r::Store::Epoch& epoch,const r::Certificate& world,
-         std::array<std::span<const std::uint64_t>,2> tapes,const f::Raw& budget)
-        :source_(source),history_(history),epoch_(epoch),world_(world),tapes_(tapes),
+    BasicWalk(const b::Template& source,r::h::History& history,r::Store::Epoch& epoch,const r::Certificate& world,
+              TicketSource tickets,const f::Raw& budget)
+        :source_(source),history_(history),epoch_(epoch),world_(world),tickets_(std::move(tickets)),
          limits_{budget.scale,budget.mix,budget.regret,budget.average,budget.stage,budget.walk} {
-        epoch.require_world(world);t::require(world.purpose()==t::prepared::Purpose::joint_tickets_v1 && history.supports_deck(world.deck()) &&
-            tapes[0].size()+tapes[1].size()<=204,"role raw certificate/tape admission");
-        for(const auto tape:tapes)for(const auto ticket:tape)t::require(ticket<t::grid,"role raw ticket width");
+        epoch.require_world(world);
+        t::require(world.purpose()==t::prepared::Purpose::joint_tickets_v1 && history.supports_deck(world.deck()),"role raw certificate admission");
+        tickets_.require_world(world);
         charge(Family::walk,512+8*1105);charge(Family::stage,1024);directory_.fill(-1);rows_.reserve(204);choices_.reserve(204);
     }
     void run() {
         t::require(!entered_,"role raw owner reused");entered_=true;
         for(std::size_t target=0;target<2;++target) {
             t::require(epoch_.current_target()==target,"role raw target phase");roots_[target]=visit(source_.root(),history_.root(),0,target);
-            t::require(counts_.tickets[target]==tapes_[target].size() && counts_.visits[target]==counts_.actions[target]+counts_.reveals[target]+1 &&
+            tickets_.finish(target,counts_.tickets[target]);
+            t::require(counts_.visits[target]==counts_.actions[target]+counts_.reveals[target]+1 &&
                 counts_.visits[target]==counts_.decisions[target]+counts_.reveals[target]+counts_.terminals[target],"role raw complete target/tape census");
             epoch_.finish_target(target);
         }
@@ -162,5 +182,10 @@ public:
     [[nodiscard]] const auto& actual_work() const {return actual_;}
     [[nodiscard]] std::size_t slots() const {return slots_;}
     [[nodiscard]] std::size_t peak_bits() const {return peak_bits_;}
+    [[nodiscard]] const TicketSource& complete_ticket_source() const {
+        t::require(complete_,"role ticket source before completion");
+        return tickets_;
+    }
 };
+using Walk = BasicWalk<TapeTickets>;
 }
