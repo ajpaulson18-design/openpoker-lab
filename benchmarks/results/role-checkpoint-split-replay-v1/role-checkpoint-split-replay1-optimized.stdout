@@ -1,0 +1,29 @@
+{
+  "status": "four-epoch-split-reference-replayed",
+  "source_head": "c46514f8d66661de0b46c4d692ed248b226ee723",
+  "source_files": 74,
+  "original_python_children": 2,
+  "continued_numeric_coordinates": 17866,
+  "cases": 10,
+  "domain_refusals": [
+    "profile-0-near-end",
+    "profile-1-near-end"
+  ],
+  "retained_outputs_sha256": {
+    "profile-0-ascending.json": "e9e5af2fede7b30f7b68af22a506dd7283bcb41e5e26351660395990a29c129e",
+    "profile-0-mixed.json": "b29863dda0716e18054b00f05359c3d631f9b6446b33978e46ad85829306df80",
+    "profile-0-ones.json": "3d2e04cee4c2e3455d58c675da27b194ae51abced50d3dc456eec72bcfa4281b",
+    "profile-0-repeat-seed-adjacent.json": "b33a83b6667275eabc42e59b878d60face089991b272fe602adcf919d05e0f6c",
+    "profile-0-zero.json": "2c0f5a4db8a5a0b7f0bbece4e4f2396a6c1e35bdb260f7c293caf3b9c2dbafbb",
+    "profile-1-ascending.json": "568f36fe9c001e7c99c07df33f6e95b69bf280654faa23032c43912ae2f73338",
+    "profile-1-mixed.json": "99da1fee2840abf4cf95d7e573d95340af374e3de741887a632512667e4f38f1",
+    "profile-1-ones.json": "4be32887e80e88ae9165c717adeadcfa78bb5e8553e0030d84f5bb385c0df4dd",
+    "profile-1-repeat-seed-adjacent.json": "76996a38fb3885c2ed273c5b5d2a6733586192d980430a0f6fd596165f004fee",
+    "profile-1-zero.json": "036393488b24d10273194db0e8a5e30799386a8f06ff0cd5206db7513fd3fb24",
+    "result.json": "b76cc089f59d843dd1fd16c2287f41ff3ceee7c4919ebf39722555576074fad6"
+  },
+  "stored_expanded_bytes": 4417845,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}

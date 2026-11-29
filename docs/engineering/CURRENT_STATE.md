@@ -2,6 +2,21 @@
 
 ## Unified solver foundation in development
 
+The [four-epoch reference split study](../role-checkpoint-split-reference.md)
+matches one-shot exact policies and third/fourth epoch updates across ten
+actual saved native checkpoints, for 17,866 continued coordinates per
+Python mode. Two old upper-boundary inputs refuse before preparation.
+The reference complete work reservations are 498,873,472 for one shot and
+499,981,728 for resume under 500M. Paired saved-only replay passes. Native Store installation and
+end-to-end native continuation remain open.
+
+The [native checkpoint image validator](../role-checkpoint-image.md)
+replays every full action/reveal route, verifies visible-card blockers
+and recreates exact policies through fresh owners. Both local matrices
+and saved replays pass 634 rows and 1,643 slots from the twelve original
+seeded images, with sixteen no-output native refusals per mode. Numerical
+Store installation and complete combined admission remain open.
+
 The [menu-weighted bound](../role-menu-bounds.md) independently checks six
 maximizing literal witnesses and bounds the two target passes at 203
 distinct rows, 546 slots and 129 tickets per world. At four epochs it
