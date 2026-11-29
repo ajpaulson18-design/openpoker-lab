@@ -77,3 +77,7 @@ packet retains those same source bytes and runs with the intended layout.
 Run
 `python -m scripts.replay_role_ticket_stream` to authenticate original
 processes and sources before current independent recomputation.
+At reader `1d064ed`, both Python modes pass with identical report SHA256
+`d4e6ffaeffe126c93102de03564e16ca2fbffb6d78930d83f900e7ff0b5ea1be`.
+The [replay receipts](../benchmarks/results/role-ticket-stream-replay-v1/replay-scope.json)
+retain both initial path failures and both passing replays.

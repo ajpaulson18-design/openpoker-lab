@@ -20,6 +20,8 @@ The independent native component now matches all 48 selector and 960
 ticket coordinates in both Python modes. It precomputes the keyed state
 and uses one compression per address. A seeded native training entry point
 still needs bounded source accounting, state binding and full-policy replay.
+Both saved ticket replays pass at `1d064ed` and preserve the first archive
+path failures alongside the corrected source closure.
 
 The [longer-run frontier](../role-training-frontier.md) now independently
 reproduces current framing/width/Catalog bounds with zero preparation.
