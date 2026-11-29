@@ -2,14 +2,23 @@
 
 ## Unified solver foundation in development
 
+The [final compact checkpoint](../role-final-checkpoint.md) retains both raw
+transcripts and emits a single same-Store final state after two commits.
+Across the twelve fixed full52 requests, output drops from 329,360 to
+184,912 bytes. Both Python modes independently verify 5,226 raw/final
+coordinates, all owner work changes, seven no-output native refusals and
+seven altered output checks. Saved-only replay authenticates all 38 native
+processes and reproduces identical results in both Python modes at
+`8390e24`. Checkpoint import and longer training remain separate work.
+
 The [longer-run frontier](../role-training-frontier.md) now independently
 reproduces current framing/width/Catalog bounds with zero preparation.
 At N=3, ticket input projects 5,024/4,096 bytes and repeated snapshots exceed
 the 549,280-byte reservation while existing 371/54 compact widths still fit.
 Packed input and a final-only snapshot postpone some bounds but do not supply
 complete future admission. All four original source-frozen children pass,
-with identical paired worksheet bytes and preserved commands/sources. Next
-saved-only replay also passes both modes at `302c51b`, report SHA256
+with identical paired worksheet bytes and preserved commands/sources.
+Saved-only replay also passes both modes at `302c51b`, report SHA256
 `c8534ebf...`, with five accounting/domain/packet methods passing per mode.
 Prioritize a complete bounded state/checkpoint and reproducible stream contract;
 local value-width optimization is a separate measured arithmetic candidate.
@@ -29,7 +38,11 @@ report-comparison failures remain in the linked receipts. Fresh cross-platform
 run 46089133508 first fails on Linux derived-file LF/CRLF transport after math;
 the decoded job log remains preserved. Head `858f094` accepts only exact LF or
 CRLF forms of derived reports, rejecting numeric, whitespace and mixed-newline
-changes. Six methods pass per Python mode; fresh run 46089758687 is pending.
+changes. Six methods pass per Python mode. At `d32ac86`, fresh compact
+run 46091163436 passes Linux 140812125106, ASan/UBSan 140812125372 and
+Windows 140812125419, including both row-carrier and frontier saved replays.
+The full Python suite and documentation pass there. The separate Windows
+chance compile gate still fails.
 
 The [compact persistent role Store](../compact-role-persistent-store.md)
 now passes original local native execution with one policy authority. An
