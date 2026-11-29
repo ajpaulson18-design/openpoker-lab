@@ -94,7 +94,8 @@ Word bounded_ticket(Word bound, Source&& source) {
     const auto width = std::bit_width(bound-1);
     const Word mask = std::numeric_limits<Word>::max() >> (64-width);
     for (std::size_t block = 0; block < attempts/8; ++block) {
-        for (const Word word : source(block)) {
+        const Words words = source(block);
+        for (const Word word : words) {
             const Word candidate = word & mask;
             if (candidate < bound) return candidate;
         }
