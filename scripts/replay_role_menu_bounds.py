@@ -6,9 +6,9 @@ from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-PACKET=ROOT/'benchmarks/results/role-menu-bounds-v1'
-PIN=(1457,'207b497c1dc15215f16bfb036d8c97795025d154b8a88a71fd306ce043011d1b')
-ORIGIN='886259ee8222f88052ad64c138800f2698be6748'
+PACKET=ROOT/'benchmarks/results/role-menu-bounds-v2'
+PIN=(1457,'e650d6cef27ddb55c6311c548ce79108e83c54d0c6fc944206607e22816cb328')
+ORIGIN='55c9bcab66d779033b3e32de963a804ff97daa13'
 
 
 def replay(packet=PACKET):
@@ -50,7 +50,7 @@ def replay(packet=PACKET):
         captured[name]=raw
     processes,_=helper.process_receipts(files)
     need(set(processes)=={'study/normal','study/optimized'} and all(p['exit']==0 for p in processes.values()) and
-         files['logs/role-menu-bounds-study1.exit'].strip()==b'0','role menu bounds exact original process exits')
+         files['logs/role-menu-bounds-study2.exit'].strip()==b'0','role menu bounds exact original process exits')
     summary=helper.decode(files['study/result.json'])
     need(summary['source_head']==ORIGIN and summary['source_files']==20 and len(summary['processes'])==2,
          'role menu bounds original controller status')
