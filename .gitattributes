@@ -311,3 +311,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-menu-bounds-replay-v1/** -text
 /benchmarks/results/role-checkpoint-image-v1/** -text
 /benchmarks/results/role-checkpoint-image-replay-v1/** -text
+/benchmarks/results/role-checkpoint-split-v1/** -text
+/benchmarks/results/role-checkpoint-split-replay-v1/** -text

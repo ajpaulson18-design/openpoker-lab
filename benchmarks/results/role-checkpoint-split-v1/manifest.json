@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 475814,
+      "expanded_bytes": 3552256,
+      "file": "observations.zip",
+      "manifest_sha256": "c256089cd11017d03cef69dd6bf229a0e12352e1de30d61fa955f0db0eb69a17",
+      "members": 112,
+      "sha256": "f967fd35f2fe79ab414ffe4b767ca929da04866c921b0682fd46308b286f69fe"
+    },
+    {
+      "bytes": 5317,
+      "expanded_bytes": 11405,
+      "file": "builds.zip",
+      "manifest_sha256": "d4a8215b2fcb102f085ca6d0484ae79dbd57a0815f5dba2cc57f76731cf19ae9",
+      "members": 4,
+      "sha256": "1852c6b2eddffd4e3eff7360157ad729ec8ceb6d924781d5177c8b5af05dc7ef"
+    },
+    {
+      "bytes": 280430,
+      "expanded_bytes": 854184,
+      "file": "objects.zip",
+      "manifest_sha256": "19923316aef0ccfd7d101c705870c0e82ec4bb81702a6100cb3bde695bc79bd2",
+      "members": 76,
+      "sha256": "dfcc97977c4135f302f3ac4c696dd293ba18c5aa0ec2e00a51acacedab728521"
+    }
+  ],
+  "exact_shared_objects": 75,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "4f30a4c6a2f63436069fe1a4bc953bf104086969d71fcecef3fd8da626ff11dc",
+  "scope": "Full independent reference split and one-shot mathematical results across ten saved native input images. No native resume or native extended training.",
+  "stored_expanded_bytes": 4417845,
+  "version": "role-checkpoint-split-package-v1"
+}

@@ -48,6 +48,7 @@ jobs:
           python -B -m scripts.replay_role_menu_bounds > "$RUNNER_TEMP/compact-storage-menu-bounds.json"
           python -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-normal.json"
           python -O -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-optimized.json"
+          python -B -m scripts.replay_role_checkpoint_split > "$RUNNER_TEMP/compact-storage-split-reference.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
