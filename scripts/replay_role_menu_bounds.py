@@ -79,7 +79,10 @@ def replay(packet=PACKET):
     math_before=current()
     from scripts.forecast_role_menu_bounds import report
     exact=report()
-    need((json.dumps(exact,indent=2)+'\n').encode()==saved and current()==math_before and bootstrap()==before and load()[2]==pins,
+    lf=(json.dumps(exact,indent=2)+'\n').encode()
+    # The original raw/hash comparisons above stay strict. Only the newly
+    # derived report may differ by one uniform platform newline convention.
+    need(saved in (lf,lf.replace(b'\n',b'\r\n')) and current()==math_before and bootstrap()==before and load()[2]==pins,
          'role menu bounds current exact proof and packet stability')
     return {'status':'menu-weighted-role-bounds-replayed','source_head':ORIGIN,'source_files':20,
             'original_processes':2,'original_stdout_sha256':digest(saved),'stored_expanded_bytes':manifest['stored_expanded_bytes'],
