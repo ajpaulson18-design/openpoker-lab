@@ -73,6 +73,7 @@ Both modes pass at `6e33b4673a26c6a4eda2dd4d4b0557432bb39c4e` with report
 SHA256 `536d31c434f41157e65f9d82974f305dbe5bbae5faca2ab9f4ceb69d9f6e0393`.
 [Replay receipts](../benchmarks/results/role-checkpoint-split-replay-v1/replay-scope.json).
 
-Native Store installation, the exact native continuation, and independent
-longer-run policy quality still need verification. The two-epoch native
-lifetime and eleven-card exhaustive refusal remain the valid native gates.
+The [native continuation study](role-checkpoint-resume.md) verifies loading
+the saved T2 image and running two more native epochs against this reference.
+Longer-run policy quality and allocation at broader game sizes still need
+independent evidence. The eleven-card exhaustive refusal remains in force.

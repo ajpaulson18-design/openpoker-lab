@@ -1,0 +1,19 @@
+{
+  "replay_head": "ad67a9a23e856fb5ee3875fb0afc62d75198db6e",
+  "result_sha256": "0c555dd836517d2f2ef886850572c3f670fb6b8db4f80c019fb3542c4f14ae66",
+  "raw_sha256": {
+    "normal.stdout": "0c555dd836517d2f2ef886850572c3f670fb6b8db4f80c019fb3542c4f14ae66",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "0c555dd836517d2f2ef886850572c3f670fb6b8db4f80c019fb3542c4f14ae66",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "same_bytes_both_modes": true,
+  "source_head": "c5896ff46d11748cfe1b2d2884908e43463355f1",
+  "checked_coordinates_per_mode": 12061,
+  "retained_processes": 50,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}
