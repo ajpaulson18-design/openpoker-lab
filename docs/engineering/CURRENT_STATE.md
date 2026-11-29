@@ -11,6 +11,12 @@ seven altered output checks. Saved-only replay authenticates all 38 native
 processes and reproduces identical results in both Python modes at
 `8390e24`. Checkpoint import and longer training remain separate work.
 
+The [reference ticket stream](../role-ticket-stream.md) separates private
+chance, board chance and each target's action draws by absolute epoch.
+It bounds chance rejection to 64 attempts and supports exact seed replay.
+Its uniformity argument is for an ideal independent-word source. The
+deterministic reference requires a separately checked native integration.
+
 The [longer-run frontier](../role-training-frontier.md) now independently
 reproduces current framing/width/Catalog bounds with zero preparation.
 At N=3, ticket input projects 5,024/4,096 bytes and repeated snapshots exceed
