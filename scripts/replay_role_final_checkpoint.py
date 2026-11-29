@@ -6,8 +6,8 @@ from pathlib import Path, PureWindowsPath
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKET = ROOT/'benchmarks/results/role-final-checkpoint-v1'
-PIN = (1416, '0c8cfc5cc8f7cd2c19745372dff400928e0421a6937ca9261319017df4f4dab6')
+PACKET = ROOT/'benchmarks/results/role-final-checkpoint-v2'
+PIN = (1491, '7e8c232dc2f84c76aba22b88c94a733730029ea3435c2cb83639b1603ab49ba9')
 BUILD = 'e2e92867f5d902f7b745784d2eb7b54f3a72d522'
 STUDY = '312d8b1293a83c1c27cdac754a0ebbd61fcdb8d2'
 REFUSALS = ('version', 'lifetime', 'selector', 'ticket-width', 'short-tape', 'trailing', 'oversize')
