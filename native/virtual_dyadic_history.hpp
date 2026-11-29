@@ -274,6 +274,39 @@ public:
             return Cursor(this,generation_,static_cast<std::size_t>(path),size,board,code,mask);
         } catch (...) {failed_=true;throw;}
     }
+    // External rows must reproduce the complete literal route with this
+    // owner's regular action and reveal checks before Catalog registration.
+    [[nodiscard]] Cursor replay_decision_cursor(std::uint64_t key) {
+        try {
+            const auto decoded=decision_cursor(key);
+            const auto length=paths_[decoded.path_].depth;
+            std::array<std::size_t,64> route{};
+            if (length>route.size()) throw Error("compact decision replay depth");
+            charge(32+16*length);
+            std::size_t path=decoded.path_;
+            for (std::size_t i=length;i>0;--i) {
+                if (!path || path>=path_count_ || paths_[path].parent>=path)
+                    throw Error("compact decision replay parent route");
+                route[i-1]=path;
+                path=paths_[path].parent;
+            }
+            if (path!=0) throw Error("compact decision replay incomplete route");
+            auto cursor=root();
+            for (std::size_t i=0;i<length;++i) {
+                const auto& child=paths_[route[i]];
+                if (child.reveal) {
+                    if (child.visible>decoded.size_) throw Error("compact decision replay future prefix");
+                    cursor=append_reveal(cursor,std::span(decoded.board_).first(child.visible));
+                } else {
+                    cursor=append_action(cursor,child.incoming_edge);
+                }
+                if (cursor.path_!=route[i]) throw Error("compact decision replay path differs");
+            }
+            if (ordinal(cursor)!=key || cursor.board_!=decoded.board_ || cursor.board_mask_!=decoded.board_mask_)
+                throw Error("compact decision replay identity differs");
+            return cursor;
+        } catch (...) {failed_=true;throw;}
+    }
     [[nodiscard]] std::size_t source_node(Cursor c) const {return validate(c).source;}
     [[nodiscard]] std::size_t depth(Cursor c) const {return validate(c).depth;}
     [[nodiscard]] std::size_t visible_size(Cursor c) const {validate(c);return c.size_;}
