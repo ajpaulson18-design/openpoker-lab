@@ -2,8 +2,7 @@
 
 The reference ticket stream makes future chance selectors and Q52 action
 tickets reproducible by absolute epoch. Shortening or resuming a chunk
-does not shift the addresses for an unchanged trajectory. The current native
-producer still uses supplied tapes.
+does not shift the addresses for an unchanged trajectory.
 
 The [seeded checkpoint target](role-seeded-checkpoint.md) now consumes the
 same stream through the shared native walk and checks its complete source

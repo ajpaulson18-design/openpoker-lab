@@ -2,6 +2,15 @@
 
 ## Unified solver foundation in development
 
+The [menu-weighted bound](../role-menu-bounds.md) independently checks six
+maximizing literal witnesses and bounds the two target passes at 203
+distinct rows, 546 slots and 129 tickets per world. At four epochs it
+projects 812 rows, 2,184 slots and a 404,304-byte seeded final wire. A
+tighter reference bit reservation fits the existing 16B ceiling in the
+worksheet, while the original projection exceeds it. Both saved replays
+pass. This supports a longer-run checkpoint design, with complete native
+and import admission still open.
+
 The [seeded native checkpoint](../role-seeded-checkpoint.md) now performs
 both full52 role walks from a 72-byte seed request through the shared
 update kernel. Twelve matched cases in both Python modes reproduce 12,270

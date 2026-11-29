@@ -1,5 +1,10 @@
 # Longer-run state and transport frontier
 
+The subsequent [menu-weighted projection](role-menu-bounds.md) uses
+structurally tighter visit/slot bounds and the implemented seeded/final
+framing. The original broader projection below remains the recorded
+comparison for the earlier contract.
+
 The current full52 role trainer supports exactly two deterministic epochs.
 The new rank-free worksheet identifies the first obstacles to extending it:
 ticket framing and repeated full snapshots fail before regret widths at
