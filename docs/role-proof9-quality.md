@@ -98,3 +98,5 @@ The [immutable residency report](../benchmarks/results/role-proof9-row-residency
 python -B -m scripts.forecast_role_proof9_row_residency
 python -B -m scripts.replay_role_proof9_row_residency
 ```
+
+Both saved-only census replay modes pass with byte-identical results, SHA-256 6e5f1345842f94d847a8857f7f3fcf8bcc069ec778d6942cf02c05d9b112ecf5. The first two replay attempts refused a locally modified reader after newline normalization; the Git index refresh showed no staged content change. All four actual replay receipts are [retained](../benchmarks/results/role-proof9-row-residency-replay-v1/replay-scope.json).
