@@ -71,7 +71,7 @@ def replay():
         build=identities[mode][0]
         flags=build['flags']
         include='/I'+str(PureWindowsPath(build['executable']).parent/'boost-include')
-        need(len(flags)==9 and flags[-1]==include,'phase exact build-specific include output path')
+        need(len(flags)==10 and flags[-1]==include,'phase exact build-specific include output path')
         flag_prefixes.append(flags[:-1])
     need(flag_prefixes[0]==flag_prefixes[1],'phase matched complete compiler optimization flags')
     need(files['logs/role-proof9-phase-study1.exit'].strip()==b'0' and not files['logs/role-proof9-phase-study1.stderr'],
