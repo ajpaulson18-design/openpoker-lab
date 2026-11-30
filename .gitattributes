@@ -320,3 +320,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-checkpoint-cost-v1/** -text
 /benchmarks/results/role-checkpoint-cost-replay-v1/** -text
 /benchmarks/results/role-sparse-family-forecast-v1/** -text
+/benchmarks/results/role-family-storage-v1/** -text
+/benchmarks/results/role-family-storage-replay-v1/** -text

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 263675,
+      "expanded_bytes": 396135,
+      "file": "observations.zip",
+      "manifest_sha256": "4f3563d92910099784c5cc11d6fc75545f291bbe1c6760a8742cba2851b349bd",
+      "members": 549,
+      "sha256": "59c1383ad3df764ee9c6769aec7f096ffdbb7354237fc7eec05122dccfd31e89"
+    },
+    {
+      "bytes": 76959,
+      "expanded_bytes": 128415,
+      "file": "builds.zip",
+      "manifest_sha256": "e0dd97b5868920ce625eb7d1d5e92cb68ca27b3b76e21e4c2ef4a8914a44c3a1",
+      "members": 116,
+      "sha256": "aa0a069504a9cd3adff1058c6f66c8617f466d42c2bf108ba93e7b802a63072e"
+    },
+    {
+      "bytes": 1108089,
+      "expanded_bytes": 3325654,
+      "file": "objects.zip",
+      "manifest_sha256": "9560d203ca28c26873f221350a1825b57b9aa351792a8868030c3777af6025eb",
+      "members": 150,
+      "sha256": "3a8cec1a99001277c2a37726aed0925feaf545d75eafe729c3e5a8eb3b89b63b"
+    }
+  ],
+  "exact_shared_objects": 149,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "2db903eab3c4aa064a0da83e5106464ac3b41847717d98170fe85ec9a1a78d66",
+  "scope": "Native numeric-vector allocation evidence and exact uninterrupted parity for ten fixed cases, repeated-row controls and fail-closed inputs. First compiler rejection and full closures retained. No RSS, latency, quality or longer-lifetime claim.",
+  "stored_expanded_bytes": 3850204,
+  "version": "role-family-storage-package-v1"
+}
