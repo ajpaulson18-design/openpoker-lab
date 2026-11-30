@@ -58,6 +58,7 @@ jobs:
           python -B -m scripts.replay_role_proof9_quality > "$RUNNER_TEMP/compact-storage-proof9-quality-replay.json"
           python -B -m scripts.replay_role_proof9_five_worlds > "$RUNNER_TEMP/compact-storage-proof9-native-replay.json"
           python -B -m scripts.replay_role_proof9_row_residency > "$RUNNER_TEMP/compact-storage-proof9-residency-replay.json"
+          python -B -m scripts.replay_role_proof9_scheduled > "$RUNNER_TEMP/compact-storage-proof9-scheduled-replay.json"
           python -B -m scripts.forecast_role_sparse_families > "$RUNNER_TEMP/compact-storage-sparse-family-forecast.json"
           python -B - <<'PY'
           import json, os
@@ -146,6 +147,12 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
           python -B -m scripts.build_role_proof9_five_worlds --output-dir "$RUNNER_TEMP/compact-proof9-build" ${{ matrix.flags }}
           python -B -m scripts.run_role_proof9_five_worlds_matrix "$RUNNER_TEMP/compact-proof9-build/native-role-proof9-five-worlds$suffix" ../compact-proof9-normal > "$RUNNER_TEMP/compact-storage-proof9-native.jsonl"
+      - name: Verify scheduled native proof9 admission and exact historical parity
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_scheduled --output-dir "$RUNNER_TEMP/compact-proof9-scheduled-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_scheduled_matrix "$RUNNER_TEMP/compact-proof9-scheduled-build/native-role-proof9-scheduled-five-worlds$suffix" ../compact-proof9-scheduled-normal > "$RUNNER_TEMP/compact-storage-proof9-scheduled-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -173,9 +180,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal','compact-proof9-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal','compact-proof9-normal','compact-proof9-scheduled-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build','compact-proof9-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build','compact-proof9-build','compact-proof9-scheduled-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

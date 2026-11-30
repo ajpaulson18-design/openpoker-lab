@@ -100,3 +100,26 @@ python -B -m scripts.replay_role_proof9_row_residency
 ```
 
 Both saved-only census replay modes pass with byte-identical results, SHA-256 6e5f1345842f94d847a8857f7f3fcf8bcc069ec778d6942cf02c05d9b112ecf5. The first two replay attempts refused a locally modified reader after newline normalization; the Git index refresh showed no staged content change. All four actual replay receipts are [retained](../benchmarks/results/role-proof9-row-residency-replay-v1/replay-scope.json).
+
+## Native scheduled admission
+
+The new opt-in `role-proof9-scheduled-five-worlds` target enforces the independently proven 76 regret-producing rows per epoch before any surplus candidate-row allocation or quantizer call. It permits one committed-image export only after the fifth epoch. The old five-world protocols retain their original reservation and behavior. The scheduled target has a distinct request/output/footer version; it does not admit T32 or alter the resource ceilings.
+
+| Component | Prior five-world reservation | Enforced scheduled reservation |
+| --- | ---: | ---: |
+| Quantizer rows | 1,015 | 380 |
+| Component work | 26,787,400 | 18,289,928 |
+| Complete modeled work | 113,639,606 | 105,142,134 |
+| Maximum output (bytes) | 505,064 | 505,064 |
+
+The 8,497,472-unit reduction is a 7.48% reduction in the complete modeled reservation and 31.72% in the combined Store/role component. It does not represent a runtime speedup. Actual Store work, parent work, all sampled raw rows, policies, and both best responses remain identical for all three seeds. The new synthetic control uses a reduced one-row quantizer limit to reject a second valid regret row before copying/allocating or quantizing it. A separate control rejects an early export after one commit with no export callback or export receipt. Both controls fail the owner closed. Five invalid requests still emit no public output.
+
+```sh
+python -B -m scripts.build_role_proof9_scheduled --output-dir ../proof9-scheduled-build
+python -B -m scripts.run_role_proof9_scheduled_matrix ../proof9-scheduled-build/native-role-proof9-scheduled-five-worlds ../proof9-scheduled-run
+python -B -m scripts.replay_role_proof9_scheduled
+```
+
+The [scheduled native packet](../benchmarks/results/role-proof9-scheduled-five-worlds-v1/manifest.json) preserves source `be325737bee2e9cd5b45c3022314bd3e04b97bd3`, three successful native builds, both exact run modes and the rebuilt unscheduled proof9 and full52 regressions. Its 1,542-byte manifest SHA-256 is `3f7cd4403dd60434cfa9ff2dd6d41a95a16bb603478d885ee36d2cd0573fb6d8`, with 165 shared objects and 4,816,358 expanded bytes. Both saved-only replay modes independently verify 43 observed native exits, all 5,082 numerical coordinates per proof mode, and 35 unscheduled proof9 plus 87 full52 historical binary members. Replay results are byte-identical, SHA-256 `223ee5b7f0bb5cbbba637112c28ba98aac7d2efab027d7554e2b4aead66ed975`. [Replay receipts](../benchmarks/results/role-proof9-scheduled-five-worlds-replay-v1/replay-scope.json). All quality gates remain false.
+
+The remaining owner barriers must be treated separately. For example, the old Catalog formula at 32 epochs would reserve 157,415,200 work units, above its unchanged 42-million role ceiling. The full-history lease already holds owner-qualified identities and records validated action widths. A candidate with one validated resolve-and-view operation and no redundant stage view, an explicitly enforced four-action Catalog limit, and one final view per retained row would forecast 25,520,416 Catalog units at the same **unadmitted** T32 geometry. This is a design hypothesis, not accepted admission or timing evidence. Each operation reduction must be independently tested, including foreign/stale identity and changed-menu controls, and measured on the original walk before claiming runtime improvement.
