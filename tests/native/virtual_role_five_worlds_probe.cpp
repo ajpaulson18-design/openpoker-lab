@@ -243,7 +243,14 @@ int main(int argc,char** argv) {
 #else
         constexpr bool leased=false;
 #endif
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        namespace phase=openpoker::virtual_role_phase_diagnostics;
+        static_assert(leased && count==phase::epochs);
+        const bool phase_profile=argc==3 && std::string_view(argv[1])=="--profile-phases";
+        const bool timed=argc==3 && (phase_profile || std::string_view(argv[1])=="--timed");
+#else
         const bool timed=argc==3 && std::string_view(argv[1])=="--timed";
+#endif
         t::require(argc==2 || (timed && scheduled),"one explicit five-world role request required");
         if (!timed && std::string_view(argv[1])=="--leased-catalog-controls") {
             t::require(leased,"leased Catalog controls require the leased target");
@@ -258,6 +265,13 @@ int main(int argc,char** argv) {
             controls();return 0;
         }
         const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof,scheduled,leased);
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        // Separate diagnostic reservation: the exact historical solver frame
+        // and numerical ledgers remain unchanged.
+        t::require(model.work<=t::work_cap-phase::work && model.entries<=t::entries_cap-phase::entries &&
+            model.payload<=t::payload_cap-phase::payload_bits &&
+            phase::output_bytes<=4096,"role phase diagnostic reservation exceeds unchanged caps");
+#endif
         Input input{std::filesystem::path(argv[timed?2:1])};
         input.magic(leased?"OPLR9I03":scheduled?"OPLR9I02":proof?"OPLR9I01":"OPLR5I01");
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
@@ -282,8 +296,19 @@ int main(int argc,char** argv) {
             write_model(out,model,profile,first,f::input_cap);
             words(out,seed);
             std::uint64_t parent=1'044'096;
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            phase::Recorder recorder;
+#endif
             const auto begin=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
-            write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            if (phase_profile) recorder.start(begin);
+            {
+                phase::Scope scope(phase_profile?&recorder:nullptr);
+#endif
+                write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            }
+#endif
             const auto after_walk=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
             final_checkpoint(out,owner,catalog,history,chance,parent,count);
             const auto after_export=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
@@ -300,6 +325,9 @@ int main(int argc,char** argv) {
                 const auto export_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_export-after_walk).count();
                 t::require(walk_ns>0 && export_ns>0,"leased Catalog timing clock");
                 std::cerr<<"ROLE_WALK_NS "<<walk_ns<<" ROLE_EXPORT_NS "<<export_ns<<'\n';
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+                if (phase_profile) recorder.emit(std::cerr,static_cast<std::uint64_t>(walk_ns));
+#endif
             }
         });
         return 0;

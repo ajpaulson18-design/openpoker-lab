@@ -3,6 +3,9 @@
 // This is not a recursive-walk completeness proof or a longer learning contract.
 #include "virtual_sparse_strategy_epoch.hpp"
 #include "prepared_public_chance.hpp"
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+#include "virtual_role_phase_diagnostics.hpp"
+#endif
 #include <functional>
 #include <memory>
 #include <tuple>
@@ -309,7 +312,14 @@ public:
             });
             // Publish only after Prepared has also accepted callback completion.
             healthy();
-            charge(256);storage_.commit();++receipt_.commits;active_=false;
+            charge(256);
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            virtual_role_phase_diagnostics::mark(virtual_role_phase_diagnostics::Mark::commit_begin);
+#endif
+            storage_.commit();++receipt_.commits;active_=false;
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            virtual_role_phase_diagnostics::mark(virtual_role_phase_diagnostics::Mark::commit_end);
+#endif
         }catch(...){failed_=true;active_=false;throw;}
     }
     template<bool ObserveFamilies=false,class Callback> void visit_committed(Callback&& callback) {

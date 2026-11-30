@@ -167,7 +167,13 @@ public:
             epoch_.finish_target(target);
         }
         t::require(total(counts_.decisions)==total(counts_.own_rows)+total(counts_.tickets) && choices_.size()==total(counts_.tickets),"role raw complete roles");
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        virtual_role_phase_diagnostics::mark(virtual_role_phase_diagnostics::Mark::traversal_end);
+#endif
         epoch_.seal();
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        virtual_role_phase_diagnostics::mark(virtual_role_phase_diagnostics::Mark::seal_end);
+#endif
         for(auto& row:rows_) {
             charge(Family::stage,256+512*row.actions);std::array<Integer,4> rr{};
             for(std::size_t a=0;a<row.actions;++a)rr[a]=unpack(row.regrets[a]);

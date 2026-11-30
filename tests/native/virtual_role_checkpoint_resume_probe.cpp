@@ -49,16 +49,34 @@ void write_seeded_worlds(Output& out,const Template& source,r::h::History& histo
         const f::Forecast& model,SeededSchedule<Epochs>& schedule,std::uint64_t& parent,unsigned first_record) {
     for (unsigned i=0;i<Epochs;++i) {
         const auto selectors=schedule.worlds[i].selectors;
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::world_begin);
+#endif
         owner.apply_world(selectors[0],selectors[1],[&](r::Store::Epoch& epoch,const r::Certificate& sample) {
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::callback_begin);
+#endif
             auto tickets=schedule.tickets(i);
             w::BasicWalk<decltype(tickets)> walk(source,history,epoch,sample,std::move(tickets),model.raw);
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::walk_begin);
+#endif
             walk.run();
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::stage_end);
+#endif
             t::require(walk.rows().size()<=model.role_limits.rows && walk.slots()<=model.role_limits.slots &&
                 walk.choices().size()<=resume::tickets_per_world,"four-epoch role world census");
             schedule.observe(i,walk.complete_ticket_source());
             raw_world(out,i+first_record,sample,walk);
             for (const auto work:walk.actual_work()) parent+=work;
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+            openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::raw_end);
+#endif
         });
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+        openpoker::virtual_role_phase_diagnostics::mark(openpoker::virtual_role_phase_diagnostics::Mark::world_end);
+#endif
     }
 }
 

@@ -1,0 +1,2 @@
+#define OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+#include "virtual_role_proof9_leased_catalog_probe.cpp"
