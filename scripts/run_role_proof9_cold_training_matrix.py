@@ -42,7 +42,7 @@ def controls():
         ('wrong-start',request(SEEDS[0],start=1),reason),
         ('unknown-seed',request(bytes([1])*32),'cold proof9 fixed study seed'),
         ('trailing',request(SEEDS[0])+b'\0','role input trailing bytes'),
-        ('wrong-magic',b'OPLR9I04'+request(SEEDS[0])[8:],'role input magic'),
+        ('wrong-magic',b'OPLR9I04'+request(SEEDS[0])[8:],'role input version magic'),
         ('existing-scratch',request(SEEDS[0]),'cold proof9 fresh scratch directory'),
     )
 
