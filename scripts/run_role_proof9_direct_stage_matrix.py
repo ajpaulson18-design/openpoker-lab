@@ -42,7 +42,7 @@ def run(executable,output):
     for n,b in names.items():
         path=output/'source'/n;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)
     (output/'source-identity.json').write_bytes(encode({'head':head,'python_optimized':sys.flags.optimize,
-        'python_version':sys.version,'raw_sha256':{n:sha(b) for n,b in names.items()},'committed_blobs':{n:tree[n] for n in names.items()}}))
+        'python_version':sys.version,'raw_sha256':{n:sha(b) for n,b in names.items()},'committed_blobs':{n:tree[n] for n in names}}))
     (output/'native-build-manifest.json').write_bytes(built[0])
     data=parents()
     (base,_),(scheduled,_),(old,_),(saved,_)=data
