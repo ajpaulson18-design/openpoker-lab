@@ -1,0 +1,154 @@
+{
+  "status": "saved-budget32-prospective-envelope-replay-pass",
+  "proposal": {
+    "epochs": 32,
+    "quotas": {
+      "encounters": 1800,
+      "rows": 1600,
+      "slots": 4200,
+      "quantized": 640
+    },
+    "per_epoch": {
+      "encounters": 204,
+      "rows": 203,
+      "slots": 546,
+      "quantized": 76
+    },
+    "component_costs": {
+      "constructor": 2048,
+      "lease": 4096,
+      "read": 2201600,
+      "stage": 6493968,
+      "commit": 2062336,
+      "enumeration": 1024000,
+      "export": 594528,
+      "quantizer": 7680000,
+      "codec": 13312000,
+      "backing": 29020928,
+      "role": 8651264
+    },
+    "component": 71046768,
+    "role_combined": 74729968,
+    "borrowed_catalog": 3136000,
+    "borrowed_history": 460800,
+    "role_extra_history": 86400,
+    "catalog_work": 3152928,
+    "catalog_entries": 177984,
+    "history_work": 5828480,
+    "chance_work": 544768,
+    "parent_work": 33273408,
+    "raw_per_world": 900886,
+    "seed_work": 2925568,
+    "cold": {
+      "work": 29020928,
+      "metadata_bytes": 263344,
+      "numeric_bytes": 15168,
+      "file_bytes": 473600,
+      "lookups": 1600,
+      "reads": 3200,
+      "writes": 1600,
+      "export_rows": 1600,
+      "exports": 1,
+      "codec_work": 13312000,
+      "backing_bytes": 390640
+    },
+    "output_disk_bytes": 993184,
+    "spool_buffer_bytes": 12288,
+    "spool_extra_work": 15890944,
+    "work": 188693776,
+    "entries": 613264,
+    "payload_bits": 60755876,
+    "input_bytes": 4096,
+    "role_headroom": 270032,
+    "caps": {
+      "work": 500000000,
+      "component": 75000000,
+      "entries": 2000000,
+      "payload_bits": 1073741824,
+      "catalog": 42000000,
+      "history": 42000000,
+      "chance": 110000000,
+      "parent": 115000000
+    }
+  },
+  "observed": [
+    {
+      "seed_index": 0,
+      "visits": {
+        "encounters": 1132,
+        "rows": 1016,
+        "slots": 2650,
+        "quantized": 407,
+        "writes": 1014
+      },
+      "peaks": {
+        "encounters": 92,
+        "rows": 87,
+        "slots": 224,
+        "quantized": 33,
+        "writes": 87
+      },
+      "quota_headroom": {
+        "encounters": 668,
+        "rows": 584,
+        "slots": 1550,
+        "quantized": 233
+      },
+      "retained_rows": 757,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 1,
+      "visits": {
+        "encounters": 1681,
+        "rows": 1537,
+        "slots": 4015,
+        "quantized": 605,
+        "writes": 1533
+      },
+      "peaks": {
+        "encounters": 92,
+        "rows": 85,
+        "slots": 223,
+        "quantized": 33,
+        "writes": 85
+      },
+      "quota_headroom": {
+        "encounters": 119,
+        "rows": 63,
+        "slots": 185,
+        "quantized": 35
+      },
+      "retained_rows": 1184,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 2,
+      "visits": {
+        "encounters": 1159,
+        "rows": 1055,
+        "slots": 2726,
+        "quantized": 419,
+        "writes": 1052
+      },
+      "peaks": {
+        "encounters": 79,
+        "rows": 73,
+        "slots": 195,
+        "quantized": 28,
+        "writes": 73
+      },
+      "quota_headroom": {
+        "encounters": 641,
+        "rows": 545,
+        "slots": 1474,
+        "quantized": 221
+      },
+      "retained_rows": 758,
+      "quality_gate": false
+    }
+  ],
+  "native_calls": 0,
+  "native_T32_admitted": false,
+  "quality_gate": false
+}

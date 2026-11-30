@@ -33,6 +33,11 @@ jobs:
         run: |
           python -B -m scripts.replay_role_proof9_cold_append > "$RUNNER_TEMP/cold-append-saved-normal.json"
           python -O -B -m scripts.replay_role_proof9_cold_append > "$RUNNER_TEMP/cold-append-saved-optimized.json"
+      - name: Independently replay the prospective unchanged-cap T32 envelope
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_budget32_forecast > "$RUNNER_TEMP/cold-append-budget32-normal.json"
+          python -O -B -m scripts.replay_role_proof9_budget32_forecast > "$RUNNER_TEMP/cold-append-budget32-optimized.json"
       - name: Reproduce exact native append transactions and paired chronological walk
         shell: bash
         run: |
