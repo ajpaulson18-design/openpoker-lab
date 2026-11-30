@@ -72,7 +72,7 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
                                bool omit_zero_families=false,bool omit_uniform_policies=false,
                                std::size_t continuous_epochs=state::role_continuous_epochs,
-                               bool proof9_quality=false,bool proof9_scheduled=false) {
+                               bool proof9_quality=false,bool proof9_scheduled=false,bool proof9_leased_catalog=false) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -87,6 +87,7 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     model.role_limits.continuous_epochs=continuous_epochs;
     model.role_limits.proof9_quality=proof9_quality;
     model.role_limits.proof9_scheduled=proof9_scheduled;
+    model.role_limits.proof9_leased_catalog=proof9_leased_catalog;
     model.role_limits.holding_count=proof9_quality?2:1326;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
@@ -100,7 +101,9 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     catalog.max_action_slots_seen=requested_slots;
     catalog.max_menus=menus;
     catalog.max_holding_count=model.role_limits.holding_count;
-    catalog.max_lookups=2*store.max_restored_rows+3*epochs*model.role_limits.rows+requested_rows;
+    catalog.max_lookups=2*store.max_restored_rows+
+        (proof9_leased_catalog?1:3)*epochs*model.role_limits.rows+requested_rows;
+    if (proof9_leased_catalog) {catalog.max_menu_actions=state::action_limit;catalog.combined_views=true;}
     catalog.max_work=role::c::Catalog::work_forecast(catalog);
     catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
     catalog.max_metadata_payload_bits=64*catalog.max_metadata_entries;

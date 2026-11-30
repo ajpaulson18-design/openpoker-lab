@@ -1,9 +1,10 @@
 #define OPENPOKER_ROLE_CONTINUOUS_ENTRY openpoker_preserved_continuous_main
 #include "virtual_role_checkpoint_continuous_probe.cpp"
+#include <chrono>
 
 namespace {
 template<class Control>
-void with_control_store(std::size_t rows,Control&& control,bool scheduled=false) {
+void with_control_store(std::size_t rows,Control&& control,bool scheduled=false,bool leased=false) {
     r::e::Limits limits;
     limits.max_epochs=r::e::role_five_epochs;limits.omit_zero_families=true;limits.omit_uniform_policies=true;
     limits.max_stage_rows=rows;limits.max_stage_slots=4*rows;
@@ -14,8 +15,10 @@ void with_control_store(std::size_t rows,Control&& control,bool scheduled=false)
         limits.scheduled_quantized_rows_per_epoch=1;
         limits.final_only_export=true;
     }
+    if (leased) {limits.resolve_view_leased=true;limits.catalog_max_menu_actions=4;}
     const auto storage=r::e::forecast(limits);
     r::c::Limits c{1,rows,4*rows,1,rows,3*limits.max_reads,0,0,0};
+    if (leased) {c.max_menu_actions=4;c.combined_views=true;}
     c.max_work=r::c::Catalog::work_forecast(c);
     c.max_metadata_entries=r::c::Catalog::metadata_word_forecast(c);
     c.max_metadata_payload_bits=64*c.max_metadata_entries;
@@ -29,7 +32,9 @@ void with_control_store(std::size_t rows,Control&& control,bool scheduled=false)
     r::h::History history(source,p::DeckDefinition::reduced(t::deck_cards),h);
     r::c::Catalog catalog(history,{rows,rows},c);
     r::e::Store store(catalog,history,{rows,rows},limits,r::e::ArithmeticContract::weighted_joint_role_continuous);
-    control(store,history);
+    if constexpr (std::is_invocable_v<Control,r::e::Store&,r::h::History&,r::c::Catalog&>)
+        control(store,history,catalog);
+    else control(store,history);
 }
 
 void allocation_refusal(r::e::Store& store,r::h::History& history) {
@@ -135,6 +140,82 @@ void scheduled_controls() {
     std::cout<<"SCHEDULED_QUANTIZER_GUARD_PASS 1 4\nSCHEDULED_EXPORT_GUARD_PASS 1 0\n";
 }
 
+void leased_menu_guard(r::e::Store&,r::h::History& history,r::c::Catalog& catalog) {
+    const auto info=history.decision_key(history.root());
+    std::array<std::string_view,4> actions{};
+    history.decision_actions(history.root(),actions);
+    const auto first=catalog.resolve_view(history,history.root(),0,0,2,info.source,actions);
+    const auto repeated=catalog.resolve_view(history,history.root(),0,0,2,info.source,actions);
+    const auto second=catalog.resolve_view(history,history.root(),0,1,2,info.source,actions);
+    const auto separate=catalog.view(first.id);
+    t::require(first.id==repeated.id && first.id!=second.id && first.view.actor==0 &&
+        first.view.holding_index==0 && second.view.holding_index==1 &&
+        first.view.public_ordinal==separate.public_ordinal && first.view.source_menu_ref==info.source &&
+        std::ranges::equal(first.view.actions,actions) && std::ranges::equal(separate.actions,actions) &&
+        catalog.receipt().lookups==4 && catalog.receipt().information_rows_seen==2,
+        "leased Catalog exact stable first/repeated/second holding identity");
+    actions[0]="not-a-menu-token";
+    try { (void)catalog.resolve_view(history,history.root(),0,0,2,info.source,actions); }
+    catch (const r::c::Error& e) {
+        t::require(e.kind()==r::c::ErrorKind::changed_menu && catalog.failed() &&
+            catalog.receipt().information_rows_seen==2,"leased Catalog altered menu refusal");
+        return;
+    }
+    throw std::runtime_error("leased Catalog accepted changed menu");
+}
+void leased_width_guard(r::e::Store&,r::h::History& history,r::c::Catalog& catalog) {
+    std::array<std::string_view,5> actions{"a","b","c","d","e"};
+    try {(void)catalog.resolve_view(history,history.root(),0,0,2,history.decision_key(history.root()).source,actions);}
+    catch (const r::c::Error& e) {
+        t::require(e.kind()==r::c::ErrorKind::changed_menu && catalog.failed() &&
+            catalog.receipt().information_rows_seen==0 && catalog.receipt().public_blocks==0,
+            "leased Catalog wide-menu refusal before publication");return;
+    }
+    throw std::runtime_error("leased Catalog accepted five actions");
+}
+void leased_foreign_guard(r::e::Store& store,r::h::History& history,r::c::Catalog& catalog) {
+    r::c::Catalog foreign(history,{2,2},catalog.admitted_limits());
+    std::array<std::string_view,4> actions{};
+    history.decision_actions(history.root(),actions);
+    const auto wrong=foreign.resolve_view(history,history.root(),0,0,2,history.decision_key(history.root()).source,actions).id;
+    auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+    const auto local=lease.frozen_policy(history.root(),0,0).id;
+    t::require(local!=wrong && catalog.receipt().lookups==1,"leased Catalog one validated lookup");
+    lease.seal_raw_walk(1,4,1);
+    const auto d=store.regret_denominator_value(),q=store.average_denominator_value();
+    const std::array<Integer,4> raw{d,-d,0,0},zero{};
+    try {lease.stage(wrong,raw,zero,q,d);}
+    catch (const r::e::Error& e) {
+        t::require(e.kind()==r::e::ErrorKind::row_or_menu && store.failed() &&
+            !store.receipt().pending_rows && !store.receipt().commits && catalog.receipt().lookups==1,
+            "leased Catalog foreign owner refusal before staging");return;
+    }
+    throw std::runtime_error("leased Catalog accepted foreign owner");
+}
+void leased_duplicate_guard(r::e::Store& store,r::h::History& history,r::c::Catalog& catalog) {
+    auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+    const auto local=lease.frozen_policy(history.root(),0,0).id;
+    lease.seal_raw_walk(1,4,1);
+    const auto d=store.regret_denominator_value(),q=store.average_denominator_value();
+    const std::array<Integer,4> raw{d,-d,0,0},zero{};
+    lease.stage(local,raw,zero,q,d);
+    try {lease.stage(local,raw,zero,q,d);}
+    catch (const r::e::Error& e) {
+        t::require(e.kind()==r::e::ErrorKind::duplicate_stage && store.failed() &&
+            store.receipt().pending_rows==1 && !store.receipt().commits && catalog.receipt().lookups==1,
+            "leased Catalog duplicate-stage refusal");return;
+    }
+    throw std::runtime_error("leased Catalog accepted duplicate stage");
+}
+void leased_catalog_controls() {
+    with_control_store(2,leased_menu_guard,true,true);
+    with_control_store(2,leased_width_guard,true,true);
+    with_control_store(2,leased_foreign_guard,true,true);
+    with_control_store(2,leased_duplicate_guard,true,true);
+    std::cout<<"LEASED_CATALOG_IDENTITY_PASS 4 2\nLEASED_CATALOG_WIDTH_PASS 0\n"
+        "LEASED_CATALOG_FOREIGN_PASS 1 0\nLEASED_CATALOG_DUPLICATE_PASS 1 1\n";
+}
+
 void controls() {
     with_control_store(50,allocation_refusal);
     with_control_store(136,semantic_visits);
@@ -156,7 +237,18 @@ int main(int argc,char** argv) {
 #else
         constexpr bool scheduled=false;
 #endif
-        t::require(argc==2,"one explicit five-world role request required");
+#ifdef OPENPOKER_ROLE_PROOF9_LEASED_CATALOG
+        constexpr bool leased=true;
+        static_assert(proof && scheduled);
+#else
+        constexpr bool leased=false;
+#endif
+        const bool timed=argc==3 && std::string_view(argv[1])=="--timed";
+        t::require(argc==2 || (timed && scheduled),"one explicit five-world role request required");
+        if (!timed && std::string_view(argv[1])=="--leased-catalog-controls") {
+            t::require(leased,"leased Catalog controls require the leased target");
+            leased_catalog_controls();return 0;
+        }
         if (std::string_view(argv[1])=="--scheduled-controls") {
             t::require(scheduled,"scheduled allocation controls require the scheduled target");
             scheduled_controls();return 0;
@@ -165,9 +257,9 @@ int main(int argc,char** argv) {
             t::require(!proof,"five-world allocation controls require the original target");
             controls();return 0;
         }
-        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof,scheduled);
-        Input input{std::filesystem::path(argv[1])};
-        input.magic(scheduled?"OPLR9I02":proof?"OPLR9I01":"OPLR5I01");
+        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof,scheduled,leased);
+        Input input{std::filesystem::path(argv[timed?2:1])};
+        input.magic(leased?"OPLR9I03":scheduled?"OPLR9I02":proof?"OPLR9I01":"OPLR5I01");
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
         t::require(version==1 && (proof?profile==2:profile<2) && requested==count &&
             (proof?first==0:first<=std::numeric_limits<std::uint64_t>::max()-count),
@@ -186,19 +278,29 @@ int main(int argc,char** argv) {
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
             Output out(model.output);
-            out.magic(scheduled?"OPLR9E02":proof?"OPLR9E01":"OPLR5E01");
+            out.magic(leased?"OPLR9E03":scheduled?"OPLR9E02":proof?"OPLR9E01":"OPLR5E01");
             write_model(out,model,profile,first,f::input_cap);
             words(out,seed);
             std::uint64_t parent=1'044'096;
+            const auto begin=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
             write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+            const auto after_walk=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
             final_checkpoint(out,owner,catalog,history,chance,parent,count);
+            const auto after_export=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
             out.magic("OPLR5S01");
             for (auto cells:{r::e::role_five_committed,r::e::role_five_resident,owner.storage_receipt().committed_cells,
                 owner.storage_receipt().requested_peak_cells}) {
                 words(out,std::array<std::uint64_t,3>{cells.regrets,cells.averages,cells.policies});
             }
             parent+=resume::typed_receipt_work+schedule.receipt(out);
-            publish_four_epochs(out,model,owner,history,catalog,chance,parent,scheduled?"OPLR9F02":proof?"OPLR9F01":"OPLR5F01");
+            publish_four_epochs(out,model,owner,history,catalog,chance,parent,
+                leased?"OPLR9F03":scheduled?"OPLR9F02":proof?"OPLR9F01":"OPLR5F01");
+            if (timed) {
+                const auto walk_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_walk-begin).count();
+                const auto export_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_export-after_walk).count();
+                t::require(walk_ns>0 && export_ns>0,"leased Catalog timing clock");
+                std::cerr<<"ROLE_WALK_NS "<<walk_ns<<" ROLE_EXPORT_NS "<<export_ns<<'\n';
+            }
         });
         return 0;
     } catch (const std::exception& error) {

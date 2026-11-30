@@ -83,6 +83,8 @@ struct Limits {
     // separately bounded number of regret-producing rows each epoch.
     std::size_t scheduled_quantized_rows_per_epoch = 0;
     bool final_only_export = false;
+    bool resolve_view_leased = false;
+    std::size_t catalog_max_menu_actions = catalog::maximum_actions;
 };
 
 struct TypedCells {
@@ -198,7 +200,9 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
     const bool scheduled=limits.final_only_export;
-    if ((scheduled!=(limits.scheduled_quantized_rows_per_epoch!=0)) ||
+    if ((limits.resolve_view_leased ? (!scheduled || limits.catalog_max_menu_actions!=action_limit) :
+            limits.catalog_max_menu_actions!=catalog::maximum_actions) ||
+        (scheduled!=(limits.scheduled_quantized_rows_per_epoch!=0)) ||
         (scheduled && (!five || limits.policy_reads_per_row!=1 ||
             limits.scheduled_quantized_rows_per_epoch>role_proof9_quantized_rows_per_epoch ||
             limits.scheduled_quantized_rows_per_epoch>limits.max_stage_rows)) ||
@@ -269,11 +273,13 @@ inline Forecast forecast(const Limits& limits) {
     f.own_work = f.constructor_work + f.lease_work + f.read_work + f.stage_work +
         f.commit_work + f.enumeration_work + f.export_work + f.restore_work;
     const auto catalog_map_steps = std::bit_width(limits.catalog_max_public_blocks + 1);
-    const auto catalog_access = 512 + 256 * catalog::maximum_actions + 32 * catalog_map_steps +
+    const auto catalog_access = 512 + 256 * limits.catalog_max_menu_actions + 32 * catalog_map_steps +
         8 * ((limits.catalog_max_holding_count + 63) / 64) +
-        (limits.catalog_seen_storage==catalog::Limits::SeenStorage::first_holding_inline?32:0);
-    f.catalog_read_work = (limits.max_reads * 2 + limits.max_epochs * limits.max_stage_rows +
-        2 * limits.max_restored_rows) * catalog_access;
+        (limits.catalog_seen_storage==catalog::Limits::SeenStorage::first_holding_inline?32:0)+
+        (limits.resolve_view_leased?64:0);
+    const auto catalog_calls=limits.resolve_view_leased?limits.max_reads:
+        limits.max_reads*2+limits.max_epochs*limits.max_stage_rows+2*limits.max_restored_rows;
+    f.catalog_read_work = catalog_calls * catalog_access;
     // resolve + view per policy read, and one validating view per staged row.
     // History decision key/actions, Catalog's full history identity, and the
     // first-block menu revalidation path, for every supported policy read.
@@ -616,9 +622,18 @@ public:
                     owner_->reject(ErrorKind::row_or_menu, "sparse policy history actor/menu mismatch");
                 std::array<std::string_view, action_limit> tokens{};
                 owner_->history_->decision_actions(cursor, std::span(tokens).first(info.actions));
-                const auto id = owner_->catalog_->resolve(*owner_->history_, cursor, actor, holding,
-                    owner_->hand_counts_[actor], info.source, std::span(tokens).first(info.actions));
-                const auto catalog_row = owner_->catalog_->view(id);
+                const auto actions=std::span(tokens).first(info.actions);
+                RowId id;
+                catalog::RowView catalog_row;
+                if (owner_->limits_.resolve_view_leased) {
+                    const auto resolved=owner_->catalog_->resolve_view(*owner_->history_,cursor,actor,holding,
+                        owner_->hand_counts_[actor],info.source,actions);
+                    id=resolved.id;catalog_row=resolved.view;
+                } else {
+                    id=owner_->catalog_->resolve(*owner_->history_,cursor,actor,holding,
+                        owner_->hand_counts_[actor],info.source,actions);
+                    catalog_row=owner_->catalog_->view(id);
+                }
                 if (catalog_row.actor != actor || catalog_row.holding_index != holding ||
                     catalog_row.source_menu_ref != info.source || catalog_row.actions.size() != info.actions)
                     owner_->reject(ErrorKind::row_or_menu, "sparse catalog row/menu mismatch");
@@ -707,7 +722,9 @@ private:
     static Limits admit_catalog_storage(const Catalog& owner,Limits limits) {
         if ((limits.catalog_seen_storage!=catalog::Limits::SeenStorage::eager_bitmap &&
              limits.catalog_seen_storage!=catalog::Limits::SeenStorage::first_holding_inline) ||
-            owner.admitted_limits().seen_storage!=limits.catalog_seen_storage)
+            owner.admitted_limits().seen_storage!=limits.catalog_seen_storage ||
+            owner.admitted_limits().combined_views!=limits.resolve_view_leased ||
+            owner.admitted_limits().max_menu_actions!=limits.catalog_max_menu_actions)
             throw Error(ErrorKind::invalid_limits,"sparse strategy Catalog storage contract mismatch");
         return limits;
     }
@@ -720,8 +737,8 @@ public:
           uniform_defaults_(make_uniform_defaults()) {
         const auto& catalog_limits = catalog_owner.admitted_limits();
         const auto& catalog_receipt = catalog_owner.receipt();
-        const auto required_catalog_lookups = limits.max_reads * 2 + limits.max_epochs * limits.max_stage_rows +
-            2 * limits.max_restored_rows;
+        const auto required_catalog_lookups = limits.resolve_view_leased?limits.max_reads:
+            limits.max_reads*2+limits.max_epochs*limits.max_stage_rows+2*limits.max_restored_rows;
         const bool weighted=arithmetic_==ArithmeticContract::weighted_joint_fixed_tree ||
             arithmetic_==ArithmeticContract::weighted_joint_single_pass ||
             compact_role();
@@ -860,10 +877,16 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         auto staged_position = staged_ids_.lower_bound(id);
         if (staged_position != staged_ids_.end() && staged_position->first == id)
             reject(ErrorKind::duplicate_stage, "duplicate sparse row stage");
-        const auto row = catalog_->view(id);
-        if (row.actor > 1 || row.holding_index >= hand_counts_[row.actor] ||
-            row.actions.size() != raw_regrets.size())
-            reject(ErrorKind::row_or_menu, "sparse stage catalog identity/menu mismatch");
+        if (!limits_.resolve_view_leased) {
+            const auto row = catalog_->view(id);
+            if (row.actor > 1 || row.holding_index >= hand_counts_[row.actor] ||
+                row.actions.size() != raw_regrets.size())
+                reject(ErrorKind::row_or_menu, "sparse stage catalog identity/menu mismatch");
+        }
+        // In leased mode the current generation's observed-directory find above
+        // already proves that this exact owner-qualified RowId and action width
+        // were validated by resolve_view. Catalog blocks and menus are immutable.
+        // A foreign/unobserved id or duplicate stage still fails before this point.
         if (magnitude_bits(raw_regret_denominator) > 638 || raw_regret_denominator <= 0 ||
             raw_regret_denominator != regret_denominator_value() ||
             magnitude_bits(raw_average_denominator) > 381 || raw_average_denominator <= 0 ||

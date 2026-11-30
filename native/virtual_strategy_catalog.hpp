@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -44,6 +45,8 @@ struct Limits {
     std::size_t max_metadata_entries=0, max_metadata_payload_bits=0;
     enum class SeenStorage { eager_bitmap, first_holding_inline };
     SeenStorage seen_storage=SeenStorage::eager_bitmap;
+    std::size_t max_menu_actions=maximum_actions;
+    bool combined_views=false;
 };
 struct Receipt {
     std::uint64_t work=0, lookups=0;
@@ -70,6 +73,11 @@ struct RowView {
     std::uint64_t public_ordinal=0;
     std::size_t actor=0, source_menu_ref=0, holding_index=0;
     std::span<const std::string> actions;
+};
+
+struct ResolvedRow {
+    RowId id;
+    RowView view;
 };
 
 class Catalog final {
@@ -107,7 +115,9 @@ class Catalog final {
             !l.max_menus || l.max_menus>entries_cap ||
             !l.max_information_rows_seen || l.max_information_rows_seen>entries_cap ||
             !l.max_action_slots_seen || l.max_action_slots_seen>entries_cap ||
-            !l.max_holding_count || l.max_holding_count>maximum_holding_count || !l.max_lookups)
+            !l.max_holding_count || l.max_holding_count>maximum_holding_count || !l.max_lookups ||
+            !l.max_menu_actions || l.max_menu_actions>maximum_actions ||
+            (l.combined_views && l.max_menu_actions!=4))
             throw Error(ErrorKind::invalid_limits,"invalid strategy catalog geometry");
         if ((l.seen_storage!=Limits::SeenStorage::eager_bitmap &&
              l.seen_storage!=Limits::SeenStorage::first_holding_inline) ||
@@ -138,8 +148,9 @@ class Catalog final {
         validate_geometry(l);
         const auto map_steps=static_cast<std::uint64_t>(std::bit_width(l.max_public_blocks+1));
         const auto bitmap_words=(l.max_holding_count+63)/64;
-        return 512+256*maximum_actions+32*map_steps+8*bitmap_words+
-            (l.seen_storage==Limits::SeenStorage::first_holding_inline?32:0);
+        return 512+256*l.max_menu_actions+32*map_steps+8*bitmap_words+
+            (l.seen_storage==Limits::SeenStorage::first_holding_inline?32:0)+
+            (l.combined_views?64:0);
     }
     static std::uint64_t setup_bound(const Limits& l) {
         return std::uint64_t{1024}+8*l.max_public_blocks+8*l.max_menus+
@@ -225,13 +236,20 @@ public:
         return history_owner_==&owner && hand_counts_==hands;
     }
 
-    RowId resolve(const History& history,History::Cursor cursor,std::size_t actor,
-                  std::size_t holding,std::size_t hand_count,std::size_t source_menu_ref,
+private:
+    template<bool ReturnView>
+    std::conditional_t<ReturnView,ResolvedRow,RowId> resolve_impl(const History& history,History::Cursor cursor,
+                  std::size_t actor,std::size_t holding,std::size_t hand_count,std::size_t source_menu_ref,
                   std::span<const std::string_view> actions) {
         healthy();
         try {
             if (&history!=history_owner_) reject(ErrorKind::foreign_cursor,"foreign history owner");
             charge_access();
+            if constexpr (ReturnView) {
+                if (!limits_.combined_views) reject(ErrorKind::invalid_limits,"combined Catalog resolution not admitted");
+            }
+            if (limits_.max_menu_actions!=maximum_actions && actions.size()>limits_.max_menu_actions)
+                reject(ErrorKind::changed_menu,"catalog action menu exceeds fixed width");
             if (actor>1 || hand_count!=hand_counts_[actor] || holding>=hand_count)
                 reject(ErrorKind::actor_holding,"invalid actor or original holding index");
             const auto identity=virtual_information_identity::key(history,cursor,actor,holding,
@@ -264,12 +282,15 @@ public:
                     ++block.seen_count; ++receipt_.information_rows_seen;
                     receipt_.action_slots_seen+=menu.actions.size();
                 }
-                return RowId(owner_,found->second,holding);
+                const RowId id(owner_,found->second,holding);
+                if constexpr (ReturnView)
+                    return ResolvedRow{id,{block.ordinal,block.actor,menu.source_ref,holding,menu.actions}};
+                else return id;
             }
             const auto info=history.decision_key(cursor);
             if (info.actor!=actor) reject(ErrorKind::actor_holding,"history actor mismatch");
             if (info.source!=source_menu_ref) reject(ErrorKind::changed_menu,"source menu reference differs from history node");
-            if (actions.empty() || actions.size()>maximum_actions || actions.size()!=info.actions)
+            if (actions.empty() || actions.size()>limits_.max_menu_actions || actions.size()!=info.actions)
                 reject(ErrorKind::changed_menu,"history action menu extent changed");
             std::array<std::string_view,maximum_actions> expected{};
             history.decision_actions(cursor,std::span(expected).first(info.actions));
@@ -316,7 +337,10 @@ public:
             ++receipt_.public_blocks; if (new_menu) ++receipt_.menus; ++receipt_.information_rows_seen;
             receipt_.allocated_bitmap_words+=added_words;
             receipt_.action_slots_seen+=actions.size();
-            return RowId(owner_,index,holding);
+            const RowId id(owner_,index,holding);
+            if constexpr (ReturnView)
+                return ResolvedRow{id,{key.first,actor,source_menu_ref,holding,menus_[menu_index]->actions}};
+            else return id;
         } catch (const virtual_information_identity::Error& e) {
             failed_=true;
             if (e.kind()==virtual_information_identity::ErrorKind::depth)
@@ -328,6 +352,19 @@ public:
         } catch (...) { failed_=true; throw; }
     }
 
+public:
+    RowId resolve(const History& history,History::Cursor cursor,std::size_t actor,
+                  std::size_t holding,std::size_t hand_count,std::size_t source_menu_ref,
+                  std::span<const std::string_view> actions) {
+        return resolve_impl<false>(history,cursor,actor,holding,hand_count,source_menu_ref,actions);
+    }
+    [[nodiscard]] ResolvedRow resolve_view(const History& history,History::Cursor cursor,std::size_t actor,
+                  std::size_t holding,std::size_t hand_count,std::size_t source_menu_ref,
+                  std::span<const std::string_view> actions) {
+        // Resolve has already checked the exact history, holding and immutable
+        // menu. Return their stable view without a second owner lookup.
+        return resolve_impl<true>(history,cursor,actor,holding,hand_count,source_menu_ref,actions);
+    }
     [[nodiscard]] RowView view(RowId id) {
         healthy();
         try {
