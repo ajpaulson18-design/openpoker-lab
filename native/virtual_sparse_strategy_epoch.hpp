@@ -79,6 +79,10 @@ struct Limits {
     std::size_t max_restored_slots = 0;
     bool omit_zero_families = false;
     bool omit_uniform_policies = false;
+    // Optional fixed role contract: only a final image export, and a
+    // separately bounded number of regret-producing rows each epoch.
+    std::size_t scheduled_quantized_rows_per_epoch = 0;
+    bool final_only_export = false;
 };
 
 struct TypedCells {
@@ -103,6 +107,7 @@ inline constexpr TypedCells role_five_committed{5*198,5*352,5*198};
 inline constexpr TypedCells role_five_resident{9*198,9*352,9*198};
 static_assert(role_five_resident.fits({2*legacy_slot_ceiling,2*legacy_slot_ceiling,2*legacy_slot_ceiling}));
 inline constexpr std::uint64_t typed_stage_work=256, typed_commit_row_work=128;
+inline constexpr std::size_t role_proof9_quantized_rows_per_epoch=76;
 
 struct Forecast {
     std::uint64_t constructor_work = 0;
@@ -192,7 +197,12 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 
 inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
-    if ((limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs && !five) ||
+    const bool scheduled=limits.final_only_export;
+    if ((scheduled!=(limits.scheduled_quantized_rows_per_epoch!=0)) ||
+        (scheduled && (!five || limits.policy_reads_per_row!=1 ||
+            limits.scheduled_quantized_rows_per_epoch>role_proof9_quantized_rows_per_epoch ||
+            limits.scheduled_quantized_rows_per_epoch>limits.max_stage_rows)) ||
+        (limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs && !five) ||
         (five && (!limits.omit_uniform_policies || limits.max_restored_rows ||
             limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)) ||
         !limits.max_rows_touched ||
@@ -231,10 +241,13 @@ inline Forecast forecast(const Limits& limits) {
         (256 + row_map_work(limits.max_rows_touched) + 32 * action_limit + 256 + (five ? typed_commit_row_work : 0)));
     f.enumeration_work = limits.max_epochs * limits.max_stage_rows *
         (256 + row_map_work(limits.max_stage_rows));
-    f.export_work = 128 * limits.max_epochs +
-        (cumulative_exports(limits.max_epochs) * limits.max_stage_rows + limits.max_epochs * limits.max_restored_rows) *
+    const auto export_calls=scheduled?std::size_t{1}:limits.max_epochs;
+    const auto export_factor=scheduled?limits.max_epochs:cumulative_exports(limits.max_epochs);
+    f.export_work = 128 * export_calls +
+        (export_factor * limits.max_stage_rows + export_calls * limits.max_restored_rows) *
         (256 + action_limit * (copy_cost(649) + copy_cost(382) + 8));
-    f.max_quantized_rows = limits.max_epochs * limits.max_stage_rows + limits.max_restored_rows;
+    f.max_quantized_rows = limits.max_epochs * (scheduled?limits.scheduled_quantized_rows_per_epoch:
+        limits.max_stage_rows) + limits.max_restored_rows;
     if (limits.max_restored_rows) {
         const auto bytes = 56 + 40 * limits.max_restored_rows + 64 * limits.max_restored_slots;
         f.restore_work = 1024 + 8 * bytes +
@@ -378,6 +391,7 @@ private:
     std::size_t last_exported_epoch_ = 0;
     std::size_t epoch_stage_rows_ = 0;
     std::size_t epoch_stage_slots_ = 0;
+    std::size_t epoch_quantized_rows_ = 0;
     std::size_t current_payload_bits_ = 0;
     std::size_t pending_payload_bits_ = 0;
     std::size_t current_slots_ = 0;
@@ -762,9 +776,12 @@ public:
             reject(ErrorKind::active_lease, "sparse committed image export is out of phase");
         const auto rows = current_.size();
         const auto slots = current_slots_;
-        const auto factor = cumulative_exports(limits_.max_epochs);
-        if (receipt_.export_rows + rows > factor * limits_.max_stage_rows + limits_.max_epochs * receipt_.restored_rows ||
-            receipt_.export_slots + slots > factor * limits_.max_stage_slots + limits_.max_epochs * receipt_.restored_slots)
+        if (limits_.final_only_export && committed_epochs_!=limits_.max_epochs)
+            reject(ErrorKind::active_lease,"sparse committed export outside final schedule");
+        const auto calls=limits_.final_only_export?std::size_t{1}:limits_.max_epochs;
+        const auto factor=limits_.final_only_export?limits_.max_epochs:cumulative_exports(limits_.max_epochs);
+        if (receipt_.export_rows + rows > factor * limits_.max_stage_rows + calls * receipt_.restored_rows ||
+            receipt_.export_slots + slots > factor * limits_.max_stage_slots + calls * receipt_.restored_slots)
             reject(ErrorKind::resource_limit, "sparse committed export census exceeded");
         const auto work = 128 + rows * 256 + slots * (copy_cost(649) + copy_cost(382) + 8);
         charge(work);
@@ -800,7 +817,7 @@ public:
         charge(128);
         if (++generation_ == 0) reject(ErrorKind::lease_generation, "sparse epoch generation exhausted");
         active_ = true;
-        epoch_stage_rows_ = epoch_stage_slots_ = 0;
+        epoch_stage_rows_ = epoch_stage_slots_ = epoch_quantized_rows_ = 0;
         epoch_growth_ = {};
         staged_ids_.clear(); pending_.clear();
         return EpochLease(*this, generation_);
@@ -886,6 +903,12 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                                                 [](const Integer& x) { return x != 0; });
         const bool update_regrets = !omit || regret_changed;
         const bool update_averages = !omit || raw_mass != 0;
+        // Reject before copying/allocating a candidate row or entering the
+        // Quantizer. The role walk proves the bound; the owner enforces it.
+        if (limits_.scheduled_quantized_rows_per_epoch && regret_changed &&
+            (epoch_quantized_rows_>=limits_.scheduled_quantized_rows_per_epoch ||
+             receipt_.quantized_rows>=forecast_.max_quantized_rows))
+            reject(ErrorKind::resource_limit,"sparse scheduled quantized row bound exceeded");
         if (typed) {
             const auto prior = old == current_.end() ? TypedCells{} : old->second.cells();
             const TypedCells row_cells{prior.regrets || update_regrets ? actions : 0,
@@ -939,6 +962,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             }
             receipt_.quantizer_work = quantizer_.receipt().work;
             receipt_.quantized_rows = quantizer_.receipt().rows;
+            if (limits_.scheduled_quantized_rows_per_epoch) ++epoch_quantized_rows_;
             if (receipt_.quantizer_work > forecast_.quantizer_work ||
                 receipt_.quantized_rows > forecast_.max_quantized_rows ||
                 quantizer_.receipt().work - before.work > limits_.max_work - forecast_.work + forecast_.quantizer_work)

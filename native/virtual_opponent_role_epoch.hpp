@@ -28,6 +28,7 @@ struct Limits {
     bool omit_uniform_policies=false;
     std::size_t continuous_epochs=e::role_continuous_epochs;
     bool proof9_quality=false;
+    bool proof9_scheduled=false;
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -52,6 +53,7 @@ inline Forecast forecast(Limits l) {
         (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || extended) &&
         (l.continuous_epochs==e::role_continuous_epochs || (five && l.omit_uniform_policies)) &&
         (!l.proof9_quality || (five && l.holding_count==2)) &&
+        (!l.proof9_scheduled || l.proof9_quality) &&
         (!l.omit_zero_families || continuous) &&
         (!l.omit_uniform_policies || l.omit_zero_families) &&
         (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots &&
@@ -61,6 +63,10 @@ inline Forecast forecast(Limits l) {
     s.max_epochs=continuous?l.continuous_epochs:e::epoch_limit;
     s.omit_zero_families=l.omit_zero_families;
     s.omit_uniform_policies=l.omit_uniform_policies;
+    if (l.proof9_scheduled) {
+        s.scheduled_quantized_rows_per_epoch=std::min(l.rows,e::role_proof9_quantized_rows_per_epoch);
+        s.final_only_export=true;
+    }
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
