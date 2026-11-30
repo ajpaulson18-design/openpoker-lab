@@ -56,6 +56,7 @@ jobs:
           python -B -m scripts.replay_role_policy_storage > "$RUNNER_TEMP/compact-storage-policy-replay.json"
           python -B -m scripts.replay_role_five_worlds > "$RUNNER_TEMP/compact-storage-five-world-replay.json"
           python -B -m scripts.replay_role_proof9_quality > "$RUNNER_TEMP/compact-storage-proof9-quality-replay.json"
+          python -B -m scripts.replay_role_proof9_five_worlds > "$RUNNER_TEMP/compact-storage-proof9-native-replay.json"
           python -B -m scripts.forecast_role_sparse_families > "$RUNNER_TEMP/compact-storage-sparse-family-forecast.json"
           python -B - <<'PY'
           import json, os
@@ -138,6 +139,12 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
           python -B -m scripts.build_role_five_worlds --output-dir "$RUNNER_TEMP/compact-five-world-build" ${{ matrix.flags }}
           python -B -m scripts.run_role_five_worlds_matrix "$RUNNER_TEMP/compact-five-world-build/native-role-five-worlds$suffix" ../compact-five-world-normal > "$RUNNER_TEMP/compact-storage-five-world-native.jsonl"
+      - name: Verify native nine-card policies with independent exact quality
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_five_worlds --output-dir "$RUNNER_TEMP/compact-proof9-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_five_worlds_matrix "$RUNNER_TEMP/compact-proof9-build/native-role-proof9-five-worlds$suffix" ../compact-proof9-normal > "$RUNNER_TEMP/compact-storage-proof9-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -165,9 +172,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal','compact-proof9-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build','compact-proof9-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

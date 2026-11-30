@@ -49,3 +49,29 @@ python -B -m scripts.replay_role_proof9_quality
 The initial study is bound to source `9f5a6a4a6c8032f23beb1ede933287753783e22c`, and the stricter accounting study to `06778cdd5832d7ce2dc863f3a128f4871e489780`. Each revision executed all three seeds in both Python modes with identical per-seed reports and policy bytes across the two modes. The [immutable packet](../benchmarks/results/role-proof9-quality-v1/manifest.json) retains the 12 successful original study exits, both exact arithmetic cross-check exits, all policy images and target misses, original source identities, and both accounting versions. Its 1,565-byte manifest has SHA-256 `8ec323943ce471d218fe1979b43ee37d04d76a47093b634569f4d59d4a1ccd49`, with 83 pooled objects and 6,482,872 expanded bytes.
 
 Both saved-only replay modes pass. They authenticate the committed source and original receipts, reconstruct every saved policy from its full key and exact numerics, and rerun the independent legal best responses. [Replay receipts](../benchmarks/results/role-proof9-quality-replay-v1/replay-scope.json)
+
+## Native five-epoch quality connection
+
+The separate native target `role-proof9-five-worlds` uses the existing native four-street walk, role cancellation, compact typed Store, prepared chance owner, history identities and checkpoint serializer. A fixed named nine-card ticket domain samples a compatible private ticket in [0,29) and an ordered board rank in [0,20). It does not relax or reuse the existing two full-deck ticket profiles. This target admits exactly five epochs from the zero start with the three predetermined study seeds.
+
+| Seed | Exported numerical coordinates | Final native rows | Semantic slots | Committed regret / average / policy cells | Current exploitability (BB) | Average exploitability (BB) |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| Zero | 745 | 41 | 106 | 48 / 70 / 48 | 2.589645 | 3.082965 |
+| Ascending | 3,196 | 192 | 504 | 201 / 341 / 201 | 3.403895 | 3.178885 |
+| All 255 | 1,141 | 64 | 163 | 71 / 118 / 71 | 2.348061 | 2.871929 |
+
+The independent verifier reconstructs the complete five sampled physical worlds, raw role trajectories, final exact integers and Q52 policy rows. It computes legal best responses against the native final current and average policies, rather than treating a training success as a quality pass. All results match the retained independent T5 policies and rational quality values exactly. The average-policy gate remains false for every seed. Exact maximum world-occurrence visits remain 198,900 per policy.
+
+The native admission forecast is 113,639,606 modeled work units, 986,305 entries, 54,358,444 modeled payload bits, and 505,064 maximum wire bytes under the existing limits. The realized largest requested typed cell peaks on these three seeds are 210 regret, 356 average, and 210 policy cells. These are typed cell counts, not total allocator bytes or process RSS. No claim about performance improvement, T32 native admission, or unrestricted NLHE quality follows from this connection.
+
+Reproduce from the repository root with a fresh sibling evidence path and the native build toolchain (append `.exe` on Windows):
+
+```sh
+python -B -m scripts.build_role_proof9_five_worlds --output-dir ../native-proof9-build
+python -B -m scripts.run_role_proof9_five_worlds_matrix ../native-proof9-build/native-role-proof9-five-worlds ../native-proof9-run
+python -B -m scripts.replay_role_proof9_five_worlds
+```
+
+The [immutable native packet](../benchmarks/results/role-proof9-five-worlds-v1/manifest.json) binds the original source to `c77a4959d7fb0e6b00afe19ec5ff16a4b2fdc8e2`. It retains both run modes, all five private refusal controls per mode, four successful build receipts, and both rebuilt full52 regression matrices. Its 1,520-byte manifest has SHA-256 `24482ea8aeb62920d3308b047ad5acaed7b4b2030bc596d4f8b02695106d7789`, with 173 pooled objects and 5,307,803 expanded bytes. The saved-only verifier validates all 65 observed native exits, 5,082 coordinates per mode, and exact equality of 87 full52 five-world and 135 seeded/supplied historical binary members. Both replay modes emit identical output, SHA-256 `69088caa9e3fbc27e28c68f3a563067609532ee047c4fbab7d9a2acd96f9b60a`. [Replay receipts](../benchmarks/results/role-proof9-five-worlds-replay-v1/replay-scope.json).
+
+The longer-lived row ownership barrier remains. In particular, the T32 ascending reference already retains more rows than the old 1,060-row ceiling. Catalog identity, cumulative observation counts, numerical residency, and output/export work must be separately bounded before any larger lifetime is admitted. The next optimization should be tested against these observed trajectories and worst-case geometry instead of simply increasing their existing limits.
