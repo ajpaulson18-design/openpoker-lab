@@ -9,8 +9,8 @@ int main(int argc,char** argv) {
         const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,true,true,true,true,true);
         Input input{std::filesystem::path(argv[1])};
         input.magic("OPLR9I05");
-        const auto version=input.word(),profile=input.word(),epochs=input.word(),first=input.word();
-        t::require(version==1 && profile==2 && epochs==count && first==0,"cold proof9 bounded lifetime and start");
+        const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
+        t::require(version==1 && profile==2 && requested==count && first==0,"cold proof9 bounded lifetime and start");
         std::array<std::uint64_t,4> seed{},ascending{};
         for(auto& word:seed)word=input.word();
         input.end();
