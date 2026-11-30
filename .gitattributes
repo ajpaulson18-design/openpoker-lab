@@ -324,3 +324,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-family-storage-replay-v1/** -text
 /benchmarks/results/role-policy-storage-v1/** -text
 /benchmarks/results/role-policy-storage-replay-v1/** -text
+/benchmarks/results/role-five-worlds-v1/** -text
+/benchmarks/results/role-five-worlds-replay-v1/** -text

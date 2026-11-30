@@ -54,6 +54,7 @@ jobs:
           python -B -m scripts.replay_role_checkpoint_cost > "$RUNNER_TEMP/compact-storage-checkpoint-cost.json"
           python -B -m scripts.replay_role_family_storage > "$RUNNER_TEMP/compact-storage-family-replay.json"
           python -B -m scripts.replay_role_policy_storage > "$RUNNER_TEMP/compact-storage-policy-replay.json"
+          python -B -m scripts.replay_role_five_worlds > "$RUNNER_TEMP/compact-storage-five-world-replay.json"
           python -B -m scripts.forecast_role_sparse_families > "$RUNNER_TEMP/compact-storage-sparse-family-forecast.json"
           python -B - <<'PY'
           import json, os
@@ -130,6 +131,12 @@ jobs:
           python -B -m scripts.build_role_family_storage --output-dir "$RUNNER_TEMP/compact-family-build" ${{ matrix.flags }}
           python -B -m scripts.run_role_family_storage_matrix "$RUNNER_TEMP/compact-family-build/native-role-family-storage$suffix" ../compact-family-normal > "$RUNNER_TEMP/compact-storage-family-native.jsonl"
           python -B -m scripts.run_role_policy_storage_matrix "$RUNNER_TEMP/compact-family-build/native-role-family-storage$suffix" ../compact-policy-normal > "$RUNNER_TEMP/compact-storage-policy-native.jsonl"
+      - name: Verify five worlds with separate semantic and typed storage bounds
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_five_worlds --output-dir "$RUNNER_TEMP/compact-five-world-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_five_worlds_matrix "$RUNNER_TEMP/compact-five-world-build/native-role-five-worlds$suffix" ../compact-five-world-normal > "$RUNNER_TEMP/compact-storage-five-world-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -157,9 +164,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()

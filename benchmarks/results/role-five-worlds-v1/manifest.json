@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1577479,
+      "expanded_bytes": 4922926,
+      "file": "observations.zip",
+      "manifest_sha256": "845549837b9a536e5e79c48201ed72e06fb55bc4131ae9551aec525d54924b53",
+      "members": 2665,
+      "sha256": "2260de174a116e35a60956caf0a7cddc17bd556c6663425a073aab039a74aaee"
+    },
+    {
+      "bytes": 191561,
+      "expanded_bytes": 332316,
+      "file": "builds.zip",
+      "manifest_sha256": "a760b423065448b609513a18e73514f5ce2a99fa571c718c0d07503190f9f012",
+      "members": 280,
+      "sha256": "bb80c9db51e85b577e580da75e03ee432cd0649943ef676f3af83738731f3189"
+    },
+    {
+      "bytes": 1336149,
+      "expanded_bytes": 5508452,
+      "file": "objects.zip",
+      "manifest_sha256": "15798398e36b28d6caf1ff19ebd7230840e375aad346840ca4ee24ad1455fb8e",
+      "members": 204,
+      "sha256": "33304fd5ab8b198a3ad7190c8d00aa4a4deda0c6c73682167e589adfd0a413a1"
+    }
+  ],
+  "exact_shared_objects": 203,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "da99a9248a924d768a81b1a3095abc18d52e68d0d46e92ce4cc2def4ddeab315",
+  "scope": "Exact fixed full52 five-world trajectories. Complete typed controls, independent continuations, early compiler and row-order misses, and 3 rebuilt historical-protocol matrices. No quality or larger-game claim.",
+  "stored_expanded_bytes": 10763694,
+  "version": "role-five-worlds-package-v1"
+}
