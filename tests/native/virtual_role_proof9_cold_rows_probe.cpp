@@ -1,4 +1,5 @@
 // Proof9 32-epoch cold-storage owner: exact supplied rows, not a trainer.
+#define OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK
 #include "../../native/virtual_role_cold_rows.hpp"
 #include <iostream>
 #include <string_view>
@@ -183,7 +184,15 @@ void controls(const fs::path& scratch) {
         refuse(owner,[&]{owner.stage(narrow,invalid);},"cold row retained partition or unused padding");
         require(owner.receipt().directory==0&&owner.receipt().writes==0,"cold padding before write");
     }
-    std::cout<<"COLD_ROWS_CONTROLS_PASS 9 4 3 0\n";
+    {
+        c::Owner owner(scratch/"short-read.bin",{2,1,1,2});owner.begin(1);owner.stage(a,first);owner.commit();
+        owner.truncate_owned_file_for_control(c::record_bytes);
+        owner.begin(2);
+        refuse(owner,[&]{(void)owner.lookup(a);},"cold row short committed read");
+        require(owner.receipt().reads==0&&owner.receipt().commits==1&&owner.receipt().writes==1,
+            "cold short read fails before any new publication");
+    }
+    std::cout<<"COLD_ROWS_CONTROLS_PASS 10 4 3 0\n";
 }
 }
 int main(int argc,char** argv) {

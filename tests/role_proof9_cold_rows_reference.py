@@ -212,4 +212,4 @@ def control_files():
     first,fourth=avg(1),avg(3)
     one=bytes(RECORD)+first
     return {'transaction.bin':fourth+first,'duplicate.bin':one,'shape.bin':one,'directory.bin':one,'partition.bin':b'',
-            'regret.bin':b'','export.bin':one,'negative.bin':b'','padding.bin':b''}
+            'regret.bin':b'','export.bin':one,'negative.bin':b'','padding.bin':b'','short-read.bin':bytes(RECORD)}

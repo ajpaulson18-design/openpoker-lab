@@ -16,6 +16,13 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#ifdef OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK
+#ifdef _WIN32
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
+#endif
 
 namespace openpoker::virtual_role_cold_rows {
 inline constexpr std::uint64_t grid=std::uint64_t{1}<<52;
@@ -273,6 +280,22 @@ public:
             pending_.clear();++receipt_.commits;active_=false;
         }catch(...){failed_=true;throw;}
     }
+#ifdef OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK
+    // Only the closed synthetic probe can deliberately damage its own file.
+    // Preserve the published logical extent, so the next exact native read
+    // encounters a genuine short backing-file read and fails closed.
+    void truncate_owned_file_for_control(std::uint64_t extent) {
+        healthy();
+        require(!active_&&!visiting_&&receipt_.commits>0&&extent<receipt_.file_extent&&
+                std::fflush(file_.get())==0,"cold row synthetic truncation preconditions");
+#ifdef _WIN32
+        require(_chsize_s(_fileno(file_.get()),extent)==0,"cold row synthetic truncation");
+#else
+        require(::ftruncate(::fileno(file_.get()),static_cast<off_t>(extent))==0,"cold row synthetic truncation");
+#endif
+        require(std::filesystem::file_size(path_)==extent,"cold row synthetic actual file extent");
+    }
+#endif
     void finish() {
         try {healthy();require(!active_&&!visiting_&&pending_.empty()&&receipt_.commits==limits_.epochs&&
                 receipt_.exports==reservation_.export_calls,"cold row incomplete owner close");

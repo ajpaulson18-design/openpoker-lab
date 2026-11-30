@@ -51,7 +51,7 @@ def run(executable,output):
         return raw,scratch
 
     raw,scratch=invoke('controls')
-    need(raw.splitlines()==[b'COLD_ROWS_CONTROLS_PASS 9 4 3 0'] and
+    need(raw.splitlines()==[b'COLD_ROWS_CONTROLS_PASS 10 4 3 0'] and
          {p.name:p.read_bytes() for p in scratch.iterdir()}==control_files(),'cold rows exact native transaction/guard physical images')
     results=[]
     for i in range(3):
@@ -78,6 +78,11 @@ def run(executable,output):
         query=output/(label+'-input.bin');query.write_bytes(given)
         _raw,scratch=invoke(label,query,message,existing)
         need(scratch.exists()==scratch_expected,'cold rows exact scratch publication boundary')
+        if label=='truncated':
+            need({p.name for p in scratch.iterdir()}=={'row-banks.bin','observations.bin'} and
+                 not (scratch/'row-banks.bin').read_bytes() and
+                 (scratch/'observations.bin').read_bytes()==b'OPLCRS01'+words(1,0,32,296,*RESERVATION),
+                 'cold rows exact private partial state, no public result')
     need(git('rev-parse','HEAD').decode().strip()==head and all((ROOT/n).read_bytes()==b for n,b in names.items()) and
          authenticate(executable,ROOT,builder.TARGET)==built and historical_inputs()[2]==pins,
          'cold rows complete unchanged source, native build and parent evidence')
