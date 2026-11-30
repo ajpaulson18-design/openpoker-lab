@@ -194,6 +194,9 @@ def replay(packet=PACKET):
         raw=raw_case(label+'/five',given)
         result={**verify(raw,profile,seed,start,old_wire,suffix),'case':label,'native_sha256':digest(raw),
                 'fifth_world_sha256':digest(suffix[0]),'fifth_state_sha256':digest(suffix[1])}
+        # The wire verifier returns tuples for typed cell counts. Saved JSON
+        # represents these as arrays; compare the same serialized schema.
+        result=json.loads(json.dumps(result))
         need(all(helper.decode(files[mode+'/'+label+'/result.json'])==result for mode in ('normal','optimized')),
              'five-world complete independent numerical and typed case replay')
         results.append(result)
