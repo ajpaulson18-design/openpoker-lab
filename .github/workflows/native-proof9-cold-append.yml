@@ -1,0 +1,67 @@
+name: Native proof9 cold append training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cold-append:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay saved numerical, physical and paired timing evidence
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_cold_append > "$RUNNER_TEMP/cold-append-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof9_cold_append > "$RUNNER_TEMP/cold-append-saved-optimized.json"
+      - name: Reproduce exact native append transactions and paired chronological walk
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for mode in baseline append; do
+            python -B -m scripts.build_role_proof9_cold_append --variant "$mode" --output-dir "$RUNNER_TEMP/cold-append-$mode" ${{ matrix.flags }}
+          done
+          # Fresh timings are machine-specific, not a CI speed assertion.
+          python -B -m scripts.run_role_proof9_cold_append_study "$RUNNER_TEMP/cold-append-baseline/native-role-proof9-cold-append-baseline$suffix" "$RUNNER_TEMP/cold-append-append/native-role-proof9-cold-append-append$suffix" ../cold-append-current > "$RUNNER_TEMP/cold-append-fresh.jsonl"
+      - name: Preserve fresh process evidence and complete physical logs
+        shell: python
+        if: always()
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'cold-append-evidence';out.mkdir(exist_ok=True)
+          p=Path.cwd().parent/'cold-append-current'
+          if p.is_dir():shutil.copytree(p,out/p.name)
+          for label in ('cold-append-baseline','cold-append-append'):
+              src=temp/label
+              if src.is_dir():
+                  dst=out/label;dst.mkdir()
+                  for n in ('build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json','source-identity.json'):
+                      if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+                  if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('cold-append-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-append-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/cold-append-evidence
+          if-no-files-found: warn
