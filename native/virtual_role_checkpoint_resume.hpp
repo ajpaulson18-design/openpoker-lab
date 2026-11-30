@@ -38,8 +38,14 @@ inline constexpr std::size_t world_upper=
 inline constexpr std::size_t final_image_upper=checkpoint::header_bytes+checkpoint::row_bytes*rows+checkpoint::slot_bytes*slots;
 inline constexpr std::size_t output_upper=200+2*world_upper+final_image_upper+296+32+88+24;
 inline constexpr std::size_t continuous_output_upper=200+state::role_continuous_epochs*world_upper+final_image_upper+296+152+24;
+inline constexpr std::size_t five_rows=state::role_five_epochs*state::role_resume_stage_rows;
+inline constexpr std::size_t five_slots=state::role_five_epochs*state::role_resume_stage_slots;
+inline constexpr std::uint64_t typed_receipt_work=256;
+inline constexpr std::size_t five_output_upper=200+state::role_five_epochs*world_upper+
+    checkpoint::header_bytes+checkpoint::row_bytes*five_rows+checkpoint::slot_bytes*five_slots+296+104+184+24;
 static_assert(input_cap==86256 && output_upper==288504 && output_upper<=forecast::output_upper);
 static_assert(continuous_output_upper==404088 && continuous_output_upper<=forecast::output_upper);
+static_assert(five_output_upper==505064 && five_output_upper<=forecast::output_upper);
 
 // BLAKE2b-256 over the bounded request, including the checkpoint's identity.
 // The expected digest is supplied separately by the caller that verified it.
@@ -64,27 +70,32 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 }
 
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
-                               bool omit_zero_families=false,bool omit_uniform_policies=false) {
+                               bool omit_zero_families=false,bool omit_uniform_policies=false,
+                               std::size_t continuous_epochs=state::role_continuous_epochs) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
+    const bool five=continuous && continuous_epochs==state::role_five_epochs;
+    const auto requested_rows=five?five_rows:rows;
+    const auto requested_slots=five?five_slots:slots;
     const auto former_catalog=model.catalog;
     const auto former_role=model.role;
     model.role_limits.persistent=carrier;
     model.role_limits.omit_zero_families=omit_zero_families;
     model.role_limits.omit_uniform_policies=omit_uniform_policies;
+    model.role_limits.continuous_epochs=continuous_epochs;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
-    model.role_limits.catalog_blocks=rows;
+    model.role_limits.catalog_blocks=requested_rows;
     model.role=role::forecast(model.role_limits);
     const auto& store=model.role.storage_limits;
     const auto epochs=store.max_epochs;
     auto& catalog=model.catalog;
-    catalog.max_public_blocks=rows;
-    catalog.max_information_rows_seen=rows;
-    catalog.max_action_slots_seen=slots;
+    catalog.max_public_blocks=requested_rows;
+    catalog.max_information_rows_seen=requested_rows;
+    catalog.max_action_slots_seen=requested_slots;
     catalog.max_menus=menus;
-    catalog.max_lookups=2*store.max_restored_rows+3*epochs*model.role_limits.rows+rows;
+    catalog.max_lookups=2*store.max_restored_rows+3*epochs*model.role_limits.rows+requested_rows;
     catalog.max_work=role::c::Catalog::work_forecast(catalog);
     catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
     catalog.max_metadata_payload_bits=64*catalog.max_metadata_entries;
@@ -93,13 +104,13 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     using Prepared=training::prepared::PreparedPublicChance;
     model.chance+=(epochs-2)*Prepared::weighted_joint_ticket_work_bound(1326,1326);
     model.component=model.role.storage.component_work+model.role.own_work;
-    model.parent=1'044'096+epochs*model.raw.work()+512+128*rows+64*slots+seeded::work_bound(epochs)+
-        (continuous?0:digest_work(input_cap));
+    model.parent=1'044'096+epochs*model.raw.work()+512+128*requested_rows+64*requested_slots+seeded::work_bound(epochs)+
+        (continuous?0:digest_work(input_cap))+(five?typed_receipt_work:0);
     // The request buffer and typed decoder temporaries live alongside the
     // training owners. The output buffer uses the tighter continuation bound.
     const auto decode_scratch_entries=continuous?0:1024;
     const auto request_bytes=continuous?forecast::input_cap:input_cap;
-    const auto reserved_output=continuous?continuous_output_upper:output_upper;
+    const auto reserved_output=continuous?(five?five_output_upper:continuous_output_upper):output_upper;
     model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+
         catalog.max_metadata_entries+model.role.entries+request_bytes+decode_scratch_entries+reserved_output;
     model.payload=model.payload-former_catalog.max_metadata_payload_bits-former_role.payload_bits-64*forecast::input_cap-8*model.output+

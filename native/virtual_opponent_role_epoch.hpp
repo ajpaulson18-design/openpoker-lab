@@ -26,6 +26,7 @@ struct Limits {
     PersistentCarrier persistent=PersistentCarrier::canonical;
     bool omit_zero_families=false;
     bool omit_uniform_policies=false;
+    std::size_t continuous_epochs=e::role_continuous_epochs;
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -40,19 +41,21 @@ inline std::uint64_t observe_work(std::size_t rows) {return 512+64*std::bit_widt
 inline Forecast forecast(Limits l) {
     const bool resume=l.persistent==PersistentCarrier::compact_resume;
     const bool continuous=l.persistent==PersistentCarrier::compact_continuous;
-    const bool four_epochs=resume || continuous;
+    const bool extended=resume || continuous;
+    const bool five=continuous && l.continuous_epochs==e::role_five_epochs;
     require(l.rows && l.rows<=maximum_rows && l.slots>=2 && l.slots<=maximum_slots &&
         l.encounters>=2 && l.encounters<=maximum_encounters && l.catalog_blocks &&
-        l.catalog_blocks<=(four_epochs?2*e::role_resume_rows:408) &&
+        l.catalog_blocks<=(extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408) &&
         l.holding_count && l.holding_count<=1326 && l.work && l.work<=e::work_cap &&
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
-        (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || four_epochs) &&
+        (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || extended) &&
+        (l.continuous_epochs==e::role_continuous_epochs || (five && l.omit_uniform_policies)) &&
         (!l.omit_zero_families || continuous) &&
         (!l.omit_uniform_policies || l.omit_zero_families) &&
-        (!four_epochs || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots && l.holding_count==1326)),
+        (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots && l.holding_count==1326)),
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
-    s.max_epochs=continuous?e::role_continuous_epochs:e::epoch_limit;
+    s.max_epochs=continuous?l.continuous_epochs:e::epoch_limit;
     s.omit_zero_families=l.omit_zero_families;
     s.omit_uniform_policies=l.omit_uniform_policies;
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;

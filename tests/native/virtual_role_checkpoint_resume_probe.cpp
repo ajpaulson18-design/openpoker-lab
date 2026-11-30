@@ -37,10 +37,11 @@ std::vector<unsigned char> read_request(const std::filesystem::path& path) {
 }
 
 void write_model(Output& out,const f::Forecast& model,std::uint64_t profile,std::uint64_t first,std::size_t request_cap) {
-    words(out,std::array<std::uint64_t,20>{1,profile,first,first+4,model.work,model.entries,model.payload,model.output,
+    const auto total=model.role_limits.continuous_epochs;
+    words(out,std::array<std::uint64_t,20>{1,profile,first,first+total,model.work,model.entries,model.payload,model.output,
         request_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
         model.raw.work(),model.role.storage.restore_work,model.role_limits.rows,model.role_limits.slots,
-        resume::rows,resume::slots});
+        total*r::e::role_resume_stage_rows,total*r::e::role_resume_stage_slots});
 }
 
 template<std::size_t Epochs,class Template>

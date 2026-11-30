@@ -9,8 +9,10 @@
 #include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <map>
+#include <memory>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -32,6 +34,8 @@ inline constexpr std::uint64_t grid = policy::grid_units;
 inline constexpr std::size_t action_limit = 4;
 inline constexpr std::size_t epoch_limit = 2;
 inline constexpr std::size_t role_continuous_epochs = 4;
+inline constexpr std::size_t role_five_epochs = 5;
+inline constexpr std::size_t legacy_slot_ceiling = 2'564;
 inline constexpr std::size_t role_resume_stage_rows = 203, role_resume_stage_slots = 546;
 inline constexpr std::size_t role_resume_rows = epoch_limit * role_resume_stage_rows;
 inline constexpr std::size_t role_resume_slots = epoch_limit * role_resume_stage_slots;
@@ -58,7 +62,7 @@ public:
 
 struct Limits {
     std::size_t max_rows_touched = 1'060;       // cumulative across the admitted transitions
-    std::size_t max_slots_touched = 2'564;
+    std::size_t max_slots_touched = legacy_slot_ceiling;
     std::size_t max_stage_rows = 530;           // per transition
     std::size_t max_stage_slots = 1'282;
     std::uint64_t max_reads = 2'136;            // two policy reads per row plus controls
@@ -76,6 +80,29 @@ struct Limits {
     bool omit_zero_families = false;
     bool omit_uniform_policies = false;
 };
+
+struct TypedCells {
+    std::size_t regrets=0, averages=0, policies=0;
+    [[nodiscard]] constexpr bool fits(const TypedCells& limit) const {
+        return regrets<=limit.regrets && averages<=limit.averages && policies<=limit.policies;
+    }
+    [[nodiscard]] constexpr TypedCells operator+(const TypedCells& x) const {
+        return {regrets+x.regrets,averages+x.averages,policies+x.policies};
+    }
+    [[nodiscard]] constexpr TypedCells operator-(const TypedCells& x) const {
+        return {regrets-x.regrets,averages-x.averages,policies-x.policies};
+    }
+    void include_peak(const TypedCells& x) {
+        regrets=std::max(regrets,x.regrets);averages=std::max(averages,x.averages);policies=std::max(policies,x.policies);
+    }
+};
+// Independent maxima on the fixed 1,105-occurrence public source. The
+// policy bound follows from nonuniform policy requiring a regret family.
+inline constexpr TypedCells role_world_growth{198,352,198};
+inline constexpr TypedCells role_five_committed{5*198,5*352,5*198};
+inline constexpr TypedCells role_five_resident{9*198,9*352,9*198};
+static_assert(role_five_resident.fits({2*legacy_slot_ceiling,2*legacy_slot_ceiling,2*legacy_slot_ceiling}));
+inline constexpr std::uint64_t typed_stage_work=256, typed_commit_row_work=128;
 
 struct Forecast {
     std::uint64_t constructor_work = 0;
@@ -116,6 +143,8 @@ struct Receipt {
     std::size_t restored_rows = 0;
     std::size_t restored_slots = 0;
     std::uint64_t restore_work = 0;
+    TypedCells committed_cells;
+    TypedCells requested_peak_cells;
 };
 
 inline std::size_t magnitude_bits(const Integer& value) {
@@ -162,9 +191,13 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 }
 
 inline Forecast forecast(const Limits& limits) {
-    if ((limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs) ||
+    const bool five=limits.max_epochs==role_five_epochs;
+    if ((limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs && !five) ||
+        (five && (!limits.omit_uniform_policies || limits.max_restored_rows ||
+            limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)) ||
         !limits.max_rows_touched ||
-        limits.max_rows_touched > 1'060 || !limits.max_slots_touched || limits.max_slots_touched > 2'564 ||
+        limits.max_rows_touched > 1'060 || !limits.max_slots_touched ||
+        limits.max_slots_touched > (five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling) ||
         !limits.max_stage_rows || limits.max_stage_rows > 530 ||
         !limits.max_stage_slots || limits.max_stage_slots > 1'282 ||
         limits.max_restored_rows > role_resume_rows || limits.max_restored_slots > role_resume_slots ||
@@ -192,9 +225,10 @@ inline Forecast forecast(const Limits& limits) {
         (512 + 2 * row_map_work(limits.max_stage_rows) +
          2 * row_map_work(limits.max_rows_touched) + action_limit * stage_slot_work() +
          (limits.omit_zero_families ? omit_zero_families_work(action_limit) : 0) +
-         (limits.omit_uniform_policies ? omit_uniform_policies_work(action_limit) : 0)));
+         (limits.omit_uniform_policies ? omit_uniform_policies_work(action_limit) : 0) +
+         (five ? typed_stage_work : 0)));
     f.commit_work = limits.max_epochs * (2'048 + limits.max_stage_rows *
-        (256 + row_map_work(limits.max_rows_touched) + 32 * action_limit + 256));
+        (256 + row_map_work(limits.max_rows_touched) + 32 * action_limit + 256 + (five ? typed_commit_row_work : 0)));
     f.enumeration_work = limits.max_epochs * limits.max_stage_rows *
         (256 + row_map_work(limits.max_stage_rows));
     f.export_work = 128 * limits.max_epochs +
@@ -236,7 +270,7 @@ inline Forecast forecast(const Limits& limits) {
     f.component_work = f.own_work + f.quantizer_work;
     f.work = f.own_work + f.quantizer_work + f.catalog_read_work + f.history_read_work;
     f.entries = 256 + 48 * limits.max_rows_touched + 16 * limits.max_slots_touched + 2'048;
-    f.payload_bits = 2 * limits.max_slots_touched * (649 + 382 + 64) +
+    f.payload_bits = 2 * std::min(limits.max_slots_touched,legacy_slot_ceiling) * (649 + 382 + 64) +
         2 * limits.max_rows_touched * 2'048 + 64 * 64'000;
     if (f.work > limits.max_work || f.entries > limits.max_entries || f.payload_bits > limits.max_payload_bits)
         throw Error(ErrorKind::invalid_limits, "sparse strategy forecast exceeds its admitted component caps");
@@ -270,15 +304,54 @@ public:
     class EpochLease;
 private:
     using DefaultPolicyTable = std::array<std::array<std::uint64_t, action_limit>, action_limit + 1>;
+    // Exact-size owning arrays keep row allocations predictable. Replacement
+    // of an existing row family reuses its allocation at the same menu width.
+    template<class T>
+    class MenuArray {
+        std::unique_ptr<T[]> values_;
+        std::size_t size_=0;
+    public:
+        MenuArray() = default;
+        MenuArray(const MenuArray& x) {assign(x.begin(),x.end());}
+        MenuArray(MenuArray&& x) noexcept {swap(x);}
+        [[nodiscard]] std::size_t size() const noexcept {return size_;}
+        [[nodiscard]] std::size_t capacity() const noexcept {return size_;}
+        [[nodiscard]] bool empty() const noexcept {return size_==0;}
+        [[nodiscard]] std::span<const T> view() const noexcept {return {values_.get(),size_};}
+        auto begin() const noexcept {return view().begin();}
+        auto end() const noexcept {return view().end();}
+        T& operator[](std::size_t i) noexcept {return values_[i];}
+        void swap(MenuArray& x) noexcept {
+            values_.swap(x.values_);std::swap(size_,x.size_);
+        }
+        void clear() noexcept {values_.reset();size_=0;}
+        void resize(std::size_t size) {
+            if (size==size_) return;
+            if (size_ || !size || size>action_limit)
+                throw Error(ErrorKind::row_or_menu,"strategy row family allocation outside fixed menu");
+            values_=std::make_unique<T[]>(size);size_=size;
+        }
+        template<class Iterator>
+        void assign(Iterator first,Iterator last) {
+            if (first==last) {clear();return;}
+            const auto n=std::distance(first,last);
+            if (n<=0 || static_cast<std::size_t>(n)>action_limit)
+                throw Error(ErrorKind::row_or_menu,"strategy row family source outside fixed menu");
+            resize(static_cast<std::size_t>(n));
+            std::copy(first,last,values_.get());
+        }
+    };
+
     struct Entry {
-        std::vector<Integer> regrets;
-        std::vector<Integer> averages;
-        std::vector<std::uint64_t> units;
+        MenuArray<Integer> regrets;
+        MenuArray<Integer> averages;
+        MenuArray<std::uint64_t> units;
         std::size_t payload_bits = 0;
         [[nodiscard]] std::size_t actions() const noexcept {
             if (!units.empty()) return units.size();
             return !regrets.empty() ? regrets.size() : averages.size();
         }
+        [[nodiscard]] TypedCells cells() const noexcept {return {regrets.size(),averages.size(),units.size()};}
         void swap(Entry& other) noexcept {
             regrets.swap(other.regrets); averages.swap(other.averages); units.swap(other.units);
             std::swap(payload_bits, other.payload_bits);
@@ -309,6 +382,8 @@ private:
     std::size_t pending_payload_bits_ = 0;
     std::size_t current_slots_ = 0;
     std::size_t pending_slots_ = 0;
+    TypedCells pending_cells_;
+    TypedCells epoch_growth_;
     bool active_ = false;
     bool visitor_active_ = false;
     bool pending_ready_ = false;
@@ -328,7 +403,8 @@ private:
         const auto expected=(arithmetic==ArithmeticContract::weighted_joint_single_pass ||
             arithmetic==ArithmeticContract::weighted_joint_role_compact || resume || continuous)?1U:2U;
         if (limits.policy_reads_per_row!=expected || resume!=(limits.max_restored_rows!=0) ||
-            limits.max_epochs!=(continuous?role_continuous_epochs:epoch_limit) ||
+            (continuous ? (limits.max_epochs!=role_continuous_epochs && limits.max_epochs!=role_five_epochs)
+                        : limits.max_epochs!=epoch_limit) ||
             (limits.omit_zero_families && !continuous) ||
             ((resume || continuous) && (limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)))
             throw Error(ErrorKind::invalid_limits,"sparse read count differs from arithmetic contract");
@@ -403,8 +479,8 @@ private:
     }
     [[nodiscard]] std::size_t regret_width() const noexcept {return compact_role()?371+four_epoch_role():649;}
     [[nodiscard]] std::size_t average_width() const noexcept {return compact_role()?54+four_epoch_role():382;}
-    static std::span<const Integer> family_values(const std::vector<Integer>& family, std::size_t actions) {
-        if (!family.empty()) return family;
+    static std::span<const Integer> family_values(const MenuArray<Integer>& family, std::size_t actions) {
+        if (!family.empty()) return family.view();
         static const std::array<Integer, action_limit> zeroes{};
         return std::span(zeroes).first(actions);
     }
@@ -412,7 +488,7 @@ private:
         return std::span(uniform_defaults_[actions]).first(actions);
     }
     std::span<const std::uint64_t> policy_values(const Entry& entry, std::size_t actions) const {
-        if (!entry.units.empty() || !limits_.omit_uniform_policies) return entry.units;
+        if (!entry.units.empty() || !limits_.omit_uniform_policies) return entry.units.view();
         return default_policy(actions);
     }
     void validate_entry(const Entry& entry, std::size_t actions) const {
@@ -444,7 +520,10 @@ private:
             result.regrets.resize(actions);
             result.averages.resize(actions);
         }
-        if (!limits_.omit_uniform_policies) result.units = uniform_units(actions);
+        if (!limits_.omit_uniform_policies) {
+            const auto units=default_policy(actions);
+            result.units.assign(units.begin(),units.end());
+        }
         return result;
     }
     void stage_impl(EpochLease& lease, RowId id, std::span<const Integer> raw_regrets,
@@ -722,6 +801,7 @@ public:
         if (++generation_ == 0) reject(ErrorKind::lease_generation, "sparse epoch generation exhausted");
         active_ = true;
         epoch_stage_rows_ = epoch_stage_slots_ = 0;
+        epoch_growth_ = {};
         staged_ids_.clear(); pending_.clear();
         return EpochLease(*this, generation_);
     }
@@ -747,6 +827,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const auto actions=raw_regrets.size();
         const bool omit = limits_.omit_zero_families;
         const bool omit_uniform = limits_.omit_uniform_policies;
+        const bool typed = limits_.max_epochs==role_five_epochs;
         if (epoch_stage_rows_+1>limits_.max_stage_rows || epoch_stage_slots_+actions>limits_.max_stage_slots ||
             receipt_.staged_rows+1>limits_.max_rows_touched || receipt_.staged_slots+actions>limits_.max_slots_touched)
             reject(ErrorKind::resource_limit,"sparse stage row/slot limit exceeded before work");
@@ -754,7 +835,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             2 * row_map_work(limits_.max_stage_rows) +
             2 * row_map_work(limits_.max_rows_touched) + stage_slot_work() * actions +
             (omit ? omit_zero_families_work(actions) : 0) +
-            (omit_uniform ? omit_uniform_policies_work(actions) : 0));
+            (omit_uniform ? omit_uniform_policies_work(actions) : 0) + (typed ? typed_stage_work : 0));
         const auto seen = lease.observed_.find(id);
         if (seen == lease.observed_.end() || seen->second.reads != limits_.policy_reads_per_row ||
             seen->second.actions != raw_regrets.size())
@@ -785,8 +866,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             predicted_payload > limits_.max_payload_bits)
             reject(ErrorKind::resource_limit, "sparse stage temporary allocation exceeds its reservation");
         const auto old = current_.find(id);
-        Entry next = old == current_.end() ? default_entry(raw_regrets.size()) : old->second;
-        const auto frozen = policy_values(next,actions);
+        const auto frozen = old == current_.end() ? default_policy(actions) : policy_values(old->second,actions);
         if (frozen.size()!=actions) reject(ErrorKind::row_or_menu,"sparse staged policy width");
         Integer regret_dot=0,raw_mass=0;
         for(std::size_t i=0;i<actions;++i) {
@@ -806,6 +886,18 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                                                 [](const Integer& x) { return x != 0; });
         const bool update_regrets = !omit || regret_changed;
         const bool update_averages = !omit || raw_mass != 0;
+        if (typed) {
+            const auto prior = old == current_.end() ? TypedCells{} : old->second.cells();
+            const TypedCells row{prior.regrets || update_regrets ? actions : 0,
+                prior.averages || update_averages ? actions : 0, prior.policies || regret_changed ? actions : 0};
+            const auto growth = epoch_growth_ + (row-prior);
+            const auto live = receipt_.committed_cells + pending_cells_ + row;
+            if (!growth.fits(role_world_growth) || !live.fits(role_five_resident))
+                reject(ErrorKind::resource_limit,"sparse typed row allocation exceeds preadmission");
+            epoch_growth_ = growth;
+            receipt_.requested_peak_cells.include_peak(live);
+        }
+        Entry next = old == current_.end() ? default_entry(raw_regrets.size()) : old->second;
         if (update_regrets && next.regrets.empty()) next.regrets.resize(actions);
         if (update_averages && next.averages.empty()) next.averages.resize(actions);
         for (std::size_t i = 0; i < raw_regrets.size(); ++i) {
@@ -838,10 +930,10 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                 current_payload_bits_ + pending_payload_bits_ +
                 2'048 + actions * (649 + 382 + 64) +
                 2'048 * (lease.observed_.size() + staged_ids_.size() + 1) + 40'000);
-            const auto policy_image = quantizer_.regret_policy(std::span<const Integer>(next.regrets));
+            const auto policy_image = quantizer_.regret_policy(next.regrets.view());
             const auto policy = policy_image.units();
             if (omit_uniform && std::ranges::equal(policy,default_policy(actions))) {
-                if (next.units.capacity()) std::vector<std::uint64_t>{}.swap(next.units);
+                next.units.clear();
             } else {
                 next.units.assign(policy.begin(),policy.end());
             }
@@ -858,15 +950,17 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const bool retain_averages = (omit || !retain_regrets) &&
             std::any_of(next.averages.begin(), next.averages.end(), nonzero);
         if (omit) {
-            if (!retain_regrets && next.regrets.capacity()) std::vector<Integer>{}.swap(next.regrets);
-            if (!retain_averages && next.averages.capacity()) std::vector<Integer>{}.swap(next.averages);
+            if (!retain_regrets) next.regrets.clear();
+            if (!retain_averages) next.averages.clear();
         }
         if (retain_regrets || retain_averages) {
             const auto payload = next.payload_bits;
+            const auto counts = next.cells();
             auto [pending, inserted] = pending_.emplace(id, std::move(next));
             if (!inserted) reject(ErrorKind::duplicate_stage, "duplicate pending sparse row");
             pending_payload_bits_ += payload;
             pending_slots_ += actions;
+            if (typed) pending_cells_ = pending_cells_ + counts;
         }
         staged_ids_.emplace_hint(staged_position, id, Seen{raw_regrets.size(), 2});
         ++epoch_stage_rows_; epoch_stage_slots_ += raw_regrets.size();
@@ -888,14 +982,16 @@ inline void Store::commit_impl() {
     try {
         if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || staged_ids_.empty())
             reject(ErrorKind::epoch_limit, "sparse commit requires a staged complete epoch");
+        const bool typed = limits_.max_epochs==role_five_epochs;
         charge(2'048 + pending_.size() *
-            (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128) +
+            (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128 + (typed ? typed_commit_row_work : 0)) +
             staged_ids_.size() * 128);
         // Inspect only staged rows. Maintained payload/slot counters make this
         // projection independent of the size of the full current strategy.
         std::size_t projected_rows = current_.size();
         std::size_t projected_slots = current_slots_;
         std::size_t projected_payload = current_payload_bits_;
+        auto projected_cells = receipt_.committed_cells + pending_cells_;
         for (const auto& [id, entry] : pending_) {
             const auto actions = entry.actions();
             validate_entry(entry, actions);
@@ -909,12 +1005,14 @@ inline void Store::commit_impl() {
                 projected_slots += actions;
                 projected_payload -= found->second.payload_bits;
                 projected_payload += entry.payload_bits;
+                if (typed) projected_cells = projected_cells - found->second.cells();
             }
         }
         const auto transient_payload = current_payload_bits_ + pending_payload_bits_ +
             2'048 * staged_ids_.size();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits, transient_payload);
         if (projected_rows > limits_.max_rows_touched || projected_slots > limits_.max_slots_touched ||
+            (typed && !projected_cells.fits(role_five_committed)) ||
             projected_rows + pending_.size() + staged_ids_.size() > forecast_.entries ||
             projected_payload > limits_.max_payload_bits || transient_payload > limits_.max_payload_bits ||
             receipt_.work + receipt_.quantizer_work > limits_.max_work ||
@@ -932,6 +1030,8 @@ inline void Store::commit_impl() {
         current_slots_ = projected_slots;
         pending_payload_bits_ = 0;
         pending_slots_ = 0;
+        receipt_.committed_cells = projected_cells;
+        pending_cells_ = {};
         ++committed_epochs_; ++receipt_.commits;
         pending_.clear(); staged_ids_.clear(); pending_ready_ = false;
         refresh_receipt();

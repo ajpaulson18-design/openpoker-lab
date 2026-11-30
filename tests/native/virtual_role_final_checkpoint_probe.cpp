@@ -21,13 +21,14 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
                       std::size_t local_epochs=2,r::e::FamilyStorage* totals=nullptr) {
     if constexpr (ObserveFamilies) t::require(totals!=nullptr,"family storage observation requires an owner");
     const auto& saved=owner.storage_receipt();
-    const bool cumulative_four=saved.restored_rows!=0 || local_epochs==r::e::role_continuous_epochs;
+    const auto total_epochs=saved.restored_rows?r::e::role_continuous_epochs:local_epochs;
+    const bool wide=total_epochs>=r::e::role_continuous_epochs;
     t::require(saved.commits==local_epochs && saved.export_calls==0 &&
-        saved.current_rows<=(cumulative_four?2*r::e::role_resume_rows:408) &&
-        saved.current_slots<=(cumulative_four?2*r::e::role_resume_slots:1632),
+        saved.current_rows<=(wide?total_epochs*r::e::role_resume_stage_rows:408) &&
+        saved.current_slots<=(wide?total_epochs*r::e::role_resume_stage_slots:1632),
         "final checkpoint requires all local commits and no earlier export");
-    out.magic(cumulative_four?"OPLRCP02":"OPLRCP01");
-    words(out,std::array<std::uint64_t,6>{cumulative_four?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
+    out.magic(total_epochs==r::e::role_five_epochs?"OPLRCP03":wide?"OPLRCP02":"OPLRCP01");
+    words(out,std::array<std::uint64_t,6>{total_epochs,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
     owner.visit_committed<ObserveFamilies>([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,
             std::span<const std::uint64_t> units,[[maybe_unused]] r::e::FamilyStorage families={}) {
@@ -46,8 +47,8 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
         words(out,std::array<std::uint64_t,5>{info.actor,info.holding_index,info.public_ordinal,info.source_menu_ref,units.size()});
         for(std::size_t a=0;a<units.size();++a) {
             parent+=64;
-            t::require(r::e::magnitude_bits(rr[a])<=371U+cumulative_four && aa[a]>=0 &&
-                r::e::magnitude_bits(aa[a])<=54U+cumulative_four && units[a]<=t::grid,
+            t::require(r::e::magnitude_bits(rr[a])<=371U+wide && aa[a]>=0 &&
+                r::e::magnitude_bits(aa[a])<=54U+wide && units[a]<=t::grid,
                 "final checkpoint compact scales and widths");
             out.integer(rr[a],6,true);out.integer(aa[a],1,false);out.word(units[a]);
         }
@@ -120,7 +121,7 @@ void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selec
 namespace seeded=openpoker::virtual_role_seeded_tickets;
 template<std::size_t Epochs>
 struct SeededSchedule {
-    static_assert(Epochs==2 || Epochs==r::e::role_continuous_epochs);
+    static_assert(Epochs==2 || Epochs==r::e::role_continuous_epochs || Epochs==r::e::role_five_epochs);
     static constexpr std::uint64_t wire_extension=176;
     static_assert(checkpoint_wire_upper+wire_extension<=f::output_upper);
     static_assert(checkpoint_upper+seeded::t2_work<=2*512+3*816*(64+98));
@@ -159,7 +160,7 @@ struct SeededSchedule {
         const auto actual=seeded::setup_work+blocks*seeded::compression_work+total_tickets*seeded::ticket_work;
         t::require(blocks<=1+43*Epochs && total_tickets<=204*Epochs && actual<=seeded::work_bound(Epochs),
             "seeded complete source ledger");
-        out.magic(Epochs==2?"OPLRSR01":"OPLRSR02");
+        out.magic(Epochs==2?"OPLRSR01":Epochs==r::e::role_five_epochs?"OPLRSR03":"OPLRSR02");
         for (const auto& world:worlds) words(out,world.blocks);
         for (const auto& counts:action_blocks) words(out,counts);
         out.word(total_tickets);out.word(actual);
