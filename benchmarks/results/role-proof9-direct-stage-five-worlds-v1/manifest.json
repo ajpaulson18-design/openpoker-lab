@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1061872,
+      "expanded_bytes": 2113564,
+      "file": "observations.zip",
+      "manifest_sha256": "6a7cff75ca2bdfb9539a68cddce2c40b1618fa1698f7aeaee595bc19f7e52f0f",
+      "members": 2013,
+      "sha256": "d01ecee391f95da9ce42f5574ba5aadf65c6617244d0923c59c829e6a0118e68"
+    },
+    {
+      "bytes": 138001,
+      "expanded_bytes": 246200,
+      "file": "builds.zip",
+      "manifest_sha256": "19d9682f68a3d9217644cab28e1788d453fa57eb74a41913a0969fdf87fe259d",
+      "members": 186,
+      "sha256": "3be81a5ad20cda44c40a55769354c9c4ff27372196eeb1ee2bd8708f7261f0aa"
+    },
+    {
+      "bytes": 1187910,
+      "expanded_bytes": 3473249,
+      "file": "objects.zip",
+      "manifest_sha256": "e6fa8bf67875f3381c8a512a683e5257c880a74a41134ba3102f805e24f32dc1",
+      "members": 179,
+      "sha256": "2660580f69c9d33d1a5f22701c97dfc90b1ff691aabba943d786964acff221b1"
+    }
+  ],
+  "exact_shared_objects": 178,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "b32de05bb883adc288ad881269e886b728e2beb9a8bfd57487b5b52dd28476e2",
+  "scope": "Direct Stage exact native proof, nine independent authorization/arithmetic guards, full52 and leased default compatibility, first pre-native source-capture controller failures, and successful predeclared paired timing. No larger native lifetime or quality claim.",
+  "stored_expanded_bytes": 5833013,
+  "version": "role-proof9-direct-stage-five-worlds-package-v1"
+}
