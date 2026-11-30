@@ -91,21 +91,38 @@ void controls() {
 int main(int argc,char** argv) {
     try {
         constexpr auto count=r::e::role_five_epochs;
+#ifdef OPENPOKER_ROLE_PROOF9_QUALITY
+        constexpr bool proof=true;
+#else
+        constexpr bool proof=false;
+#endif
         t::require(argc==2,"one explicit five-world role request required");
-        if (std::string_view(argv[1])=="--typed-controls") {controls();return 0;}
-        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count);
+        if (std::string_view(argv[1])=="--typed-controls") {
+            t::require(!proof,"five-world allocation controls require the original target");
+            controls();return 0;
+        }
+        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof);
         Input input{std::filesystem::path(argv[1])};
-        input.magic("OPLR5I01");
+        input.magic(proof?"OPLR9I01":"OPLR5I01");
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
-        t::require(version==1 && profile<2 && requested==count &&
-            first<=std::numeric_limits<std::uint64_t>::max()-count,"five-world role lifetime, profile or absolute start");
+        t::require(version==1 && (proof?profile==2:profile<2) && requested==count &&
+            (proof?first==0:first<=std::numeric_limits<std::uint64_t>::max()-count),
+            "five-world role lifetime, profile or absolute start");
         std::array<std::uint64_t,4> seed{};
         for (auto& word:seed) word=input.word();
         input.end();
+        if (proof) {
+            std::array<std::uint64_t,4> ascending{};
+            for (std::size_t i=0;i<32;++i) ascending[i/8]|=static_cast<std::uint64_t>(i)<<(8*(i%8));
+            t::require(seed==std::array<std::uint64_t,4>{} || seed==ascending ||
+                std::all_of(seed.begin(),seed.end(),[](std::uint64_t value){
+                    return value==std::numeric_limits<std::uint64_t>::max();
+                }),"proof9 role quality seed outside fixed study");
+        }
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
             Output out(model.output);
-            out.magic("OPLR5E01");
+            out.magic(proof?"OPLR9E01":"OPLR5E01");
             write_model(out,model,profile,first,f::input_cap);
             words(out,seed);
             std::uint64_t parent=1'044'096;
@@ -117,7 +134,7 @@ int main(int argc,char** argv) {
                 words(out,std::array<std::uint64_t,3>{cells.regrets,cells.averages,cells.policies});
             }
             parent+=resume::typed_receipt_work+schedule.receipt(out);
-            publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR5F01");
+            publish_four_epochs(out,model,owner,history,catalog,chance,parent,proof?"OPLR9F01":"OPLR5F01");
         });
         return 0;
     } catch (const std::exception& error) {

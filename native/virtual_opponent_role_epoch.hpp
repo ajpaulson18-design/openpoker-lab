@@ -27,6 +27,7 @@ struct Limits {
     bool omit_zero_families=false;
     bool omit_uniform_policies=false;
     std::size_t continuous_epochs=e::role_continuous_epochs;
+    bool proof9_quality=false;
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -50,9 +51,11 @@ inline Forecast forecast(Limits l) {
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
         (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || extended) &&
         (l.continuous_epochs==e::role_continuous_epochs || (five && l.omit_uniform_policies)) &&
+        (!l.proof9_quality || (five && l.holding_count==2)) &&
         (!l.omit_zero_families || continuous) &&
         (!l.omit_uniform_policies || l.omit_zero_families) &&
-        (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots && l.holding_count==1326)),
+        (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots &&
+            l.holding_count==(l.proof9_quality?2U:1326U))),
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
     s.max_epochs=continuous?l.continuous_epochs:e::epoch_limit;
@@ -125,11 +128,14 @@ private:
     bool active_=false,failed_=false,visiting_=false;
     static Limits admit(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits l) {
         (void)forecast(l);
+        constexpr std::array<std::uint8_t,9> proof_cards{16,17,24,32,33,35,37,43,48};
         require(hands[0] && hands[1] && hands[0]<=l.holding_count && hands[1]<=l.holding_count &&
             !catalog.failed() && catalog.owns_identity(history,hands) && !chance.failed() &&
             chance.purpose()==p::Purpose::joint_tickets_v1 && chance.declared_hand_counts()==hands &&
             ((l.persistent!=PersistentCarrier::compact_resume && l.persistent!=PersistentCarrier::compact_continuous) ||
-                hands==std::array<std::size_t,2>{1326,1326}) &&
+                hands==std::array<std::size_t,2>{l.holding_count,l.holding_count}) &&
+            (!l.proof9_quality || (hands==std::array<std::size_t,2>{2,2} && chance.normalizer_integer()==29 &&
+                history.supports_deck(p::DeckDefinition::reduced(proof_cards)))) &&
             catalog.admitted_limits().seen_storage==c::Limits::SeenStorage::eager_bitmap,
             "role epoch same eager Catalog/History/range owner required");
         return l;

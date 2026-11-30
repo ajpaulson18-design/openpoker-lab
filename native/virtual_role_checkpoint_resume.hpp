@@ -71,7 +71,8 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
                                bool omit_zero_families=false,bool omit_uniform_policies=false,
-                               std::size_t continuous_epochs=state::role_continuous_epochs) {
+                               std::size_t continuous_epochs=state::role_continuous_epochs,
+                               bool proof9_quality=false) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -84,6 +85,8 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     model.role_limits.omit_zero_families=omit_zero_families;
     model.role_limits.omit_uniform_policies=omit_uniform_policies;
     model.role_limits.continuous_epochs=continuous_epochs;
+    model.role_limits.proof9_quality=proof9_quality;
+    model.role_limits.holding_count=proof9_quality?2:1326;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
     model.role_limits.catalog_blocks=requested_rows;
@@ -95,6 +98,7 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     catalog.max_information_rows_seen=requested_rows;
     catalog.max_action_slots_seen=requested_slots;
     catalog.max_menus=menus;
+    catalog.max_holding_count=model.role_limits.holding_count;
     catalog.max_lookups=2*store.max_restored_rows+3*epochs*model.role_limits.rows+requested_rows;
     catalog.max_work=role::c::Catalog::work_forecast(catalog);
     catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
@@ -102,7 +106,9 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     model.history=model.history-former_role.storage.history_read_work+model.role.storage.history_read_work+
         (epochs-2)*forecast::history_per_world+model.role.extra_history_work-former_role.extra_history_work;
     using Prepared=training::prepared::PreparedPublicChance;
-    model.chance+=(epochs-2)*Prepared::weighted_joint_ticket_work_bound(1326,1326);
+    const auto holdings=model.role_limits.holding_count;
+    model.chance=Prepared::weighted_joint_setup_work_bound(holdings,holdings)+
+        epochs*Prepared::weighted_joint_ticket_work_bound(holdings,holdings);
     model.component=model.role.storage.component_work+model.role.own_work;
     model.parent=1'044'096+epochs*model.raw.work()+512+128*requested_rows+64*requested_slots+seeded::work_bound(epochs)+
         (continuous?0:digest_work(input_cap))+(five?typed_receipt_work:0);

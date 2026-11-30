@@ -19,6 +19,7 @@ inline constexpr std::size_t encounters = 204;
 inline constexpr Word grid = Word{1} << 52;
 inline constexpr Word board_count = 34'246'080;
 inline constexpr std::array<Word, 2> normalizers{1'624'350, 25'908'876};
+struct Proof9Domain {};
 struct WorldDraw {
     std::array<Word, 2> selectors{};
     std::array<std::size_t, 2> blocks{};
@@ -128,14 +129,17 @@ class Stream final {
 
 public:
     Stream(const Seed& seed, unsigned range_profile) : profile_(profile(range_profile)), keyed_(detail::keyed_state(seed)) {}
+    // The named proof domain has its own address byte. Keep the legacy
+    // numeric full52 profile constructor closed to profiles zero and one.
+    Stream(const Seed& seed, Proof9Domain) : profile_(2), keyed_(detail::keyed_state(seed)) {}
 
     [[nodiscard]] WorldDraw world_with_census(Word epoch) const {
         WorldDraw draw;
-        draw.selectors[0] = bounded_ticket(normalizers[profile_], [&](std::size_t i) {
+        draw.selectors[0] = bounded_ticket(profile_==2?29:normalizers[profile_], [&](std::size_t i) {
             ++draw.blocks[0];
             return block(epoch, 0, i);
         });
-        draw.selectors[1] = bounded_ticket(board_count, [&](std::size_t i) {
+        draw.selectors[1] = bounded_ticket(profile_==2?20:board_count, [&](std::size_t i) {
             ++draw.blocks[1];
             return block(epoch, 1, i);
         });

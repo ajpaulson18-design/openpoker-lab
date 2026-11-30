@@ -68,19 +68,24 @@ template<class Callback>
 void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callback&& callback) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
+        const auto proof=model.role_limits.proof9_quality;
+        t::require((proof && profile==2) || (!proof && profile<2),"checkpoint explicit fixture profile");
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
-        for(auto& side:ranges){side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
+        if (proof) {
+            for (std::size_t seat=0;seat<2;++seat) ranges[seat].assign(t::ranges[seat].begin(),t::ranges[seat].end());
+        } else for(auto& side:ranges){side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
             side.push_back({{static_cast<std::uint8_t>(a),static_cast<std::uint8_t>(b)},
                 std::bit_cast<std::uint64_t>(profile?static_cast<double>(side.size()%7+1):1.)});}
-        const auto deck=p::DeckDefinition::full52();t::chance::Limits chance_limits;
-        chance_limits.max_hands_per_side=1326;chance_limits.max_integer_bits=181;chance_limits.max_modeled_work=model.chance;
+        const auto deck=proof?p::DeckDefinition::reduced(t::deck_cards):p::DeckDefinition::full52();t::chance::Limits chance_limits;
+        const auto hands=model.role_limits.holding_count;
+        chance_limits.max_hands_per_side=hands;chance_limits.max_integer_bits=181;chance_limits.max_modeled_work=model.chance;
         chance_limits.max_storage_entries=t::chance_entries;chance_limits.max_integer_payload_bits=t::chance_payload;
         p::PreparedPublicChance chance(ranges[0],ranges[1],p::Purpose::joint_tickets_v1,deck,chance_limits);
-        t::require(chance.normalizer_integer()==normalizers[profile],"checkpoint independent normalizer");
+        t::require(chance.normalizer_integer()==(proof?29:normalizers[profile]),"checkpoint independent normalizer");
         r::h::Limits history_limits;history_limits.work=model.history;history_limits.nodes=1105;history_limits.entries=32*1105+1;
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
-        r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{1326,1326},model.catalog);
-        r::Store owner(catalog,history,chance,{1326,1326},model.role_limits);
+        r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{hands,hands},model.catalog);
+        r::Store owner(catalog,history,chance,{hands,hands},model.role_limits);
         callback(source,history,catalog,chance,owner);
 }
 
@@ -137,7 +142,9 @@ struct SeededSchedule {
         return seed;
     }
     SeededSchedule(std::uint64_t p,std::uint64_t start,std::array<std::uint64_t,4> seed)
-        :profile(p),first(start),seed_words(seed),stream(seed_bytes(seed),static_cast<unsigned>(p)) {
+        :profile(p),first(start),seed_words(seed),
+         stream(p==2?seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof9Domain{}):
+            seeded::stream::Stream(seed_bytes(seed),static_cast<unsigned>(p))) {
         for (std::size_t i=0;i<Epochs;++i) worlds[i]=stream.world_with_census(first+i);
     }
     void prefix(Output& out) const {
