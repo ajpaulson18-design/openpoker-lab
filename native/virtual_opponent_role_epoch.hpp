@@ -360,6 +360,9 @@ public:
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     [[nodiscard]] const e::cold::Receipt& cold_receipt() const{return storage_.cold_receipt();}
     [[nodiscard]] const e::ColdMetrics& cold_metrics() const{return storage_.cold_metrics();}
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    [[nodiscard]] const e::cold::AppendReceipt& append_receipt() const{return storage_.append_receipt();}
+#endif
     template<class Callback> void visit_committed_cold(Callback&& callback) {
         try {
             healthy();require(!active_&&!visiting_,"role cold export while active");charge(256);visiting_=true;

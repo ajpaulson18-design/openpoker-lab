@@ -1,0 +1,2 @@
+#define OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+#include "virtual_role_proof9_cold_training_probe.cpp"

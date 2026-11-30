@@ -20,7 +20,11 @@ int OPENPOKER_ROLE_COLD_TRAINING_ENTRY(int argc,char** argv) {
 #endif
         const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,true,true,true,true,true);
         Input input{std::filesystem::path(argv[request_arg])};
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        input.magic("OPLR9I06");
+#else
         input.magic("OPLR9I05");
+#endif
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
         t::require(version==1 && profile==2 && requested==count && first==0,"cold proof9 bounded lifetime and start");
         std::array<std::uint64_t,4> seed{},ascending{};
@@ -37,7 +41,12 @@ int OPENPOKER_ROLE_COLD_TRAINING_ENTRY(int argc,char** argv) {
         auto backing=std::make_unique<r::e::cold::Owner>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits));
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
-            Output out(model.output);out.magic("OPLR9E05");
+            Output out(model.output);
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            out.magic("OPLR9E06");
+#else
+            out.magic("OPLR9E05");
+#endif
             write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1'044'096;
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
@@ -68,13 +77,25 @@ int OPENPOKER_ROLE_COLD_TRAINING_ENTRY(int argc,char** argv) {
                 f.lookup_calls,f.read_records,f.write_records,f.export_rows,f.export_calls,
                 model.role.storage.codec_work,model.role.storage.backing_bytes});
             parent+=512;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            const auto& append=owner.append_receipt();
+            out.magic("OPLCRA01");words(out,append.values());parent+=256;
+            t::require(append.read_seeks==b.reads && append.write_seeks<=b.commits &&
+                append.committed_extent==b.file_extent && b.file_extent==b.write_bytes &&
+                append.live_bytes==b.visible*r::e::cold::record_bytes,
+                "cold append actual seek and published extent ledger");
+#endif
             t::require(b.commits==count && b.staged==owner.storage_receipt().staged_rows &&
                 b.lookups==owner.storage_receipt().reads && b.visible==owner.storage_receipt().current_rows &&
                 b.export_rows==b.visible && b.exports==1 && b.work<=f.work && m.codec_work<=model.role.storage.codec_work &&
                 owner.storage_receipt().work+owner.storage_receipt().quantizer_work+owner.receipt().own_work+b.work<=model.component,
                 "cold proof9 actual complete composed ledger");
             owner.finish_cold();
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F06");
+#else
             publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F05");
+#endif
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
             if(timed) {
                 const auto walk_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_walk-begin).count();

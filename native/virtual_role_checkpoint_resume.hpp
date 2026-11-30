@@ -130,7 +130,12 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     const auto request_bytes=continuous?forecast::input_cap:input_cap;
     auto reserved_output=continuous?(five?five_output_upper:continuous_output_upper):output_upper;
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-    if(proof9_cold_backing){reserved_output+=272;model.parent+=512;}
+    if(proof9_cold_backing){
+        reserved_output+=272;model.parent+=512;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        reserved_output+=40;model.parent+=256;
+#endif
+    }
 #endif
     model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+
         catalog.max_metadata_entries+model.role.entries+request_bytes+decode_scratch_entries+reserved_output;

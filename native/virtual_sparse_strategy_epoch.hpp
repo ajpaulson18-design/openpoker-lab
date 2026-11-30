@@ -101,7 +101,11 @@ struct Limits {
 };
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 inline cold::Limits cold_limits(const Limits& l) {
-    return {l.max_epochs,l.max_rows_touched,l.max_stage_rows,std::uint64_t{1}<<(l.max_epochs-1),1};
+    return {l.max_epochs,l.max_rows_touched,l.max_stage_rows,std::uint64_t{1}<<(l.max_epochs-1),1
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        ,true
+#endif
+    };
 }
 inline constexpr std::size_t cold_cache_node_bytes=512;
 inline constexpr std::uint64_t cold_policy_work=128,cold_codec_work=4096;
@@ -1035,6 +1039,11 @@ public:
         if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold backing owner");return cold_->receipt();
     }
     [[nodiscard]] const ColdMetrics& cold_metrics() const noexcept{return cold_metrics_;}
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    [[nodiscard]] const cold::AppendReceipt& append_receipt() const {
+        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold append owner");return cold_->append_receipt();
+    }
+#endif
     template<class Callback> void visit_committed_cold(Callback&& callback) {
         healthy();
         if(!cold_ || active_ || visitor_active_ || pending_ready_ ||

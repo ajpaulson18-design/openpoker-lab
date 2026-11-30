@@ -170,6 +170,9 @@ struct Limits {
     std::uint64_t epochs=max_epochs,directory_rows=max_directory_rows,stage_rows=max_stage_rows;
     std::uint64_t export_mask=(std::uint64_t{1}<<4)|(std::uint64_t{1}<<31);
     std::uint64_t lookups_per_stage=2;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    bool append_records=false;
+#endif
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -188,6 +191,11 @@ inline Forecast forecast(const Limits& l) {
     f.file_bytes=2*l.directory_rows*record_bytes;
     f.lookup_calls=l.lookups_per_stage*l.epochs*l.stage_rows;
     f.write_records=l.epochs*l.stage_rows;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    // Every retained stage appends exactly one immutable record; file growth
+    // is bounded by cumulative stage visits, not by current visible rows.
+    if(l.append_records)f.file_bytes=f.write_records*record_bytes;
+#endif
     for(std::uint64_t i=1;i<=l.epochs;++i) if(l.export_mask&(std::uint64_t{1}<<(i-1))) {
         ++f.export_calls;f.export_rows+=std::min(l.directory_rows,i*l.stage_rows);
     }
@@ -208,11 +216,24 @@ struct Receipt {
             directory,visible,peak_pending,file_extent,exports,export_rows,peak_directory};
     }
 };
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+struct AppendReceipt {
+    std::uint64_t read_seeks=0,write_seeks=0,committed_extent=0,live_bytes=0;
+    [[nodiscard]] std::array<std::uint64_t,4> values() const {
+        return {read_seeks,write_seeks,committed_extent,live_bytes};
+    }
+};
+#endif
 class Owner final {
     struct Meta {
         std::uint64_t source=0,actions=0,slot=0;
         std::uint8_t bank=0,next_bank=0;
         bool present=false,pending=false,next_present=false;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        // Only the current offset is readable. The next offset belongs to
+        // an uncommitted immutable append; no bank rewrite is involved.
+        std::uint64_t current_offset=0,next_offset=0;
+#endif
     };
     static_assert(sizeof(Key)+sizeof(Meta)+64<=160,"cold row bounded modeled directory node");
     using Directory=std::map<Key,Meta>;
@@ -225,6 +246,10 @@ class Owner final {
     std::vector<Directory::iterator> pending_;
     bool active_=false,visiting_=false,failed_=false,closed_=false;
     std::uint64_t last_export_=0,epoch_lookups_=0;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    AppendReceipt append_{};
+    bool append_positioned_=false;
+#endif
 
     void charge(std::uint64_t n) {
         require(n<=reservation_.work-receipt_.work,"cold row component work exhausted");receipt_.work+=n;
@@ -243,28 +268,65 @@ class Owner final {
     Record read(const Shape& s,const Meta& m) {
         require(receipt_.reads<reservation_.read_records,"cold row read record cap");
         charge(record_work);
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        const auto at=limits_.append_records?m.current_offset:offset(m,m.bank);
+        if(limits_.append_records)require(m.present && at%record_bytes==0 &&
+            at<=append_.committed_extent && record_bytes<=append_.committed_extent-at,
+            "cold append committed offset outside published extent");
+#else
         const auto at=offset(m,m.bank);
+#endif
         require(at+record_bytes<=receipt_.file_extent,"cold row committed record outside written extent");
         Record r{};
         {
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
             const phase::Measure timer(phase::Phase::read_io);
 #endif
-            require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
-                std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records) {
+                append_positioned_=false;
+                require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0,"cold append committed seek");
+                ++append_.read_seeks;
+                require(std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+            }else
+#endif
+            {
+                require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+                    std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+            }
         }
         ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits);
         return r;
     }
     void write(const Meta& m,const Record& r) {
         require(receipt_.writes<reservation_.write_records,"cold row write record cap");charge(record_work);
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+        const auto at=limits_.append_records?m.next_offset:offset(m,m.next_bank);
+        if(limits_.append_records)require(at==receipt_.file_extent && at%record_bytes==0 &&
+            at<=reservation_.file_bytes && record_bytes<=reservation_.file_bytes-at &&
+            at<=static_cast<std::uint64_t>(std::numeric_limits<long>::max()),"cold append bounded monotone write");
+#else
         const auto at=offset(m,m.next_bank);
+#endif
         {
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
             const phase::Measure timer(phase::Phase::write_io);
 #endif
-            require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
-                std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records) {
+                // A seek is mandatory after a read or a new epoch, but a
+                // consecutive append can reuse the write-mode stdio cursor.
+                if(!append_positioned_) {
+                    require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0,"cold append pending seek");
+                    ++append_.write_seeks;append_positioned_=true;
+                }
+                require(std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+            }else
+#endif
+            {
+                require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+                    std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+            }
         }
         ++receipt_.writes;receipt_.write_bytes+=r.size();
         receipt_.file_extent=std::max(receipt_.file_extent,at+r.size());
@@ -276,6 +338,11 @@ public:
     }
     Owner(const Owner&)=delete;Owner& operator=(const Owner&)=delete;
     [[nodiscard]] const Receipt& receipt() const noexcept{return receipt_;}
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+    [[nodiscard]] const AppendReceipt& append_receipt() const {
+        require(limits_.append_records,"cold append receipt requires append owner");return append_;
+    }
+#endif
     [[nodiscard]] const Forecast& reservation() const noexcept{return reservation_;}
     [[nodiscard]] const Limits& admitted_limits() const noexcept{return limits_;}
     [[nodiscard]] bool failed() const noexcept{return failed_;}
@@ -283,6 +350,12 @@ public:
         try {healthy();require(!active_&&!visiting_&&pending_.empty()&&epoch==receipt_.commits+1&&epoch<=limits_.epochs,
                 "cold row epoch begin order");
             charge(256);epoch_lookups_=0;active_=true;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records) {
+                require(append_.committed_extent==receipt_.file_extent,"cold append begin extent");
+                append_positioned_=false;
+            }
+#endif
         }catch(...){failed_=true;throw;}
     }
     std::optional<Record> lookup(const Shape& s) {
@@ -313,6 +386,9 @@ public:
             auto& m=it->second;match(m,s);
             require(!m.pending,"cold row duplicate pending stage");
             m.next_bank=static_cast<std::uint8_t>(1-m.bank);m.next_present=next.has_value();
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records)m.next_offset=next?receipt_.file_extent:0;
+#endif
             if(next)write(m,*next);
             m.pending=true;pending_.push_back(it);++receipt_.staged;
             receipt_.peak_pending=std::max(receipt_.peak_pending,static_cast<std::uint64_t>(pending_.size()));
@@ -325,10 +401,19 @@ public:
             auto projected=receipt_.visible;
             for(const auto it:pending_) {
                 const auto& m=it->second;require(m.pending && m.next_bank!=m.bank,"cold row pending publication identity");
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+                if(limits_.append_records && m.next_present)require(m.next_offset>=append_.committed_extent &&
+                    m.next_offset%record_bytes==0 && m.next_offset<=receipt_.file_extent &&
+                    record_bytes<=receipt_.file_extent-m.next_offset,"cold append pending publication offset");
+#endif
                 if(m.present&&!m.next_present)--projected;
                 else if(!m.present&&m.next_present)++projected;
             }
             require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records)require(receipt_.file_extent==receipt_.writes*record_bytes &&
+                projected*record_bytes<=receipt_.file_extent,"cold append projected byte census");
+#endif
             {
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
                 const phase::Measure timer(phase::Phase::flush);
@@ -341,8 +426,18 @@ public:
             // bank selector is published. Old images were never overwritten.
             for(const auto it:pending_) {
                 auto& m=it->second;
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+                if(limits_.append_records)m.current_offset=m.next_present?m.next_offset:0;
+#endif
                 m.present=m.next_present;m.bank=m.next_bank;m.pending=false;
             }
+#ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+            if(limits_.append_records) {
+                append_.committed_extent=receipt_.file_extent;
+                append_.live_bytes=projected*record_bytes;
+                append_positioned_=false;
+            }
+#endif
             receipt_.visible=projected;pending_.clear();++receipt_.commits;active_=false;
         }catch(...){failed_=true;throw;}
     }
