@@ -164,3 +164,34 @@ The [separate shared-owner compatibility packet](../benchmarks/results/role-proo
 ### Remaining scale barriers
 
 At the unadmitted 32-epoch geometry, the new operation contract including the explicit view surcharge extrapolates to 26,351,904 Catalog work units under the existing 42-million role Catalog ceiling. This is a counterfactual, not an admission certificate. The analogous scheduled Store/role component still extrapolates to 120,597,712 units above the unchanged 75-million ceiling, before separately accounting for borrowed owners or reconsidering the row/storage and output-buffer contracts. The earlier eleven-card exhaustive forecast remains a refusal. The next justified work is to measure the inclusive native walk, staging and exact arithmetic components independently on the current sampled-role path, then tackle the highest demonstrated costs and separately bounded cold-row residency/streamed evidence. No longer lifetime should be admitted merely by raising a cap.
+
+## Current sampled-role native phase observation (unqualified)
+
+The separate `role-proof9-phase-five-worlds` target compiles the same leased Catalog and Store path with a fixed-size recorder. Ordinary builds preprocess the marker hooks away. The enabled recorder has 50 internal clock reads and at most 2 KiB of owner storage, checked under a separate 8,192-work-unit, 256-entry, 16,384-payload-bit and 4,096-byte diagnostic output reservation. The original solver wire and resource ledgers are byte-identical.
+
+The phase partition uses ten monotonically ordered boundaries per epoch: world entry, callback entry, walk entry, traversal end, seal end, stage end, raw serialization end, commit entry, commit end and world return. It measures non-overlapping wall-clock intervals and an explicit outer residual. Traversal includes both literal role passes and their validations; Stage includes unpacking and consolidation; finalization includes callback destruction and Prepared chance/lease completion; the commit interval brackets native Store publication. The final policy export is timed separately. These intervals are not exclusive CPU owner attribution.
+
+The predeclared cohort used 12 measured triplets and one warm-up triplet per seed, rotating among all six orders of the direct, disabled-diagnostic and enabled-diagnostic builds. All 117 timed calls reproduced the already independently verified entire solver wire. Both refusal controls produced no public output. The pooled overhead controls passed their cutoffs, but the zero-seed disabled/direct median was 1.141262, above its fixed 1.10 limit. Therefore the overall diagnostic overhead gate is **false**, and the following phase shares are observed only, not qualified speed or profiling claims.
+
+| Interval | Pooled observed share |
+| --- | ---: |
+| Traversal | 31.29% |
+| Stage | 48.27% |
+| Raw serialization | 8.53% |
+| Lease/chance finalization | 4.04% |
+| Commit | 4.18% |
+| Construction, chance/lease setup, seal, return and residual | 3.70% |
+
+Stage was the largest observed interval on all three seeds (44.78%, 50.76%, 45.39%). The observation is a hypothesis generator only. The source independently exposes duplicate regret centering at the role facade and numerical Store, plus redundant fixed-denominator average arithmetic and copying. A separate direct-stage candidate must preserve the role authorization, exact raw and cumulative bounds, numerical results and historical contracts, then pass a predeclared uninstrumented runtime comparison before a speedup claim.
+
+The [immutable phase packet](../benchmarks/results/role-proof9-phase-study-v1/manifest.json) authenticates source `5acda979aac94b321ddf77734767ce9d0264c1a6`, both native builds, every raw output, all nanosecond markers and original receipts. Its 1,509-byte manifest SHA-256 is `949da4d2c8d4e3bd3af3fca9754bead75c8ad68f1f4c8a6a4dc2cb19d6906a22`; 160 shared objects and 3,524,650 expanded bytes. Both final saved-only replay modes verify all 119 original native exits, the complete phase partition and overhead miss with identical output SHA-256 `9eb841e61928dc1609703e77afbaa9e03af0abefdaa53b0a1b880256ab4bae2f`. The first two pairs of replay attempts refused an over-strict absolute include-directory comparison and then a mistaken flag count. The corrected reader confirms both exact build-specific include paths and all nine other compiler flags, compiler and dependency identities. All actual failed and successful replays plus 4/4 parser tests per mode are [retained](../benchmarks/results/role-proof9-phase-study-replay-v1/replay-scope.json).
+
+```sh
+python -B -m scripts.build_role_proof9_leased_catalog --output-dir ../phase-direct-build
+python -B -m scripts.build_role_proof9_phase --output-dir ../phase-diagnostic-build
+python -B -m scripts.run_role_proof9_phase_study ../phase-direct-build/native-role-proof9-leased-catalog-five-worlds ../phase-diagnostic-build/native-role-proof9-phase-five-worlds ../phase-study
+python -B -m scripts.replay_role_proof9_phase
+python -B -m unittest tests.test_role_proof9_phase_reference -v
+```
+
+Timing is host-specific; the missed gate is not retried or replaced. Native T32 admission and all quality claims remain unchanged.
