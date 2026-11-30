@@ -195,3 +195,34 @@ python -B -m unittest tests.test_role_proof9_phase_reference -v
 ```
 
 Timing is host-specific; the missed gate is not retried or replaced. Native T32 admission and all quality claims remain unchanged.
+
+## Exact direct Stage contract and verified bounded runtime improvement
+
+The separate `role-proof9-direct-stage-five-worlds` mode distinguishes role authorization from numeric ownership without changing sampled mathematics. The facade still verifies the current owner-qualified token, generation, action width, actual target/opponent visits and exact authorized frozen average units. The numerical Store alone checks raw integer extent, the exact signed payoff bound, regret centering against its own frozen Q52 partition, and the unchanged cumulative numeric, quantizer, typed-cell and transaction checks.
+
+In the direct mode the equal Q52 average denominators have already been required, so their exact conversion factor is one. The Store permits only zero average mass or the entire leased Q52 partition and checks each increment directly. It no longer performs the redundant division, cross-products, multiplication by one, repeated input-width check or the facade's additional wide regret dot product and regret-family copy. Zero products in the Store's sole exact center are skipped. All previous modes retain their arithmetic behavior. The conservative existing work charges deliberately remain unchanged.
+
+Nine native synthetic controls separately verify invalid average mass, altered partition shape, noncentered regret, wrong denominator, raw regret beyond the exact payoff bound, and the facade's preserved center, average-token, payoff and unvisited-role refusals. Each rejects before allocation, quantization or publication. The three complete native sampled trajectories and independent best responses match the leased path byte-for-byte after changing only the explicit protocol magic. All original T5 quality gates remain false.
+
+### Predeclared paired timing (pass)
+
+The new and matched leased baseline were built with the same compiler and dependency identities and the same optimization flags from identical native source. The study compares the uninstrumented inclusive `write_seeded_worlds` interval, excluding setup, process launch and final export. It uses 12 measured pairs and one warm-up pair per seed with alternating order. The same predeclared gate as the earlier Catalog timing study applies (pooled median at most 0.95, at least two seed medians at most 0.95 and none greater than 1.05). Every one of the 78 timing children reproduced its independently accepted entire numerical wire.
+
+| Seed | Median paired direct / leased training interval |
+| --- | ---: |
+| Zero | 0.879968 |
+| Ascending | 0.775833 |
+| All 255 | 0.848040 |
+| Pooled | **0.843844** |
+
+The speed gate passes, with all three seed medians below 0.95 and 29 of 36 measured pairs faster. The pooled median ratio corresponds to about 15.6% lower inclusive training-interval time on this exact bounded Windows fixture against the matched current leased baseline. It is not an unrestricted NLHE throughput claim, nor qualified exclusive attribution to Stage. The previous Catalog timing miss and phase-observer overhead miss remain preserved unchanged.
+
+The complete modeled reservation remains 84,858,374 work units. No resource cap is increased; there is no native T32 admission, larger-game quality claim or default promotion. The next scalability step is to separate stable row identity/directory metadata from cold exact numerical rows and prove bounded resident ownership over the already independently verified 32-epoch trajectories. Longer lifetime, streaming evidence and precise direct arithmetic admission remain separate gates.
+
+```sh
+python -B -m scripts.build_role_proof9_direct_stage --output-dir ../proof9-direct-build
+python -B -m scripts.run_role_proof9_direct_stage_matrix ../proof9-direct-build/native-role-proof9-direct-stage-five-worlds ../proof9-direct-run
+python -B -m scripts.replay_role_proof9_direct_stage
+```
+
+The [immutable direct Stage packet](../benchmarks/results/role-proof9-direct-stage-five-worlds-v1/manifest.json) retains 178 shared objects and 5,833,013 expanded bytes. Its 1,598-byte manifest SHA-256 is `a88e9c5845759c9f5670a88b22988252a7697254bb4bc37f413452a7228773ce`. The three native binaries were built successfully at `c9f25ebb2e2e791a7ab69e692bead90225079daa`. The first two matrix controllers refused before any native calls because of a committed-source dictionary error. Only that controller line changed at `3d74d153d39d946647926fade6720e177a788436`; the exact native closure, original failed controller receipts and earlier successful regressions are retained. The corrected paired matrices and timing study used the same authenticated binaries. Both saved-only modes verify all 131 original native exits, two pre-native errors, 5,082 coordinates in each verifier mode, two 38-member exact leased regressions and the 87-member full52 regression, plus the complete 78-call timing result. Their output SHA-256 is `ff58ab694e5cd3d9fc567ff237492c197e714998b357f1247e448da57cba9998`. [Replay receipts](../benchmarks/results/role-proof9-direct-stage-five-worlds-replay-v1/replay-scope.json).
