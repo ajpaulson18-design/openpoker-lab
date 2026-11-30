@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 367427,
+      "expanded_bytes": 683459,
+      "file": "observations.zip",
+      "manifest_sha256": "d581e2f104b8cfafac90f7eacd10f71e58b9fc5f880dd534262d4a843873134d",
+      "members": 763,
+      "sha256": "b4531811c8b5f375eb8778a07662c168b394ce5b5c9bca58a5e68900e87e95f8"
+    },
+    {
+      "bytes": 95103,
+      "expanded_bytes": 172860,
+      "file": "builds.zip",
+      "manifest_sha256": "3704ea0c562351ea07941a161bea55496a4367c0deee5f77634e3be16ba692da",
+      "members": 131,
+      "sha256": "d6707a1f9faa3822483fe8f4272a2e997470b48d0ea6a43599965dee9c95c95f"
+    },
+    {
+      "bytes": 1110721,
+      "expanded_bytes": 2668331,
+      "file": "objects.zip",
+      "manifest_sha256": "45d9b6dcd62c6d0a5b2be8cea39cbb894ce5f229c7ddcfd0b1e9662055142d34",
+      "members": 161,
+      "sha256": "fbb9e71a25049a8b5614324412340e5022cc9243b2726a8f0b1686508f520831"
+    }
+  ],
+  "exact_shared_objects": 160,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "c1a1fd9a81555b570d2a52809867a433ee09465b8b1ed2e5158b736622aed315",
+  "scope": "Fixed nine-card leased role phase observations, disabled and enabled diagnostic overhead controls, exact full native output parity, all timing samples and the unqualified overhead gate miss.",
+  "stored_expanded_bytes": 3524650,
+  "version": "role-proof9-phase-study-package-v1"
+}
