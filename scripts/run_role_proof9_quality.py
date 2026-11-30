@@ -1,5 +1,6 @@
 """Retain independent nine-card sampled-role policy quality and all seed results."""
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -20,9 +21,9 @@ def save_policy(reference,epoch,directory):
         need(current==want and k==len(r)==len(a),'proof9 saved sparse policy full row and exact rematch')
         rows.append([list(public),source,list(r),list(a),list(current),list(allocate(a))])
     need(len(rows)==len(reference.numeric) and len(rows)<=epoch*203,'proof9 saved complete sparse strategy')
-    raw=encode({'epoch':epoch,'schema':'proof9-role-sparse-policy-v1','implicit_default':'uniform-Q52',
-                'rows':rows})
-    need(len(raw)<=16*1024*1024,'proof9 saved policy bounded extent')
+    raw=(json.dumps({'epoch':epoch,'schema':'proof9-role-sparse-policy-v1','implicit_default':'uniform-Q52',
+                     'rows':rows},separators=(',',':'))+'\n').encode()
+    need(len(raw)<=1024*(epoch*203+1),'proof9 saved policy bounded extent')
     path=directory/('policy-'+str(epoch)+'.json')
     path.write_bytes(raw)
     return {'sha256':sha(raw),'bytes':len(raw),'retained_rows':len(rows)}
@@ -63,8 +64,13 @@ def run(output,seed_index):
     report={'status':'independent-proof9-role-quality-completed','source_head':head,'source_files':len(sources),
             'seed_index':seed_index,'seed':seed.hex(),'checkpoints':list(CHECKPOINTS),'target_bb':str(TARGET),
             'forecast':admission,'steps':steps,'snapshots':snapshots,'training_receipt':reference.meter.receipt(),
+            'seed_receipt':{'blocks':reference.seed_blocks,'action_words':reference.seed_action_words,
+                            'work':1024+2048*reference.seed_blocks+16*reference.seed_action_words},
             'native_calls':0,'quality_gate':snapshots[-1]['quality']['average']['passed_target']}
-    (output/'result.json').write_bytes(encode(report))
+    encoded=encode(report)
+    need(len(encoded)<=admission['report_wire_bytes'] and report['seed_receipt']['work']<=admission['seed_work'],
+         'proof9 complete report and seeded work bounds')
+    (output/'result.json').write_bytes(encoded)
 
 
 if __name__=='__main__':

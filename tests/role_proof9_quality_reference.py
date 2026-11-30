@@ -40,17 +40,27 @@ def forecast():
     quality_bits=quality_visits*8*QUALITY_BITS+12*SLOTS*704
     training_work=CHECKPOINTS[-1]*500000
     training_bits=CHECKPOINTS[-1]*PER_WORLD_BITS
+    # Each chance draw can use eight blocks; the two target streams consume
+    # at most 129 words, or 17 blocks in total. Charge the seed source apart
+    # from the literal Fraction arithmetic and retain its actual counts.
+    seed_work=1024+CHECKPOINTS[-1]*(33*2048+129*16)
+    # Compact JSON rows contain <=4 signed 374-bit regrets, <=4 58-bit
+    # averages, 8 Q52 units and a fixed descriptor, bounded at 1,024 bytes.
+    policy_wire=sum(1024*(epoch*203+1) for epoch in CHECKPOINTS)
+    report_wire=1<<17
+    wire_work=16*(policy_wire+report_wire)
     # A fresh owner per seed, with one finite-game oracle, reference transcript
     # and one dense quality expansion at each checkpoint. The counters below
     # are complete per-seed reservations and are checked before construction.
     result={
         'source_work':43000000,'source_created_bits':1000000000,
         'training_work':training_work,'training_created_bits':training_bits,
+        'seed_work':seed_work,'policy_wire_bytes':policy_wire,'report_wire_bytes':report_wire,'wire_work':wire_work,
         'quality_visits_per_checkpoint':quality_visits,
         'quality_work_per_checkpoint':quality_work,'quality_created_bits_per_checkpoint':quality_bits,
-        'complete_work':43000000+training_work+2*len(CHECKPOINTS)*quality_work,
-        'complete_created_bits':1000000000+training_bits+2*len(CHECKPOINTS)*quality_bits,
-        'logical_entries':600000,'integer_bits':4096,
+        'complete_work':43000000+training_work+seed_work+2*len(CHECKPOINTS)*quality_work+wire_work,
+        'complete_created_bits':1000000000+training_bits+2*len(CHECKPOINTS)*quality_bits+8*(policy_wire+report_wire),
+        'logical_entries':600000+1024*(CHECKPOINTS[-1]*203+1)+report_wire,'integer_bits':4096,
     }
     need(result['complete_work']<=500000000 and result['complete_created_bits']<=16000000000 and
          result['logical_entries']<=8000000,'proof9 role complete unchanged reference ceilings')
@@ -64,9 +74,10 @@ def block(seed,epoch,purpose,index):
     return struct.unpack('<8Q',blake2b(address,key=seed,person=b'OPL-role-bits-v1').digest())
 
 
-def ticket(seed,epoch,purpose,bound):
+def ticket(seed,epoch,purpose,bound,observe):
     width=(bound-1).bit_length()
     for index in range(8):
+        observe()
         for value in block(seed,epoch,purpose,index):
             result=value% (1<<width)
             if result<bound:
@@ -91,6 +102,8 @@ class Reference:
         self.numeric={}
         self.policy={}
         self.rule='first'
+        self.seed_blocks=0
+        self.seed_action_words=0
         self.meter=Budget({'work':CHECKPOINTS[-1]*500000,'entries':600000,
                            'created_bits':CHECKPOINTS[-1]*PER_WORLD_BITS,'integer_bits':4096})
         # The fixture's concrete world table belongs to the literal oracle.
@@ -105,8 +118,8 @@ class Reference:
         need(tuple(m for m,_ in self.pairs)==(3,8,18),'proof9 role compatible weighted pair law')
 
     def sample(self,epoch):
-        private= ticket(self.seed,epoch,0,29)
-        board= ticket(self.seed,epoch,1,20)
+        private=ticket(self.seed,epoch,0,29,self.observe_seed_block)
+        board=ticket(self.seed,epoch,1,20,self.observe_seed_block)
         remaining=private
         for mass,offset in self.pairs:
             if remaining<mass:
@@ -116,14 +129,29 @@ class Reference:
             remaining-=mass
         raise ValueError('proof9 role private ticket outside support')
 
+    def observe_seed_block(self):
+        self.seed_blocks+=1
+        need(self.seed_blocks<=33*CHECKPOINTS[-1],'proof9 role bounded seed blocks')
+
     def transcript(self,world,target,epoch,frozen):
         literal=Context.transcript
+        latest=-1
+        lanes=()
         def next_ticket(rule,index):
+            nonlocal latest,lanes
             need(rule=='first' and 0<=index<129,'proof9 role bounded opponent draws')
-            return block(self.seed,epoch,2+target,index//8)[index%8]%Q
+            requested=index//8
+            if requested!=latest:
+                need(requested==latest+1,'proof9 role consecutive seeded block')
+                latest=requested
+                self.observe_seed_block()
+                lanes=block(self.seed,epoch,2+target,requested)
+            self.seed_action_words+=1
+            return lanes[index%8]%Q
         return FunctionType(literal.__code__,{**literal.__globals__,'ticket':next_ticket})(self,world,target,frozen)
 
     def step(self,epoch):
+        initial_blocks,initial_words=self.seed_blocks,self.seed_action_words
         world=self.sample(epoch)
         frozen=MappingProxyType(self.policy.copy())
         samples=tuple(self.transcript(world,t,epoch,frozen) for t in (0,1))
@@ -154,8 +182,11 @@ class Reference:
             raw.append((meta,units,rr,aa))
         need(len(raw)<=203 and sum(x[0][4] for x in raw)<=546 and len(self.numeric)<=ROWS,
              'proof9 role fixed source and sparse retained census')
+        need(self.seed_blocks-initial_blocks<=33 and self.seed_action_words-initial_words<=129,
+             'proof9 role per-world seed receipt')
         return {'epoch':epoch+1,'private_ticket':world.private_ticket,'board_rank':world.board_rank,
-                'roots':[s['root'] for s in samples],'rows':len(raw),'slots':sum(x[0][4] for x in raw)}
+                'roots':[s['root'] for s in samples],'rows':len(raw),'slots':sum(x[0][4] for x in raw),
+                'seed_blocks':self.seed_blocks-initial_blocks,'action_words':self.seed_action_words-initial_words}
 
     def grid(self,average):
         f=self.fixture
