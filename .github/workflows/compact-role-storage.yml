@@ -51,6 +51,7 @@ jobs:
           python -B -m scripts.replay_role_checkpoint_split > "$RUNNER_TEMP/compact-storage-split-reference.json"
           python -B -m scripts.replay_role_checkpoint_resume > "$RUNNER_TEMP/compact-storage-resume-replay.json"
           python -B -m scripts.replay_role_checkpoint_continuous > "$RUNNER_TEMP/compact-storage-continuous-replay.json"
+          python -B -m scripts.replay_role_checkpoint_cost > "$RUNNER_TEMP/compact-storage-checkpoint-cost.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v

@@ -27,4 +27,19 @@ python -B -m scripts.replay_role_checkpoint_continuous
 
 The saved-only verifier authenticates all original source identities, invocation records and exits before comparing the retained worlds and reconstructing the strategies. Normal and optimized saved-only runs at `9e5a7ba` produced identical results with zero native executions. [Replay receipts](../benchmarks/results/role-checkpoint-continuous-replay-v1/replay-scope.json)
 
-The same-trajectory results support a complete-call comparison of one process against two processes with a checkpoint handoff. Eliminating one Prepared Chance setup saves 43,515,904 modeled work units on this fixture. The observed time share of this setup requires separate timing or profiling. Convergence, policy quality and capacity at realistic heads-up NLHE sizes remain separately testable requirements.
+## Complete-call path comparison
+
+The frozen measurement controller at `497b689e0d5d7f29b4b9bad9f4b4d85da222734c` uses eight alternating pairs for each of two predetermined fixtures. The three executables share the same native source revision. Every process must reproduce the exact response from the earlier accepted matrices. Each timed route begins before writing its request and ends after retaining and checking its output. The split route includes two process launches, the validated T2 export, the checkpoint handoff, and the continuation.
+
+| Fixture | Uninterrupted median | Checkpoint-split median | Median paired ratio |
+| --- | ---: | ---: | ---: |
+| Full uniform range, ascending seed | 67.97 ms | 158.22 ms | 0.4662 |
+| Full weighted range, zero seed | 76.51 ms | 154.25 ms | 0.5059 |
+
+All 48 exact responses passed, and the uninterrupted route was faster in all 16 paired observations. These are complete workflow measurements on one Windows host with uncontrolled host load. Eliminating one Prepared Chance setup saves 43,515,904 modeled work units on these fixtures. The wall times combine preparation, traversal, export, process launch and handoff costs, with no exclusive timing attribution to individual owners.
+
+Build the uninterrupted, seeded and continuation executables from the same committed native source as the frozen comparison, then pass their paths in that order to `python -B -m scripts.measure_role_checkpoint_paths`, followed by a fresh sibling evidence directory.
+
+The [timing packet](../benchmarks/results/role-checkpoint-cost-v1/manifest.json) contains every raw observation, all 48 native outputs and the three exact builds. Its 1,486-byte manifest has SHA-256 `b18d7ab2aaddb5c107393001c95ac3a308a041710a0d35c31958e6509f2a49d4`. The 129 pooled objects occupy 3,431,586 expanded bytes across the archives. `python -B -m scripts.replay_role_checkpoint_cost` authenticates the original process evidence and recomputes the paired ratios and medians without new native runs. [Timing replay receipts](../benchmarks/results/role-checkpoint-cost-replay-v1/replay-scope.json)
+
+The exact role-walk geometry bounds a fifth arbitrary world at 2,730 cumulative action slots, above the existing 2,564-slot sparse Store ceiling. Longer training needs a separately measured retained-state design and an independent policy quality gate. The [eleven-card exhaustive refusal](native-dyadic-storage-census.md#parent-work-inside-the-eleven-card-forecast) remains in force.
