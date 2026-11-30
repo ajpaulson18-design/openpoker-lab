@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 767031,
+      "expanded_bytes": 1652610,
+      "file": "observations.zip",
+      "manifest_sha256": "8c86d854fc4e2baf989b25006bb9377784436c6d54701f4e961e062cfc3d0841",
+      "members": 1460,
+      "sha256": "7cb2841ad84e368df379ad1f678dc0fb64abc00731b28e39f38bfab8b2dc8d59"
+    },
+    {
+      "bytes": 135864,
+      "expanded_bytes": 241348,
+      "file": "builds.zip",
+      "manifest_sha256": "5c52ed792f3ec9ae4f326b2b5fd9129ab01868654d353202340ba300aa4114b2",
+      "members": 182,
+      "sha256": "77547bc6af0222828653078cf10ac7e42bc274f46718bf1bf50cdbdbbce6ca49"
+    },
+    {
+      "bytes": 1169055,
+      "expanded_bytes": 3419710,
+      "file": "objects.zip",
+      "manifest_sha256": "16a3f1ef922a944f3b2fb0207b4d5ab9d2fac1455c8a61ba5a2d74200784e0f5",
+      "members": 172,
+      "sha256": "31484f79d63a455dd56981eff60adc0fecddd63059da3aeab26b2d19c20770b0"
+    }
+  ],
+  "exact_shared_objects": 171,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "161fd70aaeb4f2d1a6ce0ca06e85aeedcfb99f30d10e3bf49ca2aa3c2bb55ee2",
+  "scope": "Leased Catalog exact fixed-nine-card native trajectories, identity and menu guards, full52 and scheduled regressions, and the predeclared paired timing gate miss. No measured speedup or larger native lifetime.",
+  "stored_expanded_bytes": 5313668,
+  "version": "role-proof9-leased-catalog-five-worlds-package-v1"
+}
