@@ -1,0 +1,299 @@
+#pragma once
+// Exact fixed-row cold backing for the sampled proof9 role directory.
+// This is a storage owner, not a training or quality admission.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <compare>
+#include <cstdio>
+#include <cstddef>
+#include <cstdint>
+#include <filesystem>
+#include <limits>
+#include <map>
+#include <memory>
+#include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+namespace openpoker::virtual_role_cold_rows {
+inline constexpr std::uint64_t grid=std::uint64_t{1}<<52;
+inline constexpr std::size_t record_bytes=296,descriptor_bytes=40,action_bytes=64;
+inline constexpr std::uint64_t max_epochs=32,max_stage_rows=203,max_directory_rows=max_epochs*max_stage_rows;
+inline constexpr std::uint64_t numeric_buffer_bytes=8*record_bytes+3*4096+512;
+inline constexpr std::uint64_t work_cap=500000000;
+inline void require(bool ok,const char* msg) {if(!ok)throw std::runtime_error(msg);}
+
+struct Shape {
+    std::uint64_t actor=0,holding=0,ordinal=0,source=0,actions=0;
+    auto operator<=>(const Shape&) const=default;
+};
+struct Key {
+    std::uint64_t actor=0,holding=0,ordinal=0;
+    auto operator<=>(const Key&) const=default;
+};
+inline Key key(const Shape& s) {return {s.actor,s.holding,s.ordinal};}
+inline void validate_shape(const Shape& s) {
+    require(s.actor<2 && s.holding<2 && (s.ordinal>>33)<1105 && s.source<388 &&
+        s.actions>=2 && s.actions<=4,"cold row fixed proof9 descriptor bounds");
+}
+using Record=std::array<unsigned char,record_bytes>;
+inline std::uint64_t word(const Record& r,std::size_t offset) {
+    require(offset+8<=r.size(),"cold row fixed field offset");
+    std::uint64_t n=0;
+    for(std::size_t i=0;i<8;++i)n|=std::uint64_t{r[offset+i]}<<(8*i);
+    return n;
+}
+inline void put(Record& r,std::size_t offset,std::uint64_t n) {
+    require(offset+8<=r.size(),"cold row fixed field offset");
+    for(std::size_t i=0;i<8;++i)r[offset+i]=static_cast<unsigned char>(n>>(8*i));
+}
+inline Shape shape_of(const Record& r) {
+    return {word(r,0),word(r,8),word(r,16),word(r,24),word(r,32)};
+}
+inline bool nonzero(const Record& r,std::size_t offset,std::size_t count) {
+    require(offset<=r.size() && count<=r.size()-offset,"cold row byte range");
+    return std::any_of(r.begin()+static_cast<std::ptrdiff_t>(offset),
+                       r.begin()+static_cast<std::ptrdiff_t>(offset+count),[](auto c){return c!=0;});
+}
+inline bool regret_bound(const Record& r,std::size_t offset,std::uint64_t epoch) {
+    std::array<std::uint64_t,6> limbs{};
+    for(std::size_t i=0;i<limbs.size();++i)limbs[i]=word(r,offset+8*i);
+    if(limbs.back()>>63) {
+        std::uint64_t carry=1;
+        for(auto& lane:limbs) {lane=~lane;const auto old=lane;lane+=carry;carry=static_cast<std::uint64_t>(carry&&lane<old);}
+    }
+    // 16 * epoch * 2^365 == epoch * 2^369. Six limbs are
+    // signed two's complement; the absolute bound has only limb five set.
+    const auto upper=epoch<<49;
+    return limbs.back()<upper || (limbs.back()==upper &&
+        std::all_of(limbs.begin(),limbs.end()-1,[](auto n){return n==0;}));
+}
+inline void validate_record(const Record& r,const Shape& s,std::uint64_t epoch) {
+    validate_shape(s);
+    require(shape_of(r)==s && epoch>0 && epoch<=max_epochs,"cold row exact immutable descriptor and lifetime");
+    std::uint64_t avg=0,policy=0;bool retained=false;
+    for(std::size_t i=0;i<s.actions;++i) {
+        const auto at=descriptor_bytes+i*action_bytes;
+        require(regret_bound(r,at,epoch),"cold row cumulative signed regret bound");
+        const auto a=word(r,at+48),p=word(r,at+56);
+        require(a<=epoch*grid-avg && p<=grid-policy,"cold row cumulative average or policy partition bound");
+        avg+=a;policy+=p;retained=retained || a!=0 || nonzero(r,at,48);
+    }
+    require(policy==grid && retained && !nonzero(r,descriptor_bytes+s.actions*action_bytes,
+        record_bytes-descriptor_bytes-s.actions*action_bytes),"cold row retained partition or unused padding");
+}
+
+struct CloseFile {void operator()(std::FILE* p) const noexcept {if(p)std::fclose(p);}};
+class BufferedFile final {
+    std::array<char,4096> buffer_{};
+    std::unique_ptr<std::FILE,CloseFile> file_;
+public:
+    BufferedFile(const std::filesystem::path& path,bool write,bool update=false) {
+        require(!std::filesystem::is_symlink(path),"cold row file is symlink");
+        if(write) require(!std::filesystem::exists(path),"cold row file must be fresh");
+        else require(std::filesystem::is_regular_file(path),"cold row input must be regular");
+        std::FILE* opened=nullptr;
+#ifdef _WIN32
+        require(_wfopen_s(&opened,path.c_str(),write?(update?L"w+b":L"wb"):L"rb")==0 && opened,
+            "cold row file open");
+#else
+        opened=std::fopen(path.c_str(),write?(update?"w+b":"wb"):"rb");
+        require(opened!=nullptr,"cold row file open");
+#endif
+        file_.reset(opened);
+        require(std::setvbuf(file_.get(),buffer_.data(),_IOFBF,buffer_.size())==0,"cold row explicit file buffer");
+    }
+    [[nodiscard]] std::FILE* get() const noexcept {return file_.get();}
+    void close() {
+        auto* p=file_.release();
+        require(p && std::fclose(p)==0,"cold row file close");
+    }
+    BufferedFile(const BufferedFile&)=delete;
+    BufferedFile& operator=(const BufferedFile&)=delete;
+};
+
+struct Limits {
+    std::uint64_t epochs=max_epochs,directory_rows=max_directory_rows,stage_rows=max_stage_rows;
+    std::uint64_t export_mask=(std::uint64_t{1}<<4)|(std::uint64_t{1}<<31);
+};
+struct Forecast {
+    std::uint64_t work=0,metadata_bytes=0,numeric_bytes=numeric_buffer_bytes,file_bytes=0,
+        lookup_calls=0,read_records=0,write_records=0,export_rows=0,export_calls=0;
+};
+inline std::uint64_t map_work(std::uint64_t rows) {return 128+32*std::bit_width(rows+1);}
+inline constexpr std::uint64_t record_work=16*record_bytes+512;
+inline Forecast forecast(const Limits& l) {
+    require(l.epochs>0 && l.epochs<=max_epochs && l.directory_rows>0 && l.directory_rows<=max_directory_rows &&
+        l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
+        l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs),"cold row bounded limits");
+    Forecast f;
+    f.metadata_bytes=160*l.directory_rows+16*l.stage_rows+4096;
+    f.file_bytes=2*l.directory_rows*record_bytes;
+    f.lookup_calls=2*l.epochs*l.stage_rows;
+    f.write_records=l.epochs*l.stage_rows;
+    for(std::uint64_t i=1;i<=l.epochs;++i) if(l.export_mask&(std::uint64_t{1}<<(i-1))) {
+        ++f.export_calls;f.export_rows+=std::min(l.directory_rows,i*l.stage_rows);
+    }
+    f.read_records=f.lookup_calls+f.export_rows;
+    const auto m=map_work(l.directory_rows);
+    f.work=512+256*l.epochs+f.lookup_calls*(m+128)+f.write_records*(m+1024)+
+        (f.read_records+f.write_records)*record_work+l.epochs*(1024+128*l.stage_rows)+
+        f.export_calls*256+128*f.export_rows;
+    require(f.work<=work_cap && f.metadata_bytes<=2*1024*1024 &&
+        f.file_bytes<=8*1024*1024 && f.numeric_bytes<=64*1024,"cold row complete component bounded reservation");
+    return f;
+}
+struct Receipt {
+    std::uint64_t work=0,commits=0,staged=0,lookups=0,hits=0,misses=0,reads=0,read_bytes=0,writes=0,write_bytes=0,
+        flushes=0,directory=0,visible=0,peak_pending=0,file_extent=0,exports=0,export_rows=0,peak_directory=0;
+    [[nodiscard]] std::array<std::uint64_t,18> values() const {
+        return {work,commits,staged,lookups,hits,misses,reads,read_bytes,writes,write_bytes,flushes,
+            directory,visible,peak_pending,file_extent,exports,export_rows,peak_directory};
+    }
+};
+class Owner final {
+    struct Meta {
+        std::uint64_t source=0,actions=0,slot=0;
+        std::uint8_t bank=0,next_bank=0;
+        bool present=false,pending=false,next_present=false;
+    };
+    static_assert(sizeof(Key)+sizeof(Meta)+64<=160,"cold row bounded modeled directory node");
+    using Directory=std::map<Key,Meta>;
+    Limits limits_;
+    Forecast reservation_;
+    Receipt receipt_{};
+    std::filesystem::path path_;
+    BufferedFile file_;
+    Directory directory_;
+    std::vector<Directory::iterator> pending_;
+    bool active_=false,visiting_=false,failed_=false,closed_=false;
+    std::uint64_t last_export_=0,epoch_lookups_=0;
+
+    void charge(std::uint64_t n) {
+        require(n<=reservation_.work-receipt_.work,"cold row component work exhausted");receipt_.work+=n;
+    }
+    void healthy() const {require(!failed_&&!closed_,"cold row owner failed or closed");}
+    void match(const Meta& m,const Shape& s) const {
+        require(m.source==s.source && m.actions==s.actions,"cold row changed immutable descriptor");
+    }
+    std::uint64_t offset(const Meta& m,std::uint8_t bank) const {
+        require(m.slot<limits_.directory_rows && bank<2,"cold row bank address");
+        const auto at=(2*m.slot+bank)*record_bytes;
+        require(at<=reservation_.file_bytes-record_bytes &&
+            at<=static_cast<std::uint64_t>(std::numeric_limits<long>::max()),"cold row physical extent");
+        return at;
+    }
+    Record read(const Shape& s,const Meta& m) {
+        require(receipt_.reads<reservation_.read_records,"cold row read record cap");
+        charge(record_work);
+        const auto at=offset(m,m.bank);
+        require(at+record_bytes<=receipt_.file_extent,"cold row committed record outside written extent");
+        Record r{};
+        require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+            std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+        ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits);
+        return r;
+    }
+    void write(const Meta& m,const Record& r) {
+        require(receipt_.writes<reservation_.write_records,"cold row write record cap");charge(record_work);
+        const auto at=offset(m,m.next_bank);
+        require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+            std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+        ++receipt_.writes;receipt_.write_bytes+=r.size();
+        receipt_.file_extent=std::max(receipt_.file_extent,at+r.size());
+    }
+public:
+    Owner(const std::filesystem::path& path,Limits limits={}):
+        limits_(limits),reservation_(forecast(limits)),path_(path),file_(path,true,true) {
+        pending_.reserve(static_cast<std::size_t>(limits.stage_rows));charge(512);
+    }
+    Owner(const Owner&)=delete;Owner& operator=(const Owner&)=delete;
+    [[nodiscard]] const Receipt& receipt() const noexcept{return receipt_;}
+    [[nodiscard]] const Forecast& reservation() const noexcept{return reservation_;}
+    [[nodiscard]] bool failed() const noexcept{return failed_;}
+    void begin(std::uint64_t epoch) {
+        try {healthy();require(!active_&&!visiting_&&pending_.empty()&&epoch==receipt_.commits+1&&epoch<=limits_.epochs,
+                "cold row epoch begin order");
+            charge(256);epoch_lookups_=0;active_=true;
+        }catch(...){failed_=true;throw;}
+    }
+    std::optional<Record> lookup(const Shape& s) {
+        try {healthy();require(active_&&!visiting_&&epoch_lookups_<2*limits_.stage_rows&&receipt_.lookups<reservation_.lookup_calls,
+                "cold row lookup outside active or bounded lease");
+            validate_shape(s);charge(map_work(limits_.directory_rows)+128);
+            ++epoch_lookups_;++receipt_.lookups;
+            auto found=directory_.find(key(s));
+            if(found==directory_.end()){++receipt_.misses;return std::nullopt;}
+            const auto& m=found->second;match(m,s);
+            if(!m.present){++receipt_.misses;return std::nullopt;}
+            ++receipt_.hits;return read(s,m);
+        }catch(...){failed_=true;throw;}
+    }
+    void stage(const Shape& s,const std::optional<Record>& next) {
+        try {healthy();require(active_&&!visiting_&&pending_.size()<limits_.stage_rows&&receipt_.staged<reservation_.write_records,
+                "cold row staging cap or phase");
+            validate_shape(s);charge(map_work(limits_.directory_rows)+1024);
+            if(next)validate_record(*next,s,receipt_.commits+1);
+            auto it=directory_.find(key(s));
+            if(it==directory_.end()) {
+                require(directory_.size()<limits_.directory_rows,"cold row directory cap before allocation");
+                auto [entry,inserted]=directory_.emplace(key(s),
+                    Meta{s.source,s.actions,static_cast<std::uint64_t>(directory_.size())});
+                require(inserted,"cold row directory insert");it=entry;
+                receipt_.directory=directory_.size();receipt_.peak_directory=std::max(receipt_.peak_directory,receipt_.directory);
+            }
+            auto& m=it->second;match(m,s);
+            require(!m.pending,"cold row duplicate pending stage");
+            m.next_bank=static_cast<std::uint8_t>(1-m.bank);m.next_present=next.has_value();
+            if(next)write(m,*next);
+            m.pending=true;pending_.push_back(it);++receipt_.staged;
+            receipt_.peak_pending=std::max(receipt_.peak_pending,static_cast<std::uint64_t>(pending_.size()));
+        }catch(...){failed_=true;throw;}
+    }
+    void commit() {
+        try {healthy();require(active_&&!visiting_&&!pending_.empty()&&receipt_.commits<limits_.epochs,
+                "cold row commit outside active epoch");
+            charge(1024+128*pending_.size());
+            for(const auto it:pending_) {
+                const auto& m=it->second;require(m.pending && m.next_bank!=m.bank,"cold row pending publication identity");
+            }
+            require(std::fflush(file_.get())==0 && std::filesystem::file_size(path_)==receipt_.file_extent,
+                "cold row pending flush or extent");
+            ++receipt_.flushes;
+            // No allocations, callbacks or I/O from here until every row's
+            // bank selector is published. Old images were never overwritten.
+            for(const auto it:pending_) {
+                auto& m=it->second;
+                if(m.present&&!m.next_present)--receipt_.visible;
+                else if(!m.present&&m.next_present)++receipt_.visible;
+                m.present=m.next_present;m.bank=m.next_bank;m.pending=false;
+            }
+            pending_.clear();++receipt_.commits;active_=false;
+        }catch(...){failed_=true;throw;}
+    }
+    void finish() {
+        try {healthy();require(!active_&&!visiting_&&pending_.empty()&&receipt_.commits==limits_.epochs&&
+                receipt_.exports==reservation_.export_calls,"cold row incomplete owner close");
+            file_.close();closed_=true;
+        }catch(...){failed_=true;throw;}
+    }
+    template<class Callback> void visit_committed(Callback&& callback) {
+        try {healthy();require(!active_&&!visiting_&&receipt_.commits>0&&receipt_.commits!=last_export_&&
+                (limits_.export_mask&(std::uint64_t{1}<<(receipt_.commits-1)))&&receipt_.exports<reservation_.export_calls,
+                "cold row export outside explicit schedule");
+            charge(256+128*directory_.size());visiting_=true;
+            std::uint64_t count=0;
+            for(const auto& [k,m]:directory_) if(m.present) {
+                require(receipt_.export_rows<reservation_.export_rows,"cold row export row cap");
+                const Shape s{k.actor,k.holding,k.ordinal,m.source,m.actions};
+                const auto record=read(s,m);
+                callback(record);++receipt_.export_rows;++count;
+            }
+            require(count==receipt_.visible,"cold row complete ordered export census");
+            ++receipt_.exports;last_export_=receipt_.commits;visiting_=false;
+        }catch(...){failed_=true;visiting_=false;throw;}
+    }
+};
+} // namespace openpoker::virtual_role_cold_rows
