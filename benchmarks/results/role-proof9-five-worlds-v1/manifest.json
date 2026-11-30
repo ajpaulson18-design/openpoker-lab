@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 504348,
+      "expanded_bytes": 1252425,
+      "file": "observations.zip",
+      "manifest_sha256": "170d3e6e7bde36cbf87b1b6575f615171194c85938ffc6e5e2e182bf18557091",
+      "members": 937,
+      "sha256": "05b22b4ecad8878f685de21598c967f3ee6c3094647d95f00e5321d0117396c8"
+    },
+    {
+      "bytes": 154671,
+      "expanded_bytes": 275358,
+      "file": "builds.zip",
+      "manifest_sha256": "7cc13a8c1c9af048792f65c5da6e3071f95cc2f482cac8dc9b1bdafc9816d7bc",
+      "members": 210,
+      "sha256": "829b37505118c6a31d4ec38718ed027d50e67f73a64d0fba278810d383336a11"
+    },
+    {
+      "bytes": 1172356,
+      "expanded_bytes": 3780020,
+      "file": "objects.zip",
+      "manifest_sha256": "134c4cb49a6a38fe4f13f93f8f2029516f28c2b5dca673b75846625033478d40",
+      "members": 174,
+      "sha256": "16b5d3da5aa8e2954b5f12bbc84c46a4cc162f18de23172282e08676cb3ccd75"
+    }
+  ],
+  "exact_shared_objects": 173,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "37f470db5c9a272b6ff7417935ef9c70909c00a70c3afd4c4709647476e13cf1",
+  "scope": "Three fixed reduced nine-card native five-world trajectories in both Python modes, all target misses, private guard controls, and rebuilt full52 five-world and seeded/supplied compatibility matrices.",
+  "stored_expanded_bytes": 5307803,
+  "version": "role-proof9-five-worlds-package-v1"
+}

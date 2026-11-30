@@ -328,3 +328,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-five-worlds-replay-v1/** -text
 /benchmarks/results/role-proof9-quality-v1/** -text
 /benchmarks/results/role-proof9-quality-replay-v1/** -text
+
+/benchmarks/results/role-proof9-five-worlds-v1/** -text
