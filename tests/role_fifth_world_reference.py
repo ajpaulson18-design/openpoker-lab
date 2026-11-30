@@ -177,7 +177,9 @@ def encode_world(world,samples,raw):
     for sample in samples:
         wire.extend(sample['root'].to_bytes(56,'little',signed=True))
     wire.extend(words(*(value for pair in counts for value in pair),*cost,max(s['peak_bits'] for s in samples)))
-    for row in sorted(raw,key=lambda x:x[:3]):
+    # The raw trace is ordered by first visit across the two target walks.
+    # The final policy image has a separate canonical key order.
+    for row in raw:
         wire.extend(words(*row[:6]))
         for u,r,a in zip(*row[6:]):
             wire.extend(words(u)+r.to_bytes(56,'little',signed=True)+words(a))
