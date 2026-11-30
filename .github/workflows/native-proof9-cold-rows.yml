@@ -1,0 +1,63 @@
+name: Native proof9 cold row owner
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cold-rows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Reconstruct exact original physical-bank storage proof
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_cold_rows > "$RUNNER_TEMP/cold-rows-replay-normal.json"
+          python -O -B -m scripts.replay_role_proof9_cold_rows > "$RUNNER_TEMP/cold-rows-replay-optimized.json"
+      - name: Build and verify actual native 32-epoch storage-only owner
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_cold_rows --output-dir "$RUNNER_TEMP/cold-rows-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_cold_rows_matrix "$RUNNER_TEMP/cold-rows-build/native-role-proof9-cold-rows$suffix" ../cold-rows-current > "$RUNNER_TEMP/cold-rows-fresh.jsonl"
+      - name: Retain fresh actual source, physical files and process evidence
+        shell: python
+        if: always()
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'cold-rows-evidence';out.mkdir(exist_ok=True)
+          p=Path.cwd().parent/'cold-rows-current'
+          if p.is_dir():shutil.copytree(p,out/p.name)
+          p=temp/'cold-rows-build'
+          if p.is_dir():
+              dst=out/p.name;dst.mkdir()
+              for n in ('build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json','source-identity.json'):
+                  if (p/n).is_file():shutil.copyfile(p/n,dst/n)
+              if (p/'source').is_dir():shutil.copytree(p/'source',dst/'source')
+          for p in temp.glob('cold-rows-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof9-cold-rows-${{ matrix.label }}
+          path: ${{ runner.temp }}/cold-rows-evidence
+          if-no-files-found: warn

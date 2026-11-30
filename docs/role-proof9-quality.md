@@ -226,3 +226,48 @@ python -B -m scripts.replay_role_proof9_direct_stage
 ```
 
 The [immutable direct Stage packet](../benchmarks/results/role-proof9-direct-stage-five-worlds-v1/manifest.json) retains 178 shared objects and 5,833,013 expanded bytes. Its 1,598-byte manifest SHA-256 is `a88e9c5845759c9f5670a88b22988252a7697254bb4bc37f413452a7228773ce`. The three native binaries were built successfully at `c9f25ebb2e2e791a7ab69e692bead90225079daa`. The first two matrix controllers refused before any native calls because of a committed-source dictionary error. Only that controller line changed at `3d74d153d39d946647926fade6720e177a788436`; the exact native closure, original failed controller receipts and earlier successful regressions are retained. The corrected paired matrices and timing study used the same authenticated binaries. Both saved-only modes verify all 131 original native exits, two pre-native errors, 5,082 coordinates in each verifier mode, two 38-member exact leased regressions and the 87-member full52 regression, plus the complete 78-call timing result. Their output SHA-256 is `ff58ab694e5cd3d9fc567ff237492c197e714998b357f1247e448da57cba9998`. [Replay receipts](../benchmarks/results/role-proof9-direct-stage-five-worlds-replay-v1/replay-scope.json).
+
+## Native cold row storage over the independent 32-epoch trajectories
+
+The new `virtual_role_cold_rows::Owner` separates persistent identity/directory metadata from exact numerical storage. It is a native **storage-only component**, exercised on the same independent role trajectories and full-history descriptors already used by the solver. It is not a second trainer. The row key is the full actor, original holding and public history ordinal, with immutable source menu reference and width. Each retained record has five 64-bit descriptor fields and four 64-byte numerical slots (signed 48-byte regret, unsigned 8-byte average and unsigned 8-byte Q52 policy). Unused menu padding must be zero. The fixed record width is 296 bytes.
+
+Each allocated identity owns two record offsets in a private file. During an epoch, reads consult the committed selector; staging writes a validated exact row to the other bank or stages a tombstone. Publication follows complete pending-selector validation and a successful flush and exact file extent check. Only then are the selectors changed, without further I/O or allocations. An epoch cannot observe its own pending values. An unpublished or tombstoned identity is absent, and its stable slot can be reinserted. Export traverses the sorted full-key directory and streams individual records at the explicit T5 and T32 checkpoints. The in-memory directory contains metadata, not all numerical families.
+
+The signed regret bound is checked on the raw six-limb two's-complement magnitude, including the exact positive and negative boundaries at `16 * epoch * 2^365`. Average mass, Q52 partition, exact immutable descriptor, unused padding, stage counts, read/write counts and file offsets are checked. The separate independent oracle also rematches every saved policy to exact regret allocation and the historical literal state.
+
+### Bounded storage geometry
+
+| Component | Reserved maximum |
+| --- | ---: |
+| Epochs | 32 |
+| Distinct allocated directory slots | 6,496 |
+| Pending row identities per epoch | 203 |
+| Modeled directory metadata bytes | 1,046,704 |
+| Modeled explicit numerical and file buffers (including probe input/output) | 15,168 |
+| Two-bank backing-file extent (bytes) | 3,845,632 |
+| Lookup calls / record reads / writes | 12,992 / 20,503 / 6,496 |
+| Complete storage-only modeled work | 162,441,984 |
+
+The reservation includes two frozen lookups per supplied row in this independent test harness, every admitted output view, and three explicit 4,096-byte C file buffers. Directory metadata is bounded separately by a logical allowance per map node and pending identity. The numbers are not measured process RSS or physical disk allocation; the backing extent includes both banks and unwritten holes. Private output is streamed, with a bounded 2,229,040-byte file extent distinct from the existing solver's resident buffer/transport caps. The native owner does not persist its in-memory bank directory for crash recovery; no restart/durability guarantee is claimed.
+
+### All exact observed trajectories
+
+| Seed | 32-epoch allocated identities | Published rows | Largest pending rows | Backing-file extent bytes | Logical record read bytes | Logical record write bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Zero | 759 | 757 | 87 | 449,328 | 388,352 | 300,144 |
+| Ascending | 1,188 | 1,184 | 85 | 703,296 | 613,904 | 453,768 |
+| All 255 | 761 | 758 | 73 | 450,512 | 417,360 | 311,392 |
+
+The native probe consumes all 96 independently reconstructed supplied epoch transitions. It tests committed reads before each Stage and after writing each pending update, then commits, and streams the complete exact native T5/T32 checkpoint images. The independent model checks every full committed image against the literal trajectory, reconstructs each bank write and receipt, and matches the entire final physical file byte-for-byte (including inactive records and unwritten bytes). Both native revisions and both verification modes reproduce these results exactly. The ascending seed exceeds the old 1,060-row resident-directory envelope without retaining a materialized numerical image in the native storage owner.
+
+The strengthened native controls cover transactional replacement, deletion/reinsertion, duplicate stage, changed descriptor, directory exhaustion, invalid partition, signed positive/negative bound, unused padding and export schedule. A test-only hook compiled into the closed probe truncates its own synthetic scratch file after one accepted commit; the subsequent native committed-bank read genuinely returns short, poisons the owner and does not publish another commit. The damaged 296-byte file is retained. Request refusals cover foreign format, wrong lifetime, incomplete input with privately retained partial evidence, and an existing scratch directory whose sentinel must remain unchanged.
+
+The [immutable native storage packet](../benchmarks/results/role-proof9-cold-rows-v1/manifest.json) retains both exact native source revisions (`e4395ab9e4a24def79438c04466b2f284061b44f` and `ce124338aefc2450441492c4d770d3c28528a59d`), full captured source, original process outcomes, exact independent supplied inputs, both expected and observed checkpoint/physical images and all controls. The 1,574-byte manifest SHA-256 is `36945e15660cb823166b8b553d650c08c2d3eb4778f77fdc5920a78e2db3c158`; 125 shared objects and 28,977,556 expanded bytes. Both saved-only modes authenticate all 32 original native exits and reconstruct the full storage proof with identical output SHA-256 `162197048c2fb8f4fbad8808397a42a3cab159661187b56bf90c1cd4253b5eeb`. [Replay receipts](../benchmarks/results/role-proof9-cold-rows-replay-v1/replay-scope.json).
+
+```sh
+python -B -m scripts.build_role_proof9_cold_rows --output-dir ../proof9-cold-build
+python -B -m scripts.run_role_proof9_cold_rows_matrix ../proof9-cold-build/native-role-proof9-cold-rows ../proof9-cold-run
+python -B -m scripts.replay_role_proof9_cold_rows
+```
+
+**No native T32 training request is admitted by this proof.** Next integration must connect the existing Store's verified Catalog row identity and leased frozen-row cache to the cold owner, so its existing exact arithmetic generates the updates rather than accepting supplied rows. Keep only bounded active-epoch numerical records, validate the composed resource forecast, and stream solver evidence without a full image buffer. The standalone probe's two-lookups-per-row reservation is not a composed training-cost estimate. Independent saved-policy quality validation remains mandatory.
