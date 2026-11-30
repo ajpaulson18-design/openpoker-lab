@@ -13,7 +13,7 @@ from tests.role_five_worlds_wire_reference import OUT, forecast, request, verify
 from tests.test_native_exact_reach import authenticate
 from tests.virtual_frozen_run_control import run_bounded_child
 
-CONTROL = b'TYPED_PREALLOCATION_PASS 49 196 200'
+CONTROL = [b'TYPED_PREALLOCATION_PASS 49 196 200',b'SEMANTIC_VISITS_PASS 680 2720 4 8']
 DOMAIN = 'five-world role lifetime, profile or absolute start'
 
 
@@ -60,7 +60,8 @@ def run(executable,output):
         actions.append({'mode':label,'expected_exit':code,'diagnostic':reject})
         return out
 
-    need(execute('typed-controls',['--typed-controls']).strip()==CONTROL,'five-world allocation refusal before publication')
+    need(execute('typed-controls',['--typed-controls']).splitlines()==CONTROL,
+         'five-world allocation refusal and semantic-visit versus retained-cell control')
     results=[]
     for label,profile,seed,start in cases():
         path=output/label
