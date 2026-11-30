@@ -30,7 +30,7 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
     words(out,std::array<std::uint64_t,6>{cumulative_four?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
     owner.visit_committed<ObserveFamilies>([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,
-            std::span<const std::uint64_t> units,r::e::FamilyStorage families={}) {
+            std::span<const std::uint64_t> units,[[maybe_unused]] r::e::FamilyStorage families={}) {
         if constexpr (ObserveFamilies) {
             t::require(families.regret_slots<=families.regret_capacity && families.average_slots<=families.average_capacity &&
                 families.regret_capacity<=r::e::action_limit && families.average_capacity<=r::e::action_limit,
