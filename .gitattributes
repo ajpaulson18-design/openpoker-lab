@@ -336,3 +336,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-proof9-scheduled-five-worlds-v1/** -text
 /benchmarks/results/role-proof9-scheduled-five-worlds-replay-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-proof9-leased-catalog-five-worlds-v1/** -text
+/benchmarks/results/role-proof9-leased-catalog-regression-v1/** -text
+/benchmarks/results/role-proof9-leased-catalog-five-worlds-replay-v1/** -text whitespace=cr-at-eol

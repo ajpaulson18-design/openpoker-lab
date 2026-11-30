@@ -1,0 +1,34 @@
+{
+  "source_head": "f166b8f",
+  "packet_sha256": "3d3f823c1c5d921f0f29f384e2e3eebd5821520f91c6c4bba8acdc3b27f0b065",
+  "native_calls": 0,
+  "normal_and_optimized_equal": true,
+  "quality_gate": false,
+  "speed_gate": false,
+  "original_receipts": {
+    "role-proof9-leased-catalog-replay-normal1.stdout": {
+      "bytes": 12838,
+      "sha256": "e1ea2da44acfbf5abf6bb44a9cc0ab818eeca8db748d04538eef26f4e84f33ad"
+    },
+    "role-proof9-leased-catalog-replay-normal1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-leased-catalog-replay-normal1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-leased-catalog-replay-optimized1.stdout": {
+      "bytes": 12838,
+      "sha256": "e1ea2da44acfbf5abf6bb44a9cc0ab818eeca8db748d04538eef26f4e84f33ad"
+    },
+    "role-proof9-leased-catalog-replay-optimized1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-leased-catalog-replay-optimized1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

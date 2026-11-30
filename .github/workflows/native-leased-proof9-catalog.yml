@@ -1,0 +1,63 @@
+name: Native leased proof9 Catalog
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  leased-catalog:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay original exact native data including the timing miss
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_leased_catalog > "$RUNNER_TEMP/leased-catalog-replay-normal.json"
+          python -O -B -m scripts.replay_role_proof9_leased_catalog > "$RUNNER_TEMP/leased-catalog-replay-optimized.json"
+      - name: Build separate leased candidate and validate immutable row identities
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_leased_catalog --output-dir "$RUNNER_TEMP/leased-catalog-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_leased_catalog_matrix "$RUNNER_TEMP/leased-catalog-build/native-role-proof9-leased-catalog-five-worlds$suffix" ../leased-catalog-normal > "$RUNNER_TEMP/leased-catalog-fresh-normal.jsonl"
+      - name: Retain original fresh build and process evidence
+        if: always()
+        shell: python
+        run: |
+          import os, shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']); out=temp/'leased-catalog-evidence'; out.mkdir(exist_ok=True)
+          source=Path.cwd().parent/'leased-catalog-normal'
+          if source.is_dir(): shutil.copytree(source,out/source.name)
+          build=temp/'leased-catalog-build'
+          if build.is_dir():
+              dst=out/build.name; dst.mkdir()
+              for member in ('source-identity.json','build.log','build-failure.json','compiler-version.log','native-exact-build-manifest.json'):
+                  if (build/member).is_file(): shutil.copyfile(build/member,dst/member)
+              if (build/'source').is_dir(): shutil.copytree(build/'source',dst/'source')
+          for file in temp.glob('leased-catalog-*.json*'): shutil.copyfile(file,out/file.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leased-proof9-catalog-${{ matrix.label }}
+          path: ${{ runner.temp }}/leased-catalog-evidence
+          if-no-files-found: warn

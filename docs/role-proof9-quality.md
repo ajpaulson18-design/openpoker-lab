@@ -123,3 +123,44 @@ python -B -m scripts.replay_role_proof9_scheduled
 The [scheduled native packet](../benchmarks/results/role-proof9-scheduled-five-worlds-v1/manifest.json) preserves source `be325737bee2e9cd5b45c3022314bd3e04b97bd3`, three successful native builds, both exact run modes and the rebuilt unscheduled proof9 and full52 regressions. Its 1,542-byte manifest SHA-256 is `3f7cd4403dd60434cfa9ff2dd6d41a95a16bb603478d885ee36d2cd0573fb6d8`, with 165 shared objects and 4,816,358 expanded bytes. Both saved-only replay modes independently verify 43 observed native exits, all 5,082 numerical coordinates per proof mode, and 35 unscheduled proof9 plus 87 full52 historical binary members. Replay results are byte-identical, SHA-256 `223ee5b7f0bb5cbbba637112c28ba98aac7d2efab027d7554e2b4aead66ed975`. [Replay receipts](../benchmarks/results/role-proof9-scheduled-five-worlds-replay-v1/replay-scope.json). All quality gates remain false.
 
 The remaining owner barriers must be treated separately. For example, the old Catalog formula at 32 epochs would reserve 157,415,200 work units, above its unchanged 42-million role ceiling. The full-history lease already holds owner-qualified identities and records validated action widths. A candidate with one validated resolve-and-view operation and no redundant stage view, an explicitly enforced four-action Catalog limit, and one final view per retained row would forecast 25,520,416 Catalog units at the same **unadmitted** T32 geometry. This is a design hypothesis, not accepted admission or timing evidence. Each operation reduction must be independently tested, including foreign/stale identity and changed-menu controls, and measured on the original walk before claiming runtime improvement.
+
+## Leased Catalog identity and observed native walk cost
+
+The separately versioned `role-proof9-leased-catalog-five-worlds` target uses one Catalog resolution which returns both the owner-qualified row ID and the validated immutable view. The Store's current-epoch observed directory already proves the exact ID, action width and read count. The new mode does not repeat the Catalog view during staging. Full history identity, actors and original holdings are unchanged. A four-action Catalog limit is checked before processing a wider menu; the work bound explicitly adds 64 units per operation for constructing the combined view. The generic and scheduled defaults remain unchanged.
+
+The private controls verify repeated resolution, distinct holdings and the returned view's exact identity and menu. They also fail closed on a changed menu, five-action input, a row ID from another Catalog owner, and duplicate staging after one valid stage. Five invalid request controls still emit no public output.
+
+| Case | Previous Catalog operations | Leased Catalog operations | Previous Catalog modeled work | Leased Catalog modeled work |
+| --- | ---: | ---: | ---: | ---: |
+| Zero | 200 | 94 | 1,204,248 | 193,480 |
+| Ascending | 834 | 406 | 4,982,888 | 795,016 |
+| All 255 | 316 | 148 | 1,895,608 | 297,592 |
+
+The complete five-world admission is now 84,858,374 modeled work units, with 3,926,088 reserved for Catalog work instead of 24,209,848. Entries, payload, output and all ceilings remain unchanged. No mathematical result differs. Every sampled row, exact policy, numerical owner receipt apart from the intended Catalog charges, and independent best response matches the scheduled baseline.
+
+### Predeclared timing outcome (miss)
+
+The matched scheduled and leased targets were compiled from the same source with identical MSVC optimization flags. The measured native steady-clock interval is `write_seeded_worlds`, including the seeded training walk, staging and in-memory raw serialization, but excluding owner setup, process launch and final export. Export is separately measured. There are 12 measured pairs and one warm-up pair per seed, with alternating order. Each of the 78 children reproduced its already independently verified full raw wire. The prespecified rule required a pooled median paired ratio at most 0.95, at least two of three seed ratios at most 0.95, and no seed median above 1.05.
+
+| Seed | Median paired leased / scheduled walk interval |
+| --- | ---: |
+| Zero | 1.004882 |
+| Ascending | 0.993500 |
+| All 255 | 0.998008 |
+| Pooled | 0.995581 |
+
+**The runtime gate fails.** The actual operation-count and bounded-admission improvements justify retaining this opt-in scalability candidate; they do not establish a training-time speedup. No timing sample was removed or replaced. All three average-policy quality gates also remain false. Host timing from the small finite game is not a realistic NLHE throughput estimate.
+
+```sh
+python -B -m scripts.build_role_proof9_leased_catalog --output-dir ../proof9-leased-build
+python -B -m scripts.run_role_proof9_leased_catalog_matrix ../proof9-leased-build/native-role-proof9-leased-catalog-five-worlds ../proof9-leased-run
+python -B -m scripts.replay_role_proof9_leased_catalog
+```
+
+The [immutable leased Catalog packet](../benchmarks/results/role-proof9-leased-catalog-five-worlds-v1/manifest.json) binds the builds and original runs to `b4b09ce10462beb13b90c126031877899ac510ae`. Its 1,546-byte manifest SHA-256 is `3d3f823c1c5d921f0f29f384e2e3eebd5821520f91c6c4bba8acdc3b27f0b065`, retaining 171 shared objects and 5,313,668 expanded bytes. Both saved-only modes reproduce 122 actual native exits, 5,082 coordinates per verifier mode, 38 historical scheduled and 87 full52 binary records, and the complete 78-call timing result including the failed gate. Their output SHA-256 is `e1ea2da44acfbf5abf6bb44a9cc0ab818eeca8db748d04538eef26f4e84f33ad`. [Replay receipts](../benchmarks/results/role-proof9-leased-catalog-five-worlds-replay-v1/replay-scope.json).
+
+The [separate shared-owner compatibility packet](../benchmarks/results/role-proof9-leased-catalog-regression-v1/manifest.json) preserves the generic Catalog suite (4/4 tests in each mode) and the lazy Catalog suite (1/1 in each mode), both independently run with no skips on the same owner implementation, as well as the exact paired raw binary records. Manifest SHA-256 `7680a0f06f5ad2d5bc3d2ddddbc74d77b33512cd5e6a1856df2509ab3b49089e`.
+
+### Remaining scale barriers
+
+At the unadmitted 32-epoch geometry, the new operation contract including the explicit view surcharge extrapolates to 26,351,904 Catalog work units under the existing 42-million role Catalog ceiling. This is a counterfactual, not an admission certificate. The analogous scheduled Store/role component still extrapolates to 120,597,712 units above the unchanged 75-million ceiling, before separately accounting for borrowed owners or reconsidering the row/storage and output-buffer contracts. The earlier eleven-card exhaustive forecast remains a refusal. The next justified work is to measure the inclusive native walk, staging and exact arithmetic components independently on the current sampled-role path, then tackle the highest demonstrated costs and separately bounded cold-row residency/streamed evidence. No longer lifetime should be admitted merely by raising a cap.
