@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1213871,
+      "expanded_bytes": 5548862,
+      "file": "observations.zip",
+      "manifest_sha256": "cf2016214ee5253476fcba8d586aa694653902a519c5fedaafb69bf53522d81d",
+      "members": 1063,
+      "sha256": "9a0587f33e80023e5ed7f7caeb092e8e3af76d7c550a4f97d9040416b3aa0ea0"
+    },
+    {
+      "bytes": 6107,
+      "expanded_bytes": 12663,
+      "file": "builds.zip",
+      "manifest_sha256": "e21aed6452ff3e949d04642d821a74bbe63b9721eb7c26b36061dc9d7a481b58",
+      "members": 5,
+      "sha256": "da93bb8cc8f340bf15d07d8d65598dadeef0f2bcf272769d1190aa3c982ba031"
+    },
+    {
+      "bytes": 306565,
+      "expanded_bytes": 921347,
+      "file": "objects.zip",
+      "manifest_sha256": "da9910e6b3c9807af77e831b33b6203f1d610519c543738aa1a5cedc5ff283b6",
+      "members": 84,
+      "sha256": "0857038e998a7d453366856e802c70317585ffea2221f8808b4d86cc77c48337"
+    }
+  ],
+  "exact_shared_objects": 83,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "6df21e28020e3ef4577089393e14eae404846dc86e4d0b0a20755767fa42cd66",
+  "scope": "Three predetermined independent finite-game sampled-role trajectories, all exact checkpoints and misses, both reference arithmetic methods. First version and tighter transport/seed accounting retained. No native training or realistic full52 quality claim.",
+  "stored_expanded_bytes": 6482872,
+  "version": "role-proof9-quality-package-v1"
+}
