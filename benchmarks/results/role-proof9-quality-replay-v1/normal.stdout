@@ -1,0 +1,113 @@
+{
+  "status": "independent-sampled-proof9-quality-saved-replay-passed",
+  "source_head": "06778cdd5832d7ce2dc863f3a128f4871e489780",
+  "seed_count": 3,
+  "original_study_exits": 12,
+  "arithmetic_crosscheck_exits": 2,
+  "target_bb": "1/10",
+  "results": [
+    {
+      "seed_index": 0,
+      "checkpoints": [
+        {
+          "epoch": 0,
+          "current_bb": 3.055348768757982,
+          "average_bb": 3.055348768757982,
+          "rows": 0,
+          "slots": 0,
+          "regret_slots": 0,
+          "average_slots": 0
+        },
+        {
+          "epoch": 5,
+          "current_bb": 2.589645374835945,
+          "average_bb": 3.0829652827666028,
+          "rows": 41,
+          "slots": 106,
+          "regret_slots": 48,
+          "average_slots": 70
+        },
+        {
+          "epoch": 32,
+          "current_bb": 2.2235853480514884,
+          "average_bb": 2.5213091580623046,
+          "rows": 757,
+          "slots": 1945,
+          "regret_slots": 838,
+          "average_slots": 1335
+        }
+      ],
+      "quality_gate": false
+    },
+    {
+      "seed_index": 1,
+      "checkpoints": [
+        {
+          "epoch": 0,
+          "current_bb": 3.055348768757982,
+          "average_bb": 3.055348768757982,
+          "rows": 0,
+          "slots": 0,
+          "regret_slots": 0,
+          "average_slots": 0
+        },
+        {
+          "epoch": 5,
+          "current_bb": 3.4038953260044487,
+          "average_bb": 3.178885166077531,
+          "rows": 192,
+          "slots": 504,
+          "regret_slots": 201,
+          "average_slots": 341
+        },
+        {
+          "epoch": 32,
+          "current_bb": 2.6370929921812616,
+          "average_bb": 2.826336712333999,
+          "rows": 1184,
+          "slots": 3049,
+          "regret_slots": 1272,
+          "average_slots": 2048
+        }
+      ],
+      "quality_gate": false
+    },
+    {
+      "seed_index": 2,
+      "checkpoints": [
+        {
+          "epoch": 0,
+          "current_bb": 3.055348768757982,
+          "average_bb": 3.055348768757982,
+          "rows": 0,
+          "slots": 0,
+          "regret_slots": 0,
+          "average_slots": 0
+        },
+        {
+          "epoch": 5,
+          "current_bb": 2.3480614733917564,
+          "average_bb": 2.871929449461777,
+          "rows": 64,
+          "slots": 163,
+          "regret_slots": 71,
+          "average_slots": 118
+        },
+        {
+          "epoch": 32,
+          "current_bb": 2.3202487582313474,
+          "average_bb": 2.4502929297130263,
+          "rows": 758,
+          "slots": 1923,
+          "regret_slots": 813,
+          "average_slots": 1293
+        }
+      ],
+      "quality_gate": false
+    }
+  ],
+  "stored_expanded_bytes": 6482872,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": false
+}
