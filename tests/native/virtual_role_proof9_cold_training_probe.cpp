@@ -2,12 +2,24 @@
 #define OPENPOKER_ROLE_FIVE_WORLD_ENTRY openpoker_preserved_direct_main
 #include "virtual_role_proof9_direct_stage_probe.cpp"
 
-int main(int argc,char** argv) {
+#ifndef OPENPOKER_ROLE_COLD_TRAINING_ENTRY
+#define OPENPOKER_ROLE_COLD_TRAINING_ENTRY main
+#endif
+int OPENPOKER_ROLE_COLD_TRAINING_ENTRY(int argc,char** argv) {
     try {
         constexpr auto count=r::e::role_five_epochs;
+        int request_arg=1,scratch_arg=2;
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+        namespace phase=openpoker::virtual_role_cold_profile;
+        const bool profiled=argc==4 && std::string_view(argv[1])=="--profile-cold";
+        const bool timed=argc==4 && (profiled || std::string_view(argv[1])=="--timed");
+        if(timed){request_arg=2;scratch_arg=3;}
+        t::require(argc==3 || timed,"explicit proof9 cold training request and fresh scratch directory required");
+#else
         t::require(argc==3,"explicit proof9 cold training request and fresh scratch directory required");
+#endif
         const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,true,true,true,true,true);
-        Input input{std::filesystem::path(argv[1])};
+        Input input{std::filesystem::path(argv[request_arg])};
         input.magic("OPLR9I05");
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
         t::require(version==1 && profile==2 && requested==count && first==0,"cold proof9 bounded lifetime and start");
@@ -18,7 +30,7 @@ int main(int argc,char** argv) {
         t::require(seed==std::array<std::uint64_t,4>{} || seed==ascending ||
             std::all_of(seed.begin(),seed.end(),[](auto x){return x==std::numeric_limits<std::uint64_t>::max();}),
             "cold proof9 fixed study seed");
-        const auto dir=std::filesystem::absolute(std::filesystem::path(argv[2]));
+        const auto dir=std::filesystem::absolute(std::filesystem::path(argv[scratch_arg]));
         t::require(std::filesystem::is_directory(dir.parent_path()) &&
             !std::filesystem::is_symlink(dir.parent_path()) && !std::filesystem::exists(dir) &&
             !std::filesystem::is_symlink(dir) && std::filesystem::create_directory(dir),"cold proof9 fresh scratch directory");
@@ -28,8 +40,21 @@ int main(int argc,char** argv) {
             Output out(model.output);out.magic("OPLR9E05");
             write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1'044'096;
-            write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            phase::Recorder recorder;
+            const auto begin=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+            {
+                phase::Scope scope(profiled?&recorder:nullptr);
+#endif
+                write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            }
+            const auto after_walk=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+#endif
             final_checkpoint(out,owner,catalog,history,chance,parent,count);
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            const auto after_export=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+#endif
             out.magic("OPLR5S01");
             for(auto cells:{r::e::role_five_committed,r::e::role_five_resident,owner.storage_receipt().committed_cells,
                 owner.storage_receipt().requested_peak_cells})
@@ -50,6 +75,20 @@ int main(int argc,char** argv) {
                 "cold proof9 actual complete composed ledger");
             owner.finish_cold();
             publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F05");
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            if(timed) {
+                const auto walk_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_walk-begin).count();
+                const auto export_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_export-after_walk).count();
+                t::require(walk_ns>0 && export_ns>0,"cold kernel timing clock");
+                std::cerr<<"ROLE_COLD_WALK_NS "<<walk_ns<<" ROLE_COLD_EXPORT_NS "<<export_ns<<'\n';
+                if(profiled) {
+                    std::cerr<<"ROLE_COLD_PHASES";
+                    for(std::size_t i=0;i<phase::count;++i)
+                        std::cerr<<' '<<recorder.calls[i]<<' '<<recorder.nanoseconds[i];
+                    std::cerr<<'\n';
+                }
+            }
+#endif
         },std::move(backing));
         return 0;
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 2;}

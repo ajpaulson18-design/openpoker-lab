@@ -6,6 +6,12 @@
 #include <bit>
 #include <compare>
 #include <cstdio>
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+#include <cstring>
+#endif
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+#include "virtual_role_cold_profile.hpp"
+#endif
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -25,6 +31,9 @@
 #endif
 
 namespace openpoker::virtual_role_cold_rows {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+namespace phase=virtual_role_cold_profile;
+#endif
 inline constexpr std::uint64_t grid=std::uint64_t{1}<<52;
 inline constexpr std::size_t record_bytes=296,descriptor_bytes=40,action_bytes=64;
 inline constexpr std::uint64_t max_epochs=32,max_stage_rows=203,max_directory_rows=max_epochs*max_stage_rows;
@@ -47,13 +56,23 @@ inline void validate_shape(const Shape& s) {
 }
 using Record=std::array<unsigned char,record_bytes>;
 inline std::uint64_t word(const Record& r,std::size_t offset) {
-    require(offset+8<=r.size(),"cold row fixed field offset");
+    require(offset<=r.size()-8,"cold row fixed field offset");
     std::uint64_t n=0;
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+    if constexpr(std::endian::native==std::endian::little) {
+        std::memcpy(&n,r.data()+offset,8);return n;
+    }
+#endif
     for(std::size_t i=0;i<8;++i)n|=std::uint64_t{r[offset+i]}<<(8*i);
     return n;
 }
 inline void put(Record& r,std::size_t offset,std::uint64_t n) {
-    require(offset+8<=r.size(),"cold row fixed field offset");
+    require(offset<=r.size()-8,"cold row fixed field offset");
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+    if constexpr(std::endian::native==std::endian::little) {
+        std::memcpy(r.data()+offset,&n,8);return;
+    }
+#endif
     for(std::size_t i=0;i<8;++i)r[offset+i]=static_cast<unsigned char>(n>>(8*i));
 }
 inline Shape shape_of(const Record& r) {
@@ -77,16 +96,42 @@ inline bool regret_bound(const Record& r,std::size_t offset,std::uint64_t epoch)
     return limbs.back()<upper || (limbs.back()==upper &&
         std::all_of(limbs.begin(),limbs.end()-1,[](auto n){return n==0;}));
 }
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+// Compare the signed wire directly with +/- epoch*2^369. For a negative
+// wire, its high word must be at least the high word of -bound. For a
+// nonnegative wire, equality at the high word requires all lower words zero.
+// Fuse the retained-regret test into the same six-word scan.
+inline bool limb_regret_bound(const Record& r,std::size_t at,std::uint64_t epoch,bool& nonzero_regret) {
+    std::uint64_t low=0;
+    for(std::size_t i=0;i<5;++i)low|=word(r,at+8*i);
+    const auto high=word(r,at+40),upper=epoch<<49;
+    nonzero_regret=(high|low)!=0;
+    return high>>63?high>=std::uint64_t{0}-upper:high<upper || (high==upper&&!low);
+}
+#endif
 inline void validate_record(const Record& r,const Shape& s,std::uint64_t epoch) {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+    const phase::Measure timer(phase::Phase::validate);
+#endif
     validate_shape(s);
     require(shape_of(r)==s && epoch>0 && epoch<=max_epochs,"cold row exact immutable descriptor and lifetime");
     std::uint64_t avg=0,policy=0;bool retained=false;
     for(std::size_t i=0;i<s.actions;++i) {
         const auto at=descriptor_bytes+i*action_bytes;
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+        bool present=false;
+        require(limb_regret_bound(r,at,epoch,present),"cold row cumulative signed regret bound");
+#else
         require(regret_bound(r,at,epoch),"cold row cumulative signed regret bound");
+#endif
         const auto a=word(r,at+48),p=word(r,at+56);
         require(a<=epoch*grid-avg && p<=grid-policy,"cold row cumulative average or policy partition bound");
-        avg+=a;policy+=p;retained=retained || a!=0 || nonzero(r,at,48);
+        avg+=a;policy+=p;
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+        retained=retained || a!=0 || present;
+#else
+        retained=retained || a!=0 || nonzero(r,at,48);
+#endif
     }
     require(policy==grid && retained && !nonzero(r,descriptor_bytes+s.actions*action_bytes,
         record_bytes-descriptor_bytes-s.actions*action_bytes),"cold row retained partition or unused padding");
@@ -201,16 +246,26 @@ class Owner final {
         const auto at=offset(m,m.bank);
         require(at+record_bytes<=receipt_.file_extent,"cold row committed record outside written extent");
         Record r{};
-        require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
-            std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+        {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            const phase::Measure timer(phase::Phase::read_io);
+#endif
+            require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+                std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+        }
         ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits);
         return r;
     }
     void write(const Meta& m,const Record& r) {
         require(receipt_.writes<reservation_.write_records,"cold row write record cap");charge(record_work);
         const auto at=offset(m,m.next_bank);
-        require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
-            std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+        {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+            const phase::Measure timer(phase::Phase::write_io);
+#endif
+            require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0 &&
+                std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+        }
         ++receipt_.writes;receipt_.write_bytes+=r.size();
         receipt_.file_extent=std::max(receipt_.file_extent,at+r.size());
     }
@@ -274,8 +329,13 @@ public:
                 else if(!m.present&&m.next_present)++projected;
             }
             require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
-            require(std::fflush(file_.get())==0 && std::filesystem::file_size(path_)==receipt_.file_extent,
-                "cold row pending flush or extent");
+            {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+                const phase::Measure timer(phase::Phase::flush);
+#endif
+                require(std::fflush(file_.get())==0 && std::filesystem::file_size(path_)==receipt_.file_extent,
+                    "cold row pending flush or extent");
+            }
             ++receipt_.flushes;
             // No allocations, callbacks or I/O from here until every row's
             // bank selector is published. Old images were never overwritten.

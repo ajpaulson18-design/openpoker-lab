@@ -6,6 +6,9 @@
 #include "virtual_strategy_catalog.hpp"
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 #include "virtual_role_cold_rows.hpp"
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+#include "virtual_role_cold_limb_codec.hpp"
+#endif
 #endif
 #include <algorithm>
 #include <array>
@@ -631,12 +634,19 @@ private:
     // The storage wire is the existing checkpoint's exact signed 48-byte
     // regret, unsigned 8-byte average and unsigned Q52 units per action.
     static Integer decode_regret(const cold::Record& r,std::size_t at) {
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+        return virtual_role_cold_limb_codec::decode(r,at);
+#else
         Integer x=0;
         for(std::size_t i=6;i>0;--i) {x<<=64;x+=cold::word(r,at+8*(i-1));}
         if(cold::word(r,at+40)>>63)x-=Integer(1)<<384;
         return x;
+#endif
     }
     static void encode_regret(cold::Record& r,std::size_t at,const Integer& value) {
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+        virtual_role_cold_limb_codec::encode(r,at,value);
+#else
         if(magnitude_bits(value)>375)throw Error(ErrorKind::arithmetic,"cold regret codec signed width");
         Integer x=value;
         if(x<0)x+=Integer(1)<<384;
@@ -645,8 +655,12 @@ private:
             cold::put(r,at+8*i,(x&mask).convert_to<std::uint64_t>());x>>=64;
         }
         if(x!=0)throw Error(ErrorKind::arithmetic,"cold regret codec leftover bits");
+#endif
     }
     Entry decode_cold(const cold::Record& r,std::size_t actions) const {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+        const virtual_role_cold_profile::Measure timer(virtual_role_cold_profile::Phase::decode);
+#endif
         std::array<Integer,action_limit> rr{},aa{};
         std::array<std::uint64_t,action_limit> pp{};
         bool any_r=false,any_a=false;
@@ -656,13 +670,21 @@ private:
             any_r=any_r||rr[i]!=0;any_a=any_a||aa[i]!=0;
         }
         Entry e;
+#ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
+        if(any_r)e.regrets.assign(std::make_move_iterator(rr.begin()),std::make_move_iterator(rr.begin()+actions));
+        if(any_a)e.averages.assign(std::make_move_iterator(aa.begin()),std::make_move_iterator(aa.begin()+actions));
+#else
         if(any_r)e.regrets.assign(rr.begin(),rr.begin()+actions);
         if(any_a)e.averages.assign(aa.begin(),aa.begin()+actions);
+#endif
         if(!std::ranges::equal(std::span(pp).first(actions),default_policy(actions)))
             e.units.assign(pp.begin(),pp.begin()+actions);
         e.payload_bits=entry_payload_bits(e,actions);validate_entry(e,actions);return e;
     }
     cold::Record encode_cold(const cold::Shape& shape,const Entry& e) const {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+        const virtual_role_cold_profile::Measure timer(virtual_role_cold_profile::Phase::encode);
+#endif
         cold::Record r{};
         const auto actions=static_cast<std::size_t>(shape.actions);
         cold::put(r,0,shape.actor);cold::put(r,8,shape.holding);cold::put(r,16,shape.ordinal);
@@ -802,10 +824,15 @@ public:
                         owner_->charge_codec(cold_policy_work);
                         seen.second.shape={actor,holding,catalog_row.public_ordinal,info.source,info.actions};
                         seen.second.record=owner_->cold_->lookup(seen.second.shape);
-                        const auto defaults=owner_->default_policy(info.actions);
-                        for(std::size_t i=0;i<info.actions;++i)
-                            seen.second.units[i]=seen.second.record?
-                                cold::word(*seen.second.record,cold::descriptor_bytes+i*cold::action_bytes+56):defaults[i];
+                        {
+#ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
+                            const virtual_role_cold_profile::Measure timer(virtual_role_cold_profile::Phase::policy);
+#endif
+                            const auto defaults=owner_->default_policy(info.actions);
+                            for(std::size_t i=0;i<info.actions;++i)
+                                seen.second.units[i]=seen.second.record?
+                                    cold::word(*seen.second.record,cold::descriptor_bytes+i*cold::action_bytes+56):defaults[i];
+                        }
                         const auto n=observed_.size();
                         owner_->cold_metrics_.peak_cached_records=std::max<std::uint64_t>(owner_->cold_metrics_.peak_cached_records,n);
                         owner_->cold_metrics_.peak_cache_bytes=std::max<std::uint64_t>(owner_->cold_metrics_.peak_cache_bytes,n*cold_cache_node_bytes);
