@@ -15,9 +15,11 @@ inline constexpr std::uint64_t checkpoint_wire_upper=280+48+
 static_assert(checkpoint_wire_upper==285600 && checkpoint_wire_upper<=f::output_upper);
 static_assert(checkpoint_upper<=2*512+3*816*(64+98));
 
+template<bool ObserveFamilies=false>
 void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
                       r::h::History& history,p::PreparedPublicChance& chance,std::uint64_t& parent,
-                      std::size_t local_epochs=2) {
+                      std::size_t local_epochs=2,r::e::FamilyStorage* totals=nullptr) {
+    if constexpr (ObserveFamilies) t::require(totals!=nullptr,"family storage observation requires an owner");
     const auto& saved=owner.storage_receipt();
     const bool cumulative_four=saved.restored_rows!=0 || local_epochs==r::e::role_continuous_epochs;
     t::require(saved.commits==local_epochs && saved.export_calls==0 &&
@@ -27,7 +29,15 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
     out.magic(cumulative_four?"OPLRCP02":"OPLRCP01");
     words(out,std::array<std::uint64_t,6>{cumulative_four?4U:2U,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
-    owner.visit_committed([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,std::span<const std::uint64_t> units) {
+    owner.visit_committed<ObserveFamilies>([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,
+            std::span<const std::uint64_t> units,r::e::FamilyStorage families={}) {
+        if constexpr (ObserveFamilies) {
+            t::require(families.regret_slots<=families.regret_capacity && families.average_slots<=families.average_capacity &&
+                families.regret_capacity<=r::e::action_limit && families.average_capacity<=r::e::action_limit,
+                "role family storage bounded vector capacity");
+            totals->regret_slots+=families.regret_slots;totals->regret_capacity+=families.regret_capacity;
+            totals->average_slots+=families.average_slots;totals->average_capacity+=families.average_capacity;
+        }
         const auto info=catalog.view(id);++rows;slots+=units.size();parent+=128;
         t::require(rr.size()==units.size() && aa.size()==units.size() && units.size()>=2 && units.size()<=4,
             "final checkpoint exact row shape");

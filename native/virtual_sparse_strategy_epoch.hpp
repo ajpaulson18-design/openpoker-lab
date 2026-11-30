@@ -73,6 +73,7 @@ struct Limits {
     catalog::Limits::SeenStorage catalog_seen_storage = catalog::Limits::SeenStorage::eager_bitmap;
     std::size_t max_restored_rows = 0;
     std::size_t max_restored_slots = 0;
+    bool omit_zero_families = false;
 };
 
 struct Forecast {
@@ -134,6 +135,9 @@ inline constexpr std::uint64_t stage_slot_work() {
         multiply_cost(648,53) + add_cost(703) + 2*multiply_cost(383,53) +
         add_cost(383) + 2*copy_cost(436) + 32;
 }
+inline constexpr std::uint64_t omit_zero_families_work(std::size_t actions) {
+    return 128 + 32 * actions;
+}
 inline constexpr std::uint64_t row_map_work(std::size_t rows) {
     return 128 + 32 * std::bit_width(rows + 1);
 }
@@ -181,7 +185,8 @@ inline Forecast forecast(const Limits& limits) {
         limits.max_epochs * limits.max_stage_rows * 128; // sealed lease-directory release
     f.stage_work = limits.max_epochs * (1'024 + limits.max_stage_rows *
         (512 + 2 * row_map_work(limits.max_stage_rows) +
-         2 * row_map_work(limits.max_rows_touched) + action_limit * stage_slot_work()));
+         2 * row_map_work(limits.max_rows_touched) + action_limit * stage_slot_work() +
+         (limits.omit_zero_families ? omit_zero_families_work(action_limit) : 0)));
     f.commit_work = limits.max_epochs * (2'048 + limits.max_stage_rows *
         (256 + row_map_work(limits.max_rows_touched) + 32 * action_limit + 256));
     f.enumeration_work = limits.max_epochs * limits.max_stage_rows *
@@ -245,6 +250,13 @@ struct FrozenPolicyView {
     std::span<const std::uint64_t> units;
 };
 
+struct FamilyStorage {
+    std::size_t regret_slots = 0;
+    std::size_t average_slots = 0;
+    std::size_t regret_capacity = 0;
+    std::size_t average_capacity = 0;
+};
+
 class Store final {
 public:
     class EpochLease;
@@ -305,6 +317,7 @@ private:
             arithmetic==ArithmeticContract::weighted_joint_role_compact || resume || continuous)?1U:2U;
         if (limits.policy_reads_per_row!=expected || resume!=(limits.max_restored_rows!=0) ||
             limits.max_epochs!=(continuous?role_continuous_epochs:epoch_limit) ||
+            (limits.omit_zero_families && !continuous) ||
             ((resume || continuous) && (limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)))
             throw Error(ErrorKind::invalid_limits,"sparse read count differs from arithmetic contract");
         return arithmetic;
@@ -378,17 +391,26 @@ private:
     }
     [[nodiscard]] std::size_t regret_width() const noexcept {return compact_role()?371+four_epoch_role():649;}
     [[nodiscard]] std::size_t average_width() const noexcept {return compact_role()?54+four_epoch_role():382;}
+    static std::span<const Integer> family_values(const std::vector<Integer>& family, std::size_t actions) {
+        if (!family.empty()) return family;
+        static const std::array<Integer, action_limit> zeroes{};
+        return std::span(zeroes).first(actions);
+    }
     void validate_entry(const Entry& entry, std::size_t actions) const {
-        if (entry.regrets.size() != actions || entry.averages.size() != actions ||
+        const bool optional = limits_.omit_zero_families;
+        if ((entry.regrets.size() != actions && !(optional && entry.regrets.empty())) ||
+            (entry.averages.size() != actions && !(optional && entry.averages.empty())) ||
             entry.units.size() != actions || !actions || actions > action_limit)
             throw Error(ErrorKind::row_or_menu, "sparse strategy entry/menu width");
+        const auto regrets = family_values(entry.regrets, actions);
+        const auto averages = family_values(entry.averages, actions);
         Integer positive_sum = 0;
         std::uint64_t unit_sum = 0;
         for (std::size_t i = 0; i < actions; ++i) {
-            if (magnitude_bits(entry.regrets[i]) > regret_width() || entry.averages[i] < 0 ||
-                magnitude_bits(entry.averages[i]) > average_width())
+            if (magnitude_bits(regrets[i]) > regret_width() || averages[i] < 0 ||
+                magnitude_bits(averages[i]) > average_width())
                 throw Error(ErrorKind::arithmetic, "sparse strategy cumulative integer bound");
-            if (entry.regrets[i] > 0) positive_sum += entry.regrets[i];
+            if (regrets[i] > 0) positive_sum += regrets[i];
             if (entry.units[i] > grid - unit_sum)
                 throw Error(ErrorKind::arithmetic, "sparse strategy policy partition overflow");
             unit_sum += entry.units[i];
@@ -398,8 +420,10 @@ private:
     }
     Entry default_entry(std::size_t actions) const {
         Entry result;
-        result.regrets.resize(actions);
-        result.averages.resize(actions);
+        if (!limits_.omit_zero_families) {
+            result.regrets.resize(actions);
+            result.averages.resize(actions);
+        }
         result.units = uniform_units(actions);
         return result;
     }
@@ -631,7 +655,7 @@ public:
     inline void restore_role_checkpoint(std::span<const unsigned char> image);
     // Optional read-only export, at most once per committed epoch. Spans are callback-scoped; the
     // callback cost is owned by its caller and must be metered there.
-    template<class Callback>
+    template<bool ObserveFamilies=false, class Callback>
     void visit_committed(Callback&& callback) {
         healthy();
         if (active_ || visitor_active_ || pending_ready_ || !committed_epochs_ ||
@@ -651,9 +675,16 @@ public:
         receipt_.export_slots += slots;
         visitor_active_ = true;
         try {
-            for (const auto& [id, entry] : current_)
-                callback(id, std::span<const Integer>(entry.regrets),
-                    std::span<const Integer>(entry.averages), std::span<const std::uint64_t>(entry.units));
+            for (const auto& [id, entry] : current_) {
+                const auto rr = family_values(entry.regrets, entry.units.size());
+                const auto aa = family_values(entry.averages, entry.units.size());
+                const auto units = std::span<const std::uint64_t>(entry.units);
+                if constexpr (ObserveFamilies)
+                    callback(id, rr, aa, units, FamilyStorage{entry.regrets.size(), entry.averages.size(),
+                        entry.regrets.capacity(), entry.averages.capacity()});
+                else
+                    callback(id, rr, aa, units);
+            }
             visitor_active_ = false;
         } catch (...) { visitor_active_ = false; poisoned_ = true; throw; }
     }
@@ -693,12 +724,14 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             raw_regrets.size() != raw_averages.size() || raw_regrets.size() > action_limit)
             reject(ErrorKind::incomplete_walk, "sparse stage requires a complete walk and bounded row");
         const auto actions=raw_regrets.size();
+        const bool omit = limits_.omit_zero_families;
         if (epoch_stage_rows_+1>limits_.max_stage_rows || epoch_stage_slots_+actions>limits_.max_stage_slots ||
             receipt_.staged_rows+1>limits_.max_rows_touched || receipt_.staged_slots+actions>limits_.max_slots_touched)
             reject(ErrorKind::resource_limit,"sparse stage row/slot limit exceeded before work");
         charge((epoch_stage_rows_ == 0 ? 1'024 : 0) + 512 +
             2 * row_map_work(limits_.max_stage_rows) +
-            2 * row_map_work(limits_.max_rows_touched) + stage_slot_work() * actions);
+            2 * row_map_work(limits_.max_rows_touched) + stage_slot_work() * actions +
+            (omit ? omit_zero_families_work(actions) : 0));
         const auto seen = lease.observed_.find(id);
         if (seen == lease.observed_.end() || seen->second.reads != limits_.policy_reads_per_row ||
             seen->second.actions != raw_regrets.size())
@@ -746,23 +779,31 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                 reject(ErrorKind::arithmetic,"raw averages do not follow the leased policy");
         const bool regret_changed = std::any_of(raw_regrets.begin(), raw_regrets.end(),
                                                 [](const Integer& x) { return x != 0; });
+        const bool update_regrets = !omit || regret_changed;
+        const bool update_averages = !omit || raw_mass != 0;
+        if (update_regrets && next.regrets.empty()) next.regrets.resize(actions);
+        if (update_averages && next.averages.empty()) next.averages.resize(actions);
         for (std::size_t i = 0; i < raw_regrets.size(); ++i) {
             if (magnitude_bits(raw_regrets[i]) > (compact_role()?370U:648U) || raw_averages[i] < 0 ||
                 magnitude_bits(raw_averages[i]) > (compact_role()?53U:383U))
                 reject(ErrorKind::arithmetic, "sparse raw integer exceeds source bound");
-            next.regrets[i] += raw_regrets[i];
-            const Integer average_delta = raw_averages[i] * average_factor;
-            if (magnitude_bits(average_delta) > average_width())
-                reject(ErrorKind::arithmetic, "sparse converted average bound");
-            next.averages[i] += average_delta;
+            if (update_regrets) next.regrets[i] += raw_regrets[i];
+            if (update_averages) {
+                const Integer average_delta = raw_averages[i] * average_factor;
+                if (magnitude_bits(average_delta) > average_width())
+                    reject(ErrorKind::arithmetic, "sparse converted average bound");
+                next.averages[i] += average_delta;
+            }
         }
         next.payload_bits = entry_payload_bits(next);
+        const auto regrets = family_values(next.regrets, actions);
+        const auto averages = family_values(next.averages, actions);
         Integer positive_sum = 0;
-        for (std::size_t i = 0; i < next.regrets.size(); ++i) {
-            if (magnitude_bits(next.regrets[i]) > regret_width() || next.averages[i] < 0 ||
-                magnitude_bits(next.averages[i]) > average_width())
+        for (std::size_t i = 0; i < actions; ++i) {
+            if (magnitude_bits(regrets[i]) > regret_width() || averages[i] < 0 ||
+                magnitude_bits(averages[i]) > average_width())
                 reject(ErrorKind::arithmetic, "sparse cumulative integer bound before quantization");
-            if (next.regrets[i] > 0) positive_sum += next.regrets[i];
+            if (regrets[i] > 0) positive_sum += regrets[i];
         }
         if (magnitude_bits(positive_sum) > regret_width()+2)
             reject(ErrorKind::arithmetic, "sparse positive regret sum bound");
@@ -782,8 +823,15 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                 reject(ErrorKind::resource_limit, "sparse quantizer budget exceeded");
         }
         validate_entry(next, raw_regrets.size());
-        if (std::any_of(next.regrets.begin(), next.regrets.end(), [](const auto& x) { return x != 0; }) ||
-            std::any_of(next.averages.begin(), next.averages.end(), [](const auto& x) { return x != 0; })) {
+        const auto nonzero = [](const auto& x) { return x != 0; };
+        const bool retain_regrets = std::any_of(next.regrets.begin(), next.regrets.end(), nonzero);
+        const bool retain_averages = (omit || !retain_regrets) &&
+            std::any_of(next.averages.begin(), next.averages.end(), nonzero);
+        if (omit) {
+            if (!retain_regrets && next.regrets.capacity()) std::vector<Integer>{}.swap(next.regrets);
+            if (!retain_averages && next.averages.capacity()) std::vector<Integer>{}.swap(next.averages);
+        }
+        if (retain_regrets || retain_averages) {
             const auto payload = next.payload_bits;
             auto [pending, inserted] = pending_.emplace(id, std::move(next));
             if (!inserted) reject(ErrorKind::duplicate_stage, "duplicate pending sparse row");

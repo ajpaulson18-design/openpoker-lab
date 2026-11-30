@@ -63,13 +63,15 @@ inline Digest digest(std::span<const unsigned char> bytes) {
     return {hash[0],hash[1],hash[2],hash[3]};
 }
 
-inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume) {
+inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
+                               bool omit_zero_families=false) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
     const auto former_catalog=model.catalog;
     const auto former_role=model.role;
     model.role_limits.persistent=carrier;
+    model.role_limits.omit_zero_families=omit_zero_families;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
     model.role_limits.catalog_blocks=rows;

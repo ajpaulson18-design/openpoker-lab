@@ -24,6 +24,7 @@ struct Limits {
     std::uint64_t work=e::work_cap;
     std::size_t entries=e::entries_cap,payload_bits=e::payload_bits_cap;
     PersistentCarrier persistent=PersistentCarrier::canonical;
+    bool omit_zero_families=false;
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -45,10 +46,12 @@ inline Forecast forecast(Limits l) {
         l.holding_count && l.holding_count<=1326 && l.work && l.work<=e::work_cap &&
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
         (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || four_epochs) &&
+        (!l.omit_zero_families || continuous) &&
         (!four_epochs || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots && l.holding_count==1326)),
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
     s.max_epochs=continuous?e::role_continuous_epochs:e::epoch_limit;
+    s.omit_zero_families=l.omit_zero_families;
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
@@ -286,10 +289,10 @@ public:
             charge(256);storage_.commit();++receipt_.commits;active_=false;
         }catch(...){failed_=true;active_=false;throw;}
     }
-    template<class Callback> void visit_committed(Callback&& callback) {
+    template<bool ObserveFamilies=false,class Callback> void visit_committed(Callback&& callback) {
         try {
             healthy();require(!active_ && !visiting_,"role epoch export while active");charge(256);visiting_=true;
-            storage_.visit_committed(std::forward<Callback>(callback));visiting_=false;
+            storage_.visit_committed<ObserveFamilies>(std::forward<Callback>(callback));visiting_=false;
         }catch(...){failed_=true;visiting_=false;throw;}
     }
 };
