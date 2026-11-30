@@ -50,6 +50,7 @@ jobs:
           python -O -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-optimized.json"
           python -B -m scripts.replay_role_checkpoint_split > "$RUNNER_TEMP/compact-storage-split-reference.json"
           python -B -m scripts.replay_role_checkpoint_resume > "$RUNNER_TEMP/compact-storage-resume-replay.json"
+          python -B -m scripts.replay_role_checkpoint_continuous > "$RUNNER_TEMP/compact-storage-continuous-replay.json"
           python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
           python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
           python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
@@ -104,6 +105,12 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
           python -B -m scripts.build_role_checkpoint_resume --output-dir "$RUNNER_TEMP/compact-resume-build" ${{ matrix.flags }}
           python -B -m scripts.run_role_checkpoint_resume_matrix "$RUNNER_TEMP/compact-resume-build/native-role-checkpoint-resume$suffix" ../compact-resume-normal > "$RUNNER_TEMP/compact-storage-resume-native.jsonl"
+      - name: Verify uninterrupted native four-epoch parity
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_checkpoint_continuous --output-dir "$RUNNER_TEMP/compact-continuous-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_checkpoint_continuous_matrix "$RUNNER_TEMP/compact-continuous-build/native-role-checkpoint-continuous$suffix" ../compact-continuous-normal > "$RUNNER_TEMP/compact-storage-continuous-native.jsonl"
       - name: Execute both full exact-policy matrices and historical-default byte comparisons
         shell: bash
         run: |
@@ -131,9 +138,9 @@ jobs:
           root=Path.cwd().parent
           for source in root.glob('compact-storage-*-profile-*'):
               if source.is_dir():shutil.copytree(source,out/source.name)
-          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal'):
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal'):
               if (root/name).is_dir():shutil.copytree(root/name,out/name)
-          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build'):
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build'):
               source=temp/name
               if source.is_dir():
                   target=out/name;target.mkdir()
