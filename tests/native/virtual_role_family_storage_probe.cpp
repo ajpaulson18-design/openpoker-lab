@@ -3,22 +3,23 @@
 #include <sstream>
 
 namespace {
-inline constexpr std::size_t observation_bytes=80;
-inline constexpr std::uint64_t observation_work(std::size_t rows) {return 256+128*rows;}
+inline constexpr std::size_t observation_bytes(bool policy) {return policy?104:80;}
+inline constexpr std::uint64_t observation_work(std::size_t rows,bool policy) {return 256+(policy?160:128)*rows;}
 
-f::Forecast observed_model(bool omit) {
-    auto model=resume::admit(r::PersistentCarrier::compact_continuous,omit);
-    model.parent+=observation_work(resume::rows);
-    model.work+=observation_work(resume::rows)+16*observation_bytes;
-    model.output+=observation_bytes;
-    model.entries+=observation_bytes;
-    model.payload+=8*observation_bytes;
+f::Forecast observed_model(bool omit,bool omit_uniform,bool policy) {
+    auto model=resume::admit(r::PersistentCarrier::compact_continuous,omit,omit_uniform);
+    const auto bytes=observation_bytes(policy);
+    model.parent+=observation_work(resume::rows,policy);
+    model.work+=observation_work(resume::rows,policy)+16*bytes;
+    model.output+=bytes;
+    model.entries+=bytes;
+    model.payload+=8*bytes;
     t::require(model.parent<=t::parent_cap && model.work<=t::work_cap && model.output<=f::output_upper &&
         model.entries<=t::entries_cap && model.payload<=t::payload_cap,"role family observation before preparation");
     return model;
 }
 
-void controls() {
+void controls(bool policy) {
     using Storage=r::e::Store;
     r::c::Limits c{1,2,8,1,2,32,0,0,0};
     c.max_work=r::c::Catalog::work_forecast(c);
@@ -27,7 +28,7 @@ void controls() {
     r::e::Limits l;
     l.max_stage_rows=2;l.max_stage_slots=8;l.max_rows_touched=8;l.max_slots_touched=32;
     l.max_reads=8;l.catalog_max_public_blocks=1;l.catalog_max_holding_count=2;l.policy_reads_per_row=1;
-    l.max_epochs=4;l.omit_zero_families=true;
+    l.max_epochs=4;l.omit_zero_families=true;l.omit_uniform_policies=policy;
     const auto storage=r::e::forecast(l);
     t::require(t::template_cap+t::history_cap+2*(storage.work+c.max_work)+1'000'000<=t::work_cap &&
         131072+35361+2*(storage.entries+c.max_metadata_entries)+8192<=t::entries_cap &&
@@ -40,8 +41,9 @@ void controls() {
     const Integer d=Integer(1)<<365;
     const Integer q=Integer(1)<<52;
     std::ostringstream output;
-    for (bool omit:{false,true}) {
-        l.omit_zero_families=omit;
+    for (bool candidate:{false,true}) {
+        l.omit_zero_families=policy || candidate;
+        l.omit_uniform_policies=policy && candidate;
         r::c::Catalog catalog(history,{2,2},c);
         Storage owner(catalog,history,{2,2},l,r::e::ArithmeticContract::weighted_joint_role_continuous);
         for(unsigned step=0;step<4;++step) {
@@ -60,6 +62,11 @@ void controls() {
                 }
                 if(step==2) {rr1[1]=d;rr1[3]=-d;}
                 if(step==3) rr0[1]=d;
+                if(policy) {
+                    if(step==1) {rr0[1]=2*d;rr0[2]=d;rr0[3]=d;}
+                    if(step==2) for(std::size_t i=0;i<4;++i) aa0[i]=first.units[i];
+                    if(step==3) {rr0[0]=d;rr0[1]=-d;}
+                }
                 lease.stage(ids[0],rr0,aa0,q,d);
                 lease.stage(ids[1],rr1,aa1,q,d);
             }
@@ -70,10 +77,12 @@ void controls() {
                 t::require((id==ids[0] || id==ids[1]) && units.size()==4 && rr.size()==4 && aa.size()==4,
                     "family control full restored row identity and shape");
                 ++rows;
-                output<<"ROW "<<omit<<' '<<step+1<<' '<<(id==ids[1]);
+                output<<"ROW "<<candidate<<' '<<step+1<<' '<<(id==ids[1]);
                 for(std::size_t i=0;i<4;++i) output<<' '<<rr[i]<<' '<<aa[i]<<' '<<units[i];
                 output<<' '<<families.regret_slots<<' '<<families.average_slots<<' '
-                    <<families.regret_capacity<<' '<<families.average_capacity<<'\n';
+                    <<families.regret_capacity<<' '<<families.average_capacity;
+                if(policy) output<<' '<<families.policy_slots<<' '<<families.policy_capacity;
+                output<<'\n';
             });
             t::require(rows==(step==0?1:2) && owner.receipt().commits==step+1 && !owner.failed(),
                 "family control complete published epoch");
@@ -84,7 +93,15 @@ void controls() {
     bool refused=false;
     try {(void)r::forecast(wrong);}catch(const std::exception&){refused=true;}
     t::require(refused,"family layout accepted legacy carrier");
-    output<<"PASS 14 168 1\n";
+    if(policy) {
+        wrong.persistent=r::PersistentCarrier::compact_continuous;
+        wrong.rows=r::e::role_resume_stage_rows;wrong.slots=r::e::role_resume_stage_slots;
+        wrong.omit_zero_families=false;wrong.omit_uniform_policies=true;
+        refused=false;
+        try {(void)r::forecast(wrong);}catch(const std::exception&){refused=true;}
+        t::require(refused,"implicit policies accepted without optional numeric families");
+    }
+    output<<(policy?"POLICY_PASS 14 168 2\n":"PASS 14 168 1\n");
     const auto report=output.str();
     t::require(report.size()<=8192 && history.receipt().work<=t::history_cap,"family controls complete output and History limits");
     std::cout<<report;
@@ -93,22 +110,28 @@ void controls() {
 
 int main(int argc,char** argv) {
     try {
-        if(argc==2 && std::string_view(argv[1])=="--controls") {controls();return 0;}
-        t::require(argc==3,"role family request file and explicit storage layout required");
+        if(argc==2 && std::string_view(argv[1])=="--controls") {controls(false);return 0;}
+        if(argc==2 && std::string_view(argv[1])=="--policy-controls") {controls(true);return 0;}
+        const bool policy=argc==4 && std::string_view(argv[3])=="observe-policy";
+        t::require(argc==3 || policy,"role family request file and explicit storage layout required");
         const std::string_view mode=argv[2];
-        t::require(mode=="dense" || mode=="omit-zero-families","role family unknown storage layout");
-        const bool omit=mode=="omit-zero-families";
-        const auto model=observed_model(omit);
+        t::require(mode=="dense" || mode=="omit-zero-families" || (policy && mode=="omit-uniform-policies"),
+            "role family unknown storage layout");
+        const bool omit=mode!="dense";
+        const bool omit_uniform=mode=="omit-uniform-policies";
+        const auto model=observed_model(omit,omit_uniform,policy);
         train_continuous(model,read_continuous_request(std::filesystem::path(argv[1])),
             [&](Output& out,auto& owner,auto& catalog,auto& history,auto& chance,std::uint64_t& parent) {
                 r::e::FamilyStorage totals;
                 final_checkpoint<true>(out,owner,catalog,history,chance,parent,epochs,&totals);
                 const auto rows=owner.storage_receipt().current_rows;
-                const auto work=observation_work(rows);
+                const auto work=observation_work(rows,policy);
                 parent+=work;
-                out.magic("OPLRFS01");
-                words(out,std::array<std::uint64_t,9>{1,omit,rows,totals.regret_slots,totals.average_slots,
+                out.magic(policy?"OPLRFS02":"OPLRFS01");
+                words(out,std::array<std::uint64_t,9>{policy?2U:1U,omit_uniform?2U:static_cast<unsigned>(omit),
+                    rows,totals.regret_slots,totals.average_slots,
                     totals.regret_capacity,totals.average_capacity,sizeof(Integer),work});
+                if(policy) words(out,std::array<std::uint64_t,3>{totals.policy_slots,totals.policy_capacity,sizeof(std::uint64_t)});
             });
         return 0;
     } catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 2;}

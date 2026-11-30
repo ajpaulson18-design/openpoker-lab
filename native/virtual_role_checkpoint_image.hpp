@@ -203,7 +203,7 @@ inline void Store::restore_role_checkpoint(std::span<const unsigned char> image)
                 entry.averages.assign(row.averages.begin(),row.averages.begin()+k);
                 entry.units.assign(row.units.begin(),row.units.begin()+k);
                 validate_entry(entry,k);
-                entry.payload_bits=entry_payload_bits(entry);
+                entry.payload_bits=entry_payload_bits(entry,k);
                 pending_payload_bits_+=entry.payload_bits;
                 pending_slots_+=k;
                 if (!pending_.emplace(id,std::move(entry)).second)

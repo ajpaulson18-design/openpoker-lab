@@ -33,10 +33,12 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
             std::span<const std::uint64_t> units,[[maybe_unused]] r::e::FamilyStorage families={}) {
         if constexpr (ObserveFamilies) {
             t::require(families.regret_slots<=families.regret_capacity && families.average_slots<=families.average_capacity &&
-                families.regret_capacity<=r::e::action_limit && families.average_capacity<=r::e::action_limit,
+                families.policy_slots<=families.policy_capacity && families.regret_capacity<=r::e::action_limit &&
+                families.average_capacity<=r::e::action_limit && families.policy_capacity<=r::e::action_limit,
                 "role family storage bounded vector capacity");
             totals->regret_slots+=families.regret_slots;totals->regret_capacity+=families.regret_capacity;
             totals->average_slots+=families.average_slots;totals->average_capacity+=families.average_capacity;
+            totals->policy_slots+=families.policy_slots;totals->policy_capacity+=families.policy_capacity;
         }
         const auto info=catalog.view(id);++rows;slots+=units.size();parent+=128;
         t::require(rr.size()==units.size() && aa.size()==units.size() && units.size()>=2 && units.size()<=4,

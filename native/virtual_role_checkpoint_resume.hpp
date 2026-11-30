@@ -64,7 +64,7 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 }
 
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
-                               bool omit_zero_families=false) {
+                               bool omit_zero_families=false,bool omit_uniform_policies=false) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -72,6 +72,7 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     const auto former_role=model.role;
     model.role_limits.persistent=carrier;
     model.role_limits.omit_zero_families=omit_zero_families;
+    model.role_limits.omit_uniform_policies=omit_uniform_policies;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
     model.role_limits.catalog_blocks=rows;
