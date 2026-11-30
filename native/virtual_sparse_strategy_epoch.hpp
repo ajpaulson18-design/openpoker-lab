@@ -44,6 +44,10 @@ inline constexpr std::size_t action_limit = 4;
 inline constexpr std::size_t epoch_limit = 2;
 inline constexpr std::size_t role_continuous_epochs = 4;
 inline constexpr std::size_t role_five_epochs = 5;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+inline constexpr std::size_t role_budget_epochs=32,role_budget_rows=1600,role_budget_slots=4200,
+    role_budget_encounters=1800,role_budget_quantized=640;
+#endif
 inline constexpr std::size_t legacy_slot_ceiling = 2'564;
 inline constexpr std::size_t role_resume_stage_rows = 203, role_resume_stage_slots = 546;
 inline constexpr std::size_t role_resume_rows = epoch_limit * role_resume_stage_rows;
@@ -98,12 +102,25 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     bool cold_backing=false;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    std::size_t budget_quantized_rows=0;
+#endif
 };
+inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    return l.budget_quantized_rows!=0;
+#else
+    return false;
+#endif
+}
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 inline cold::Limits cold_limits(const Limits& l) {
     return {l.max_epochs,l.max_rows_touched,l.max_stage_rows,std::uint64_t{1}<<(l.max_epochs-1),1
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
         ,true
+#endif
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        ,budgeted(l)?l.max_rows_touched:0
 #endif
     };
 }
@@ -230,9 +247,25 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 
 inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
+    const bool quota=budgeted(limits);
+    const bool typed=five||quota;
     const bool scheduled=limits.final_only_export;
+    std::size_t row_ceiling=1060,slot_ceiling=five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(quota) {
+        if(limits.max_epochs!=role_budget_epochs || !limits.cold_backing || !scheduled ||
+            !limits.direct_role_stage || !limits.resolve_view_leased || !limits.omit_uniform_policies ||
+            limits.catalog_max_holding_count!=2 || limits.max_restored_rows || limits.max_restored_slots ||
+            limits.max_reads!=limits.max_rows_touched || limits.max_stage_rows>limits.max_rows_touched ||
+            limits.max_stage_slots>limits.max_slots_touched || limits.budget_quantized_rows>role_budget_quantized ||
+            limits.budget_quantized_rows>limits.max_rows_touched ||
+            limits.budget_quantized_rows>limits.max_epochs*limits.scheduled_quantized_rows_per_epoch)
+            throw Error(ErrorKind::invalid_limits,"invalid bounded cold lifetime");
+        row_ceiling=role_budget_rows;slot_ceiling=role_budget_slots;
+    }
+#endif
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-    if(limits.cold_backing && (!five || !scheduled || !limits.direct_role_stage ||
+    if(limits.cold_backing && (!typed || !scheduled || !limits.direct_role_stage ||
         !limits.resolve_view_leased || limits.catalog_max_holding_count!=2 || !limits.omit_uniform_policies))
         throw Error(ErrorKind::invalid_limits,"cold backing limited to exact scheduled proof9 role contract");
 #endif
@@ -240,22 +273,22 @@ inline Forecast forecast(const Limits& limits) {
         (limits.resolve_view_leased ? (!scheduled || limits.catalog_max_menu_actions!=action_limit) :
             limits.catalog_max_menu_actions!=catalog::maximum_actions) ||
         (scheduled!=(limits.scheduled_quantized_rows_per_epoch!=0)) ||
-        (scheduled && (!five || limits.policy_reads_per_row!=1 ||
+        (scheduled && (!typed || limits.policy_reads_per_row!=1 ||
             limits.scheduled_quantized_rows_per_epoch>role_proof9_quantized_rows_per_epoch ||
             limits.scheduled_quantized_rows_per_epoch>limits.max_stage_rows)) ||
-        (limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs && !five) ||
-        (five && (!limits.omit_uniform_policies || limits.max_restored_rows ||
+        (limits.max_epochs != epoch_limit && limits.max_epochs != role_continuous_epochs && !typed) ||
+        (typed && (!limits.omit_uniform_policies || limits.max_restored_rows ||
             limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)) ||
         !limits.max_rows_touched ||
-        limits.max_rows_touched > 1'060 || !limits.max_slots_touched ||
-        limits.max_slots_touched > (five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling) ||
+        limits.max_rows_touched > row_ceiling || !limits.max_slots_touched ||
+        limits.max_slots_touched > slot_ceiling ||
         !limits.max_stage_rows || limits.max_stage_rows > 530 ||
         !limits.max_stage_slots || limits.max_stage_slots > 1'282 ||
         limits.max_restored_rows > role_resume_rows || limits.max_restored_slots > role_resume_slots ||
         ((!limits.max_restored_rows) != (!limits.max_restored_slots)) ||
         (limits.omit_uniform_policies && !limits.omit_zero_families) ||
-        limits.max_epochs * limits.max_stage_rows + limits.max_restored_rows > limits.max_rows_touched ||
-        limits.max_epochs * limits.max_stage_slots + limits.max_restored_slots > limits.max_slots_touched ||
+        (!quota && (limits.max_epochs * limits.max_stage_rows + limits.max_restored_rows > limits.max_rows_touched ||
+            limits.max_epochs * limits.max_stage_slots + limits.max_restored_slots > limits.max_slots_touched)) ||
         (limits.policy_reads_per_row!=1 && limits.policy_reads_per_row!=2) ||
         (limits.catalog_seen_storage!=catalog::Limits::SeenStorage::eager_bitmap &&
          limits.catalog_seen_storage!=catalog::Limits::SeenStorage::first_holding_inline) ||
@@ -289,6 +322,20 @@ inline Forecast forecast(const Limits& limits) {
         (256 + action_limit * (copy_cost(649) + copy_cost(382) + 8));
     f.max_quantized_rows = limits.max_epochs * (scheduled?limits.scheduled_quantized_rows_per_epoch:
         limits.max_stage_rows) + limits.max_restored_rows;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(quota) {
+        // The same per-operation charges, summed over separately enforced
+        // cumulative counts rather than the product of per-world maxima.
+        const auto n=limits.max_rows_touched,k=limits.max_slots_touched,t=limits.max_epochs;
+        f.read_work=limits.max_reads*(160+32*action_limit+2*map_work)+128*n;
+        f.stage_work=t*1024+n*(512+2*row_map_work(limits.max_stage_rows)+2*map_work+128+128+typed_stage_work)+
+            k*(stage_slot_work()+32+16);
+        f.commit_work=t*2048+n*(256+map_work+32*action_limit+256+typed_commit_row_work);
+        f.enumeration_work=n*(256+row_map_work(limits.max_stage_rows));
+        f.export_work=128+256*n+k*(copy_cost(649)+copy_cost(382)+8);
+        f.max_quantized_rows=limits.budget_quantized_rows;
+    }
+#endif
     if (limits.max_restored_rows) {
         const auto bytes = 56 + 40 * limits.max_restored_rows + 64 * limits.max_restored_slots;
         f.restore_work = 1024 + 8 * bytes +
@@ -326,12 +373,13 @@ inline Forecast forecast(const Limits& limits) {
     f.component_work = f.own_work + f.quantizer_work;
     f.work = f.own_work + f.quantizer_work + f.catalog_read_work + f.history_read_work;
     f.entries = 256 + 48 * limits.max_rows_touched + 16 * limits.max_slots_touched + 2'048;
-    f.payload_bits = 2 * std::min(limits.max_slots_touched,legacy_slot_ceiling) * (649 + 382 + 64) +
+    f.payload_bits = 2 * (quota?limits.max_slots_touched:std::min(limits.max_slots_touched,legacy_slot_ceiling)) * (649 + 382 + 64) +
         2 * limits.max_rows_touched * 2'048 + 64 * 64'000;
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     if(limits.cold_backing) {
         f.backing=cold::forecast(cold_limits(limits));
-        f.codec_work=limits.max_reads*cold_policy_work+2*limits.max_stage_rows*limits.max_epochs*cold_codec_work;
+        f.codec_work=limits.max_reads*cold_policy_work+
+            2*(quota?limits.max_rows_touched:limits.max_stage_rows*limits.max_epochs)*cold_codec_work;
         f.backing_bytes=f.backing.metadata_bytes+f.backing.numeric_bytes+
             cold_cache_node_bytes*limits.max_stage_rows+8192;
         f.own_work+=f.codec_work;
@@ -496,7 +544,7 @@ private:
         const auto expected=(arithmetic==ArithmeticContract::weighted_joint_single_pass ||
             arithmetic==ArithmeticContract::weighted_joint_role_compact || resume || continuous)?1U:2U;
         if (limits.policy_reads_per_row!=expected || resume!=(limits.max_restored_rows!=0) ||
-            (continuous ? (limits.max_epochs!=role_continuous_epochs && limits.max_epochs!=role_five_epochs)
+            (continuous ? (limits.max_epochs!=role_continuous_epochs && limits.max_epochs!=role_five_epochs && !budgeted(limits))
                         : limits.max_epochs!=epoch_limit) ||
             (limits.omit_zero_families && !continuous) ||
             ((resume || continuous) && (limits.max_stage_rows>role_resume_stage_rows || limits.max_stage_slots>role_resume_stage_slots)))
@@ -585,8 +633,16 @@ private:
     [[nodiscard]] bool four_epoch_role() const noexcept {
         return role_resume() || arithmetic_==ArithmeticContract::weighted_joint_role_continuous;
     }
-    [[nodiscard]] std::size_t regret_width() const noexcept {return compact_role()?371+four_epoch_role():649;}
-    [[nodiscard]] std::size_t average_width() const noexcept {return compact_role()?54+four_epoch_role():382;}
+    [[nodiscard]] std::size_t regret_width() const noexcept {return budgeted(limits_)?375:compact_role()?371+four_epoch_role():649;}
+    [[nodiscard]] std::size_t average_width() const noexcept {return budgeted(limits_)?58:compact_role()?54+four_epoch_role():382;}
+    [[nodiscard]] TypedCells typed_peak_limit() const noexcept {
+        if(budgeted(limits_))return {limits_.max_slots_touched,limits_.max_slots_touched,limits_.max_slots_touched};
+        return role_five_resident;
+    }
+    [[nodiscard]] TypedCells typed_committed_limit() const noexcept {
+        if(budgeted(limits_))return {limits_.max_slots_touched,limits_.max_slots_touched,limits_.max_slots_touched};
+        return role_five_committed;
+    }
     static std::span<const Integer> family_values(const MenuArray<Integer>& family, std::size_t actions) {
         if (!family.empty()) return family.view();
         static const std::array<Integer, action_limit> zeroes{};
@@ -771,6 +827,9 @@ public:
             try {
                 if (raw_complete_ || actor > 1 || holding >= owner_->hand_counts_[actor])
                     owner_->reject(ErrorKind::row_or_menu, "sparse frozen policy read outside active walk");
+                if(budgeted(owner_->limits_) && (owner_->receipt_.reads>=owner_->limits_.max_reads ||
+                    reads_>=owner_->limits_.max_stage_rows))
+                    owner_->reject(ErrorKind::resource_limit,"sparse lifetime policy read quota");
                 owner_->charge(160 + 32 * action_limit +
                     2 * row_map_work(owner_->limits_.max_rows_touched));
                 if (++reads_ > owner_->limits_.max_reads || ++owner_->receipt_.reads > owner_->limits_.max_reads)
@@ -778,6 +837,9 @@ public:
                 const auto info = owner_->history_->decision_key(cursor);
                 if (info.actor != actor || !info.actions || info.actions > action_limit)
                     owner_->reject(ErrorKind::row_or_menu, "sparse policy history actor/menu mismatch");
+                if(budgeted(owner_->limits_) &&
+                    owner_->receipt_.staged_slots+slots_+info.actions>owner_->limits_.max_slots_touched)
+                    owner_->reject(ErrorKind::resource_limit,"sparse lifetime observed slot quota");
                 std::array<std::string_view, action_limit> tokens{};
                 owner_->history_->decision_actions(cursor, std::span(tokens).first(info.actions));
                 const auto actions=std::span(tokens).first(info.actions);
@@ -886,7 +948,9 @@ public:
             check();
             if (!raw_complete_) owner_->reject(ErrorKind::incomplete_walk, "sparse rows are unavailable before walk seal");
             if (observed_rows_consumed_) owner_->reject(ErrorKind::incomplete_walk, "sparse row enumeration is one-shot");
-            owner_->charge(owner_->forecast_.enumeration_work / owner_->limits_.max_epochs);
+            owner_->charge(budgeted(owner_->limits_)?
+                observed_.size()*(256+row_map_work(owner_->limits_.max_stage_rows)):
+                owner_->forecast_.enumeration_work / owner_->limits_.max_epochs);
             observed_rows_consumed_ = true;
             try {
                 for (const auto& [id, seen] : observed_) callback(id, seen.actions, seen.reads);
@@ -1119,7 +1183,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const auto actions=raw_regrets.size();
         const bool omit = limits_.omit_zero_families;
         const bool omit_uniform = limits_.omit_uniform_policies;
-        const bool typed = limits_.max_epochs==role_five_epochs;
+        const bool typed = limits_.max_epochs==role_five_epochs || budgeted(limits_);
         const bool direct = limits_.direct_role_stage;
         if (epoch_stage_rows_+1>limits_.max_stage_rows || epoch_stage_slots_+actions>limits_.max_stage_slots ||
             receipt_.staged_rows+1>limits_.max_rows_touched || receipt_.staged_slots+actions>limits_.max_slots_touched)
@@ -1230,7 +1294,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                 prior.averages || update_averages ? actions : 0, prior.policies || regret_changed ? actions : 0};
             const auto growth = epoch_growth_ + (row_cells-prior);
             const auto live = receipt_.committed_cells + pending_cells_ + row_cells;
-            if (!growth.fits(role_world_growth) || !live.fits(role_five_resident))
+            if (!growth.fits(role_world_growth) || !live.fits(typed_peak_limit()))
                 reject(ErrorKind::resource_limit,"sparse typed row allocation exceeds preadmission");
             epoch_growth_ = growth;
             receipt_.requested_peak_cells.include_peak(live);
@@ -1358,7 +1422,7 @@ inline void Store::commit_impl() {
     try {
         if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || staged_ids_.empty())
             reject(ErrorKind::epoch_limit, "sparse commit requires a staged complete epoch");
-        const bool typed = limits_.max_epochs==role_five_epochs;
+        const bool typed = limits_.max_epochs==role_five_epochs || budgeted(limits_);
         charge(2'048 + pending_count() *
             (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128 + (typed ? typed_commit_row_work : 0)) +
             staged_ids_.size() * 128);
@@ -1396,7 +1460,7 @@ inline void Store::commit_impl() {
             2'048 * staged_ids_.size();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits, transient_payload);
         if (projected_rows > limits_.max_rows_touched || projected_slots > limits_.max_slots_touched ||
-            (typed && !projected_cells.fits(role_five_committed)) ||
+            (typed && !projected_cells.fits(typed_committed_limit())) ||
             projected_rows + pending_count() + staged_ids_.size() > forecast_.entries ||
             projected_payload > limits_.max_payload_bits || transient_payload > limits_.max_payload_bits ||
             receipt_.work + receipt_.quantizer_work > limits_.max_work ||

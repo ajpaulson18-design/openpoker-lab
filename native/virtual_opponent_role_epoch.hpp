@@ -37,7 +37,23 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     bool proof9_cold_backing=false;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    std::size_t total_rows=0,total_slots=0,total_encounters=0,total_quantized=0;
+#endif
 };
+inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    return l.total_rows!=0;
+#else
+    return false;
+#endif
+}
+inline std::size_t encounter_bound(const Limits& l,std::size_t epochs) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(budgeted(l))return l.total_encounters;
+#endif
+    return epochs*l.encounters;
+}
 struct Forecast {
     e::Limits storage_limits{};
     e::Forecast storage{};
@@ -53,14 +69,29 @@ inline Forecast forecast(Limits l) {
     const bool continuous=l.persistent==PersistentCarrier::compact_continuous;
     const bool extended=resume || continuous;
     const bool five=continuous && l.continuous_epochs==e::role_five_epochs;
+    const bool quota=budgeted(l);
+    const bool typed=five||quota;
+    auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    require(quota ? (continuous && l.continuous_epochs==e::role_budget_epochs && l.proof9_quality &&
+        l.proof9_scheduled && l.proof9_leased_catalog && l.proof9_direct_stage && l.proof9_cold_backing &&
+        l.omit_zero_families && l.omit_uniform_policies &&
+        l.total_rows>=l.rows && l.total_rows<=e::role_budget_rows &&
+        l.total_slots>=l.slots && l.total_slots<=e::role_budget_slots &&
+        l.total_encounters>=l.encounters && l.total_encounters<=e::role_budget_encounters &&
+        l.total_quantized>0 && l.total_quantized<=e::role_budget_quantized && l.total_quantized<=l.total_rows) :
+        (!l.total_slots && !l.total_encounters && !l.total_quantized),
+        "role bounded cold lifetime quotas");
+    if(quota)catalog_ceiling=l.total_rows;
+#endif
     require(l.rows && l.rows<=maximum_rows && l.slots>=2 && l.slots<=maximum_slots &&
         l.encounters>=2 && l.encounters<=maximum_encounters && l.catalog_blocks &&
-        l.catalog_blocks<=(extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408) &&
+        l.catalog_blocks<=catalog_ceiling &&
         l.holding_count && l.holding_count<=1326 && l.work && l.work<=e::work_cap &&
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
         (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || extended) &&
-        (l.continuous_epochs==e::role_continuous_epochs || (five && l.omit_uniform_policies)) &&
-        (!l.proof9_quality || (five && l.holding_count==2)) &&
+        (l.continuous_epochs==e::role_continuous_epochs || (typed && l.omit_uniform_policies)) &&
+        (!l.proof9_quality || (typed && l.holding_count==2)) &&
         (!l.proof9_scheduled || l.proof9_quality) &&
         (!l.proof9_leased_catalog || l.proof9_scheduled) &&
         (!l.proof9_direct_stage || l.proof9_leased_catalog) &&
@@ -83,12 +114,18 @@ inline Forecast forecast(Limits l) {
     s.direct_role_stage=l.proof9_direct_stage;
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     s.cold_backing=l.proof9_cold_backing;
-    require(!s.cold_backing || (l.proof9_direct_stage && l.proof9_quality && five),"role cold backing contract");
+    require(!s.cold_backing || (l.proof9_direct_stage && l.proof9_quality && typed),"role cold backing contract");
 #endif
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
     s.catalog_max_holding_count=l.holding_count;s.max_work=l.work;s.max_entries=l.entries;s.max_payload_bits=l.payload_bits;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(quota) {
+        s.max_rows_touched=l.total_rows;s.max_slots_touched=l.total_slots;
+        s.max_reads=l.total_rows;s.budget_quantized_rows=l.total_quantized;
+    }
+#endif
     if (resume) {
         s.max_restored_rows=e::role_resume_rows;s.max_restored_slots=e::role_resume_slots;
         s.max_rows_touched+=s.max_restored_rows;s.max_slots_touched+=s.max_restored_slots;
@@ -98,7 +135,11 @@ inline Forecast forecast(Limits l) {
     // target seals, one raw seal and commit. Exports are separately bounded.
     f.own_work=512+s.max_epochs*(256+l.encounters*observe_work(l.rows)+l.rows*(4096+128)+512+256+256+256);
     // decision_key (32), visible_size (8), visible_board (8), per role visit.
-    f.extra_history_work=s.max_epochs*l.encounters*48;
+    f.extra_history_work=encounter_bound(l,s.max_epochs)*48;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(quota)f.own_work=512+s.max_epochs*(256+512+256+256+256)+
+        l.total_encounters*observe_work(l.rows)+l.total_rows*(4096+128);
+#endif
     f.cache_entries=256+64*l.rows;
     f.cache_payload_bits=64*f.cache_entries+2*(4*630+4*365+425);
     f.work=f.storage.work+f.own_work+f.extra_history_work;
@@ -232,7 +273,7 @@ public:
                 check();require(!sealed_ && target_<2 && actor<2 && holding==certificate_.holding_indices()[actor],
                     "role epoch actor/selected holding/phase");
                 require(encounters_<owner_.limits_.encounters &&
-                    owner_.receipt_.encounters<owner_.forecast_.storage_limits.max_epochs*owner_.limits_.encounters,
+                    owner_.receipt_.encounters<encounter_bound(owner_.limits_,owner_.forecast_.storage_limits.max_epochs),
                     "role epoch role encounter bound");
                 owner_.charge(observe_work(owner_.limits_.rows));
                 const auto info=owner_.history_.decision_key(cursor);
@@ -242,6 +283,13 @@ public:
                 const Key key{actor,holding,info.ordinal};auto found=cache_.find(key);
                 if(found==cache_.end()) {
                     require(cache_.size()<owner_.limits_.rows && info.actions<=owner_.limits_.slots-slots_,"role epoch cache row/slot bound");
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+                    if(budgeted(owner_.limits_)) {
+                        require(owner_.receipt_.frozen_reads<owner_.limits_.total_rows,"role lifetime row quota");
+                        require(owner_.receipt_.staged_slots+slots_+info.actions<=owner_.limits_.total_slots,
+                            "role lifetime observed slot quota");
+                    }
+#endif
                     const auto view=lease_.frozen_policy(cursor,actor,holding);
                     require(view.row.actor==actor && view.row.holding_index==holding && view.row.history_ordinal==info.ordinal &&
                         view.units.size()==info.actions,"role epoch borrowed full row identity");

@@ -1,5 +1,8 @@
 // Full52 fixed-template T2 research updates from supplied deterministic tapes.
 #include "../../native/virtual_opponent_role_walk.hpp"
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+#include "../../native/virtual_role_checkpoint_resume.hpp"
+#endif
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -49,16 +52,51 @@ public:
 class Output final {
     const std::size_t capacity_;
     std::vector<unsigned char> data_;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    std::unique_ptr<r::e::cold::BufferedFile> spool_;
+    std::filesystem::path spool_path_;
+    std::size_t spool_size_=0;
+    void spool_write(const std::array<unsigned char,8>& bytes) {
+        t::require(spool_size_<=capacity_ && bytes.size()<=capacity_-spool_size_,"role private spool byte cap");
+        t::require(std::fwrite(bytes.data(),1,bytes.size(),spool_->get())==bytes.size(),"role private spool write");
+        spool_size_+=bytes.size();
+    }
+#endif
 public:
     explicit Output(std::size_t capacity=f::output_upper) : capacity_(capacity) {
         t::require(capacity_<=f::output_upper,"role output reservation");
         data_.reserve(capacity_);
     }
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    Output(std::size_t capacity,const std::filesystem::path& path):capacity_(capacity),spool_path_(path) {
+        t::require(capacity_ && capacity_<=openpoker::virtual_role_checkpoint_resume::budget32_output_upper() &&
+            path.native().size()<=1024,"role bounded private spool reservation");
+        // BufferedFile owns the fixed 4 KiB stdio buffer; no vector is
+        // reserved here. The final pass below uses only another 4 KiB.
+        spool_=std::make_unique<r::e::cold::BufferedFile>(path,true,true);
+    }
+#endif
     void word(std::uint64_t value) {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        if(spool_) {
+            std::array<unsigned char,8> bytes{};
+            for(unsigned i=0;i<8;++i)bytes[i]=static_cast<unsigned char>(value>>(8*i));
+            spool_write(bytes);return;
+        }
+#endif
         t::require(data_.size()+8<=capacity_,"role private output bound");
         for(unsigned i=0;i<8;++i)data_.push_back(static_cast<unsigned char>(value>>(8*i)));
     }
-    void magic(const char* text){for(unsigned i=0;i<8;++i){t::require(data_.size()<capacity_,"role output magic bound");data_.push_back(static_cast<unsigned char>(text[i]));}}
+    void magic(const char* text) {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        if(spool_) {
+            std::array<unsigned char,8> bytes{};
+            for(unsigned i=0;i<8;++i)bytes[i]=static_cast<unsigned char>(text[i]);
+            spool_write(bytes);return;
+        }
+#endif
+        for(unsigned i=0;i<8;++i){t::require(data_.size()<capacity_,"role output magic bound");data_.push_back(static_cast<unsigned char>(text[i]));}
+    }
     void integer(const Integer& value,std::size_t words,bool signed_value) {
         t::require((signed_value || value>=0) && r::e::magnitude_bits(value)<=64*words-static_cast<unsigned>(signed_value),"role output integer extent");
         const bool negative=value<0;const Integer magnitude=negative?-value:value;std::array<std::uint64_t,11> raw{};
@@ -66,12 +104,40 @@ public:
         if(negative){std::uint64_t carry=1;for(std::size_t i=0;i<words;++i){raw[i]=~raw[i];const auto before=raw[i];raw[i]+=carry;carry=static_cast<std::uint64_t>(carry && raw[i]<before);}}
         for(std::size_t i=0;i<words;++i)word(raw[i]);
     }
-    [[nodiscard]] std::size_t size() const{return data_.size();}
+    [[nodiscard]] std::size_t size() const {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        if(spool_)return spool_size_;
+#endif
+        return data_.size();
+    }
     void publish() const {
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        if(spool_) {
+            auto* file=spool_->get();
+            t::require(std::fflush(file)==0 && std::filesystem::file_size(spool_path_)==spool_size_ &&
+                std::fseek(file,0,SEEK_SET)==0,"role private spool flush/extent/rewind");
+            std::array<char,4096> block{};
+            std::size_t remaining=spool_size_;
+            while(remaining) {
+                const auto count=std::min(block.size(),remaining);
+                t::require(std::fread(block.data(),1,count,file)==count,"role final spool short read");
+                std::cout.write(block.data(),static_cast<std::streamsize>(count));
+                t::require(bool(std::cout),"role final streamed output write");
+                remaining-=count;
+            }
+            t::require(std::fgetc(file)==EOF && !std::ferror(file),"role complete final spool extent");
+            spool_->close();
+            return;
+        }
+#endif
         std::cout.write(reinterpret_cast<const char*>(data_.data()),static_cast<std::streamsize>(data_.size()));
         t::require(bool(std::cout),"role final output write");
     }
 };
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+static_assert(sizeof(Output)+sizeof(r::e::cold::BufferedFile)+4096+2048<=
+    openpoker::virtual_role_checkpoint_resume::budget32_spool_bytes,"bounded output spool owner and copy buffer");
+#endif
 template<class Values> void words(Output& out,const Values& values){for(const auto n:values)out.word(n);}
 template<class TicketSource>
 void raw_world(Output& out,unsigned epoch,const r::Certificate& sample,const w::BasicWalk<TicketSource>& walk) {

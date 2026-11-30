@@ -41,7 +41,8 @@ void write_model(Output& out,const f::Forecast& model,std::uint64_t profile,std:
     words(out,std::array<std::uint64_t,20>{1,profile,first,first+total,model.work,model.entries,model.payload,model.output,
         request_cap,model.catalog.max_work,model.history,model.chance,model.component,model.parent,
         model.raw.work(),model.role.storage.restore_work,model.role_limits.rows,model.role_limits.slots,
-        total*r::e::role_resume_stage_rows,total*r::e::role_resume_stage_slots});
+        r::e::budgeted(model.role.storage_limits)?model.role.storage_limits.max_rows_touched:total*r::e::role_resume_stage_rows,
+        r::e::budgeted(model.role.storage_limits)?model.role.storage_limits.max_slots_touched:total*r::e::role_resume_stage_slots});
 }
 
 template<std::size_t Epochs,class Template>

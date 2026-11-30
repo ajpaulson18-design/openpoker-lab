@@ -173,6 +173,10 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     bool append_records=false;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    // Zero preserves the old fully reserved lifetime product.
+    std::uint64_t cumulative_stages=0;
+#endif
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -186,11 +190,20 @@ inline Forecast forecast(const Limits& l) {
         l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
         l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs) &&
         (l.lookups_per_stage==1 || l.lookups_per_stage==2),"cold row bounded limits");
+    auto stage_total=l.epochs*l.stage_rows;
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(l.cumulative_stages) {
+        require(l.append_records && l.cumulative_stages>=l.stage_rows &&
+            l.cumulative_stages<=stage_total && l.directory_rows<=l.cumulative_stages,
+            "cold cumulative append lifetime");
+        stage_total=l.cumulative_stages;
+    }
+#endif
     Forecast f;
     f.metadata_bytes=160*l.directory_rows+16*l.stage_rows+4096;
     f.file_bytes=2*l.directory_rows*record_bytes;
-    f.lookup_calls=l.lookups_per_stage*l.epochs*l.stage_rows;
-    f.write_records=l.epochs*l.stage_rows;
+    f.lookup_calls=l.lookups_per_stage*stage_total;
+    f.write_records=stage_total;
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     // Every retained stage appends exactly one immutable record; file growth
     // is bounded by cumulative stage visits, not by current visible rows.
@@ -202,7 +215,7 @@ inline Forecast forecast(const Limits& l) {
     f.read_records=f.lookup_calls+f.export_rows;
     const auto m=map_work(l.directory_rows);
     f.work=512+256*l.epochs+f.lookup_calls*(m+128)+f.write_records*(m+1024)+
-        (f.read_records+f.write_records)*record_work+l.epochs*(1024+128*l.stage_rows)+
+        (f.read_records+f.write_records)*record_work+1024*l.epochs+128*stage_total+
         f.export_calls*256+128*f.export_rows;
     require(f.work<=work_cap && f.metadata_bytes<=2*1024*1024 &&
         f.file_bytes<=8*1024*1024 && f.numeric_bytes<=64*1024,"cold row complete component bounded reservation");

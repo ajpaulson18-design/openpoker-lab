@@ -27,6 +27,10 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
         saved.current_rows<=(wide?total_epochs*r::e::role_resume_stage_rows:408) &&
         saved.current_slots<=(wide?total_epochs*r::e::role_resume_stage_slots:1632),
         "final checkpoint requires all local commits and no earlier export");
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+    if(r::e::budgeted(owner.admitted_forecast().storage_limits))out.magic("OPLRCP04");
+    else
+#endif
     out.magic(total_epochs==r::e::role_five_epochs?"OPLRCP03":wide?"OPLRCP02":"OPLRCP01");
     words(out,std::array<std::uint64_t,6>{total_epochs,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
@@ -145,7 +149,11 @@ void train_checkpoint(const f::Forecast& model,std::uint64_t profile,const Selec
 namespace seeded=openpoker::virtual_role_seeded_tickets;
 template<std::size_t Epochs>
 struct SeededSchedule {
-    static_assert(Epochs==2 || Epochs==r::e::role_continuous_epochs || Epochs==r::e::role_five_epochs);
+    static_assert(Epochs==2 || Epochs==r::e::role_continuous_epochs || Epochs==r::e::role_five_epochs
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        || Epochs==r::e::role_budget_epochs
+#endif
+    );
     static constexpr std::uint64_t wire_extension=176;
     static_assert(checkpoint_wire_upper+wire_extension<=f::output_upper);
     static_assert(checkpoint_upper+seeded::t2_work<=2*512+3*816*(64+98));
@@ -186,6 +194,10 @@ struct SeededSchedule {
         const auto actual=seeded::setup_work+blocks*seeded::compression_work+total_tickets*seeded::ticket_work;
         t::require(blocks<=1+43*Epochs && total_tickets<=204*Epochs && actual<=seeded::work_bound(Epochs),
             "seeded complete source ledger");
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        if constexpr(Epochs==r::e::role_budget_epochs)out.magic("OPLRSR04");
+        else
+#endif
         out.magic(Epochs==2?"OPLRSR01":Epochs==r::e::role_five_epochs?"OPLRSR03":"OPLRSR02");
         for (const auto& world:worlds) words(out,world.blocks);
         for (const auto& counts:action_blocks) words(out,counts);

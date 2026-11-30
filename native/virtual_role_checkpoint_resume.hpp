@@ -151,4 +151,69 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
         "role checkpoint continuation exceeds unchanged caps");
     return model;
 }
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+struct Budget32 {
+    std::size_t row_visits=state::role_budget_rows,slot_visits=state::role_budget_slots,
+        encounters=state::role_budget_encounters,quantized=state::role_budget_quantized;
+};
+inline constexpr std::size_t budget32_spool_bytes=12288,budget32_receipt_bytes=104;
+inline constexpr std::uint64_t budget32_receipt_work=256;
+inline constexpr std::size_t budget32_output_upper(Budget32 quota={}) {
+    constexpr auto t=state::role_budget_epochs;
+    // Each charged row, slot, and ticket appears once in the raw transcript.
+    // The latest full-key image cannot exceed the same cumulative row/slot quota.
+    return 200+t*(432+32)+48*quota.row_visits+72*quota.slot_visits+64*tickets_per_world*t+
+        checkpoint::header_bytes+checkpoint::row_bytes*quota.row_visits+
+        checkpoint::slot_bytes*quota.slot_visits+296+104+(8+t*4*8+16)+272+40+budget32_receipt_bytes+24;
+}
+static_assert(budget32_output_upper()==993184);
+inline forecast::Forecast admit_budget32(Budget32 quota={}) {
+    auto model=forecast::domain(role::PersistentCarrier::compact,true);
+    const auto former_catalog=model.catalog;
+    const auto former_role=model.role;
+    auto& l=model.role_limits;
+    l.persistent=role::PersistentCarrier::compact_continuous;
+    l.omit_zero_families=true;l.omit_uniform_policies=true;l.continuous_epochs=state::role_budget_epochs;
+    l.proof9_quality=true;l.proof9_scheduled=true;l.proof9_leased_catalog=true;
+    l.proof9_direct_stage=true;l.proof9_cold_backing=true;
+    l.holding_count=2;l.rows=state::role_resume_stage_rows;l.slots=state::role_resume_stage_slots;
+    l.catalog_blocks=quota.row_visits;l.total_rows=quota.row_visits;l.total_slots=quota.slot_visits;
+    l.total_encounters=quota.encounters;l.total_quantized=quota.quantized;
+    model.role=role::forecast(l);
+    auto& catalog=model.catalog;
+    catalog.max_public_blocks=quota.row_visits;catalog.max_information_rows_seen=quota.row_visits;
+    catalog.max_action_slots_seen=quota.slot_visits;catalog.max_menus=menus;catalog.max_holding_count=2;
+    // Cold final export carries its immutable full-key descriptor; it never
+    // performs another Catalog view.
+    catalog.max_lookups=quota.row_visits;catalog.max_menu_actions=state::action_limit;catalog.combined_views=true;
+    catalog.max_work=role::c::Catalog::work_forecast(catalog);
+    catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
+    catalog.max_metadata_payload_bits=64*catalog.max_metadata_entries;
+    constexpr auto epochs=state::role_budget_epochs;
+    model.history=model.history-former_role.storage.history_read_work+model.role.storage.history_read_work+
+        (epochs-2)*forecast::history_per_world+model.role.extra_history_work-former_role.extra_history_work;
+    using Prepared=training::prepared::PreparedPublicChance;
+    model.chance=Prepared::weighted_joint_setup_work_bound(2,2)+epochs*Prepared::weighted_joint_ticket_work_bound(2,2);
+    model.component=model.role.storage.component_work+model.role.own_work;
+    model.parent=1044096+epochs*model.raw.work()+512+128*quota.row_visits+64*quota.slot_visits+
+        seeded::work_bound(epochs)+typed_receipt_work+512+256+budget32_receipt_work;
+    constexpr auto request_bytes=forecast::input_cap;
+    model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+
+        catalog.max_metadata_entries+model.role.entries+request_bytes+budget32_spool_bytes;
+    model.payload=model.payload-former_catalog.max_metadata_payload_bits-former_role.payload_bits-64*forecast::input_cap-8*model.output+
+        catalog.max_metadata_payload_bits+model.role.payload_bits+64*request_bytes+8*budget32_spool_bytes;
+    model.output=budget32_output_upper(quota);
+    // Charge the established complete wire ledger and a second complete pass
+    // for the bounded scratch spool, not memory proportional to output bytes.
+    model.work=training::template_cap+catalog.max_work+model.history+model.chance+model.component+
+        model.parent+16*(model.output+request_bytes)+16*model.output;
+    training::require(catalog.max_work<=42000000 && model.history<=training::history_cap &&
+        model.chance<=training::chance_cap && model.component<=training::state_cap &&
+        model.parent<=training::parent_cap && model.work<=training::work_cap &&
+        model.entries<=training::entries_cap && model.payload<=training::payload_cap &&
+        model.output<=budget32_output_upper(),"bounded cold T32 composed preflight exceeds unchanged caps");
+    return model;
+}
+#endif
+
 } // namespace openpoker::virtual_role_checkpoint_resume
