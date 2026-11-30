@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 405278,
+      "expanded_bytes": 618903,
+      "file": "observations.zip",
+      "manifest_sha256": "6687d4151a97221069d989447ae18576ec0170ec93adf5bf367676f504776d7b",
+      "members": 827,
+      "sha256": "fe5f8ecbab66f552ccd7248a6229e708f6aa925c03ae92908f6fe1c0e7b39f28"
+    },
+    {
+      "bytes": 45165,
+      "expanded_bytes": 82525,
+      "file": "builds.zip",
+      "manifest_sha256": "0c5ded0f74a3a9fca27388f4a9476397468ac338eb946dade7ef5595f3c97e42",
+      "members": 60,
+      "sha256": "341e7bdef8a511afd6eefe17a60d0513578d7ae07d55ae39c00babbf9a8e57d7"
+    },
+    {
+      "bytes": 1205830,
+      "expanded_bytes": 4386215,
+      "file": "objects.zip",
+      "manifest_sha256": "ba4a51d66b6deb4fa93ee5d4741908718cc2aec2de85a76b143288f3284bf8ed",
+      "members": 172,
+      "sha256": "e98903d5b4e087fc5c545747d76fc067ce1afa7a93ec72302ceafcea025df634"
+    }
+  ],
+  "exact_shared_objects": 171,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "35ff157fcfbd5d2433b861d287e52e25bfe4c998aadf07b0505d00cadcdc0114",
+  "scope": "Exact policy vector capacities, repeated-row controls, and complete earlier-layout regression. Fixed full52 four-epoch experiment. No latency, RSS or larger-game quality claim.",
+  "stored_expanded_bytes": 5087643,
+  "version": "role-policy-storage-package-v1"
+}
