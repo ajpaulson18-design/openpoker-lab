@@ -1,0 +1,950 @@
+{
+  "status": "independent-budget32-prospective-envelope-fits",
+  "source_head": "f9c2283ac452936d761424335631ba5ce2ac2962",
+  "source_lf_sha256": {
+    "scripts/forecast_role_proof9_budget32.py": "f71534f32b2327057aa522a534012b8ffe156226f5faf8b7eccc39e0a5009f1f",
+    "tests/role_proof9_budget32_reference.py": "15b9a8ac8c42d45b13d13a81ae3a26f6a621d5e20f7abb817e0bbdbbddd1f7b3",
+    "scripts/forecast_role_proof9_row_residency.py": "403bb3e3e183709d911f05ced2668fe5826460a8cc1122c5b5e8c372cb7529fa",
+    "tests/role_proof9_quality_reference.py": "5385728d25a725165bfc7263a6a71d0cbcab8d75d8508658ee5ad0f89089e9c8",
+    "tests/virtual_frozen_value_reference.py": "365df6df1b849b5d58c4166f9bd5610771791369059f27477f2f112f134cb8e4",
+    "tests/virtual_frozen_update_reference.py": "cb0c3afcb118f322b18d7423703aca2b495be745e49bffa489d0b2f74d660be6",
+    "tests/virtual_betting_template_reference.py": "e57f75e2b3491d1771f70bdf7efc14527ceb8bf0984ed32f16fa4512fcabb3ff",
+    "scripts/preflop_validation.py": "f9e81b318b78b3e4d9af43095d1a99bf6a0e1c5604d27dd0ba3e4ac02116f06f",
+    "pokerlab/__init__.py": "5ad8261f6eaa46ba219735b208202825e81854283230d6ba881b5732cd844796",
+    "pokerlab/cards.py": "d748bc7960a3159ebe139b265782bcb3d5f065369951770c7928d6b5efeacadf",
+    "scripts/matrix_free_four_street_rules.py": "ba2046e73c276f3efc47c9cfbe825dc1bd36715b74c6fa8de7354ce75465e197",
+    "scripts/matrix_free_certificate_budget.py": "583850c68c020b7971391b7ea7a0c223c17f8806d5f4513e0ded5da603c8a3ca",
+    "tests/full_deck_public_chance_reference.py": "dba4ef9a7d0a956d4b1e9a87467741b80bc88e92219a9a5944bf7c3e8e52122b",
+    "tests/virtual_role_walk_reference.py": "97190c5faf44bd1f14b7a21b6e21ffe225dd3f611a336c3aa94ab876921c2e79",
+    "tests/virtual_joint_two_epoch_forecast_reference.py": "aad9a70580e13cf76eba569aff8d464fbb4eed66693ad27e71a0c4a8339699e1",
+    "tests/opponent_role_epoch_reference.py": "22c6c01e6077c2877f70813ee48a6a36a7a628e2d9a1efdbec2f4c35ab9d59b6",
+    "tests/virtual_weighted_joint_reference.py": "155a44e062ea272045c9f7cbc717aac56c0d912b1adeba30100f713d918f3ed7",
+    "tests/virtual_dyadic_training_reference.py": "a38f791ec84edc757342feeb883277ea5015a60e04bacb0fb4e8b219396f8c35",
+    "tests/test_native_dyadic_policy.py": "ce41e937752ba553fedc6cda6df0b2a34f3f59138bd6fa4c2022cc24bb7b3e36",
+    "tests/virtual_frozen_run_control.py": "63c9a064c9e76cd850570d37e87f76b708bacdd49324acad288d2133bcfcedca",
+    "tests/virtual_dyadic_sweep_capture.py": "6f45afdecbfa4fd2c7a71f97c76a1c3fdb4427dc6eb9507de57ebef9bde3af8a",
+    "tests/test_native_exact_reach.py": "69d32dfd8444c348c5d76337f94f0db8ca5a65b3fbf0b33650d2b7fce872cc32",
+    "tests/test_native_full_deck_public_chance.py": "24bc92621c2c11d4e09f46acdc72fd460938e64e00120017d65476502d13859e",
+    "pokerlab/full_deck_prefix_mass.py": "a6efc9da89e77fc997cac2fff2bcc8b23f92f34fb4cf7b16a49b5563030744c6",
+    "scripts/build_native_exact_four_street.py": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106",
+    "tests/role_checkpoint_split_reference.py": "613f0783fbdad30334dbd59845c34ce754a3ec441dd5aaf318d5282489b5f9cd",
+    "tests/role_seeded_checkpoint_reference.py": "c7afb46908315449af38d079730ba7a3b00dbb4f8a2b19895b0d425950822344",
+    "tests/virtual_role_walk_wire_reference.py": "ab02883346b1c987e134337a0938ebb3cd008ca78f550d6647007d6d093d043c",
+    "tests/compact_role_storage_reference.py": "e6e6e9a086d359193e8272a222caabf65db5e2262c4b71488e95584a6ef38a9f",
+    "scripts/role_ticket_stream.py": "5fd2ae6aed340e9aa7bb0f1307bbac7394e9e1f4d5b3c0e3a93317f64182fdf0",
+    "tests/role_checkpoint_image_reference.py": "c233729c633338574df4e9b8f320f6aa43dd871f8dd747055d8ee7f0652ba062",
+    "scripts/forecast_role_sparse_families.py": "0ff91e48a7d7f24b68fb04cac8d36d5e4bea9d271cd0b8963beb04dc347353be",
+    "tests/role_checkpoint_continuous_reference.py": "7e2afa75077d28daaaef6a9c1259ef077aff8e49b51034efb20e2ae241460732",
+    "tests/role_checkpoint_resume_reference.py": "143d8c930dc21217f5e5c1327c0108f3c0a19c8b622e92c313debd66d5a4461d",
+    "scripts/replay_role_checkpoint_continuous.py": "44dd3991accb86457e2f670bbe5ffdb00235c467ff85e6e247b9a1281efd9fd6",
+    "scripts/run_role_checkpoint_continuous_matrix.py": "91d002d4f03abbd853683a3306373039d74e2862f0af753b66aaa6580eecfb6f",
+    "scripts/run_role_checkpoint_resume_matrix.py": "01a8ec864f71325c80cbc8c2f9a305179c727142745d6ad806772d0e8d4b1a2f",
+    "scripts/run_role_seeded_checkpoint_matrix.py": "bf391967ac9b37b56d33c8be849018c78faeb86ba0f2dd550511a575b7382fa1",
+    "scripts/run_opponent_action_study.py": "4fcdd318d247d47db0814b8a9d8b2e690f3b83cd9ef7c87725fb05de80e2d694",
+    "scripts/build_role_seeded_checkpoint.py": "359d27122f82812bac1a7cc690f6ea2aad566ac972c695660a33d7155b823152",
+    "scripts/build_role_final_checkpoint.py": "978b0182a175c8d0ba8ac4041e92ad4d9c5aa9dda46006d020c47b7a37457730",
+    "scripts/build_compact_role_storage.py": "2c230e9688d344f8f370a58c052a2501aff3b3f22e0a82c4147bebe078d6eac8",
+    "scripts/build_frozen_role_walk.py": "39c9a2ababfef75e20faaf4473963440b1f83e60fe5b0475ea6aae0b032139f3",
+    "scripts/replay_role_seeded_checkpoint.py": "c2a1b698ad83e0a366ebf45936711d808a58d495000b2bb17f21b883fe6cda97",
+    "scripts/replay_role_final_checkpoint.py": "3ef8413b6ec31850198f4a37d784a822e06d5f2d2bdb38f128b19bedaeff4659",
+    "tests/role_final_checkpoint_reference.py": "93fc1da90d0d1dc29a91f669d042ea96b15c60966b9005ab28a052ad31729965",
+    "scripts/run_frozen_role_walk_matrix.py": "cb7094e019a814651368dd27a80f972f6b5902bdba8f278475f430e986dc84c6",
+    "scripts/run_frozen_role_walk_study.py": "05d4d144aeccc05561106de49fa07f99ab529613052812c9b5a415e8c66a9993",
+    "scripts/replay_compact_role_storage.py": "e2ae8ebdd46668730438006ce8d8e066605f981b7a226455be1afcf20a90d9dd",
+    "scripts/replay_opponent_role_walk.py": "2613b5bf8bf229ad2c4fbc14584b5e004d7a4ab3e243860693808fa348f6fce4",
+    "scripts/replay_single_pass_packet.py": "dbc0e67722101389fef9191284c69f95fb7d7d09af7cb92b81206660b68d1172",
+    "tests/virtual_joint_witness_cases.py": "11b3917eb1fe156bb6b2dabfbb04c41ce732a1e705586cafabce628e698f443b",
+    "tests/virtual_joint_numeric_projection.py": "3380d1d3a3fc1497adfc63684680778937c774725b9031816f19791668e1b6a1",
+    "tests/virtual_native_weighted_joint_reference.py": "6527d0efa7fe72856bd9337e57000819d0d67a4f77f11784cfb2786fed927777",
+    "tests/virtual_sparse_epoch_reference.py": "1e52f5d5cf23389ffe1c196f3c504c4f026e17dcb86e20990e493eee28663239",
+    "tests/virtual_grid_update_reference.py": "918f0533f95658204b9b93fbed39ed3e2f8a759747b0ec4be28bfc02488fed24",
+    "tests/virtual_frozen_sample_reference.py": "4494c292bbecdd1a9c1e23fc9bb95dbb7c531839edf89a588deab0373690e3e2",
+    "tests/virtual_weighted_joint_raw_reference.py": "8e7aec27e0258c8a1db4da570f781221c9e301ea8b9b5590af0195a26e14df29",
+    "tests/virtual_weighted_joint_forecast_reference.py": "9dcf3aa6dc8e55675105ba3d62d473e2a092354238c29dc9e80675d3d58cf752",
+    "tests/virtual_native_single_pass_reference.py": "e7cc22dc5b91e791e5c1b50f7602ab70cf4c5e6d6381ab767e5ce050582ac58f",
+    "tests/virtual_single_pass_forecast_reference.py": "30bc370d6b0ccf3571ec620189fed173b2c91c180c0dff541b956ade87c10c20",
+    "scripts/replay_joint_two_epoch_packet.py": "4ce95b59e39a7d0d66f82781c9ce604d6b6b14c0362ad9033b3179f4e46fbdd7",
+    "scripts/replay_joint_two_epoch.py": "3f365c8ca9d4d7f79a82c22e5c0ea8259adc6f58a73293e44ff0f21036cab07b",
+    "tests/virtual_native_joint_two_epoch_reference.py": "f2f314bb75decc548101c93bef28c27a991587bf709918b8791d5018c0c100cd",
+    "tests/virtual_joint_two_epoch_reference.py": "efba0b07825acd717a25eac3efeb5c8f01ff65f99de6435ee390497d4670dce0",
+    "tests/virtual_joint_sample_reference.py": "271906f11d8acc2c72bc7e2cb4e5836cb60b9ea237e8e15f7457d99119c6c936",
+    "tests/virtual_target_board_reference.py": "aa31b50d3f7c1c25eb0f1ab22bb2e35512cdda4cf74a1436056f63afb01bd6c4",
+    "scripts/replay_native_grid_raw.py": "7074bb37083baf3d417784516e44015b9e0ff1c71a4375d1fabe09a12d13e3e6",
+    "tests/virtual_native_grid_raw_reference.py": "2447f25a2e848419cee9e585eb902df681e84e31b89dfe7f0204676799dd30b7",
+    "tests/virtual_frozen_grid_preflight_reference.py": "bbb7c7804072ade64947938b5f53fc6a67e19f242f9c4d610ce89bd426a893ef",
+    "tests/virtual_frozen_grid_envelope_reference.py": "2475a82aeb76ec8c532a86b016a6b650ce4a98081966ae7e66182a6395bcf694",
+    "tests/virtual_frozen_policy_input_reference.py": "0af2f1bbd07cb3302c48ef07f6a606bd802c0a0f402abaf85dfdc9aa3381dae5",
+    "scripts/replay_native_frozen_policy_state.py": "e6d326857ee1cf8bba3b0118ea2067e6fbc2016a046a5c19b6718c6fec544990",
+    "scripts/joint_evidence_archive.py": "0f533922d923510219b98fa0d2669e5585058e899c4498cb13b8fbbd7bfaeef8",
+    "scripts/replay_joint_cycles_packet.py": "52b6c72e6e8e98f3e95eea5bb3183353c2e7cebb1731927abf89e06d614b74a7",
+    "tests/virtual_joint_cycle_reference.py": "37b57f62020d7b4f8d524723f7929dd771ed8332aebb38ba0575d3d1ab6a8d30",
+    "scripts/replay_lazy_joint_packet.py": "45a9c9e903d6547094c26843653c37cc05a0ea4c8ec4ab5b77b5c1cbaf5a6a39",
+    "tests/virtual_lazy_joint_witnesses.py": "e30a140139ade0f4bb85f70fc686f91c4a7a259b6230fe45152c140634d02a3c",
+    "tests/virtual_lazy_catalog_reference.py": "e3ffdbc5923c5c5713a1267f343557b10b1159225084ec3e98ad07ed304862af",
+    "tests/virtual_strategy_catalog_reference.py": "4cd355825b4bb5fc972ac72f37bbdfe143188828bc4df779b955b0dbd0cbb64a",
+    "tests/virtual_native_lazy_joint_reference.py": "1c9c7a1063abb477073c43c58c307e5f44ef1e4f3aa55e23cb07f51b01536231",
+    "tests/virtual_lazy_joint_forecast_reference.py": "45647b8f57f367a4c47805d44274df537bee239ef708f151a0549755e133c2de",
+    "scripts/replay_role_checkpoint_split.py": "c66bd5f036f89b2e8c38844142f200da333706edcd92776155392b6953617b9a",
+    "scripts/run_role_checkpoint_split_study.py": "5295d8d8ffa645f9d8c78e8c9c7087ef7e74fd0ac95ed4a94cd5400946434ded",
+    "scripts/replay_role_checkpoint_image.py": "67d84a3ce3f9f95e7a0d8d5a923ebc17f7202da8bad942018c828b95641cb702",
+    "scripts/build_role_checkpoint_resume.py": "d0a14b353cce35772d7834f4f8680287a9138ec4150885aca0dcb9b4a6056677",
+    "scripts/replay_role_checkpoint_resume.py": "655cc9937ecc354276fd82ca9af09239c64fc8b67262d0ddb8978edb625f71b3",
+    "scripts/build_role_checkpoint_continuous.py": "ea2515f7eb0b02bc194a60b56966683822f79a803c9185106d7cbf45f6dde2fe",
+    "scripts/replay_role_proof9_quality.py": "20005b21ff96afd5f022096b2359a1fa04cd573de51bbd0884e8755bd83df096",
+    "tests/role_proof9_cold_rows_reference.py": "cc8125994ca05ee35928c6a6e91311b8222d6027866ead9a867bed520bbc21e5",
+    "scripts/run_role_proof9_scheduled_matrix.py": "7acc839992e86c077f78e611983c7621035a5359d2d8a28cdf348d7f16b9df4d",
+    "tests/role_proof9_five_worlds_wire_reference.py": "ecc53a9e80aa2f34082964cdf26c5940835111f27b5a73fa9d296d3fedb0d012",
+    "tests/role_five_worlds_wire_reference.py": "76c0d72d480ba45316d2287a4f413e65408c4fd7eb39e805c17ee2c6d011cc67",
+    "tests/role_fifth_world_reference.py": "117a7de4e7b87a32804fa9d5326d4359714a71c26db3fc31c9591a165d18c762",
+    "scripts/replay_role_proof9_five_worlds.py": "586972c7bb15bdd77bc2110c47773bee0d71e0e9119330b687fa12c020a43fbe",
+    "scripts/replay_role_five_worlds.py": "5076393aaaf0dbf24a3cdf808dab3ead25c1a23b159628c031822980ccf7c9a5",
+    "scripts/run_role_five_worlds_matrix.py": "8944f538d715987062f7720fbb2e1e16591ce81f7bb0811063e98fc8a081afdc",
+    "scripts/run_role_fifth_reference.py": "263fef131f6d4bc0c281c273ac1e497e368aded080c2f7fee42839a6881993c0",
+    "scripts/build_role_five_worlds.py": "9b4f195f8194985a311419acd5d39cc16b39ecafda69d51c0f97ea7bf2779846",
+    "scripts/replay_role_policy_storage.py": "a04ed90b20a31414a19456670ebdfda7e620b2065e0d8804715e53e8bd315448",
+    "scripts/run_role_policy_storage_matrix.py": "6319cf2153e7490b0b9e508b7658d21be2694cf71dde497b23fa30e133429ada",
+    "tests/role_policy_storage_reference.py": "0dc85356a0d714b0f659fe28e3fd326d7e14088c3808d192d447a2c1f4690948",
+    "tests/role_family_storage_reference.py": "5b52b21202c866a838f3bd5d262012c7118419c056f2fc24e969349d7fc1d951",
+    "scripts/run_role_family_storage_matrix.py": "a72ecd2c30bf90b9b2c04f15987938d7c665fbac4d957afef5096cc66cf26124",
+    "scripts/build_role_family_storage.py": "ea39500c44b36b150d7ec3663ed4824482108d8bafa20849e7acc070183ef3dd",
+    "scripts/replay_role_family_storage.py": "a01e7b442a2514abcc645f0e220fd4ea7453bdcc4e7dfde3e0c1166ac5f2f48c",
+    "scripts/build_role_proof9_scheduled.py": "24442d425308f9c43cc6265c059cefd49a4110c11c5d7313db418405dfdda646",
+    "scripts/build_role_proof9_five_worlds.py": "dde66124a777a8073898caa65782b07e1f1b11c781170a003f8cf08bbbe5e887",
+    "scripts/replay_role_proof9_row_residency.py": "80f7d6b12a993bb5807c4e930ddeaa36b87f54fc105968f79118e6b37c92b58e",
+    "tests/role_proof9_cold_append_reference.py": "85b4220d15088b41371bdf89a136b4cad578cf04b1c03afb0a87de3c7484e1b2",
+    "tests/role_proof9_cold_kernel_reference.py": "40c1e9dba6fe15c00660ae63efe3c879d7e09488d7b9243964401d889a30e05b",
+    "tests/role_proof9_cold_training_reference.py": "0d5ead9c7ca76dca596556383ab3a428b731a8d1e5c9e1428b1277bdae1b0653",
+    "tests/role_proof9_leased_catalog_reference.py": "d024afde9238999964f2c8b1f1b57cb34b43ebd4d670b1879d717631d16f22f0",
+    "tests/role_proof9_direct_stage_reference.py": "7bd8be4eb2ed66e4c7a15b1b051af059c3479aae38a167033e745c2229986bf8"
+  },
+  "proposal": {
+    "epochs": 32,
+    "quotas": {
+      "encounters": 1800,
+      "rows": 1600,
+      "slots": 4200,
+      "quantized": 640
+    },
+    "per_epoch": {
+      "encounters": 204,
+      "rows": 203,
+      "slots": 546,
+      "quantized": 76
+    },
+    "component_costs": {
+      "constructor": 2048,
+      "lease": 4096,
+      "read": 2201600,
+      "stage": 6493968,
+      "commit": 2062336,
+      "enumeration": 1024000,
+      "export": 594528,
+      "quantizer": 7680000,
+      "codec": 13312000,
+      "backing": 29020928,
+      "role": 8651264
+    },
+    "component": 71046768,
+    "role_combined": 74729968,
+    "borrowed_catalog": 3136000,
+    "borrowed_history": 460800,
+    "role_extra_history": 86400,
+    "catalog_work": 3152928,
+    "catalog_entries": 177984,
+    "history_work": 5828480,
+    "chance_work": 544768,
+    "parent_work": 33273408,
+    "raw_per_world": 900886,
+    "seed_work": 2925568,
+    "cold": {
+      "work": 29020928,
+      "metadata_bytes": 263344,
+      "numeric_bytes": 15168,
+      "file_bytes": 473600,
+      "lookups": 1600,
+      "reads": 3200,
+      "writes": 1600,
+      "export_rows": 1600,
+      "exports": 1,
+      "codec_work": 13312000,
+      "backing_bytes": 390640
+    },
+    "output_disk_bytes": 993184,
+    "spool_buffer_bytes": 12288,
+    "spool_extra_work": 15890944,
+    "work": 188693776,
+    "entries": 613264,
+    "payload_bits": 60755876,
+    "input_bytes": 4096,
+    "role_headroom": 270032,
+    "caps": {
+      "work": 500000000,
+      "component": 75000000,
+      "entries": 2000000,
+      "payload_bits": 1073741824,
+      "catalog": 42000000,
+      "history": 42000000,
+      "chance": 110000000,
+      "parent": 115000000
+    }
+  },
+  "observed_independent_trajectories": [
+    {
+      "seed_index": 0,
+      "visits": {
+        "encounters": 1132,
+        "rows": 1016,
+        "slots": 2650,
+        "quantized": 407,
+        "writes": 1014
+      },
+      "peaks": {
+        "encounters": 92,
+        "rows": 87,
+        "slots": 224,
+        "quantized": 33,
+        "writes": 87
+      },
+      "epochs": [
+        {
+          "encounters": 23,
+          "rows": 21,
+          "slots": 56,
+          "quantized": 8,
+          "writes": 21
+        },
+        {
+          "encounters": 9,
+          "rows": 7,
+          "slots": 18,
+          "quantized": 4,
+          "writes": 7
+        },
+        {
+          "encounters": 14,
+          "rows": 12,
+          "slots": 30,
+          "quantized": 6,
+          "writes": 12
+        },
+        {
+          "encounters": 9,
+          "rows": 7,
+          "slots": 18,
+          "quantized": 4,
+          "writes": 7
+        },
+        {
+          "encounters": 8,
+          "rows": 6,
+          "slots": 17,
+          "quantized": 3,
+          "writes": 6
+        },
+        {
+          "encounters": 6,
+          "rows": 5,
+          "slots": 13,
+          "quantized": 2,
+          "writes": 5
+        },
+        {
+          "encounters": 7,
+          "rows": 5,
+          "slots": 13,
+          "quantized": 3,
+          "writes": 5
+        },
+        {
+          "encounters": 6,
+          "rows": 5,
+          "slots": 13,
+          "quantized": 2,
+          "writes": 5
+        },
+        {
+          "encounters": 26,
+          "rows": 18,
+          "slots": 42,
+          "quantized": 9,
+          "writes": 18
+        },
+        {
+          "encounters": 28,
+          "rows": 23,
+          "slots": 54,
+          "quantized": 12,
+          "writes": 23
+        },
+        {
+          "encounters": 62,
+          "rows": 52,
+          "slots": 124,
+          "quantized": 23,
+          "writes": 52
+        },
+        {
+          "encounters": 23,
+          "rows": 22,
+          "slots": 53,
+          "quantized": 8,
+          "writes": 22
+        },
+        {
+          "encounters": 8,
+          "rows": 6,
+          "slots": 17,
+          "quantized": 3,
+          "writes": 6
+        },
+        {
+          "encounters": 43,
+          "rows": 39,
+          "slots": 102,
+          "quantized": 14,
+          "writes": 39
+        },
+        {
+          "encounters": 70,
+          "rows": 65,
+          "slots": 170,
+          "quantized": 25,
+          "writes": 64
+        },
+        {
+          "encounters": 92,
+          "rows": 87,
+          "slots": 222,
+          "quantized": 33,
+          "writes": 87
+        },
+        {
+          "encounters": 27,
+          "rows": 26,
+          "slots": 68,
+          "quantized": 9,
+          "writes": 26
+        },
+        {
+          "encounters": 61,
+          "rows": 55,
+          "slots": 142,
+          "quantized": 23,
+          "writes": 55
+        },
+        {
+          "encounters": 25,
+          "rows": 24,
+          "slots": 67,
+          "quantized": 8,
+          "writes": 24
+        },
+        {
+          "encounters": 87,
+          "rows": 81,
+          "slots": 224,
+          "quantized": 30,
+          "writes": 80
+        },
+        {
+          "encounters": 59,
+          "rows": 54,
+          "slots": 147,
+          "quantized": 22,
+          "writes": 54
+        },
+        {
+          "encounters": 14,
+          "rows": 13,
+          "slots": 40,
+          "quantized": 4,
+          "writes": 13
+        },
+        {
+          "encounters": 22,
+          "rows": 21,
+          "slots": 54,
+          "quantized": 7,
+          "writes": 21
+        },
+        {
+          "encounters": 22,
+          "rows": 21,
+          "slots": 55,
+          "quantized": 7,
+          "writes": 21
+        },
+        {
+          "encounters": 89,
+          "rows": 80,
+          "slots": 216,
+          "quantized": 30,
+          "writes": 80
+        },
+        {
+          "encounters": 68,
+          "rows": 59,
+          "slots": 146,
+          "quantized": 25,
+          "writes": 59
+        },
+        {
+          "encounters": 69,
+          "rows": 63,
+          "slots": 174,
+          "quantized": 24,
+          "writes": 63
+        },
+        {
+          "encounters": 16,
+          "rows": 15,
+          "slots": 38,
+          "quantized": 6,
+          "writes": 15
+        },
+        {
+          "encounters": 29,
+          "rows": 25,
+          "slots": 65,
+          "quantized": 12,
+          "writes": 25
+        },
+        {
+          "encounters": 58,
+          "rows": 52,
+          "slots": 132,
+          "quantized": 21,
+          "writes": 52
+        },
+        {
+          "encounters": 34,
+          "rows": 30,
+          "slots": 77,
+          "quantized": 13,
+          "writes": 30
+        },
+        {
+          "encounters": 18,
+          "rows": 17,
+          "slots": 43,
+          "quantized": 7,
+          "writes": 17
+        }
+      ],
+      "quota_headroom": {
+        "encounters": 668,
+        "rows": 584,
+        "slots": 1550,
+        "quantized": 233
+      },
+      "retained_rows": 757,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 1,
+      "visits": {
+        "encounters": 1681,
+        "rows": 1537,
+        "slots": 4015,
+        "quantized": 605,
+        "writes": 1533
+      },
+      "peaks": {
+        "encounters": 92,
+        "rows": 85,
+        "slots": 223,
+        "quantized": 33,
+        "writes": 85
+      },
+      "epochs": [
+        {
+          "encounters": 58,
+          "rows": 53,
+          "slots": 140,
+          "quantized": 21,
+          "writes": 53
+        },
+        {
+          "encounters": 33,
+          "rows": 30,
+          "slots": 78,
+          "quantized": 12,
+          "writes": 30
+        },
+        {
+          "encounters": 67,
+          "rows": 64,
+          "slots": 162,
+          "quantized": 27,
+          "writes": 64
+        },
+        {
+          "encounters": 18,
+          "rows": 15,
+          "slots": 42,
+          "quantized": 7,
+          "writes": 15
+        },
+        {
+          "encounters": 58,
+          "rows": 52,
+          "slots": 136,
+          "quantized": 19,
+          "writes": 51
+        },
+        {
+          "encounters": 80,
+          "rows": 75,
+          "slots": 195,
+          "quantized": 30,
+          "writes": 75
+        },
+        {
+          "encounters": 37,
+          "rows": 35,
+          "slots": 88,
+          "quantized": 12,
+          "writes": 35
+        },
+        {
+          "encounters": 48,
+          "rows": 43,
+          "slots": 110,
+          "quantized": 20,
+          "writes": 43
+        },
+        {
+          "encounters": 53,
+          "rows": 49,
+          "slots": 125,
+          "quantized": 17,
+          "writes": 48
+        },
+        {
+          "encounters": 62,
+          "rows": 54,
+          "slots": 147,
+          "quantized": 23,
+          "writes": 54
+        },
+        {
+          "encounters": 24,
+          "rows": 23,
+          "slots": 53,
+          "quantized": 8,
+          "writes": 23
+        },
+        {
+          "encounters": 85,
+          "rows": 79,
+          "slots": 204,
+          "quantized": 29,
+          "writes": 79
+        },
+        {
+          "encounters": 92,
+          "rows": 85,
+          "slots": 223,
+          "quantized": 32,
+          "writes": 85
+        },
+        {
+          "encounters": 82,
+          "rows": 72,
+          "slots": 189,
+          "quantized": 29,
+          "writes": 72
+        },
+        {
+          "encounters": 40,
+          "rows": 36,
+          "slots": 93,
+          "quantized": 14,
+          "writes": 36
+        },
+        {
+          "encounters": 87,
+          "rows": 82,
+          "slots": 214,
+          "quantized": 33,
+          "writes": 82
+        },
+        {
+          "encounters": 61,
+          "rows": 57,
+          "slots": 143,
+          "quantized": 23,
+          "writes": 57
+        },
+        {
+          "encounters": 83,
+          "rows": 78,
+          "slots": 208,
+          "quantized": 30,
+          "writes": 78
+        },
+        {
+          "encounters": 36,
+          "rows": 32,
+          "slots": 79,
+          "quantized": 15,
+          "writes": 32
+        },
+        {
+          "encounters": 53,
+          "rows": 49,
+          "slots": 123,
+          "quantized": 20,
+          "writes": 49
+        },
+        {
+          "encounters": 65,
+          "rows": 56,
+          "slots": 149,
+          "quantized": 24,
+          "writes": 56
+        },
+        {
+          "encounters": 53,
+          "rows": 46,
+          "slots": 120,
+          "quantized": 21,
+          "writes": 46
+        },
+        {
+          "encounters": 56,
+          "rows": 52,
+          "slots": 136,
+          "quantized": 20,
+          "writes": 52
+        },
+        {
+          "encounters": 68,
+          "rows": 58,
+          "slots": 152,
+          "quantized": 23,
+          "writes": 57
+        },
+        {
+          "encounters": 26,
+          "rows": 25,
+          "slots": 70,
+          "quantized": 8,
+          "writes": 25
+        },
+        {
+          "encounters": 40,
+          "rows": 37,
+          "slots": 96,
+          "quantized": 16,
+          "writes": 37
+        },
+        {
+          "encounters": 41,
+          "rows": 36,
+          "slots": 88,
+          "quantized": 14,
+          "writes": 36
+        },
+        {
+          "encounters": 23,
+          "rows": 21,
+          "slots": 55,
+          "quantized": 8,
+          "writes": 21
+        },
+        {
+          "encounters": 74,
+          "rows": 70,
+          "slots": 196,
+          "quantized": 24,
+          "writes": 69
+        },
+        {
+          "encounters": 34,
+          "rows": 31,
+          "slots": 91,
+          "quantized": 13,
+          "writes": 31
+        },
+        {
+          "encounters": 27,
+          "rows": 26,
+          "slots": 67,
+          "quantized": 8,
+          "writes": 26
+        },
+        {
+          "encounters": 17,
+          "rows": 16,
+          "slots": 43,
+          "quantized": 5,
+          "writes": 16
+        }
+      ],
+      "quota_headroom": {
+        "encounters": 119,
+        "rows": 63,
+        "slots": 185,
+        "quantized": 35
+      },
+      "retained_rows": 1184,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 2,
+      "visits": {
+        "encounters": 1159,
+        "rows": 1055,
+        "slots": 2726,
+        "quantized": 419,
+        "writes": 1052
+      },
+      "peaks": {
+        "encounters": 79,
+        "rows": 73,
+        "slots": 195,
+        "quantized": 28,
+        "writes": 73
+      },
+      "epochs": [
+        {
+          "encounters": 18,
+          "rows": 14,
+          "slots": 34,
+          "quantized": 8,
+          "writes": 14
+        },
+        {
+          "encounters": 31,
+          "rows": 29,
+          "slots": 80,
+          "quantized": 11,
+          "writes": 29
+        },
+        {
+          "encounters": 16,
+          "rows": 14,
+          "slots": 33,
+          "quantized": 4,
+          "writes": 12
+        },
+        {
+          "encounters": 18,
+          "rows": 16,
+          "slots": 38,
+          "quantized": 6,
+          "writes": 15
+        },
+        {
+          "encounters": 13,
+          "rows": 11,
+          "slots": 29,
+          "quantized": 5,
+          "writes": 11
+        },
+        {
+          "encounters": 9,
+          "rows": 7,
+          "slots": 18,
+          "quantized": 4,
+          "writes": 7
+        },
+        {
+          "encounters": 16,
+          "rows": 14,
+          "slots": 33,
+          "quantized": 6,
+          "writes": 14
+        },
+        {
+          "encounters": 16,
+          "rows": 15,
+          "slots": 38,
+          "quantized": 6,
+          "writes": 15
+        },
+        {
+          "encounters": 9,
+          "rows": 7,
+          "slots": 18,
+          "quantized": 4,
+          "writes": 7
+        },
+        {
+          "encounters": 66,
+          "rows": 60,
+          "slots": 155,
+          "quantized": 24,
+          "writes": 60
+        },
+        {
+          "encounters": 45,
+          "rows": 44,
+          "slots": 120,
+          "quantized": 14,
+          "writes": 44
+        },
+        {
+          "encounters": 26,
+          "rows": 25,
+          "slots": 63,
+          "quantized": 8,
+          "writes": 25
+        },
+        {
+          "encounters": 53,
+          "rows": 49,
+          "slots": 129,
+          "quantized": 17,
+          "writes": 49
+        },
+        {
+          "encounters": 56,
+          "rows": 52,
+          "slots": 132,
+          "quantized": 20,
+          "writes": 52
+        },
+        {
+          "encounters": 74,
+          "rows": 68,
+          "slots": 179,
+          "quantized": 28,
+          "writes": 68
+        },
+        {
+          "encounters": 39,
+          "rows": 34,
+          "slots": 91,
+          "quantized": 15,
+          "writes": 34
+        },
+        {
+          "encounters": 52,
+          "rows": 46,
+          "slots": 130,
+          "quantized": 19,
+          "writes": 46
+        },
+        {
+          "encounters": 66,
+          "rows": 61,
+          "slots": 153,
+          "quantized": 26,
+          "writes": 61
+        },
+        {
+          "encounters": 40,
+          "rows": 35,
+          "slots": 87,
+          "quantized": 16,
+          "writes": 35
+        },
+        {
+          "encounters": 47,
+          "rows": 42,
+          "slots": 109,
+          "quantized": 19,
+          "writes": 42
+        },
+        {
+          "encounters": 26,
+          "rows": 25,
+          "slots": 68,
+          "quantized": 8,
+          "writes": 25
+        },
+        {
+          "encounters": 70,
+          "rows": 64,
+          "slots": 161,
+          "quantized": 25,
+          "writes": 64
+        },
+        {
+          "encounters": 69,
+          "rows": 63,
+          "slots": 163,
+          "quantized": 24,
+          "writes": 63
+        },
+        {
+          "encounters": 14,
+          "rows": 13,
+          "slots": 35,
+          "quantized": 5,
+          "writes": 13
+        },
+        {
+          "encounters": 8,
+          "rows": 7,
+          "slots": 18,
+          "quantized": 3,
+          "writes": 7
+        },
+        {
+          "encounters": 65,
+          "rows": 57,
+          "slots": 138,
+          "quantized": 24,
+          "writes": 57
+        },
+        {
+          "encounters": 16,
+          "rows": 15,
+          "slots": 36,
+          "quantized": 6,
+          "writes": 15
+        },
+        {
+          "encounters": 79,
+          "rows": 73,
+          "slots": 195,
+          "quantized": 28,
+          "writes": 73
+        },
+        {
+          "encounters": 24,
+          "rows": 23,
+          "slots": 53,
+          "quantized": 8,
+          "writes": 23
+        },
+        {
+          "encounters": 14,
+          "rows": 13,
+          "slots": 34,
+          "quantized": 5,
+          "writes": 13
+        },
+        {
+          "encounters": 19,
+          "rows": 18,
+          "slots": 43,
+          "quantized": 7,
+          "writes": 18
+        },
+        {
+          "encounters": 45,
+          "rows": 41,
+          "slots": 113,
+          "quantized": 16,
+          "writes": 41
+        }
+      ],
+      "quota_headroom": {
+        "encounters": 641,
+        "rows": 545,
+        "slots": 1474,
+        "quantized": 221
+      },
+      "retained_rows": 758,
+      "quality_gate": false
+    }
+  ],
+  "native_calls": 0,
+  "native_T32_admitted": false,
+  "quality_gate": false,
+  "contract": "prospective bounded attempt; every operation must enforce quota before allocation/work; no complete lifetime guarantee"
+}
