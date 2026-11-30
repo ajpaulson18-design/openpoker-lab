@@ -302,7 +302,10 @@ void controls() {
 }
 } // namespace
 
-int main(int argc,char** argv) {
+#ifndef OPENPOKER_ROLE_FIVE_WORLD_ENTRY
+#define OPENPOKER_ROLE_FIVE_WORLD_ENTRY main
+#endif
+int OPENPOKER_ROLE_FIVE_WORLD_ENTRY(int argc,char** argv) {
     try {
         constexpr auto count=r::e::role_five_epochs;
 #ifdef OPENPOKER_ROLE_PROOF9_QUALITY

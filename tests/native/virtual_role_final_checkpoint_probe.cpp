@@ -30,6 +30,17 @@ void final_checkpoint(Output& out,r::Store& owner,r::c::Catalog& catalog,
     out.magic(total_epochs==r::e::role_five_epochs?"OPLRCP03":wide?"OPLRCP02":"OPLRCP01");
     words(out,std::array<std::uint64_t,6>{total_epochs,saved.current_rows,saved.current_slots,365,52,t::grid});
     parent+=512;std::size_t rows=0,slots=0;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    if(owner.admitted_forecast().storage_limits.cold_backing) {
+        t::require(!ObserveFamilies,"cold final export has separate residency receipts");
+        owner.visit_committed_cold([&](const r::e::cold::Record& record) {
+            const auto shape=r::e::cold::shape_of(record);
+            ++rows;slots+=shape.actions;parent+=128+64*shape.actions;
+            for(std::size_t at=0;at<r::e::cold::descriptor_bytes+shape.actions*r::e::cold::action_bytes;at+=8)
+                out.word(r::e::cold::word(record,at));
+        });
+    }else
+#endif
     owner.visit_committed<ObserveFamilies>([&](auto id,std::span<const Integer> rr,std::span<const Integer> aa,
             std::span<const std::uint64_t> units,[[maybe_unused]] r::e::FamilyStorage families={}) {
         if constexpr (ObserveFamilies) {
@@ -65,7 +76,11 @@ using Selectors=std::array<std::array<std::uint64_t,2>,2>;
 inline constexpr std::array<std::uint64_t,2> normalizers{1624350,25908876};
 
 template<class Callback>
-void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callback&& callback) {
+void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callback&& callback
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        ,std::unique_ptr<r::e::cold::Owner> backing={}
+#endif
+        ) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
         const auto proof=model.role_limits.proof9_quality;
@@ -85,7 +100,11 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         r::h::Limits history_limits;history_limits.work=model.history;history_limits.nodes=1105;history_limits.entries=32*1105+1;
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
         r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{hands,hands},model.catalog);
-        r::Store owner(catalog,history,chance,{hands,hands},model.role_limits);
+        r::Store owner(catalog,history,chance,{hands,hands},model.role_limits
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+            ,std::move(backing)
+#endif
+        );
         callback(source,history,catalog,chance,owner);
 }
 

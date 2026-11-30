@@ -72,7 +72,11 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
                                bool omit_zero_families=false,bool omit_uniform_policies=false,
                                std::size_t continuous_epochs=state::role_continuous_epochs,
-                               bool proof9_quality=false,bool proof9_scheduled=false,bool proof9_leased_catalog=false,bool proof9_direct_stage=false) {
+                               bool proof9_quality=false,bool proof9_scheduled=false,bool proof9_leased_catalog=false,bool proof9_direct_stage=false
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+                               ,bool proof9_cold_backing=false
+#endif
+                               ) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -89,6 +93,9 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     model.role_limits.proof9_scheduled=proof9_scheduled;
     model.role_limits.proof9_leased_catalog=proof9_leased_catalog;
     model.role_limits.proof9_direct_stage=proof9_direct_stage;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    model.role_limits.proof9_cold_backing=proof9_cold_backing;
+#endif
     model.role_limits.holding_count=proof9_quality?2:1326;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
@@ -121,7 +128,10 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     // training owners. The output buffer uses the tighter continuation bound.
     const auto decode_scratch_entries=continuous?0:1024;
     const auto request_bytes=continuous?forecast::input_cap:input_cap;
-    const auto reserved_output=continuous?(five?five_output_upper:continuous_output_upper):output_upper;
+    auto reserved_output=continuous?(five?five_output_upper:continuous_output_upper):output_upper;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    if(proof9_cold_backing){reserved_output+=272;model.parent+=512;}
+#endif
     model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+
         catalog.max_metadata_entries+model.role.entries+request_bytes+decode_scratch_entries+reserved_output;
     model.payload=model.payload-former_catalog.max_metadata_payload_bits-former_role.payload_bits-64*forecast::input_cap-8*model.output+

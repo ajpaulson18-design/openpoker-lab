@@ -34,6 +34,9 @@ struct Limits {
     bool proof9_scheduled=false;
     bool proof9_leased_catalog=false;
     bool proof9_direct_stage=false;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    bool proof9_cold_backing=false;
+#endif
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -78,6 +81,10 @@ inline Forecast forecast(Limits l) {
         s.resolve_view_leased=true;s.catalog_max_menu_actions=e::action_limit;
     }
     s.direct_role_stage=l.proof9_direct_stage;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    s.cold_backing=l.proof9_cold_backing;
+    require(!s.cold_backing || (l.proof9_direct_stage && l.proof9_quality && five),"role cold backing contract");
+#endif
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
@@ -171,10 +178,18 @@ private:
         throw std::logic_error("unknown role persistent carrier");
     }
 public:
-    Store(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits limits={})
+    Store(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits limits={}
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+          ,std::unique_ptr<e::cold::Owner> backing={}
+#endif
+          )
         :limits_(admit(catalog,history,chance,hands,limits)),forecast_(forecast(limits_)),history_(history),chance_(chance),hands_(hands),
          identity_(std::make_shared<Identity>()),
-         storage_(catalog,history,hands,forecast_.storage_limits,arithmetic(limits_.persistent)) {charge(512);}
+         storage_(catalog,history,hands,forecast_.storage_limits,arithmetic(limits_.persistent)
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+             ,std::move(backing)
+#endif
+         ) {charge(512);}
     Store(const Store&)=delete;Store& operator=(const Store&)=delete;
     [[nodiscard]] bool failed() const {return failed_ || storage_.failed() || chance_.failed();}
     [[nodiscard]] const Receipt& receipt() const {return receipt_;}
@@ -342,6 +357,17 @@ public:
 #endif
         }catch(...){failed_=true;active_=false;throw;}
     }
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    [[nodiscard]] const e::cold::Receipt& cold_receipt() const{return storage_.cold_receipt();}
+    [[nodiscard]] const e::ColdMetrics& cold_metrics() const{return storage_.cold_metrics();}
+    template<class Callback> void visit_committed_cold(Callback&& callback) {
+        try {
+            healthy();require(!active_&&!visiting_,"role cold export while active");charge(256);visiting_=true;
+            storage_.visit_committed_cold(std::forward<Callback>(callback));visiting_=false;
+        }catch(...){failed_=true;visiting_=false;throw;}
+    }
+    void finish_cold(){healthy();storage_.finish_cold();}
+#endif
     template<bool ObserveFamilies=false,class Callback> void visit_committed(Callback&& callback) {
         try {
             healthy();require(!active_ && !visiting_,"role epoch export while active");charge(256);visiting_=true;

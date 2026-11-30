@@ -124,6 +124,8 @@ public:
 struct Limits {
     std::uint64_t epochs=max_epochs,directory_rows=max_directory_rows,stage_rows=max_stage_rows;
     std::uint64_t export_mask=(std::uint64_t{1}<<4)|(std::uint64_t{1}<<31);
+    std::uint64_t lookups_per_stage=2;
+    bool operator==(const Limits&) const=default;
 };
 struct Forecast {
     std::uint64_t work=0,metadata_bytes=0,numeric_bytes=numeric_buffer_bytes,file_bytes=0,
@@ -134,11 +136,12 @@ inline constexpr std::uint64_t record_work=16*record_bytes+512;
 inline Forecast forecast(const Limits& l) {
     require(l.epochs>0 && l.epochs<=max_epochs && l.directory_rows>0 && l.directory_rows<=max_directory_rows &&
         l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
-        l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs),"cold row bounded limits");
+        l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs) &&
+        (l.lookups_per_stage==1 || l.lookups_per_stage==2),"cold row bounded limits");
     Forecast f;
     f.metadata_bytes=160*l.directory_rows+16*l.stage_rows+4096;
     f.file_bytes=2*l.directory_rows*record_bytes;
-    f.lookup_calls=2*l.epochs*l.stage_rows;
+    f.lookup_calls=l.lookups_per_stage*l.epochs*l.stage_rows;
     f.write_records=l.epochs*l.stage_rows;
     for(std::uint64_t i=1;i<=l.epochs;++i) if(l.export_mask&(std::uint64_t{1}<<(i-1))) {
         ++f.export_calls;f.export_rows+=std::min(l.directory_rows,i*l.stage_rows);
@@ -219,6 +222,7 @@ public:
     Owner(const Owner&)=delete;Owner& operator=(const Owner&)=delete;
     [[nodiscard]] const Receipt& receipt() const noexcept{return receipt_;}
     [[nodiscard]] const Forecast& reservation() const noexcept{return reservation_;}
+    [[nodiscard]] const Limits& admitted_limits() const noexcept{return limits_;}
     [[nodiscard]] bool failed() const noexcept{return failed_;}
     void begin(std::uint64_t epoch) {
         try {healthy();require(!active_&&!visiting_&&pending_.empty()&&epoch==receipt_.commits+1&&epoch<=limits_.epochs,
@@ -227,7 +231,7 @@ public:
         }catch(...){failed_=true;throw;}
     }
     std::optional<Record> lookup(const Shape& s) {
-        try {healthy();require(active_&&!visiting_&&epoch_lookups_<2*limits_.stage_rows&&receipt_.lookups<reservation_.lookup_calls,
+        try {healthy();require(active_&&!visiting_&&epoch_lookups_<limits_.lookups_per_stage*limits_.stage_rows&&receipt_.lookups<reservation_.lookup_calls,
                 "cold row lookup outside active or bounded lease");
             validate_shape(s);charge(map_work(limits_.directory_rows)+128);
             ++epoch_lookups_;++receipt_.lookups;
@@ -259,13 +263,17 @@ public:
             receipt_.peak_pending=std::max(receipt_.peak_pending,static_cast<std::uint64_t>(pending_.size()));
         }catch(...){failed_=true;throw;}
     }
-    void commit() {
+    void commit(std::optional<std::uint64_t> expected_visible=std::nullopt) {
         try {healthy();require(active_&&!visiting_&&!pending_.empty()&&receipt_.commits<limits_.epochs,
                 "cold row commit outside active epoch");
             charge(1024+128*pending_.size());
+            auto projected=receipt_.visible;
             for(const auto it:pending_) {
                 const auto& m=it->second;require(m.pending && m.next_bank!=m.bank,"cold row pending publication identity");
+                if(m.present&&!m.next_present)--projected;
+                else if(!m.present&&m.next_present)++projected;
             }
+            require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
             require(std::fflush(file_.get())==0 && std::filesystem::file_size(path_)==receipt_.file_extent,
                 "cold row pending flush or extent");
             ++receipt_.flushes;
@@ -273,11 +281,9 @@ public:
             // bank selector is published. Old images were never overwritten.
             for(const auto it:pending_) {
                 auto& m=it->second;
-                if(m.present&&!m.next_present)--receipt_.visible;
-                else if(!m.present&&m.next_present)++receipt_.visible;
                 m.present=m.next_present;m.bank=m.next_bank;m.pending=false;
             }
-            pending_.clear();++receipt_.commits;active_=false;
+            receipt_.visible=projected;pending_.clear();++receipt_.commits;active_=false;
         }catch(...){failed_=true;throw;}
     }
 #ifdef OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK

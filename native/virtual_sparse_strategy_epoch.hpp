@@ -4,6 +4,9 @@
 #include "dyadic_policy.hpp"
 #include "virtual_dyadic_history.hpp"
 #include "virtual_strategy_catalog.hpp"
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+#include "virtual_role_cold_rows.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -25,6 +28,9 @@ namespace openpoker::virtual_sparse_strategy_epoch {
 namespace policy = dyadic_policy;
 namespace history = virtual_dyadic_history;
 namespace catalog = virtual_strategy_catalog;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+namespace cold = virtual_role_cold_rows;
+#endif
 using Integer = policy::Integer;
 using RowId = catalog::RowId;
 using History = history::History;
@@ -86,7 +92,20 @@ struct Limits {
     bool resolve_view_leased = false;
     bool direct_role_stage = false;
     std::size_t catalog_max_menu_actions = catalog::maximum_actions;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    bool cold_backing=false;
+#endif
 };
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+inline cold::Limits cold_limits(const Limits& l) {
+    return {l.max_epochs,l.max_rows_touched,l.max_stage_rows,std::uint64_t{1}<<(l.max_epochs-1),1};
+}
+inline constexpr std::size_t cold_cache_node_bytes=512;
+inline constexpr std::uint64_t cold_policy_work=128,cold_codec_work=4096;
+struct ColdMetrics {
+    std::uint64_t peak_cached_records=0,peak_cached_present=0,peak_cache_bytes=0,codec_work=0;
+};
+#endif
 
 struct TypedCells {
     std::size_t regrets=0, averages=0, policies=0;
@@ -130,6 +149,10 @@ struct Forecast {
     std::size_t payload_bits = 0;
     std::uint64_t max_quantized_rows = 0;
     std::uint64_t restore_work = 0;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    cold::Forecast backing{};
+    std::uint64_t codec_work=0,backing_bytes=0;
+#endif
 };
 
 struct Receipt {
@@ -201,6 +224,11 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
     const bool scheduled=limits.final_only_export;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    if(limits.cold_backing && (!five || !scheduled || !limits.direct_role_stage ||
+        !limits.resolve_view_leased || limits.catalog_max_holding_count!=2 || !limits.omit_uniform_policies))
+        throw Error(ErrorKind::invalid_limits,"cold backing limited to exact scheduled proof9 role contract");
+#endif
     if ((limits.direct_role_stage && !limits.resolve_view_leased) ||
         (limits.resolve_view_leased ? (!scheduled || limits.catalog_max_menu_actions!=action_limit) :
             limits.catalog_max_menu_actions!=catalog::maximum_actions) ||
@@ -293,6 +321,19 @@ inline Forecast forecast(const Limits& limits) {
     f.entries = 256 + 48 * limits.max_rows_touched + 16 * limits.max_slots_touched + 2'048;
     f.payload_bits = 2 * std::min(limits.max_slots_touched,legacy_slot_ceiling) * (649 + 382 + 64) +
         2 * limits.max_rows_touched * 2'048 + 64 * 64'000;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    if(limits.cold_backing) {
+        f.backing=cold::forecast(cold_limits(limits));
+        f.codec_work=limits.max_reads*cold_policy_work+2*limits.max_stage_rows*limits.max_epochs*cold_codec_work;
+        f.backing_bytes=f.backing.metadata_bytes+f.backing.numeric_bytes+
+            cold_cache_node_bytes*limits.max_stage_rows+8192;
+        f.own_work+=f.codec_work;
+        f.component_work+=f.codec_work+f.backing.work;
+        f.work+=f.codec_work+f.backing.work;
+        f.entries+=(f.backing_bytes+7)/8;
+        f.payload_bits+=8*f.backing_bytes;
+    }
+#endif
     if (f.work > limits.max_work || f.entries > limits.max_entries || f.payload_bits > limits.max_payload_bits)
         throw Error(ErrorKind::invalid_limits, "sparse strategy forecast exceeds its admitted component caps");
     return f;
@@ -382,6 +423,29 @@ private:
         std::size_t actions = 0;
         std::uint8_t reads = 0;
     };
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    struct ColdObserved : Seen {
+        cold::Shape shape{};
+        std::optional<cold::Record> record;
+        std::array<std::uint64_t,action_limit> units{};
+    };
+    using Observed=ColdObserved;
+    static_assert(sizeof(RowId)+sizeof(Observed)+64<=cold_cache_node_bytes);
+    struct ColdProjection {std::size_t rows=0,slots=0,payload=0;TypedCells cells{};};
+    std::unique_ptr<cold::Owner> cold_;
+    ColdProjection cold_projection_{};
+    ColdMetrics cold_metrics_{};
+    std::size_t cold_pending_rows_=0;
+    std::uint64_t cold_epoch_hits_=0;
+    void charge_codec(std::uint64_t n) {
+        charge(n);
+        cold_metrics_.codec_work+=n;
+        if(cold_metrics_.codec_work>forecast_.codec_work)
+            reject(ErrorKind::resource_limit,"cold row codec work exhausted");
+    }
+#else
+    using Observed=Seen;
+#endif
     Limits limits_;
     Forecast forecast_;
     const ArithmeticContract arithmetic_;
@@ -452,6 +516,9 @@ private:
     void healthy() const {
         if (poisoned_) throw Error(ErrorKind::failed_owner, "sparse strategy store failed closed");
         if (catalog_->failed()) throw Error(ErrorKind::failed_owner, "sparse strategy catalog failed");
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_ && cold_->failed())throw Error(ErrorKind::failed_owner,"cold backing failed");
+#endif
     }
     void charge(std::uint64_t amount) {
         if (amount > forecast_.own_work - receipt_.work)
@@ -481,9 +548,21 @@ private:
         for (const auto& x : entry.averages) bits += magnitude_bits(x);
         return bits;
     }
+    [[nodiscard]] std::size_t current_count() const noexcept {
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_)return static_cast<std::size_t>(cold_->receipt().visible);
+#endif
+        return current_.size();
+    }
+    [[nodiscard]] std::size_t pending_count() const noexcept {
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_)return cold_pending_rows_;
+#endif
+        return pending_.size();
+    }
     void refresh_receipt() {
-        receipt_.current_rows = current_.size();
-        receipt_.pending_rows = pending_.size();
+        receipt_.current_rows = current_count();
+        receipt_.pending_rows = pending_count();
         receipt_.current_slots = current_slots_;
         receipt_.pending_slots = pending_slots_;
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits,
@@ -548,6 +627,57 @@ private:
         }
         return result;
     }
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    // The storage wire is the existing checkpoint's exact signed 48-byte
+    // regret, unsigned 8-byte average and unsigned Q52 units per action.
+    static Integer decode_regret(const cold::Record& r,std::size_t at) {
+        Integer x=0;
+        for(std::size_t i=6;i>0;--i) {x<<=64;x+=cold::word(r,at+8*(i-1));}
+        if(cold::word(r,at+40)>>63)x-=Integer(1)<<384;
+        return x;
+    }
+    static void encode_regret(cold::Record& r,std::size_t at,const Integer& value) {
+        if(magnitude_bits(value)>375)throw Error(ErrorKind::arithmetic,"cold regret codec signed width");
+        Integer x=value;
+        if(x<0)x+=Integer(1)<<384;
+        static const Integer mask=(Integer(1)<<64)-1;
+        for(std::size_t i=0;i<6;++i) {
+            cold::put(r,at+8*i,(x&mask).convert_to<std::uint64_t>());x>>=64;
+        }
+        if(x!=0)throw Error(ErrorKind::arithmetic,"cold regret codec leftover bits");
+    }
+    Entry decode_cold(const cold::Record& r,std::size_t actions) const {
+        std::array<Integer,action_limit> rr{},aa{};
+        std::array<std::uint64_t,action_limit> pp{};
+        bool any_r=false,any_a=false;
+        for(std::size_t i=0;i<actions;++i) {
+            const auto at=cold::descriptor_bytes+i*cold::action_bytes;
+            rr[i]=decode_regret(r,at);aa[i]=cold::word(r,at+48);pp[i]=cold::word(r,at+56);
+            any_r=any_r||rr[i]!=0;any_a=any_a||aa[i]!=0;
+        }
+        Entry e;
+        if(any_r)e.regrets.assign(rr.begin(),rr.begin()+actions);
+        if(any_a)e.averages.assign(aa.begin(),aa.begin()+actions);
+        if(!std::ranges::equal(std::span(pp).first(actions),default_policy(actions)))
+            e.units.assign(pp.begin(),pp.begin()+actions);
+        e.payload_bits=entry_payload_bits(e,actions);validate_entry(e,actions);return e;
+    }
+    cold::Record encode_cold(const cold::Shape& shape,const Entry& e) const {
+        cold::Record r{};
+        const auto actions=static_cast<std::size_t>(shape.actions);
+        cold::put(r,0,shape.actor);cold::put(r,8,shape.holding);cold::put(r,16,shape.ordinal);
+        cold::put(r,24,shape.source);cold::put(r,32,shape.actions);
+        const auto rr=family_values(e.regrets,actions),aa=family_values(e.averages,actions);
+        const auto pp=policy_values(e,actions);
+        for(std::size_t i=0;i<actions;++i) {
+            const auto at=cold::descriptor_bytes+i*cold::action_bytes;
+            encode_regret(r,at,rr[i]);
+            if(aa[i]<0 || magnitude_bits(aa[i])>64)throw Error(ErrorKind::arithmetic,"cold average codec width");
+            cold::put(r,at+48,aa[i].convert_to<std::uint64_t>());cold::put(r,at+56,pp[i]);
+        }
+        return r;
+    }
+#endif
     void stage_impl(EpochLease& lease, RowId id, std::span<const Integer> raw_regrets,
                     std::span<const Integer> raw_averages, const Integer& raw_average_denominator,
                     const Integer& raw_regret_denominator);
@@ -558,7 +688,7 @@ public:
         friend class Store;
         Store* owner_ = nullptr;
         std::uint64_t generation_ = 0;
-        std::map<RowId, Seen> observed_;
+        std::map<RowId, Observed> observed_;
         std::size_t slots_ = 0;
         std::uint64_t reads_ = 0;
         std::size_t complete_rows_ = 0;
@@ -642,7 +772,7 @@ public:
                 const auto current = owner_->current_.find(id);
                 auto observation = observed_.lower_bound(id);
                 const bool needs_observation = observation == observed_.end() || observation->first != id;
-                const auto next_entries = owner_->current_.size() + owner_->pending_.size() +
+                const auto next_entries = owner_->current_count() + owner_->pending_count() +
                     owner_->staged_ids_.size() + observed_.size() +
                     static_cast<std::size_t>(needs_observation);
                 const auto next_payload = owner_->current_payload_bits_ + owner_->pending_payload_bits_ +
@@ -655,12 +785,34 @@ public:
                 auto seen_position = observation;
                 bool inserted = false;
                 if (needs_observation) {
-                    seen_position = observed_.emplace_hint(observation, id, Seen{info.actions, 0});
+                    seen_position = observed_.emplace_hint(observation, id,
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+                        Observed{Seen{info.actions,0}}
+#else
+                        Seen{info.actions,0}
+#endif
+                    );
                     inserted = true;
                 }
                 auto& seen = *seen_position;
                 if (inserted) {
                     slots_ += info.actions;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+                    if(owner_->cold_) {
+                        owner_->charge_codec(cold_policy_work);
+                        seen.second.shape={actor,holding,catalog_row.public_ordinal,info.source,info.actions};
+                        seen.second.record=owner_->cold_->lookup(seen.second.shape);
+                        const auto defaults=owner_->default_policy(info.actions);
+                        for(std::size_t i=0;i<info.actions;++i)
+                            seen.second.units[i]=seen.second.record?
+                                cold::word(*seen.second.record,cold::descriptor_bytes+i*cold::action_bytes+56):defaults[i];
+                        const auto n=observed_.size();
+                        owner_->cold_metrics_.peak_cached_records=std::max<std::uint64_t>(owner_->cold_metrics_.peak_cached_records,n);
+                        owner_->cold_metrics_.peak_cache_bytes=std::max<std::uint64_t>(owner_->cold_metrics_.peak_cache_bytes,n*cold_cache_node_bytes);
+                        const auto hits=owner_->cold_->receipt().hits-owner_->cold_epoch_hits_;
+                        owner_->cold_metrics_.peak_cached_present=std::max(owner_->cold_metrics_.peak_cached_present,hits);
+                    }
+#endif
                 } else if (seen.second.actions != info.actions) {
                     owner_->reject(ErrorKind::row_or_menu, "sparse observed menu changed");
                 }
@@ -668,13 +820,17 @@ public:
                     owner_->reject(ErrorKind::incomplete_walk, "sparse row read too many times");
                 if (seen.second.reads == owner_->limits_.policy_reads_per_row) ++complete_rows_;
                 std::span<const std::uint64_t> units;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+                if(owner_->cold_)units=std::span(seen.second.units).first(info.actions);
+                else
+#endif
                 if (current != owner_->current_.end()) units = owner_->policy_values(current->second,info.actions);
                 else units = owner_->default_policy(info.actions);
                 const auto descriptor_bits = owner_->current_payload_bits_ + owner_->pending_payload_bits_ +
                     2'048 * (observed_.size() + owner_->staged_ids_.size());
                 owner_->receipt_.peak_payload_bits = std::max(owner_->receipt_.peak_payload_bits, descriptor_bits);
                 if (descriptor_bits > owner_->limits_.max_payload_bits ||
-                    owner_->current_.size() + owner_->pending_.size() + observed_.size() + owner_->staged_ids_.size() >
+                    owner_->current_count() + owner_->pending_count() + observed_.size() + owner_->staged_ids_.size() >
                         owner_->forecast_.entries)
                     owner_->reject(ErrorKind::resource_limit, "sparse lease directory reservation exceeded");
                 if (units.size() != info.actions) owner_->reject(ErrorKind::row_or_menu, "sparse policy row width");
@@ -732,8 +888,16 @@ private:
     }
 public:
     Store(Catalog& catalog_owner, History& history_owner, std::array<std::size_t, 2> declared_hand_counts,
-          Limits limits = {},ArithmeticContract arithmetic=ArithmeticContract::uniform_public_proof9)
-        : limits_(admit_catalog_storage(catalog_owner,limits)), forecast_(forecast(limits)), arithmetic_(admit_arithmetic(arithmetic,limits)),
+          Limits limits = {},ArithmeticContract arithmetic=ArithmeticContract::uniform_public_proof9
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+          ,std::unique_ptr<cold::Owner> backing={}
+#endif
+          )
+        :
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+          cold_(std::move(backing)),
+#endif
+          limits_(admit_catalog_storage(catalog_owner,limits)), forecast_(forecast(limits)), arithmetic_(admit_arithmetic(arithmetic,limits)),
           history_(&history_owner), catalog_(&catalog_owner),
           hand_counts_(declared_hand_counts), quantizer_(quantizer_limits(limits)),
           uniform_defaults_(make_uniform_defaults()) {
@@ -758,6 +922,14 @@ public:
             catalog_receipt.work > catalog_limits.max_work ||
             forecast_.catalog_read_work > catalog_limits.max_work - catalog_receipt.work)
             throw Error(ErrorKind::invalid_limits, "sparse strategy epoch declared catalog contract mismatch");
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(limits_.cold_backing!=bool(cold_) || (cold_ &&
+            (arithmetic_!=ArithmeticContract::weighted_joint_role_continuous ||
+             declared_hand_counts!=std::array<std::size_t,2>{2,2} ||
+             cold_->admitted_limits()!=cold_limits(limits_) ||
+             cold_->failed() || cold_->receipt().work!=512 || cold_->receipt().directory || cold_->receipt().commits)))
+            throw Error(ErrorKind::invalid_limits,"cold backing owner admission mismatch");
+#endif
         charge(forecast_.constructor_work);
     }
     Store(const Store&) = delete;
@@ -780,7 +952,11 @@ public:
         return joint;
     }
     [[nodiscard]] std::size_t committed_epochs() const noexcept { return committed_epochs_; }
-    [[nodiscard]] bool failed() const noexcept { return poisoned_ || catalog_->failed() || quantizer_.failed(); }
+    [[nodiscard]] bool failed() const noexcept { return poisoned_ || catalog_->failed() || quantizer_.failed()
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+            || (cold_ && cold_->failed())
+#endif
+            ; }
     [[nodiscard]] bool raw_policy_ready() const noexcept { return active_ && !failed(); }
     // The caller establishes checkpoint provenance before submitting bytes.
     // Defined with the native decoder so all entries pass the same validation.
@@ -790,6 +966,9 @@ public:
     template<bool ObserveFamilies=false, class Callback>
     void visit_committed(Callback&& callback) {
         healthy();
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_)reject(ErrorKind::invalid_limits,"cold backing requires canonical streaming export");
+#endif
         if (active_ || visitor_active_ || pending_ready_ || !committed_epochs_ ||
             last_exported_epoch_ >= committed_epochs_)
             reject(ErrorKind::active_lease, "sparse committed image export is out of phase");
@@ -824,6 +1003,38 @@ public:
             visitor_active_ = false;
         } catch (...) { visitor_active_ = false; poisoned_ = true; throw; }
     }
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+    [[nodiscard]] const cold::Receipt& cold_receipt() const {
+        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold backing owner");return cold_->receipt();
+    }
+    [[nodiscard]] const ColdMetrics& cold_metrics() const noexcept{return cold_metrics_;}
+    template<class Callback> void visit_committed_cold(Callback&& callback) {
+        healthy();
+        if(!cold_ || active_ || visitor_active_ || pending_ready_ ||
+           committed_epochs_!=limits_.max_epochs || last_exported_epoch_>=committed_epochs_)
+            reject(ErrorKind::active_lease,"cold committed export outside final schedule");
+        const auto rows=current_count(),slots=current_slots_;
+        if(rows>limits_.max_rows_touched || slots>limits_.max_slots_touched || !current_.empty() || !pending_.empty())
+            reject(ErrorKind::resource_limit,"cold export census or numerical residency");
+        charge(128+rows*256+slots*(copy_cost(649)+copy_cost(382)+8));
+        visitor_active_=true;
+        try {
+            std::size_t actual_rows=0,actual_slots=0;
+            cold_->visit_committed([&](const cold::Record& r) {
+                ++actual_rows;actual_slots+=cold::shape_of(r).actions;callback(r);
+            });
+            if(actual_rows!=rows || actual_slots!=slots)
+                reject(ErrorKind::arithmetic,"cold export logical census mismatch");
+            ++receipt_.export_calls;last_exported_epoch_=committed_epochs_;
+            receipt_.export_rows+=rows;receipt_.export_slots+=slots;visitor_active_=false;
+        }catch(...){visitor_active_=false;poisoned_=true;throw;}
+    }
+    void finish_cold() {
+        healthy();if(!cold_ || last_exported_epoch_!=limits_.max_epochs)
+            reject(ErrorKind::active_lease,"cold backing close before final export");
+        try{cold_->finish();}catch(...){poisoned_=true;throw;}
+    }
+#endif
     [[nodiscard]] EpochLease begin_epoch(ProposalLaw law) {
         healthy();
         const auto expected=arithmetic_==ArithmeticContract::uniform_public_proof9?
@@ -839,6 +1050,15 @@ public:
         epoch_stage_rows_ = epoch_stage_slots_ = epoch_quantized_rows_ = 0;
         epoch_growth_ = {};
         staged_ids_.clear(); pending_.clear();
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_) {
+            try {
+                cold_projection_={current_count(),current_slots_,current_payload_bits_,receipt_.committed_cells};
+                cold_pending_rows_=0;cold_epoch_hits_=cold_->receipt().hits;
+                cold_->begin(committed_epochs_+1);
+            }catch(...){poisoned_=true;throw;}
+        }
+#endif
         return EpochLease(*this, generation_);
     }
     void commit() { healthy(); if (active_ || visitor_active_) reject(ErrorKind::active_lease, "cannot commit while sparse epoch owner is active"); commit_impl(); }
@@ -902,7 +1122,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const Integer average_factor = direct?Integer(1):Integer(average_denominator_value() / raw_average_denominator);
         if (magnitude_bits(average_factor) > (compact_role()?1U:317U))
             reject(ErrorKind::arithmetic, "sparse average scale bound");
-        const auto predicted_entries = current_.size() + pending_.size() + staged_ids_.size() +
+        const auto predicted_entries = current_count() + pending_count() + staged_ids_.size() +
             lease.observed_.size() + 2;
         const auto predicted_payload = current_payload_bits_ + pending_payload_bits_ +
             2'048 + actions * (649 + 382 + 64) +
@@ -910,8 +1130,22 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         if (predicted_entries > forecast_.entries || predicted_entries > limits_.max_entries ||
             predicted_payload > limits_.max_payload_bits)
             reject(ErrorKind::resource_limit, "sparse stage temporary allocation exceeds its reservation");
-        const auto old = current_.find(id);
-        const auto frozen = old == current_.end() ? default_policy(actions) : policy_values(old->second,actions);
+        const auto old_it = current_.find(id);
+        const Entry* old=old_it==current_.end()?nullptr:&old_it->second;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_ && (!current_.empty() || !pending_.empty()))
+            reject(ErrorKind::arithmetic,"cold backing must not retain numerical map images");
+        std::optional<Entry> decoded;
+        if(cold_ && seen->second.record) {
+            charge_codec(cold_codec_work);
+            decoded.emplace(decode_cold(*seen->second.record,actions));old=&*decoded;
+        }
+#endif
+        const auto frozen = old ? policy_values(*old,actions) : default_policy(actions);
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_ && !std::ranges::equal(frozen,std::span(seen->second.units).first(actions)))
+            reject(ErrorKind::arithmetic,"cold decoded policy differs from frozen lease");
+#endif
         if (frozen.size()!=actions) reject(ErrorKind::row_or_menu,"sparse staged policy width");
         Integer regret_dot=0,raw_mass=0;
         for(std::size_t i=0;i<actions;++i) {
@@ -955,7 +1189,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
              receipt_.quantized_rows>=forecast_.max_quantized_rows))
             reject(ErrorKind::resource_limit,"sparse scheduled quantized row bound exceeded");
         if (typed) {
-            const auto prior = old == current_.end() ? TypedCells{} : old->second.cells();
+            const auto prior = old ? old->cells() : TypedCells{};
             const TypedCells row_cells{prior.regrets || update_regrets ? actions : 0,
                 prior.averages || update_averages ? actions : 0, prior.policies || regret_changed ? actions : 0};
             const auto growth = epoch_growth_ + (row_cells-prior);
@@ -965,7 +1199,16 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             epoch_growth_ = growth;
             receipt_.requested_peak_cells.include_peak(live);
         }
-        Entry next = old == current_.end() ? default_entry(raw_regrets.size()) : old->second;
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        const auto old_payload=old?old->payload_bits:0;
+        const auto old_cells=old?old->cells():TypedCells{};
+#endif
+        Entry next=[&]() -> Entry {
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+            if(decoded)return std::move(*decoded);
+#endif
+            return old?*old:default_entry(actions);
+        }();
         if (update_regrets && next.regrets.empty()) next.regrets.resize(actions);
         if (update_averages && next.averages.empty()) next.averages.resize(actions);
         for (std::size_t i = 0; i < raw_regrets.size(); ++i) {
@@ -1030,12 +1273,35 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         if (retain_regrets || retain_averages) {
             const auto payload = next.payload_bits;
             const auto counts = next.cells();
-            auto [pending, inserted] = pending_.emplace(id, std::move(next));
-            if (!inserted) reject(ErrorKind::duplicate_stage, "duplicate pending sparse row");
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+            if(cold_) {
+                charge_codec(cold_codec_work);
+                cold_->stage(seen->second.shape,encode_cold(seen->second.shape,next));
+                if(old) {
+                    cold_projection_.payload-=old_payload;
+                    cold_projection_.cells=cold_projection_.cells-old_cells;
+                } else {++cold_projection_.rows;cold_projection_.slots+=actions;}
+                cold_projection_.payload+=payload;cold_projection_.cells=cold_projection_.cells+counts;
+                ++cold_pending_rows_;
+            }else
+#endif
+            {
+                auto [pending, inserted] = pending_.emplace(id, std::move(next));
+                if (!inserted) reject(ErrorKind::duplicate_stage, "duplicate pending sparse row");
+            }
             pending_payload_bits_ += payload;
             pending_slots_ += actions;
             if (typed) pending_cells_ = pending_cells_ + counts;
         }
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        else if(cold_) {
+            // The bounded role contract has monotone average masses and
+            // centered signed regret increments. Fail closed rather than
+            // silently changing the legacy retained-row semantics.
+            if(old)reject(ErrorKind::arithmetic,"previously retained cold row became empty");
+            cold_->stage(seen->second.shape,std::nullopt);
+        }
+#endif
         staged_ids_.emplace_hint(staged_position, id, Seen{raw_regrets.size(), 2});
         ++epoch_stage_rows_; epoch_stage_slots_ += raw_regrets.size();
         ++receipt_.staged_rows; receipt_.staged_slots += raw_regrets.size();
@@ -1044,7 +1310,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits,
             current_payload_bits_ + pending_payload_bits_ +
             2'048 * (lease.observed_.size() + staged_ids_.size()));
-        const auto active_entries = current_.size() + pending_.size() +
+        const auto active_entries = current_count() + pending_count() +
             staged_ids_.size() + lease.observed_.size();
         if (active_entries > forecast_.entries || active_entries > limits_.max_entries ||
             receipt_.peak_payload_bits > limits_.max_payload_bits)
@@ -1057,12 +1323,12 @@ inline void Store::commit_impl() {
         if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || staged_ids_.empty())
             reject(ErrorKind::epoch_limit, "sparse commit requires a staged complete epoch");
         const bool typed = limits_.max_epochs==role_five_epochs;
-        charge(2'048 + pending_.size() *
+        charge(2'048 + pending_count() *
             (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128 + (typed ? typed_commit_row_work : 0)) +
             staged_ids_.size() * 128);
         // Inspect only staged rows. Maintained payload/slot counters make this
         // projection independent of the size of the full current strategy.
-        std::size_t projected_rows = current_.size();
+        std::size_t projected_rows = current_count();
         std::size_t projected_slots = current_slots_;
         std::size_t projected_payload = current_payload_bits_;
         auto projected_cells = receipt_.committed_cells + pending_cells_;
@@ -1082,16 +1348,29 @@ inline void Store::commit_impl() {
                 if (typed) projected_cells = projected_cells - found->second.cells();
             }
         }
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_) {
+            if(!current_.empty() || !pending_.empty() || cold_->receipt().staged!=receipt_.staged_rows)
+                reject(ErrorKind::arithmetic,"cold backing stage census mismatch");
+            projected_rows=cold_projection_.rows;projected_slots=cold_projection_.slots;
+            projected_payload=cold_projection_.payload;projected_cells=cold_projection_.cells;
+        }
+#endif
         const auto transient_payload = current_payload_bits_ + pending_payload_bits_ +
             2'048 * staged_ids_.size();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits, transient_payload);
         if (projected_rows > limits_.max_rows_touched || projected_slots > limits_.max_slots_touched ||
             (typed && !projected_cells.fits(role_five_committed)) ||
-            projected_rows + pending_.size() + staged_ids_.size() > forecast_.entries ||
+            projected_rows + pending_count() + staged_ids_.size() > forecast_.entries ||
             projected_payload > limits_.max_payload_bits || transient_payload > limits_.max_payload_bits ||
             receipt_.work + receipt_.quantizer_work > limits_.max_work ||
             receipt_.work + receipt_.quantizer_work > forecast_.component_work)
             reject(ErrorKind::resource_limit, "sparse next image exceeds its admission before publication");
+#ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+        if(cold_) {cold_->commit(projected_rows);cold_pending_rows_=0;}
+        else
+#endif
+        {
         static_assert(noexcept(std::declval<RowId>() < std::declval<RowId>()));
         for (auto it = pending_.begin(); it != pending_.end(); ++it) {
             const auto found = current_.find(it->first);
@@ -1100,6 +1379,7 @@ inline void Store::commit_impl() {
             }
         }
         current_.merge(pending_); // existing collisions retain old entries in pending_
+        }
         current_payload_bits_ = projected_payload;
         current_slots_ = projected_slots;
         pending_payload_bits_ = 0;
