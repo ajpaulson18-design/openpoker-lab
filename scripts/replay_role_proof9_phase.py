@@ -63,8 +63,17 @@ def replay():
              builds['logs/'+name+'.exit'].strip()==b'0' and files['study/'+mode+'-build.json']==raw and
              all(capture[n]==b for n,b in captured.items()),'phase exact original successful build and source linkage')
         identities[mode]=build,digest(raw)
-    for key in ('compiler','compiler_sha256','compiler_version','flags','dependency_archive_sha256','dependency_commit'):
-        need(identities['direct'][0][key]==identities['diagnostic'][0][key],'phase matched compiler and optimization input')
+    for key in ('compiler','compiler_sha256','compiler_version','dependency_archive_sha256','dependency_commit',
+                'dependency_manifest_sha256','dependency_headers'):
+        need(identities['direct'][0][key]==identities['diagnostic'][0][key],'phase matched compiler and dependency input')
+    flag_prefixes=[]
+    for mode in ('direct','diagnostic'):
+        build=identities[mode][0]
+        flags=build['flags']
+        include='/I'+str(PureWindowsPath(build['executable']).parent/'boost-include')
+        need(len(flags)==9 and flags[-1]==include,'phase exact build-specific include output path')
+        flag_prefixes.append(flags[:-1])
+    need(flag_prefixes[0]==flag_prefixes[1],'phase matched complete compiler optimization flags')
     need(files['logs/role-proof9-phase-study1.exit'].strip()==b'0' and not files['logs/role-proof9-phase-study1.stderr'],
          'phase actual successful controller process')
 
