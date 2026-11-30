@@ -1,0 +1,13 @@
+{
+  "status": "verified-native-five-worlds-saved-replay-passed",
+  "source_head": "ad8e2409c592a0cde77c718e1bc124e465c2ad51",
+  "complete_work": 158109238,
+  "coordinates_per_mode": 18781,
+  "original_native_processes": 145,
+  "prior_binary_members_reproduced": 268,
+  "compiler_returncode": 2,
+  "stored_expanded_bytes": 10763694,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}
