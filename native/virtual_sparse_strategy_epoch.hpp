@@ -888,10 +888,10 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const bool update_averages = !omit || raw_mass != 0;
         if (typed) {
             const auto prior = old == current_.end() ? TypedCells{} : old->second.cells();
-            const TypedCells row{prior.regrets || update_regrets ? actions : 0,
+            const TypedCells row_cells{prior.regrets || update_regrets ? actions : 0,
                 prior.averages || update_averages ? actions : 0, prior.policies || regret_changed ? actions : 0};
-            const auto growth = epoch_growth_ + (row-prior);
-            const auto live = receipt_.committed_cells + pending_cells_ + row;
+            const auto growth = epoch_growth_ + (row_cells-prior);
+            const auto live = receipt_.committed_cells + pending_cells_ + row_cells;
             if (!growth.fits(role_world_growth) || !live.fits(role_five_resident))
                 reject(ErrorKind::resource_limit,"sparse typed row allocation exceeds preadmission");
             epoch_growth_ = growth;
