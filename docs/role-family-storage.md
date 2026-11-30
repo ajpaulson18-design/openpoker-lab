@@ -35,4 +35,26 @@ Both matrix modes passed with identical reports and all 84 binary members matchi
 
 Both saved-only replay modes passed with zero new native calls. The rebuilt legacy compact Store controls also passed all 24 numeric coordinates and ten refusals. [Replay and legacy control receipts](../benchmarks/results/role-family-storage-replay-v1/replay-scope.json)
 
-The next capacity question is how much live policy and strategy data needs to stay resident as the number of distinct keys grows. The eleven-card exhaustive forecast and longer-lifetime admission remain open, along with independent saved-policy quality.
+## Derived uniform policies
+
+The second optional layout derives an exact uniform Q52 policy from the menu width, using the Store's read-only default table. After a regret update the existing quantizer computes the new policy. The Store releases the policy vector when those units exactly equal the table and stores the full vector for a nonuniform policy. A committed row derives its menu width from any stored family, and exports still carry the full regret, average and unit vectors.
+
+The same executable compared optional numeric families with and without the uniform-policy omission on the ten retained full52 trajectories. The regret and average vector capacity was 95,424 bytes in both layouts. Cached policy capacity fell from 2,653 slots to 1,110 slots, or from 21,224 bytes to 8,880 bytes. That is a **58.2% reduction in the policy buffers** and a reduction in combined numeric and policy vector capacity from 116,648 to 104,304 bytes. Each case retained the exact weights, roots, sampled actions and final strategy from the independently verified continuous run.
+
+The repeated-row control checks 168 numeric coordinates across 14 published rows. It covers releasing a nonuniform vector after all cumulative regrets become equal, reading the implicit policy in the next epoch, applying its exact averages, and allocating a new vector when the row returns to a nonuniform strategy. Both modes reject absolute-epoch overflow and require the declared observation format for the experimental policy layout.
+
+Build source `c469c1f84cf3db920b8135a9a7fdce215d6f05be` and matrix source `e7d6d22a3e8fbc60630f7531b669280348eec914` passed both modes. Every report and all 84 binary members matched across modes. The same new executable reproduced all 84 binary members from the earlier numeric-family matrix. Observed work reservations are 144,409,144 with explicit uniform vectors and 144,565,048 with derived uniform policies. The modeled reservation includes the declared policy comparison and reporting charges.
+
+Run `python -B -m scripts.run_role_policy_storage_matrix` with the executable from the family builder and a fresh sibling path. The [immutable policy packet](../benchmarks/results/role-policy-storage-v1/manifest.json) retains 72 native processes, including the rebuilt earlier-layout runs. Its 1,489-byte manifest has SHA-256 `80e1b0099f8b94a66a06071c32910041b536abd87dec37a2002e31f59a4f6371`. It contains 171 pooled objects and 5,087,643 expanded bytes. `python -B -m scripts.replay_role_policy_storage` checks those outputs and all original exits with zero native executions. [Both replay receipts](../benchmarks/results/role-policy-storage-replay-v1/replay-scope.json)
+
+## Capacity implications
+
+A nonuniform cached policy requires a regret family. The independent [menu proof](role-checkpoint-continuous.md#retained-state-geometry) therefore also caps newly retained policy cells at 198 per world. For a hypothetical five-world run on this fixed template, the per-world family bounds give these conservative cell counts.
+
+| Typed cells | After five commits | Current plus pending during fifth stage |
+| --- | ---: | ---: |
+| Regrets | 990 | 1,782 |
+| Averages | 1,760 | 3,168 |
+| Nonuniform policy units | 990 | 1,782 |
+
+The staged bound charges the entire possible five-world state to pending, plus the previous four-world state to current. This deliberately covers copies of existing row families and measures typed cells before allocator overhead and scratch. The same geometry permits up to 1,015 row visits and 2,730 semantic action-slot visits over five worlds. The native Store currently enforces its cumulative 2,564-slot ceiling on those visits. A fifth world needs separate semantic and retained-capacity checks on the walk, a complete admission proof, and an independent exact continuation comparison. The eleven-card exhaustive forecast and independent saved-policy quality remain open.
