@@ -33,6 +33,7 @@ struct Limits {
     bool proof9_quality=false;
     bool proof9_scheduled=false;
     bool proof9_leased_catalog=false;
+    bool proof9_direct_stage=false;
 };
 struct Forecast {
     e::Limits storage_limits{};
@@ -59,6 +60,7 @@ inline Forecast forecast(Limits l) {
         (!l.proof9_quality || (five && l.holding_count==2)) &&
         (!l.proof9_scheduled || l.proof9_quality) &&
         (!l.proof9_leased_catalog || l.proof9_scheduled) &&
+        (!l.proof9_direct_stage || l.proof9_leased_catalog) &&
         (!l.omit_zero_families || continuous) &&
         (!l.omit_uniform_policies || l.omit_zero_families) &&
         (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots &&
@@ -75,6 +77,7 @@ inline Forecast forecast(Limits l) {
     if (l.proof9_leased_catalog) {
         s.resolve_view_leased=true;s.catalog_max_menu_actions=e::action_limit;
     }
+    s.direct_role_stage=l.proof9_direct_stage;
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
@@ -268,22 +271,39 @@ public:
                     "role epoch unknown or duplicate stage");
                 auto& cached=found->second;const auto k=cached.view.units.size();const auto actor=cached.view.row.actor;
                 require(regrets.size()==k && averages.size()==k,"role epoch staged menu");owner_.charge(4096);
-                const Integer dr=Integer(1)<<365;Integer dot=0;
-                for(std::size_t a=0;a<k;++a) {
-                    require(e::magnitude_bits(regrets[a])<=370 && regrets[a]>=-16*dr && regrets[a]<=16*dr &&
-                        ((cached.roles&(1U<<actor)) || regrets[a]==0),"role epoch unvisited/overbound regret");
-                    const auto expected=(cached.roles&(1U<<(1-actor)))?cached.view.units[a]:0;
-                    require(averages[a]==expected,"role epoch average differs from authorized frozen units");
-                    dot+=regrets[a]*cached.view.units[a];require(e::magnitude_bits(dot)<=424,"role epoch regret center intermediate");
+                if (owner_.limits_.proof9_direct_stage) {
+                    // The facade owns the role and physical visitation
+                    // authorizations. The Store is the single numeric owner
+                    // of exact centering, checking its own frozen policy.
+                    std::array<Integer,4> aa{};
+                    for(std::size_t a=0;a<k;++a) {
+                        require((cached.roles&(1U<<actor)) || regrets[a]==0,"role epoch unvisited/overbound regret");
+                        const auto expected=(cached.roles&(1U<<(1-actor)))?cached.view.units[a]:0;
+                        require(averages[a]==expected,"role epoch average differs from authorized frozen units");
+                        aa[a]=averages[a];
+                    }
+                    // Synchronous stage borrows the input span; no extra
+                    // regret family copy is needed before the Store owns it.
+                    lease_.stage(token.id_,regrets,std::span(aa).first(k),
+                        owner_.storage_.average_denominator_value(),owner_.storage_.regret_denominator_value());
+                } else {
+                    const Integer dr=Integer(1)<<365;Integer dot=0;
+                    for(std::size_t a=0;a<k;++a) {
+                        require(e::magnitude_bits(regrets[a])<=370 && regrets[a]>=-16*dr && regrets[a]<=16*dr &&
+                            ((cached.roles&(1U<<actor)) || regrets[a]==0),"role epoch unvisited/overbound regret");
+                        const auto expected=(cached.roles&(1U<<(1-actor)))?cached.view.units[a]:0;
+                        require(averages[a]==expected,"role epoch average differs from authorized frozen units");
+                        dot+=regrets[a]*cached.view.units[a];require(e::magnitude_bits(dot)<=424,"role epoch regret center intermediate");
+                    }
+                    require(dot==0,"role epoch regret not centered");
+                    std::array<Integer,4> rr{},aa{};
+                    for(std::size_t a=0;a<k;++a) {
+                        if(owner_.limits_.persistent!=PersistentCarrier::canonical){rr[a]=regrets[a];aa[a]=averages[a];}
+                        else {rr[a]=regrets[a]<<260;aa[a]=Integer(averages[a])<<312;}
+                    }
+                    lease_.stage(token.id_,std::span(rr).first(k),std::span(aa).first(k),
+                        owner_.storage_.average_denominator_value(),owner_.storage_.regret_denominator_value());
                 }
-                require(dot==0,"role epoch regret not centered");
-                std::array<Integer,4> rr{},aa{};
-                for(std::size_t a=0;a<k;++a) {
-                    if(owner_.limits_.persistent!=PersistentCarrier::canonical){rr[a]=regrets[a];aa[a]=averages[a];}
-                    else {rr[a]=regrets[a]<<260;aa[a]=Integer(averages[a])<<312;}
-                }
-                lease_.stage(token.id_,std::span(rr).first(k),std::span(aa).first(k),
-                    owner_.storage_.average_denominator_value(),owner_.storage_.regret_denominator_value());
                 cached.staged=true;++staged_;++owner_.receipt_.staged_rows;owner_.receipt_.staged_slots+=k;
             }catch(...){owner_.failed_=true;throw;}
         }

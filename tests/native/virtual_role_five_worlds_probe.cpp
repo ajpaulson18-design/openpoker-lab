@@ -1,10 +1,11 @@
 #define OPENPOKER_ROLE_CONTINUOUS_ENTRY openpoker_preserved_continuous_main
 #include "virtual_role_checkpoint_continuous_probe.cpp"
 #include <chrono>
+#include <optional>
 
 namespace {
 template<class Control>
-void with_control_store(std::size_t rows,Control&& control,bool scheduled=false,bool leased=false) {
+void with_control_store(std::size_t rows,Control&& control,bool scheduled=false,bool leased=false,bool direct=false) {
     r::e::Limits limits;
     limits.max_epochs=r::e::role_five_epochs;limits.omit_zero_families=true;limits.omit_uniform_policies=true;
     limits.max_stage_rows=rows;limits.max_stage_slots=4*rows;
@@ -16,6 +17,7 @@ void with_control_store(std::size_t rows,Control&& control,bool scheduled=false,
         limits.final_only_export=true;
     }
     if (leased) {limits.resolve_view_leased=true;limits.catalog_max_menu_actions=4;}
+    limits.direct_role_stage=direct;
     const auto storage=r::e::forecast(limits);
     r::c::Limits c{1,rows,4*rows,1,rows,3*limits.max_reads,0,0,0};
     if (leased) {c.max_menu_actions=4;c.combined_views=true;}
@@ -216,6 +218,83 @@ void leased_catalog_controls() {
         "LEASED_CATALOG_FOREIGN_PASS 1 0\nLEASED_CATALOG_DUPLICATE_PASS 1 1\n";
 }
 
+void direct_store_guard(r::e::Store& store,r::h::History& history,unsigned variant) {
+    auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+    const auto id=lease.frozen_policy(history.root(),0,0).id;
+    lease.seal_raw_walk(1,4,1);
+    const auto d=store.regret_denominator_value(),q=store.average_denominator_value();
+    std::array<Integer,4> rr{},aa{};
+    std::string_view expected;
+    if (variant==0) {aa={q/2,q/2,q/2,q/2};expected="direct role average mass outside zero or Q52";}
+    else if (variant==1) {aa={q/4+1,q/4-1,q/4,q/4};expected="raw averages do not follow the leased policy";}
+    else if (variant==2) {rr={d,0,0,0};expected="raw regret does not center on the leased policy";}
+    else if (variant==3) {expected="sparse raw denominator outside exact fixed contract";}
+    else {rr={17*d,-17*d,0,0};expected="direct role raw regret exceeds payoff bound";}
+    try {lease.stage(id,rr,aa,variant==3?Integer(q/2):q,d);}
+    catch (const r::e::Error& e) {
+        const auto& receipt=store.receipt();
+        t::require(e.kind()==r::e::ErrorKind::arithmetic && std::string_view(e.what())==expected && store.failed() &&
+            receipt.pending_rows==0 && receipt.current_rows==0 && receipt.quantized_rows==0 && receipt.commits==0 &&
+            receipt.requested_peak_cells.regrets==0 && receipt.requested_peak_cells.averages==0,
+            "direct Store rejects invalid raw arithmetic before allocation");return;
+    }
+    throw std::runtime_error("direct Store accepted invalid raw arithmetic");
+}
+
+void direct_facade_guard(unsigned variant) {
+    const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,r::e::role_five_epochs,
+        true,true,true,true);
+    with_checkpoint_owners(model,2,[&](const auto& source,auto& history,auto&,auto&,auto& owner) {
+        const auto expected=variant==0?"raw regret does not center on the leased policy":
+            variant==1?"role epoch average differs from authorized frozen units":
+            variant==2?"direct role raw regret exceeds payoff bound":"role epoch unvisited/overbound regret";
+        try {
+            owner.apply_world(0,0,[&](r::Store::Epoch& epoch,const r::Certificate& sample) {
+                const auto first=epoch.observe(history.root(),0,sample.holding_indices()[0]);
+                std::optional<r::Store::Row> denied;
+                if (variant==3) {
+                    for (std::size_t a=0;a<source.nodes()[source.root()].edges.size();++a) {
+                        const auto cursor=history.append_action(history.root(),a);
+                        const auto& node=source.nodes()[history.source_node(cursor)];
+                        if (node.state.phase==t::betting::Phase::decision && node.state.actor==1) {
+                            denied=epoch.observe(cursor,1,sample.holding_indices()[1]);break;
+                        }
+                    }
+                    t::require(denied.has_value(),"direct facade synthetic unvisited regret role");
+                }
+                epoch.finish_target(0);
+                (void)epoch.observe(history.root(),0,sample.holding_indices()[0]);
+                epoch.finish_target(1);epoch.seal();
+                const Integer d=Integer(1)<<365;
+                std::array<Integer,4> rr{};
+                std::array<std::uint64_t,4> aa{};
+                const auto& selected=variant==3?*denied:first;
+                const auto k=selected.units.size();
+                t::require(2<=k && k<=4,"direct facade synthetic row width");
+                std::copy(selected.units.begin(),selected.units.end(),aa.begin());
+                if (variant==0 || variant==3) rr[0]=d;
+                else if (variant==1) ++aa[0];
+                else rr[0]=17*d;
+                epoch.stage(selected.token,std::span(rr).first(k),std::span(aa).first(k));
+            });
+        }catch(const std::exception& e) {
+            const auto& receipt=owner.storage_receipt();
+            t::require(std::string_view(e.what())==expected && owner.failed() &&
+                receipt.pending_rows==0 && receipt.current_rows==0 && receipt.quantized_rows==0 &&
+                receipt.commits==0 && owner.receipt().staged_rows==0,
+                "direct role facade preserves authorization and exact Store centering");return;
+        }
+        throw std::runtime_error("direct role facade accepted invalid arithmetic");
+    });
+}
+void direct_stage_controls() {
+    for (unsigned i=0;i<5;++i)
+        with_control_store(2,[&](auto& store,auto& history){direct_store_guard(store,history,i);},true,true,true);
+    for (unsigned i=0;i<4;++i) direct_facade_guard(i);
+    std::cout<<"DIRECT_STORE_MASS_PASS 0\nDIRECT_STORE_SHAPE_PASS 0\nDIRECT_STORE_CENTER_PASS 0\n"
+        "DIRECT_STORE_DENOMINATOR_PASS 0\nDIRECT_STORE_REGRET_BOUND_PASS 0\nDIRECT_FACADE_CENTER_PASS 0\nDIRECT_FACADE_AVERAGE_PASS 0\n"
+        "DIRECT_FACADE_REGRET_BOUND_PASS 0\nDIRECT_FACADE_UNVISITED_PASS 0\n";
+}
 void controls() {
     with_control_store(50,allocation_refusal);
     with_control_store(136,semantic_visits);
@@ -243,6 +322,12 @@ int main(int argc,char** argv) {
 #else
         constexpr bool leased=false;
 #endif
+#ifdef OPENPOKER_ROLE_PROOF9_DIRECT_STAGE
+        constexpr bool direct_stage=true;
+        static_assert(leased);
+#else
+        constexpr bool direct_stage=false;
+#endif
 #ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
         namespace phase=openpoker::virtual_role_phase_diagnostics;
         static_assert(leased && count==phase::epochs);
@@ -252,6 +337,10 @@ int main(int argc,char** argv) {
         const bool timed=argc==3 && std::string_view(argv[1])=="--timed";
 #endif
         t::require(argc==2 || (timed && scheduled),"one explicit five-world role request required");
+        if (!timed && std::string_view(argv[1])=="--direct-stage-controls") {
+            t::require(direct_stage,"direct stage controls require the direct target");
+            direct_stage_controls();return 0;
+        }
         if (!timed && std::string_view(argv[1])=="--leased-catalog-controls") {
             t::require(leased,"leased Catalog controls require the leased target");
             leased_catalog_controls();return 0;
@@ -264,7 +353,7 @@ int main(int argc,char** argv) {
             t::require(!proof,"five-world allocation controls require the original target");
             controls();return 0;
         }
-        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof,scheduled,leased);
+        const auto model=resume::admit(r::PersistentCarrier::compact_continuous,true,true,count,proof,scheduled,leased,direct_stage);
 #ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
         // Separate diagnostic reservation: the exact historical solver frame
         // and numerical ledgers remain unchanged.
@@ -273,7 +362,7 @@ int main(int argc,char** argv) {
             phase::output_bytes<=4096,"role phase diagnostic reservation exceeds unchanged caps");
 #endif
         Input input{std::filesystem::path(argv[timed?2:1])};
-        input.magic(leased?"OPLR9I03":scheduled?"OPLR9I02":proof?"OPLR9I01":"OPLR5I01");
+        input.magic(direct_stage?"OPLR9I04":leased?"OPLR9I03":scheduled?"OPLR9I02":proof?"OPLR9I01":"OPLR5I01");
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
         t::require(version==1 && (proof?profile==2:profile<2) && requested==count &&
             (proof?first==0:first<=std::numeric_limits<std::uint64_t>::max()-count),
@@ -292,7 +381,7 @@ int main(int argc,char** argv) {
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
             Output out(model.output);
-            out.magic(leased?"OPLR9E03":scheduled?"OPLR9E02":proof?"OPLR9E01":"OPLR5E01");
+            out.magic(direct_stage?"OPLR9E04":leased?"OPLR9E03":scheduled?"OPLR9E02":proof?"OPLR9E01":"OPLR5E01");
             write_model(out,model,profile,first,f::input_cap);
             words(out,seed);
             std::uint64_t parent=1'044'096;
@@ -319,7 +408,7 @@ int main(int argc,char** argv) {
             }
             parent+=resume::typed_receipt_work+schedule.receipt(out);
             publish_four_epochs(out,model,owner,history,catalog,chance,parent,
-                leased?"OPLR9F03":scheduled?"OPLR9F02":proof?"OPLR9F01":"OPLR5F01");
+                direct_stage?"OPLR9F04":leased?"OPLR9F03":scheduled?"OPLR9F02":proof?"OPLR9F01":"OPLR5F01");
             if (timed) {
                 const auto walk_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_walk-begin).count();
                 const auto export_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_export-after_walk).count();

@@ -84,6 +84,7 @@ struct Limits {
     std::size_t scheduled_quantized_rows_per_epoch = 0;
     bool final_only_export = false;
     bool resolve_view_leased = false;
+    bool direct_role_stage = false;
     std::size_t catalog_max_menu_actions = catalog::maximum_actions;
 };
 
@@ -200,7 +201,8 @@ inline std::vector<std::uint64_t> uniform_units(std::size_t count) {
 inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
     const bool scheduled=limits.final_only_export;
-    if ((limits.resolve_view_leased ? (!scheduled || limits.catalog_max_menu_actions!=action_limit) :
+    if ((limits.direct_role_stage && !limits.resolve_view_leased) ||
+        (limits.resolve_view_leased ? (!scheduled || limits.catalog_max_menu_actions!=action_limit) :
             limits.catalog_max_menu_actions!=catalog::maximum_actions) ||
         (scheduled!=(limits.scheduled_quantized_rows_per_epoch!=0)) ||
         (scheduled && (!five || limits.policy_reads_per_row!=1 ||
@@ -862,6 +864,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const bool omit = limits_.omit_zero_families;
         const bool omit_uniform = limits_.omit_uniform_policies;
         const bool typed = limits_.max_epochs==role_five_epochs;
+        const bool direct = limits_.direct_role_stage;
         if (epoch_stage_rows_+1>limits_.max_stage_rows || epoch_stage_slots_+actions>limits_.max_stage_slots ||
             receipt_.staged_rows+1>limits_.max_rows_touched || receipt_.staged_slots+actions>limits_.max_slots_touched)
             reject(ErrorKind::resource_limit,"sparse stage row/slot limit exceeded before work");
@@ -894,7 +897,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
                 raw_average_denominator!=average_denominator_value():
                 Integer(average_denominator) % raw_average_denominator != 0))
             reject(ErrorKind::arithmetic, "sparse raw denominator outside exact fixed contract");
-        const Integer average_factor = average_denominator_value() / raw_average_denominator;
+        // Direct role mode has already required the identical Q52
+        // denominator above, so the exact conversion factor is one.
+        const Integer average_factor = direct?Integer(1):Integer(average_denominator_value() / raw_average_denominator);
         if (magnitude_bits(average_factor) > (compact_role()?1U:317U))
             reject(ErrorKind::arithmetic, "sparse average scale bound");
         const auto predicted_entries = current_.size() + pending_.size() + staged_ids_.size() +
@@ -913,15 +918,32 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             if(magnitude_bits(raw_regrets[i])>(compact_role()?370U:648U) || raw_averages[i]<0 ||
                 magnitude_bits(raw_averages[i])>(compact_role()?53U:383U))
                 reject(ErrorKind::arithmetic,"sparse raw integer exceeds source bound");
-            regret_dot+=raw_regrets[i]*frozen[i];
+            if (direct) {
+                static const Integer upper=Integer(16)<<365;
+                static const Integer lower=-upper;
+                if (raw_regrets[i]<lower || raw_regrets[i]>upper)
+                    reject(ErrorKind::arithmetic,"direct role raw regret exceeds payoff bound");
+            }
+            if (!direct || (raw_regrets[i]!=0 && frozen[i])) regret_dot+=raw_regrets[i]*frozen[i];
             raw_mass+=raw_averages[i];
-            if(magnitude_bits(regret_dot)>(compact_role()?426U:703U) || magnitude_bits(raw_mass)>(compact_role()?55U:383U))
+            if(magnitude_bits(regret_dot)>(direct?424U:compact_role()?426U:703U) || magnitude_bits(raw_mass)>(compact_role()?55U:383U))
                 reject(ErrorKind::arithmetic,"sparse raw row accumulation bound");
         }
         if(regret_dot!=0)reject(ErrorKind::arithmetic,"raw regret does not center on the leased policy");
-        for(std::size_t i=0;i<actions;++i)
-            if(raw_averages[i]*grid!=raw_mass*frozen[i])
-                reject(ErrorKind::arithmetic,"raw averages do not follow the leased policy");
+        if (direct) {
+            // The compact sampled-role contract permits either no opposing
+            // visit, or the exact leased Q52 partition. Reject other
+            // proportional masses, even if they would satisfy generic CFR.
+            if (raw_mass!=0 && raw_mass!=grid)
+                reject(ErrorKind::arithmetic,"direct role average mass outside zero or Q52");
+            for(std::size_t i=0;i<actions;++i)
+                if(raw_averages[i]!=(raw_mass==0?std::uint64_t{0}:frozen[i]))
+                    reject(ErrorKind::arithmetic,"raw averages do not follow the leased policy");
+        } else {
+            for(std::size_t i=0;i<actions;++i)
+                if(raw_averages[i]*grid!=raw_mass*frozen[i])
+                    reject(ErrorKind::arithmetic,"raw averages do not follow the leased policy");
+        }
         const bool regret_changed = std::any_of(raw_regrets.begin(), raw_regrets.end(),
                                                 [](const Integer& x) { return x != 0; });
         const bool update_regrets = !omit || regret_changed;
@@ -947,15 +969,20 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         if (update_regrets && next.regrets.empty()) next.regrets.resize(actions);
         if (update_averages && next.averages.empty()) next.averages.resize(actions);
         for (std::size_t i = 0; i < raw_regrets.size(); ++i) {
-            if (magnitude_bits(raw_regrets[i]) > (compact_role()?370U:648U) || raw_averages[i] < 0 ||
-                magnitude_bits(raw_averages[i]) > (compact_role()?53U:383U))
+            // A direct row's const input was checked above, before
+            // allocation. Its average increment has the identical scale.
+            if (!direct && (magnitude_bits(raw_regrets[i]) > (compact_role()?370U:648U) || raw_averages[i] < 0 ||
+                magnitude_bits(raw_averages[i]) > (compact_role()?53U:383U)))
                 reject(ErrorKind::arithmetic, "sparse raw integer exceeds source bound");
             if (update_regrets) next.regrets[i] += raw_regrets[i];
             if (update_averages) {
-                const Integer average_delta = raw_averages[i] * average_factor;
-                if (magnitude_bits(average_delta) > average_width())
-                    reject(ErrorKind::arithmetic, "sparse converted average bound");
-                next.averages[i] += average_delta;
+                if (direct) next.averages[i] += raw_averages[i];
+                else {
+                    const Integer average_delta = raw_averages[i] * average_factor;
+                    if (magnitude_bits(average_delta) > average_width())
+                        reject(ErrorKind::arithmetic, "sparse converted average bound");
+                    next.averages[i] += average_delta;
+                }
             }
         }
         next.payload_bits = entry_payload_bits(next,actions);

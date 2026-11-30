@@ -72,7 +72,7 @@ inline Digest digest(std::span<const unsigned char> bytes) {
 inline forecast::Forecast admit(role::PersistentCarrier carrier=role::PersistentCarrier::compact_resume,
                                bool omit_zero_families=false,bool omit_uniform_policies=false,
                                std::size_t continuous_epochs=state::role_continuous_epochs,
-                               bool proof9_quality=false,bool proof9_scheduled=false,bool proof9_leased_catalog=false) {
+                               bool proof9_quality=false,bool proof9_scheduled=false,bool proof9_leased_catalog=false,bool proof9_direct_stage=false) {
     const bool continuous=carrier==role::PersistentCarrier::compact_continuous;
     training::require(continuous || carrier==role::PersistentCarrier::compact_resume,"fixed four-epoch role carrier");
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -88,6 +88,7 @@ inline forecast::Forecast admit(role::PersistentCarrier carrier=role::Persistent
     model.role_limits.proof9_quality=proof9_quality;
     model.role_limits.proof9_scheduled=proof9_scheduled;
     model.role_limits.proof9_leased_catalog=proof9_leased_catalog;
+    model.role_limits.proof9_direct_stage=proof9_direct_stage;
     model.role_limits.holding_count=proof9_quality?2:1326;
     model.role_limits.rows=state::role_resume_stage_rows;
     model.role_limits.slots=state::role_resume_stage_slots;
