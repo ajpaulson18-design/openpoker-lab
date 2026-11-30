@@ -75,3 +75,26 @@ python -B -m scripts.replay_role_proof9_five_worlds
 The [immutable native packet](../benchmarks/results/role-proof9-five-worlds-v1/manifest.json) binds the original source to `c77a4959d7fb0e6b00afe19ec5ff16a4b2fdc8e2`. It retains both run modes, all five private refusal controls per mode, four successful build receipts, and both rebuilt full52 regression matrices. Its 1,520-byte manifest has SHA-256 `24482ea8aeb62920d3308b047ad5acaed7b4b2030bc596d4f8b02695106d7789`, with 173 pooled objects and 5,307,803 expanded bytes. The saved-only verifier validates all 65 observed native exits, 5,082 coordinates per mode, and exact equality of 87 full52 five-world and 135 seeded/supplied historical binary members. Both replay modes emit identical output, SHA-256 `69088caa9e3fbc27e28c68f3a563067609532ee047c4fbab7d9a2acd96f9b60a`. [Replay receipts](../benchmarks/results/role-proof9-five-worlds-replay-v1/replay-scope.json).
 
 The longer-lived row ownership barrier remains. In particular, the T32 ascending reference already retains more rows than the old 1,060-row ceiling. Catalog identity, cumulative observation counts, numerical residency, and output/export work must be separately bounded before any larger lifetime is admitted. The next optimization should be tested against these observed trajectories and worst-case geometry instead of simply increasing their existing limits.
+
+## Independent 32-epoch residency and admission census
+
+The next study replays all 96 seeded transitions (32 per seed) using the independent reference, checks every original step receipt and reproduces every complete saved policy at epochs 0, 5 and 32 byte-for-byte. No training limit is changed and no native 32-epoch request is admitted.
+
+| Seed | Cumulative observed row visits | Unique observed rows | Final retained rows | Maximum cold retained rows in an epoch | Actual nonzero-regret row updates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Zero | 1,016 | 759 | 757 | 740 | 407 |
+| Ascending | 1,537 | 1,188 | 1,184 | 1,168 | 605 |
+| All 255 | 1,055 | 761 | 758 | 717 | 419 |
+
+A zero-delta copy shortcut is not supported by these observations. The seeds encounter only 2, 4 and 3 zero-delta rows respectively, and none is a previously retained row. The more consequential issue is maintaining a mostly cold persistent directory without copying entire images between transitions. A page-backed cold-row owner with full-key identity and a bounded hot/staging layer deserves evaluation; the older dense numerical paging implementation cannot simply be substituted for a sparse history-keyed owner.
+
+The exact literal occurrence tree gives a tighter bound on regret-producing rows. For a terminal it returns zero; for an ordered reveal it propagates the child's bound; at a target decision it adds one and sums all children; at an opponent decision it takes the maximum child. Both the shared-source recurrence and explicit 1,105-occurrence maximizing witness give 29 and 47 rows for the respective targets, hence at most 76 quantizations per sampled world. The existing 198 regret-action-slot bound remains unchanged.
+
+The native Store currently reserves 12,000 work units for each of up to 203 observed rows per world, and reserves a possible full export after every epoch. Extrapolating those formulas to 32 epochs (an **unadmitted** counterfactual) gives 77,952,000 quantizer work units, already above the entire 75-million Store work ceiling, plus 46,307,584 export units. The structural 76-row bound gives 29,184,000 quantizer units. Explicitly restricting exports to epochs 5 and 32 gives 3,245,008 export units, using the unchanged worst per-row accounting. These are reductions in unadmitted forecast reservations, not measured runtime savings. They require an enforced new native admission/export contract before use; they do not resolve other owners' worst-case costs or authorize T32.
+
+The [immutable residency report](../benchmarks/results/role-proof9-row-residency-v1/manifest.json) preserves the raw paired run outputs, actual exit and error streams, and a post-run authenticated capture of all 87 committed sources. The normal and optimized outputs are byte-identical, SHA-256 `4163d9742c09baf2600bf4012d302a129166bb9b40f4b5c0d80a57ea26ace374`. The 1,549-byte manifest SHA-256 is `66e5b994a12b742777f22b155d331769764aaf8917517562f3bd19c7e107da47`. The post-run packaging initially refused the newly created census script's mixed final line ending; the actual two runs passed and the exact raw source was subsequently retained with verified normalization to its Git blob. No mathematical result was changed.
+
+```sh
+python -B -m scripts.forecast_role_proof9_row_residency
+python -B -m scripts.replay_role_proof9_row_residency
+```

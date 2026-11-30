@@ -57,6 +57,7 @@ jobs:
           python -B -m scripts.replay_role_five_worlds > "$RUNNER_TEMP/compact-storage-five-world-replay.json"
           python -B -m scripts.replay_role_proof9_quality > "$RUNNER_TEMP/compact-storage-proof9-quality-replay.json"
           python -B -m scripts.replay_role_proof9_five_worlds > "$RUNNER_TEMP/compact-storage-proof9-native-replay.json"
+          python -B -m scripts.replay_role_proof9_row_residency > "$RUNNER_TEMP/compact-storage-proof9-residency-replay.json"
           python -B -m scripts.forecast_role_sparse_families > "$RUNNER_TEMP/compact-storage-sparse-family-forecast.json"
           python -B - <<'PY'
           import json, os
