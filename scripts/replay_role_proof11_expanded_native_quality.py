@@ -5,17 +5,20 @@ from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'role-proof11-expanded-native-quality'
-PACKET = ROOT/'benchmarks/results'/(VERSION+'-v1')
-PIN = (1647, '5fb79775106233f1481d14091d7ab098beccde5f8cff53bf91767d1c9d8bf9b2')
-BUILD = 'c6c3785119aad7ddb7d6498816df84388e65bb1a'
-NATIVE = 'e54598844083dfd7c12bad936b827b6ec668b2d4'
-QUALITY = '7514b075908f45156dab80cb471a4f04f6dd28f9'
+PACKET = ROOT/'benchmarks/results'/(VERSION+'-v2')
+FIRST_PACKET = ROOT/'benchmarks/results'/(VERSION+'-v1')
+FIRST_PIN = (1647, '5fb79775106233f1481d14091d7ab098beccde5f8cff53bf91767d1c9d8bf9b2')
+PIN = (1732, '5a7bdf29876c6a66117af25163a53b983fb4c4ccaeaa3ebefe03655c6e667180')
+BUILD = 'd3a382a532a24b5d2a341a4ad1d2353a6b7758bc'
+NATIVE = 'a6c903306687f4e76d0dfe9ef6d567013787c519'
+QUALITY = NATIVE
+REGRESSION = '7514b075908f45156dab80cb471a4f04f6dd28f9'
 # Exact source closure sizes are bound to the original execution receipts.
 SOURCE_COUNTS = {
-    'proof11-expanded-native-build1': 66,
+    'proof11-ci-fix-expanded-build1': 66,
     'proof11-expanded-regression-proof9-build1': 62,
     'proof11-expanded-regression-proof11-build1': 64,
-    'normal': 174, 'optimized': 174, 'proof9': 167, 'proof11': 172,
+    'normal': 178, 'optimized': 178, 'proof9': 167, 'proof11': 172,
     'quality-normal': 149, 'quality-optimized': 149,
 }
 
@@ -59,7 +62,22 @@ def replay():
     def load():
         return archive.load(PACKET, helper, pin=PIN, version=VERSION,
                             labels=('observations', 'builds', 'objects'),
+                            packager='package_role_proof11_expanded_native_quality2.py.txt')
+
+    def first_load():
+        return archive.load(FIRST_PACKET, helper, pin=FIRST_PIN, version=VERSION,
+                            labels=('observations', 'builds', 'objects'),
                             packager='package_role_proof11_expanded_native_quality1.py.txt')
+
+    _, first, first_pins = first_load()
+    first_files = first['observations']
+    failure_dir = ROOT/'benchmarks/results'/(VERSION+'-replay-v1')/'first-refusal'
+    for mode in ('normal', 'optimized'):
+        label = f'proof11-expanded-native-quality-saved-{mode}'
+        need(archive.read(failure_dir/(label+'.exit')).strip() == b'1' and
+             not archive.read(failure_dir/(label+'.stdout')) and
+             b'expanded same committed numerical source closure' in archive.read(failure_dir/(label+'.stderr')),
+             'expanded preserved source-incomplete first saved replay refusal')
 
     _, packet, pins = load()
     files, builds = packet['observations'], packet['builds']
@@ -90,9 +108,9 @@ def replay():
 
     build_data = {}
     for label, prefix, head, target in (
-        ('expanded', 'proof11-expanded-native-build1', BUILD, 'role-proof11-expanded'),
-        ('proof9', 'proof11-expanded-regression-proof9-build1', QUALITY, 'role-proof9-budget32'),
-        ('proof11', 'proof11-expanded-regression-proof11-build1', QUALITY, 'role-proof11-budget32'),
+        ('expanded', 'proof11-ci-fix-expanded-build1', BUILD, 'role-proof11-expanded'),
+        ('proof9', 'proof11-expanded-regression-proof9-build1', REGRESSION, 'role-proof9-budget32'),
+        ('proof11', 'proof11-expanded-regression-proof11-build1', REGRESSION, 'role-proof11-budget32'),
     ):
         captured = source(builds, prefix, head)
         raw = builds[prefix+'/native-exact-build-manifest.json']
@@ -103,10 +121,10 @@ def replay():
         build_data[label] = captured, raw, manifest
     runs = {}
     for prefix, folder, head, build, optimized in (
-        ('normal', 'proof11-expanded-native-normal1', NATIVE, 'expanded', 0),
-        ('optimized', 'proof11-expanded-native-optimized1', NATIVE, 'expanded', 1),
-        ('proof9', 'proof11-expanded-regression-proof91', QUALITY, 'proof9', 0),
-        ('proof11', 'proof11-expanded-regression-proof111', QUALITY, 'proof11', 0),
+        ('normal', 'proof11-expanded-native-normal2', NATIVE, 'expanded', 0),
+        ('optimized', 'proof11-expanded-native-optimized2', NATIVE, 'expanded', 1),
+        ('proof9', 'proof11-expanded-regression-proof91', REGRESSION, 'proof9', 0),
+        ('proof11', 'proof11-expanded-regression-proof111', REGRESSION, 'proof11', 0),
     ):
         captured = source(files, prefix, head, optimized)
         code, raw, build_manifest = build_data[build]
@@ -162,7 +180,10 @@ def replay():
     for i, seed in enumerate(SEEDS):
         label = f'seed{i}'
         a, b = (observe(mode, label, request(seed)) for mode in ('normal', 'optimized'))
-        need(a == b and set(a[2]) == {'rows.bin', 'wire.bin'}, 'expanded exact paired native training bytes')
+        need(a == b and set(a[2]) == {'rows.bin', 'wire.bin'} and
+             all(files['normal/'+label+name] == first_files['normal/'+label+name]
+                 for name in ('/stdout.bin', '-storage/rows.bin', '-storage/wire.bin', '/policy.json')),
+             'expanded paired native output and original rerun byte identity')
         result, checkpoint, policy = verify_seed(i, a[0], a[2]['rows.bin'], a[2]['wire.bin'], fixture, prior)
         results.append(result)
         policies.append(policy)
@@ -221,7 +242,7 @@ def replay():
             run = prefix+'/'+label
             inv = helper.decode(files[run+'-invocation.json'])
             flags = ['-I', '-S', '-B'] + (['-O'] if mode == 'optimized' else [])
-            root = PureWindowsPath(inv['cwd']).parent/f'proof11-expanded-quality-{mode}1'
+            root = PureWindowsPath(inv['cwd']).parent/f'proof11-expanded-quality-{mode}2'
             argv = [inv['argv'][0], *flags, '-c', LAUNCH, inv['cwd'], MODULE,
                     str(root/f'policy-{index}.json'), kind, domain, phase, str(holding)]
             need(inv['argv'] == argv and inv['source_head'] == QUALITY and
@@ -230,12 +251,13 @@ def replay():
                  and processes[run]['exit'] == 0 and not files[run+'/request.bin'] and not files[run+'/stderr.bin'],
                  'expanded exact scalar invocation and process '+run)
             raw = files[run+'/stdout.bin']
+            need(raw == first_files[run+'/stdout.bin'], 'expanded identical original and rerun quality scalar bytes')
             if mode == 'normal':
                 quality_parts[case] = helper.decode(raw)
             else:
                 need(raw == files['quality-normal/'+label+'/stdout.bin'], 'expanded exact paired scalar '+label)
             expected_processes.add(run)
-        log = f'logs/proof11-expanded-quality-{mode}1'
+        log = f'logs/proof11-expanded-quality-{mode}2'
         need(files[log+'.exit'].strip() == b'0' and not files[log+'.stderr'] and
              files[log+'.stdout'].decode().splitlines() == [case_label(*case) for case in inventory()],
              'expanded original quality controller receipt')
@@ -261,7 +283,7 @@ def replay():
          files['logs/proof11-expanded-prospective2.exit'].strip() == b'0' and
          not files['logs/proof11-expanded-prospective2.stderr'],
          'expanded retained initial legacy oracle descriptor refusal and corrected prospective result')
-    need(bootstrap() == before and current() == math_before and load()[2] == pins and parents()[2] == prospective_pins and
+    need(bootstrap() == before and current() == math_before and load()[2] == pins and first_load()[2] == first_pins and parents()[2] == prospective_pins and
          retained(original9, original9.VERSION, 'package_role_proof9_budget32_native1.py.txt')[1] == pin9 and
          retained(original11, original11.VERSION, 'package_role_proof11_native_quality1.py.txt')[1] == pin11,
          'expanded same committed source, evidence and audit parents')

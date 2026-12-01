@@ -22,4 +22,6 @@ The quality evaluator authenticates the expanded-trained saved policy against bo
 
 The three expanded-trained average policies improve on the three inherited-policy evaluations on this fixed game. Each misses the 0.1 BB target. The results cover the fixed betting template, physical deck, ranges and 32-transition seed trajectories. Wider-range admission and sustained convergence remain open.
 
-[Original source, training, refusal, policy and scalar evidence](../benchmarks/results/role-proof11-expanded-native-quality-v1/manifest.json). Saved replay uses `python -B -m scripts.replay_role_proof11_expanded_native_quality` or the optimized equivalent. The fresh workflow builds the named target and runs both training and certificate controllers.
+The first saved replay refused because the native controller captured the narrow source inventory. The original packet and refusal receipts remain preserved. The corrected training controller captures the expanded arithmetic closure and both fresh matrices reproduce the original exact training and scalar bytes.
+
+[Complete corrected evidence](../benchmarks/results/role-proof11-expanded-native-quality-v2/manifest.json). [Original source-incomplete evidence](../benchmarks/results/role-proof11-expanded-native-quality-v1/manifest.json). Saved replay uses `python -B -m scripts.replay_role_proof11_expanded_native_quality` or the optimized equivalent. The fresh workflow builds the named target and runs both training and certificate controllers.
