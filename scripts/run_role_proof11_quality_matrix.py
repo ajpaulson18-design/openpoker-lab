@@ -46,7 +46,7 @@ def run(normal,optimized,output):
     for n,b in names.items():
         path=output/'source'/n;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)
     (output/'source-identity.json').write_bytes(encode({'head':head,'python_optimized':sys.flags.optimize,
-        'python_version':sys.version,'raw_sha256':{n:sha(b) for n,b in names.items()},'committed_blobs':{n:tree[n] for n in names.items()}}))
+        'python_version':sys.version,'raw_sha256':{n:sha(b) for n,b in names.items()},'committed_blobs':{n:tree[n] for n in names}}))
     (output/'native-parent-result.json').write_bytes(native)
     results=[]
     for i,policy in enumerate(policies):
