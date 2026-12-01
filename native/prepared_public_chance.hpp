@@ -1010,7 +1010,18 @@ public:
         constexpr std::array<std::uint8_t,9> proof_cards{16,17,24,32,33,35,37,43,48};
         const bool proof=deck_.mode==chance::DeckMode::reduced_proof && deck_.count==9 &&
             std::equal(proof_cards.begin(),proof_cards.end(),deck_.cards.begin());
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+        constexpr std::array<std::uint8_t,11> proof11_cards{0,1,16,17,24,32,33,35,37,43,48};
+        const bool proof11=deck_.mode==chance::DeckMode::reduced_proof && deck_.count==proof11_cards.size() &&
+            std::equal(proof11_cards.begin(),proof11_cards.end(),deck_.cards.begin());
+        // The existing weighted selector/unranking owner meters the full52
+        // maximum. A smaller named deck uses the identical fixed-array,
+        // blocker-aware board unranking and exact independent rank path.
+        if (!full && !proof && !proof11)
+            fail(ErrorCode::invalid_input,"ticket owner requires full52 or the named fixed proof deck");
+#else
         if (!full && !proof) fail(ErrorCode::invalid_input,"ticket owner requires full52 or the fixed PROOF9 deck");
+#endif
         for (std::size_t i=0;i<deck_.count;++i) {
             const auto c=deck_.cards[i];
             if (c>=52 || (i && deck_.cards[i-1]>=c))
