@@ -8,8 +8,13 @@
 #include <stdexcept>
 
 namespace openpoker::virtual_role_phase_diagnostics {
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32
+inline constexpr std::size_t epochs=32, marks_per_epoch=10;
+inline constexpr std::uint64_t work=65536, entries=512, payload_bits=32768, output_bytes=8192;
+#else
 inline constexpr std::size_t epochs=5, marks_per_epoch=10;
 inline constexpr std::uint64_t work=8192, entries=256, payload_bits=16384, output_bytes=4096;
+#endif
 inline constexpr std::uint64_t maximum_ns=120000000000ULL;
 using Clock=std::chrono::steady_clock;
 enum class Mark : std::size_t {
@@ -51,7 +56,11 @@ public:
         }
     }
 };
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32
+static_assert(sizeof(Recorder)<=4096,"role T32 phase fixed diagnostic reservation");
+#else
 static_assert(sizeof(Recorder)<=2048,"role phase fixed diagnostic reservation");
+#endif
 inline thread_local Recorder* active=nullptr;
 class Scope final {
 public:

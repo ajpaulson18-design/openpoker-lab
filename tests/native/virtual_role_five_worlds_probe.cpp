@@ -333,7 +333,13 @@ int OPENPOKER_ROLE_FIVE_WORLD_ENTRY(int argc,char** argv) {
 #endif
 #ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
         namespace phase=openpoker::virtual_role_phase_diagnostics;
+#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32
+        // This renamed historical five-world entry is not invoked by the
+        // T32 diagnostic target; its role marks share the T32 recorder.
+        static_assert(leased);
+#else
         static_assert(leased && count==phase::epochs);
+#endif
         const bool phase_profile=argc==3 && std::string_view(argv[1])=="--profile-phases";
         const bool timed=argc==3 && (phase_profile || std::string_view(argv[1])=="--timed");
 #else

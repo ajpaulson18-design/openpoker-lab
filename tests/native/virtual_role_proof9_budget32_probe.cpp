@@ -39,7 +39,21 @@ int main(int argc,char** argv) {
     try {
         constexpr auto count=r::e::role_budget_epochs;
         t::require(argc==3 || argc==4,"budget32 explicit request and fresh scratch directory required");
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+#ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
+        namespace role_phase=openpoker::virtual_role_phase_diagnostics;
+        namespace cold_phase=openpoker::virtual_role_cold_profile;
+        static_assert(role_phase::epochs==count);
+        const bool profile_walk=argc==4 && std::string_view(argv[1])=="--profile-walk";
+        const bool profile_cold=argc==4 && std::string_view(argv[1])=="--profile-cold";
+        const bool timed=argc==4 && (profile_walk || profile_cold || std::string_view(argv[1])=="--timed");
+#else
+        const bool timed=argc==4 && std::string_view(argv[1])=="--timed";
+#endif
+        const auto control=argc==4 && !timed?parse_control(argv[1]):QuotaControl::none;
+#else
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
+#endif
         const auto quota=quota_for(control);
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
         constexpr std::uint64_t expected_profile=3;
@@ -51,6 +65,24 @@ int main(int argc,char** argv) {
         const auto model=resume::admit_budget32(quota);
         constexpr const char* request_magic="OPLR9I07",*frame_magic="OPLR9E07",*footer_magic="OPLR9F07";
         constexpr const char* domain_error="budget32 fixed proof9 version/profile/lifetime/start";
+#endif
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+        // Diagnostic-only bounded reservation, separate from the unchanged
+        // numerical/wire model. Cold measurements are mutually exclusive
+        // with the world-mark observer. At most 7*rows+epochs phase calls
+        // (two clock reads each); reserve 64 units per call plus fixed marks,
+        // observer state and bounded diagnostic stderr. No production cap changes.
+#ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
+        constexpr std::uint64_t diagnostic_work=1'000'000,diagnostic_entries=1024,diagnostic_bits=65536;
+        static_assert(sizeof(role_phase::Recorder)+sizeof(cold_phase::Recorder)<=8192);
+        t::require(quota.row_visits<=r::e::role_budget_rows &&
+            64*(7*quota.row_visits+count)+role_phase::work<=diagnostic_work &&
+            role_phase::output_bytes<=8192,"budget32 diagnostic fixed geometry");
+#else
+        constexpr std::uint64_t diagnostic_work=1024,diagnostic_entries=32,diagnostic_bits=2048;
+#endif
+        t::require(model.work<=t::work_cap-diagnostic_work && model.entries<=t::entries_cap-diagnostic_entries &&
+            model.payload<=t::payload_cap-diagnostic_bits,"budget32 diagnostic reservation exceeds unchanged caps");
 #endif
         Input input{std::filesystem::path(argv[argc==4?2:1])};
         input.magic(request_magic);
@@ -74,7 +106,21 @@ int main(int argc,char** argv) {
             Output out(model.output,dir/"wire.bin");
             out.magic(frame_magic);write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1044096;
-            try {write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);}
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+            const auto begin=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+#endif
+#ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
+            role_phase::Recorder role_recorder;
+            cold_phase::Recorder cold_recorder;
+            if(profile_walk)role_recorder.start(begin);
+#endif
+            try {
+#ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
+                role_phase::Scope role_scope(profile_walk?&role_recorder:nullptr);
+                cold_phase::Scope cold_scope(profile_cold?&cold_recorder:nullptr);
+#endif
+                write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);
+            }
             catch(...){
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
                 if(owner.failed())refusal_receipt(owner,out);
@@ -84,7 +130,13 @@ int main(int argc,char** argv) {
                 throw;
             }
             t::require(control==QuotaControl::none,"budget32 reduced-quota control unexpectedly completed");
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+            const auto after_walk=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+#endif
             final_checkpoint(out,owner,catalog,history,chance,parent,count);
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+            const auto after_export=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
+#endif
             const auto& s=owner.storage_receipt();const auto& x=owner.receipt();
             const r::e::TypedCells logical_limit{quota.slot_visits,quota.slot_visits,quota.slot_visits};
             out.magic("OPLR32S1");
@@ -121,6 +173,24 @@ int main(int argc,char** argv) {
                 "budget32 actual complete composed ledger");
             owner.finish_cold();
             publish_four_epochs(out,model,owner,history,catalog,chance,parent,footer_magic);
+#ifdef OPENPOKER_ROLE_BUDGET32_TIMING
+            if(timed) {
+                const auto walk_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_walk-begin).count();
+                const auto export_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(after_export-after_walk).count();
+                t::require(walk_ns>0 && walk_ns<=120000000000LL && export_ns>0 && export_ns<=120000000000LL,
+                    "budget32 diagnostic inclusive clock bounds");
+                std::cerr<<"ROLE_COLD_WALK_NS "<<walk_ns<<" ROLE_COLD_EXPORT_NS "<<export_ns<<'\n';
+#ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
+                if(profile_walk)role_recorder.emit(std::cerr,static_cast<std::uint64_t>(walk_ns));
+                if(profile_cold) {
+                    std::cerr<<"ROLE_COLD_PHASES";
+                    for(std::size_t i=0;i<cold_phase::count;++i)
+                        std::cerr<<' '<<cold_recorder.calls[i]<<' '<<cold_recorder.nanoseconds[i];
+                    std::cerr<<'\n';
+                }
+#endif
+            }
+#endif
         },std::move(backing));
         return 0;
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 2;}
