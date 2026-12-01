@@ -2,6 +2,35 @@
 
 ## Unified solver foundation in development
 
+
+### Latest opt-in foundation evidence (PR #337)
+
+The [actual native bounded T32 proof](../role-proof9-budget32-native.md)
+completes 32 shared four-street sampled worlds across each of three proof9
+seeds, with 96 unique complete training transitions. The independently
+frozen cumulative quotas and streamed private output exactly match the
+complete native preflight inside unchanged global caps. Every raw native
+world, ordered final policy, append byte, complete receipt and first
+reduced-quota refusal matches an independent replay. Both formal modes
+and the fresh legacy T5 regression pass; both saved-only replays pass.
+Average-policy exploitability remains 2.521309 / 2.826336 / 2.450292 BB,
+all misses. This is bounded sampled admission and exactness, not an
+NLHE quality result or arbitrary 32-world completion guarantee.
+
+The [append layout study](../role-proof9-cold-append-study.md) separately
+passed its predeclared matched timing gate with a pooled 43.35 percent
+lower native walk time on the fixed T5 fixture (34/36 faster pairs).
+The preceding codec-only and observer-gate misses remain preserved.
+The [independent cumulative envelope](../role-proof9-budget32-forecast.md)
+remains immutable prospective evidence for its own earlier observation.
+
+The earlier checkpoints, exhaustive eleven-card refusal and full-deck
+certification boundaries below are historical, not overwritten by the
+new sampled proof9 evidence. Larger physical ranges/decks and independent
+whole-game quality on them remain separate gates. No main-branch merge
+or live CI pass is asserted here.
+
+
 The [four-epoch reference split study](../role-checkpoint-split-reference.md)
 matches one-shot exact policies and third/fourth epoch updates across ten
 actual saved native checkpoints, for 17,866 continued coordinates per
