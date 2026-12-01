@@ -1,0 +1,286 @@
+{
+  "status": "saved-exact-proof11-T32-diagnostics-replay-pass",
+  "source_head": "a2d27808ea59ebcf92b8a1b7ef0bc7063562a668",
+  "original_native_exits": 156,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-proof11-native-T32-diagnostic-study",
+    "source_head": "a2d27808ea59ebcf92b8a1b7ef0bc7063562a668",
+    "source_files": 194,
+    "reservation": {
+      "native": {
+        "epochs": 32,
+        "quotas": {
+          "encounters": 1800,
+          "rows": 1600,
+          "slots": 4200,
+          "quantized": 640
+        },
+        "per_epoch": {
+          "encounters": 204,
+          "rows": 203,
+          "slots": 546,
+          "quantized": 76
+        },
+        "component_costs": {
+          "constructor": 2048,
+          "lease": 4096,
+          "read": 2201600,
+          "stage": 6493968,
+          "commit": 2062336,
+          "enumeration": 1024000,
+          "export": 594528,
+          "quantizer": 7680000,
+          "codec": 13312000,
+          "backing": 29020928,
+          "role": 8651264
+        },
+        "component": 71046768,
+        "role_combined": 74729968,
+        "borrowed_catalog": 3136000,
+        "borrowed_history": 460800,
+        "role_extra_history": 86400,
+        "catalog_work": 3152928,
+        "catalog_entries": 177984,
+        "history_work": 5828480,
+        "chance_work": 544768,
+        "parent_work": 33273408,
+        "raw_per_world": 900886,
+        "seed_work": 2925568,
+        "cold": {
+          "work": 29020928,
+          "metadata_bytes": 263344,
+          "numeric_bytes": 15168,
+          "file_bytes": 473600,
+          "lookups": 1600,
+          "reads": 3200,
+          "writes": 1600,
+          "export_rows": 1600,
+          "exports": 1,
+          "codec_work": 13312000,
+          "backing_bytes": 390640
+        },
+        "output_disk_bytes": 993184,
+        "spool_buffer_bytes": 12288,
+        "spool_extra_work": 15890944,
+        "work": 188693776,
+        "entries": 613264,
+        "payload_bits": 60755876,
+        "input_bytes": 4096,
+        "role_headroom": 270032,
+        "caps": {
+          "work": 500000000,
+          "component": 75000000,
+          "entries": 2000000,
+          "payload_bits": 1073741824,
+          "catalog": 42000000,
+          "history": 42000000,
+          "chance": 110000000,
+          "parent": 115000000
+        }
+      },
+      "direct_diagnostic": {
+        "work": 1024,
+        "entries": 32,
+        "payload_bits": 2048
+      },
+      "profile_diagnostic": {
+        "work": 1000000,
+        "entries": 1024,
+        "payload_bits": 65536
+      },
+      "stderr_bytes": 8192,
+      "maximum_study_complete_original_bytes": 385032960
+    },
+    "malformed_timing_controls": [
+      "missing-epoch",
+      "bad-scope",
+      "unordered-marks",
+      "inactive-extra",
+      "cold-wrong-count",
+      "nonpositive"
+    ],
+    "results": {
+      "seeds": [
+        {
+          "seed_index": 0,
+          "median_walk_ns": {
+            "direct": 45576700.0,
+            "disabled": 37336450.0,
+            "walk": 30001850.0,
+            "cold": 44489900.0
+          },
+          "median_export_ns": {
+            "direct": 12680050.0,
+            "disabled": 9559200.0,
+            "walk": 9730400.0,
+            "cold": 10964650.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 1.008325448422652,
+            "walk_over_disabled": 0.8844241763606984,
+            "cold_over_disabled": 1.1453313742875273,
+            "walk_over_direct": 0.8037449958503263,
+            "cold_over_direct": 1.066929825140187
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.004707970021051137,
+            "walk_construction": 0.011510206436239017,
+            "traversal": 0.24896772019319022,
+            "seal": 0.00014224740546402606,
+            "stage": 0.3573819377350811,
+            "raw_serialization": 0.1784665039408941,
+            "lease_finalize": 0.023919258696259386,
+            "commit": 0.1744143018549111,
+            "return": 0.0001632023958703384,
+            "outer_residual": 0.0003266513210395746
+          },
+          "observed_cold_phase_shares": {
+            "read_io": 0.057697215764658964,
+            "validate": 0.012851242646135878,
+            "write_io": 0.060169187135921155,
+            "flush": 0.15242402782914952,
+            "policy": 0.0028557202737921395,
+            "decode": 0.01725900660847032,
+            "encode": 0.07825485840985887,
+            "unattributed": 0.6184887413320131
+          }
+        },
+        {
+          "seed_index": 1,
+          "median_walk_ns": {
+            "direct": 52566350.0,
+            "disabled": 49789500.0,
+            "walk": 48720850.0,
+            "cold": 48940400.0
+          },
+          "median_export_ns": {
+            "direct": 12457750.0,
+            "disabled": 14427950.0,
+            "walk": 12676500.0,
+            "cold": 11937850.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 1.0205677578112575,
+            "walk_over_disabled": 1.0164644647012908,
+            "cold_over_disabled": 1.1329713147608627,
+            "walk_over_direct": 0.9780598438125658,
+            "cold_over_direct": 1.0182487511685996
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.0043878818539641335,
+            "walk_construction": 0.011005014747530916,
+            "traversal": 0.2732353437684055,
+            "seal": 0.0001437308362590919,
+            "stage": 0.3704121535095139,
+            "raw_serialization": 0.16477797588203683,
+            "lease_finalize": 0.024793035600598333,
+            "commit": 0.15088340209466347,
+            "return": 0.00017841835243548166,
+            "outer_residual": 0.00018304335459233363
+          },
+          "observed_cold_phase_shares": {
+            "read_io": 0.05795915357296067,
+            "validate": 0.01186595090838288,
+            "write_io": 0.06105523683786888,
+            "flush": 0.1434639691129136,
+            "policy": 0.0017459873498207156,
+            "decode": 0.01927600971651763,
+            "encode": 0.08738858246224328,
+            "unattributed": 0.6172451100392924
+          }
+        },
+        {
+          "seed_index": 2,
+          "median_walk_ns": {
+            "direct": 40927300.0,
+            "disabled": 38139250.0,
+            "walk": 37629950.0,
+            "cold": 41638700.0
+          },
+          "median_export_ns": {
+            "direct": 11365800.0,
+            "disabled": 9147150.0,
+            "walk": 10098900.0,
+            "cold": 11022100.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 0.9563819107932281,
+            "walk_over_disabled": 0.9616786449646575,
+            "cold_over_disabled": 1.1147893594772116,
+            "walk_over_direct": 0.9386714052626759,
+            "cold_over_direct": 1.0159163204034483
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.006289639525986489,
+            "walk_construction": 0.014974371807794939,
+            "traversal": 0.2590857323019768,
+            "seal": 0.00016957865877275267,
+            "stage": 0.33240195410592327,
+            "raw_serialization": 0.16691685006818133,
+            "lease_finalize": 0.030762885817173628,
+            "commit": 0.1889322348038794,
+            "return": 0.00022390968536984817,
+            "outer_residual": 0.00024284322494156328
+          },
+          "observed_cold_phase_shares": {
+            "read_io": 0.06598240174090651,
+            "validate": 0.012773209168420065,
+            "write_io": 0.05080260508013974,
+            "flush": 0.17549249805673645,
+            "policy": 0.001855711021112034,
+            "decode": 0.020451666376166713,
+            "encode": 0.08544583155376953,
+            "unattributed": 0.5871960770027489
+          }
+        }
+      ],
+      "pooled_median_ratios": {
+        "disabled_over_direct": 1.008325448422652,
+        "walk_over_disabled": 0.9731029648178087,
+        "cold_over_disabled": 1.1453313742875273,
+        "walk_over_direct": 0.9386714052626759,
+        "cold_over_direct": 1.0333295050039333
+      },
+      "observer_gates": {
+        "disabled_over_direct": true,
+        "walk_over_disabled": true,
+        "cold_over_disabled": false,
+        "walk_over_direct": true,
+        "cold_over_direct": true
+      },
+      "walk_attribution_qualified": true,
+      "cold_attribution_qualified": false,
+      "thresholds": {
+        "disabled_over_direct": {
+          "pooled": 1.05,
+          "each_seed": 1.1
+        },
+        "walk_over_disabled": {
+          "pooled": 1.05,
+          "each_seed": 1.1
+        },
+        "cold_over_disabled": {
+          "pooled": 1.05,
+          "each_seed": 1.1
+        },
+        "walk_over_direct": {
+          "pooled": 1.1,
+          "each_seed": 1.15
+        },
+        "cold_over_direct": {
+          "pooled": 1.1,
+          "each_seed": 1.15
+        }
+      },
+      "measured_native_calls": 144,
+      "warmup_native_calls": 12,
+      "scope": "same T32 write_seeded_worlds inclusive native walk, final export separate, two mutually exclusive observers"
+    },
+    "native_calls": 156,
+    "unique_training_trajectories": 3,
+    "unique_training_epochs": 96,
+    "numerical_parity": true,
+    "new_native_quality_claim": false
+  }
+}

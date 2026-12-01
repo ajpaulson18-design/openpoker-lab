@@ -7,7 +7,7 @@
 
 The [source-frozen native timing study](../role-proof11-t32-diagnostic.md)
 retains all 156 actual benchmark exits and exact original native
-transcript/physical parity. The separate coarse observer passes
+transcript/physical parity. Both saved timing replays pass. The separate coarse observer passes
 predeclared overhead gates and identifies Stage as the largest
 measured walk phase (33-37% across seeds); traversal is 25-27%,
 raw serialization 16-18%, commit 15-19%. Final export is separately
