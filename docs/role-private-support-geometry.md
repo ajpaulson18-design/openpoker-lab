@@ -34,6 +34,8 @@ The full52 row count uses the **same bounded betting template**, not unrestricte
 
 The first two saved-only replay attempts refused at the replay script checkout-byte bootstrap (one final CRLF in an otherwise LF file). The failure receipts and exact offending source bytes are preserved. The checkout was normalized without changing the geometry algorithm. The three original captured geometry source files with the same terminal line ending are authenticated by their explicit raw SHA-256 and committed Git blob identities and an exact one-terminal-CRLF equivalence check; no general source-authentication relaxation was made.
 
+The corrected paired saved-only replays passed with identical 15,855-byte outputs (SHA-256 fc2808af3c151d0808e3446a561b32e713fa365f554ba4f74cdd9452bd21e583), empty stderr and zero native calls.
+
 ## Larger private-support candidate and quality forecast
 
 The proposed eleven-card 3x3 ranges use original hands `((43,48),(32,43))` with relative weights `(1,6)` and `((24,37),(16,32))` with `(3,8)`. Add `(1,17)` with weight 3 to the first seat and `(0,32)` with weight 5 to the second. These are fixed physical identities independent of sampled policy outcomes, with seven compatible pairs, normalizer 82 and exact global chance denominator 34,440. The original two holdings retain their relative weights.

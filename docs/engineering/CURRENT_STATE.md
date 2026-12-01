@@ -14,7 +14,7 @@ no expanded-range native training or quality run is admitted. For the
 same fixed betting template, full physical 52-card ranges yield over
 55.6 trillion joint worlds and 15.8 trillion information rows, counted
 with 124,644 bounded graph-recursion nodes and 10,608 prefix entries,
-not a dense table. Paired actual geometry processes pass. This is exact
+not a dense table. Paired actual geometry processes pass. Both corrected saved replays pass. This is exact
 geometry, not a full NLHE solver claim.
 
 ### Latest opt-in foundation evidence (eleven-card sampled native T32)
