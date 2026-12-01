@@ -477,7 +477,14 @@ private:
     struct Seen {
         std::size_t actions = 0;
         std::uint8_t reads = 0;
+#ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK
+        bool staged = false;
+#endif
     };
+#ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK
+    // The marker occupies existing descriptor padding, not another node.
+    static_assert(sizeof(Seen)<=2*sizeof(std::size_t));
+#endif
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     struct ColdObserved : Seen {
         cold::Shape shape{};
@@ -615,13 +622,21 @@ private:
 #endif
         return pending_.size();
     }
+    [[nodiscard]] std::size_t staged_count() const noexcept {
+#ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK
+        // The sealed lease proves membership and per-row uniqueness until
+        // release. Only its successful Stage census must survive to commit.
+        if(cold_)return pending_ready_?epoch_stage_rows_:0;
+#endif
+        return staged_ids_.size();
+    }
     void refresh_receipt() {
         receipt_.current_rows = current_count();
         receipt_.pending_rows = pending_count();
         receipt_.current_slots = current_slots_;
         receipt_.pending_slots = pending_slots_;
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits,
-            current_payload_bits_ + pending_payload_bits_ + 2'048 * (staged_ids_.size()));
+            current_payload_bits_ + pending_payload_bits_ + 2'048 * (staged_count()));
     }
     [[nodiscard]] bool compact_role() const noexcept {
         return arithmetic_==ArithmeticContract::weighted_joint_role_compact || role_resume() ||
@@ -861,10 +876,10 @@ public:
                 auto observation = observed_.lower_bound(id);
                 const bool needs_observation = observation == observed_.end() || observation->first != id;
                 const auto next_entries = owner_->current_count() + owner_->pending_count() +
-                    owner_->staged_ids_.size() + observed_.size() +
+                    owner_->staged_count() + observed_.size() +
                     static_cast<std::size_t>(needs_observation);
                 const auto next_payload = owner_->current_payload_bits_ + owner_->pending_payload_bits_ +
-                    2'048 * (owner_->staged_ids_.size() + observed_.size() + static_cast<std::size_t>(needs_observation));
+                    2'048 * (owner_->staged_count() + observed_.size() + static_cast<std::size_t>(needs_observation));
                 if (next_entries > owner_->forecast_.entries || next_entries > owner_->limits_.max_entries ||
                     next_payload > owner_->limits_.max_payload_bits ||
                     (needs_observation && (observed_.size() + 1 > owner_->limits_.max_stage_rows ||
@@ -920,10 +935,10 @@ public:
                 if (current != owner_->current_.end()) units = owner_->policy_values(current->second,info.actions);
                 else units = owner_->default_policy(info.actions);
                 const auto descriptor_bits = owner_->current_payload_bits_ + owner_->pending_payload_bits_ +
-                    2'048 * (observed_.size() + owner_->staged_ids_.size());
+                    2'048 * (observed_.size() + owner_->staged_count());
                 owner_->receipt_.peak_payload_bits = std::max(owner_->receipt_.peak_payload_bits, descriptor_bits);
                 if (descriptor_bits > owner_->limits_.max_payload_bits ||
-                    owner_->current_count() + owner_->pending_count() + observed_.size() + owner_->staged_ids_.size() >
+                    owner_->current_count() + owner_->pending_count() + observed_.size() + owner_->staged_count() >
                         owner_->forecast_.entries)
                     owner_->reject(ErrorKind::resource_limit, "sparse lease directory reservation exceeded");
                 if (units.size() != info.actions) owner_->reject(ErrorKind::row_or_menu, "sparse policy row width");
@@ -1197,9 +1212,20 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         if (seen == lease.observed_.end() || seen->second.reads != limits_.policy_reads_per_row ||
             seen->second.actions != raw_regrets.size())
             reject(ErrorKind::row_or_menu, "sparse stage row was not read in both target passes");
+#ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK
+        const bool mark_existing=bool(cold_);
+        auto staged_position=staged_ids_.end();
+        bool duplicate=seen->second.staged;
+        if(!mark_existing) {
+            staged_position=staged_ids_.lower_bound(id);
+            duplicate=staged_position!=staged_ids_.end() && staged_position->first==id;
+        }
+        if(duplicate)reject(ErrorKind::duplicate_stage,"duplicate sparse row stage");
+#else
         auto staged_position = staged_ids_.lower_bound(id);
         if (staged_position != staged_ids_.end() && staged_position->first == id)
             reject(ErrorKind::duplicate_stage, "duplicate sparse row stage");
+#endif
         if (!limits_.resolve_view_leased) {
             const auto row = catalog_->view(id);
             if (row.actor > 1 || row.holding_index >= hand_counts_[row.actor] ||
@@ -1222,11 +1248,11 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const Integer average_factor = direct?Integer(1):Integer(average_denominator_value() / raw_average_denominator);
         if (magnitude_bits(average_factor) > (compact_role()?1U:317U))
             reject(ErrorKind::arithmetic, "sparse average scale bound");
-        const auto predicted_entries = current_count() + pending_count() + staged_ids_.size() +
+        const auto predicted_entries = current_count() + pending_count() + staged_count() +
             lease.observed_.size() + 2;
         const auto predicted_payload = current_payload_bits_ + pending_payload_bits_ +
             2'048 + actions * (649 + 382 + 64) +
-            2'048 * (lease.observed_.size() + staged_ids_.size() + 1) + 40'000;
+            2'048 * (lease.observed_.size() + staged_count() + 1) + 40'000;
         if (predicted_entries > forecast_.entries || predicted_entries > limits_.max_entries ||
             predicted_payload > limits_.max_payload_bits)
             reject(ErrorKind::resource_limit, "sparse stage temporary allocation exceeds its reservation");
@@ -1345,7 +1371,7 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits,
                 current_payload_bits_ + pending_payload_bits_ +
                 2'048 + actions * (649 + 382 + 64) +
-                2'048 * (lease.observed_.size() + staged_ids_.size() + 1) + 40'000);
+                2'048 * (lease.observed_.size() + staged_count() + 1) + 40'000);
             const auto policy_image = quantizer_.regret_policy(next.regrets.view());
             const auto policy = policy_image.units();
             if (omit_uniform && std::ranges::equal(policy,default_policy(actions))) {
@@ -1402,16 +1428,20 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             cold_->stage(seen->second.shape,std::nullopt);
         }
 #endif
-        staged_ids_.emplace_hint(staged_position, id, Seen{raw_regrets.size(), 2});
+#ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK
+        if(mark_existing)seen->second.staged=true;
+        else
+#endif
+            staged_ids_.emplace_hint(staged_position, id, Seen{raw_regrets.size(), 2});
         ++epoch_stage_rows_; epoch_stage_slots_ += raw_regrets.size();
         ++receipt_.staged_rows; receipt_.staged_slots += raw_regrets.size();
         pending_ready_ = true;
         refresh_receipt();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits,
             current_payload_bits_ + pending_payload_bits_ +
-            2'048 * (lease.observed_.size() + staged_ids_.size()));
+            2'048 * (lease.observed_.size() + staged_count()));
         const auto active_entries = current_count() + pending_count() +
-            staged_ids_.size() + lease.observed_.size();
+            staged_count() + lease.observed_.size();
         if (active_entries > forecast_.entries || active_entries > limits_.max_entries ||
             receipt_.peak_payload_bits > limits_.max_payload_bits)
             reject(ErrorKind::resource_limit, "sparse active storage reservation exceeded");
@@ -1420,12 +1450,12 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
 
 inline void Store::commit_impl() {
     try {
-        if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || staged_ids_.empty())
+        if (!pending_ready_ || committed_epochs_ >= limits_.max_epochs || !staged_count())
             reject(ErrorKind::epoch_limit, "sparse commit requires a staged complete epoch");
         const bool typed = limits_.max_epochs==role_five_epochs || budgeted(limits_);
         charge(2'048 + pending_count() *
             (256 + row_map_work(limits_.max_rows_touched) + 32 * action_limit + 128 + (typed ? typed_commit_row_work : 0)) +
-            staged_ids_.size() * 128);
+            staged_count() * 128);
         // Inspect only staged rows. Maintained payload/slot counters make this
         // projection independent of the size of the full current strategy.
         std::size_t projected_rows = current_count();
@@ -1457,11 +1487,11 @@ inline void Store::commit_impl() {
         }
 #endif
         const auto transient_payload = current_payload_bits_ + pending_payload_bits_ +
-            2'048 * staged_ids_.size();
+            2'048 * staged_count();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits, transient_payload);
         if (projected_rows > limits_.max_rows_touched || projected_slots > limits_.max_slots_touched ||
             (typed && !projected_cells.fits(typed_committed_limit())) ||
-            projected_rows + pending_count() + staged_ids_.size() > forecast_.entries ||
+            projected_rows + pending_count() + staged_count() > forecast_.entries ||
             projected_payload > limits_.max_payload_bits || transient_payload > limits_.max_payload_bits ||
             receipt_.work + receipt_.quantizer_work > limits_.max_work ||
             receipt_.work + receipt_.quantizer_work > forecast_.component_work)

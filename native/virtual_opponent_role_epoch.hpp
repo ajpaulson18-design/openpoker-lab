@@ -260,6 +260,9 @@ public:
     Store(const Store&)=delete;Store& operator=(const Store&)=delete;
     [[nodiscard]] bool failed() const {return failed_ || storage_.failed() || chance_.failed();}
     [[nodiscard]] const Receipt& receipt() const {return receipt_;}
+#ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
+    e::Store& numeric_stage_test_owner() noexcept {return storage_;}
+#endif
     [[nodiscard]] const e::Receipt& storage_receipt() const {return storage_.receipt();}
     [[nodiscard]] const Forecast& admitted_forecast() const {return forecast_;}
     [[nodiscard]] const std::array<std::size_t,2>& declared_hand_counts() const {return hands_;}

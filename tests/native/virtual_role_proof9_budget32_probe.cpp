@@ -23,6 +23,62 @@ QuotaControl parse_control(std::string_view s) {
     if(s=="--quota-quantized")return QuotaControl::quantized;
     throw std::runtime_error("budget32 explicit quota control");
 }
+#ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
+bool stage_test(std::string_view flag) {
+    return flag=="--stage-duplicate-zero" || flag=="--stage-duplicate-retained" ||
+        flag=="--stage-incomplete" || flag=="--stage-fresh-generation";
+}
+void stage_test_run(std::string_view flag,r::Store& owner,r::h::History& history) {
+    auto& store=owner.numeric_stage_test_owner();
+    const auto& d=store.regret_denominator_value();const auto& q=store.average_denominator_value();
+    const std::array<Integer,4> absent{},nonempty{d,-d,0,0};
+    if(flag=="--stage-fresh-generation") {
+        for(std::size_t i=0;i<2;++i) {
+            {
+                auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+                const auto row=lease.frozen_policy(history.root(),0,0);
+                t::require(row.units.size()==4,"stage control root menu");
+                lease.seal_raw_walk(1,4,1);lease.stage(row.id,absent,absent,q,d);
+            }
+            store.commit();
+        }
+        t::require(!store.failed() && store.receipt().commits==2 && store.receipt().staged_rows==2 &&
+            !store.receipt().current_rows && !store.receipt().pending_rows &&
+            owner.cold_receipt().staged==2 && !owner.cold_receipt().writes,"stage mark retires with lease and zero rows count");
+        std::cout<<"STAGE_CONTROL_PASS fresh-generation 2 2 0\n";return;
+    }
+    if(flag=="--stage-incomplete") {
+        {
+            auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+            const auto row=lease.frozen_policy(history.root(),0,0);
+            const auto other=lease.frozen_policy(history.root(),0,1);
+            t::require(row.id!=other.id && row.units.size()==4 && other.units.size()==4,"stage control distinct rows");
+            lease.seal_raw_walk(2,8,2);lease.stage(row.id,absent,absent,q,d);
+        }
+        t::require(store.failed() && store.receipt().staged_rows==1 && !store.receipt().commits &&
+            !owner.append_receipt().committed_extent,"stage incomplete sealed lease poisons without publishing");
+        try {store.commit();}catch(const r::e::Error& e) {
+            t::require(e.kind()==r::e::ErrorKind::failed_owner,"stage incomplete commit must fail closed");
+            std::cout<<"STAGE_CONTROL_PASS incomplete 1 0 0\n";return;
+        }
+        throw std::runtime_error("stage incomplete lease committed");
+    }
+    const bool retained=flag=="--stage-duplicate-retained";
+    auto lease=store.begin_epoch(r::e::ProposalLaw::true_joint);
+    const auto row=lease.frozen_policy(history.root(),0,0);
+    t::require(row.units.size()==4,"stage control root menu");
+    lease.seal_raw_walk(1,4,1);lease.stage(row.id,retained?nonempty:absent,absent,q,d);
+    try {lease.stage(row.id,retained?nonempty:absent,absent,q,d);}
+    catch(const r::e::Error& e) {
+        t::require(e.kind()==r::e::ErrorKind::duplicate_stage && store.failed() &&
+            store.receipt().staged_rows==1 && store.receipt().pending_rows==static_cast<std::size_t>(retained) &&
+            !store.receipt().commits && owner.cold_receipt().writes==static_cast<std::size_t>(retained) &&
+            !owner.append_receipt().committed_extent,"stage duplicate rejected before another append or publication");
+        std::cout<<"STAGE_CONTROL_PASS "<<(retained?"duplicate-retained":"duplicate-zero")<<" 1 0 "<<retained<<'\n';return;
+    }
+    throw std::runtime_error("stage duplicate accepted");
+}
+#endif
 void refusal_receipt(const r::Store& owner,const Output& out) {
     const auto& x=owner.receipt();const auto& s=owner.storage_receipt();const auto& b=owner.cold_receipt();
     const auto& a=owner.append_receipt();
@@ -50,7 +106,12 @@ int main(int argc,char** argv) {
 #else
         const bool timed=argc==4 && std::string_view(argv[1])=="--timed";
 #endif
+#ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
+        const bool stage_control=argc==4 && stage_test(argv[1]);
+        const auto control=argc==4 && !timed && !stage_control?parse_control(argv[1]):QuotaControl::none;
+#else
         const auto control=argc==4 && !timed?parse_control(argv[1]):QuotaControl::none;
+#endif
 #else
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
 #endif
@@ -103,6 +164,9 @@ int main(int argc,char** argv) {
         auto backing=std::make_unique<r::e::cold::Owner>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits));
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
+#ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
+            if(stage_control){stage_test_run(argv[1],owner,history);return;}
+#endif
             Output out(model.output,dir/"wire.bin");
             out.magic(frame_magic);write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1044096;
