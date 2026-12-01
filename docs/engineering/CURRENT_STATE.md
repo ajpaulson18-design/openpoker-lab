@@ -3,6 +3,20 @@
 ## Unified solver foundation in development
 
 
+### Private-support geometry and larger-range preflight
+
+The [exact non-enumerative physical support count](../role-private-support-geometry.md)
+reproduces the historical proof9 and proof11 information geometry and
+counts the proposed 3x3 eleven-card range's 2,940 joint worlds, 850,866
+information rows and 1,997,617 action slots. The existing scalar cost
+projection for that range refuses work and created-bit caps unchanged;
+no expanded-range native training or quality run is admitted. For the
+same fixed betting template, full physical 52-card ranges yield over
+55.6 trillion joint worlds and 15.8 trillion information rows, counted
+with 124,644 bounded graph-recursion nodes and 10,608 prefix entries,
+not a dense table. Paired actual geometry processes pass. This is exact
+geometry, not a full NLHE solver claim.
+
 ### Latest opt-in foundation evidence (eleven-card sampled native T32)
 
 The [native eleven-card sampled and exact independent quality proof](../role-proof11-budget32-native-quality.md)
