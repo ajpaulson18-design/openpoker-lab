@@ -3,6 +3,19 @@
 ## Unified solver foundation in development
 
 
+### Native proof11 cold Stage lease marker
+
+The [controlled Stage study](../role-proof11-stage-lease-mark.md) removes the
+second Stage-ID insertion for every successful cold Stage by marking the
+sealed lease's existing row. Logical work charges and all caps remain
+unchanged. Each of 78 timed/warm-up calls reproduces the independently
+validated transcript, append file and spool; 30 numeric-store, quota and
+request controls pass. The frozen Windows speed gate passes at a pooled
+0.91019 paired walk ratio (21/36 faster); the first seed alone is not a
+speed pass. Keep the candidate opt-in pending broader evidence. This is
+not a quality pass or a reason to loosen admission. Native larger-range
+support and a legally factored exact certificate remain separate needs.
+
 ### Native proof11 T32 measured walk bottleneck
 
 The [source-frozen native timing study](../role-proof11-t32-diagnostic.md)

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 415701,
+      "expanded_bytes": 613177,
+      "file": "observations.zip",
+      "manifest_sha256": "2619503b10b05fd59c7fae0c6fb37fb15762cde4639398819a48af8d1434837a",
+      "members": 974,
+      "sha256": "44f7ec25d37dec62b227c9d16b92e053d4cd63e1a96c10a10d176218aa356dbf"
+    },
+    {
+      "bytes": 110422,
+      "expanded_bytes": 200968,
+      "file": "builds.zip",
+      "manifest_sha256": "cea48addc908eb5f119ad079f9b2d78d7507727bdb556faa8689c30ebf243d99",
+      "members": 152,
+      "sha256": "17d99cad92e14ca542c0b82e0b3c8e589c2d9a75e8e7fcc6eb2557d6ba6d29c8"
+    },
+    {
+      "bytes": 1391293,
+      "expanded_bytes": 5187449,
+      "file": "objects.zip",
+      "manifest_sha256": "7d236177a6877c44855925e6f635d10aa2b62b07fa74b47cd97875192f0e230f",
+      "members": 214,
+      "sha256": "6f6e31c845cc26f59170ee1a790d6f87156864259591ec8d7b54e6c227c3d5d2"
+    }
+  ],
+  "exact_shared_objects": 213,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "b6e8223aa11029517cb496410d7767bcc7b06526a9a3bb3bb8c81dffaac13bff",
+  "scope": "Source-frozen original native proof11 T32 cold Stage lease-marker benchmark, two strict builds, exact replay of 78 raw/physical timing invocations and 30 direct numerical lifetime/quota/request controls; unchanged conservative ledgers, predeclared paired speed gate including any miss. No quality or larger-game throughput claim.",
+  "stored_expanded_bytes": 6001594,
+  "version": "role-proof11-stage-lease-mark-package-v1"
+}

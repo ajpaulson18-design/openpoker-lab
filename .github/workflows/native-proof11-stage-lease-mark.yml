@@ -1,0 +1,57 @@
+name: Native proof11 cold Stage lease marker
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  stage:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Recompute original parity, refusals, and timing without native calls
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof11_stage_mark > "$RUNNER_TEMP/stage-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof11_stage_mark > "$RUNNER_TEMP/stage-saved-optimized.json"
+      - name: Reproduce exact Stage parity and capture a fresh paired measurement
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for m in baseline marked; do
+            python -B -m scripts.build_role_proof11_stage_study --variant "$m" --output-dir "$RUNNER_TEMP/stage-$m"
+          done
+          python -B -m scripts.run_role_proof11_stage_study "$RUNNER_TEMP/stage-baseline/native-role-proof11-stage-baseline$suffix" "$RUNNER_TEMP/stage-marked/native-role-proof11-stage-marked$suffix" "../stage-current" > "$RUNNER_TEMP/stage-current.jsonl"
+      - name: Preserve fresh native and retained source evidence
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'stage-evidence';out.mkdir(exist_ok=True)
+          src=Path.cwd().parent/'stage-current'
+          if src.is_dir():shutil.copytree(src,out/src.name)
+          for name in ('stage-baseline','stage-marked'):
+              src=temp/name
+              if src.is_dir():
+                  dst=out/name;dst.mkdir()
+                  for n in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                      if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+                  if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('stage-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof11-stage-${{ matrix.os }}
+          path: ${{ runner.temp }}/stage-evidence
+          if-no-files-found: warn
