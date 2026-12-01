@@ -3,6 +3,25 @@
 ## Unified solver foundation in development
 
 
+### Latest opt-in foundation evidence (eleven-card sampled native T32)
+
+The [native eleven-card sampled and exact independent quality proof](../role-proof11-budget32-native-quality.md)
+extends the unchanged bounded four-street role/Store carrier to a distinct
+fixed eleven-card chance domain: 1,260 physical joint worlds, 380,172
+possible information rows and 892,910 slots, without a dense native state.
+All three 32-world trajectories fit the same cumulative caps and match
+independent raw frames, every physical append record and saved policy.
+Both native matrix modes and the unchanged proof9 T32 regression pass; the
+36 fresh whole-game profile/BR scalar processes agree exactly in both modes.
+Average-policy exploitability remains 2.771394 / 3.029803 / 2.547006 BB,
+all misses. Exhaustive eleven-card admission and realistic NLHE quality
+remain unproved. Native component work is dominated by Store/backing;
+about 80% of record reads are final export, distinct from the training walk.
+Next: closed walk/export profiling, private-support and exact-quality
+scaling without global cap increases.
+
+
+
 ### Latest opt-in foundation evidence (PR #337)
 
 The [actual native bounded T32 proof](../role-proof9-budget32-native.md)
