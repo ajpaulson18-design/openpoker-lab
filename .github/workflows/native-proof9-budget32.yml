@@ -1,0 +1,76 @@
+name: Native proof9 bounded T32 training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  budget32:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay the original actual T32 and refusal evidence without native execution
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_budget32_native > "$RUNNER_TEMP/budget32-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof9_budget32_native > "$RUNNER_TEMP/budget32-saved-optimized.json"
+      - name: Reproduce actual native T32 and all independently reconstructed private quota refusals
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_budget32 --output-dir "$RUNNER_TEMP/budget32-native" ${{ matrix.flags }}
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python "${flags[@]}" -B -m scripts.run_role_proof9_budget32_matrix "$RUNNER_TEMP/budget32-native/native-role-proof9-budget32$suffix" "../budget32-fresh-$mode" > "$RUNNER_TEMP/budget32-fresh-$mode.jsonl"
+          done
+          python -B - <<'PY'
+          from pathlib import Path
+          root=Path.cwd().parent
+          for label in ('seed0','seed1','seed2','quota-rows','quota-slots','quota-encounters','quota-quantized'):
+              for name in (f'{label}/stdout.bin',f'{label}-storage/rows.bin',f'{label}-storage/wire.bin'):
+                  if (root/'budget32-fresh-normal'/name).read_bytes()!=(root/'budget32-fresh-optimized'/name).read_bytes():
+                      raise ValueError('budget32 paired evidence mismatch: '+name)
+          PY
+      - name: Preserve actual fresh raw training and refusal files
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'budget32-evidence';out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              src=Path.cwd().parent/('budget32-fresh-'+mode)
+              if src.is_dir():shutil.copytree(src,out/src.name)
+          src=temp/'budget32-native'
+          if src.is_dir():
+              dst=out/src.name;dst.mkdir()
+              for n in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+              if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('budget32-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: budget32-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/budget32-evidence
+          if-no-files-found: warn
