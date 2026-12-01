@@ -24,6 +24,10 @@ struct Proof9Domain {};
 // Explicit separate address domain; never accepted by the legacy numeric
 // full52 profile constructor.
 struct Proof11Domain {};
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+struct Proof11ExpandedDomain {};
+inline constexpr Word proof11_expanded_normalizer = 82;
+#endif
 inline constexpr Word proof11_runouts=35*4*3;
 #endif
 struct WorldDraw {
@@ -140,16 +144,29 @@ public:
     Stream(const Seed& seed, Proof9Domain) : profile_(2), keyed_(detail::keyed_state(seed)) {}
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     Stream(const Seed& seed, Proof11Domain) : profile_(3), keyed_(detail::keyed_state(seed)) {}
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+    Stream(const Seed& seed, Proof11ExpandedDomain) : profile_(4), keyed_(detail::keyed_state(seed)) {}
+#endif
 #endif
 
     [[nodiscard]] WorldDraw world_with_census(Word epoch) const {
         WorldDraw draw;
-        bool proof=profile_==2;
-        auto boards=proof?Word{20}:board_count;
+        Word pairs = 29;
+        Word boards = 20;
+        if (profile_ < normalizers.size()) {
+            pairs = normalizers[profile_];
+            boards = board_count;
+        }
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
-        if(profile_==3){proof=true;boards=proof11_runouts;}
+        if (profile_ == 3) boards = proof11_runouts;
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+        if (profile_ == 4) {
+            pairs = proof11_expanded_normalizer;
+            boards = proof11_runouts;
+        }
 #endif
-        draw.selectors[0] = bounded_ticket(proof?29:normalizers[profile_], [&](std::size_t i) {
+#endif
+        draw.selectors[0] = bounded_ticket(pairs, [&](std::size_t i) {
             ++draw.blocks[0];
             return block(epoch, 0, i);
         });

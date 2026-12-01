@@ -183,13 +183,13 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     l.proof_domain=domain;
 #endif
-    l.holding_count=2;l.rows=state::role_resume_stage_rows;l.slots=state::role_resume_stage_slots;
+    l.holding_count=role::proof_holdings(l);l.rows=state::role_resume_stage_rows;l.slots=state::role_resume_stage_slots;
     l.catalog_blocks=quota.row_visits;l.total_rows=quota.row_visits;l.total_slots=quota.slot_visits;
     l.total_encounters=quota.encounters;l.total_quantized=quota.quantized;
     model.role=role::forecast(l);
     auto& catalog=model.catalog;
     catalog.max_public_blocks=quota.row_visits;catalog.max_information_rows_seen=quota.row_visits;
-    catalog.max_action_slots_seen=quota.slot_visits;catalog.max_menus=menus;catalog.max_holding_count=2;
+    catalog.max_action_slots_seen=quota.slot_visits;catalog.max_menus=menus;catalog.max_holding_count=l.holding_count;
     // Cold final export carries its immutable full-key descriptor; it never
     // performs another Catalog view.
     catalog.max_lookups=quota.row_visits;catalog.max_menu_actions=state::action_limit;catalog.combined_views=true;
@@ -200,7 +200,9 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
     model.history=model.history-former_role.storage.history_read_work+model.role.storage.history_read_work+
         (epochs-2)*forecast::history_per_world+model.role.extra_history_work-former_role.extra_history_work;
     using Prepared=training::prepared::PreparedPublicChance;
-    model.chance=Prepared::weighted_joint_setup_work_bound(2,2)+epochs*Prepared::weighted_joint_ticket_work_bound(2,2);
+    const auto hands=l.holding_count;
+    model.chance=Prepared::weighted_joint_setup_work_bound(hands,hands)+
+        epochs*Prepared::weighted_joint_ticket_work_bound(hands,hands);
     model.component=model.role.storage.component_work+model.role.own_work;
     model.parent=1044096+epochs*model.raw.work()+512+128*quota.row_visits+64*quota.slot_visits+
         seeded::work_bound(epochs)+typed_receipt_work+512+256+budget32_receipt_work;

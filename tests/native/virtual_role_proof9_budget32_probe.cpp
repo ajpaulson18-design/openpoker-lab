@@ -116,7 +116,12 @@ int main(int argc,char** argv) {
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
 #endif
         const auto quota=quota_for(control);
-#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+        constexpr std::uint64_t expected_profile=4;
+        const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::eleven_expanded);
+        constexpr const char* request_magic="OPLR9I09",*frame_magic="OPLR9E09",*footer_magic="OPLR9F09";
+        constexpr const char* domain_error="budget32 fixed expanded proof11 version/profile/lifetime/start";
+#elif defined(OPENPOKER_ROLE_PROOF11_SAMPLED)
         constexpr std::uint64_t expected_profile=3;
         const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::eleven);
         constexpr const char* request_magic="OPLR9I08",*frame_magic="OPLR9E08",*footer_magic="OPLR9F08";

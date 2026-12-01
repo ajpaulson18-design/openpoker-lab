@@ -50,8 +50,8 @@ struct Key {
     auto operator<=>(const Key&) const=default;
 };
 inline Key key(const Shape& s) {return {s.actor,s.holding,s.ordinal};}
-inline void validate_shape(const Shape& s) {
-    require(s.actor<2 && s.holding<2 && (s.ordinal>>33)<1105 && s.source<388 &&
+inline void validate_shape(const Shape& s, std::uint64_t holding_count=2) {
+    require(s.actor<2 && s.holding<holding_count && (s.ordinal>>33)<1105 && s.source<388 &&
         s.actions>=2 && s.actions<=4,"cold row fixed proof9 descriptor bounds");
 }
 using Record=std::array<unsigned char,record_bytes>;
@@ -109,11 +109,11 @@ inline bool limb_regret_bound(const Record& r,std::size_t at,std::uint64_t epoch
     return high>>63?high>=std::uint64_t{0}-upper:high<upper || (high==upper&&!low);
 }
 #endif
-inline void validate_record(const Record& r,const Shape& s,std::uint64_t epoch) {
+inline void validate_record(const Record& r,const Shape& s,std::uint64_t epoch,std::uint64_t holding_count=2) {
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
     const phase::Measure timer(phase::Phase::validate);
 #endif
-    validate_shape(s);
+    validate_shape(s,holding_count);
     require(shape_of(r)==s && epoch>0 && epoch<=max_epochs,"cold row exact immutable descriptor and lifetime");
     std::uint64_t avg=0,policy=0;bool retained=false;
     for(std::size_t i=0;i<s.actions;++i) {
@@ -177,6 +177,7 @@ struct Limits {
     // Zero preserves the old fully reserved lifetime product.
     std::uint64_t cumulative_stages=0;
 #endif
+    std::uint64_t holding_count=2;
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -190,6 +191,12 @@ inline Forecast forecast(const Limits& l) {
         l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
         l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs) &&
         (l.lookups_per_stage==1 || l.lookups_per_stage==2),"cold row bounded limits");
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+    require(l.holding_count==2 || (l.holding_count==3 && l.cumulative_stages && l.epochs==max_epochs),
+            "cold row admitted holding dimensions");
+#else
+    require(l.holding_count==2,"cold row admitted holding dimensions");
+#endif
     auto stage_total=l.epochs*l.stage_rows;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     if(l.cumulative_stages) {
@@ -308,7 +315,7 @@ class Owner final {
                     std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
             }
         }
-        ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits);
+        ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits,limits_.holding_count);
         return r;
     }
     void write(const Meta& m,const Record& r) {
@@ -374,7 +381,7 @@ public:
     std::optional<Record> lookup(const Shape& s) {
         try {healthy();require(active_&&!visiting_&&epoch_lookups_<limits_.lookups_per_stage*limits_.stage_rows&&receipt_.lookups<reservation_.lookup_calls,
                 "cold row lookup outside active or bounded lease");
-            validate_shape(s);charge(map_work(limits_.directory_rows)+128);
+            validate_shape(s,limits_.holding_count);charge(map_work(limits_.directory_rows)+128);
             ++epoch_lookups_;++receipt_.lookups;
             auto found=directory_.find(key(s));
             if(found==directory_.end()){++receipt_.misses;return std::nullopt;}
@@ -386,8 +393,8 @@ public:
     void stage(const Shape& s,const std::optional<Record>& next) {
         try {healthy();require(active_&&!visiting_&&pending_.size()<limits_.stage_rows&&receipt_.staged<reservation_.write_records,
                 "cold row staging cap or phase");
-            validate_shape(s);charge(map_work(limits_.directory_rows)+1024);
-            if(next)validate_record(*next,s,receipt_.commits+1);
+            validate_shape(s,limits_.holding_count);charge(map_work(limits_.directory_rows)+1024);
+            if(next)validate_record(*next,s,receipt_.commits+1,limits_.holding_count);
             auto it=directory_.find(key(s));
             if(it==directory_.end()) {
                 require(directory_.size()<limits_.directory_rows,"cold row directory cap before allocation");

@@ -92,6 +92,16 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
             "checkpoint explicit fixture profile");
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
         if (proof) {
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+            if(profile==4) {
+                for(std::size_t seat=0;seat<2;++seat) {
+                    for(std::size_t i=0;i<r::expanded_holdings[seat].size();++i) {
+                        const auto weight=static_cast<double>(r::expanded_weights[seat][i])/8.;
+                        ranges[seat].push_back({r::expanded_holdings[seat][i],std::bit_cast<std::uint64_t>(weight)});
+                    }
+                }
+            } else
+#endif
             for (std::size_t seat=0;seat<2;++seat) ranges[seat].assign(t::ranges[seat].begin(),t::ranges[seat].end());
         } else for(auto& side:ranges){side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
             side.push_back({{static_cast<std::uint8_t>(a),static_cast<std::uint8_t>(b)},
@@ -101,7 +111,7 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         chance_limits.max_hands_per_side=hands;chance_limits.max_integer_bits=181;chance_limits.max_modeled_work=model.chance;
         chance_limits.max_storage_entries=t::chance_entries;chance_limits.max_integer_payload_bits=t::chance_payload;
         p::PreparedPublicChance chance(ranges[0],ranges[1],p::Purpose::joint_tickets_v1,deck,chance_limits);
-        t::require(chance.normalizer_integer()==(proof?29:normalizers[profile]),"checkpoint independent normalizer");
+        t::require(chance.normalizer_integer()==(proof?r::proof_normalizer(model.role_limits):normalizers[profile]),"checkpoint independent normalizer");
         r::h::Limits history_limits;history_limits.work=model.history;history_limits.nodes=1105;history_limits.entries=32*1105+1;
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
         r::h::History history(source,deck,history_limits);r::c::Catalog catalog(history,{hands,hands},model.catalog);
@@ -173,6 +183,9 @@ struct SeededSchedule {
         if(p==2)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof9Domain{});
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
         if(p==3)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11Domain{});
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+        if(p==4)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11ExpandedDomain{});
+#endif
 #endif
         return seeded::stream::Stream(seed_bytes(seed),static_cast<unsigned>(p));
     }

@@ -21,7 +21,11 @@ using Key=std::tuple<std::size_t,std::size_t,std::size_t>;
 inline constexpr std::size_t maximum_rows=204,maximum_slots=816,maximum_encounters=204;
 enum class PersistentCarrier { canonical, compact, compact_resume, compact_continuous };
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
-enum class PhysicalProofDomain { nine, eleven };
+enum class PhysicalProofDomain { nine, eleven
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+    , eleven_expanded
+#endif
+};
 #endif
 
 struct Limits {
@@ -50,12 +54,30 @@ struct Limits {
 inline std::uint64_t proof_profile([[maybe_unused]] const Limits& l) noexcept {
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     if(l.proof_domain==PhysicalProofDomain::eleven)return 3;
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+    if(l.proof_domain==PhysicalProofDomain::eleven_expanded)return 4;
+#endif
 #endif
     return 2;
 }
+inline std::size_t proof_holdings(const Limits& l) noexcept {
+    return proof_profile(l) == 4 ? 3 : 2;
+}
+inline std::uint64_t proof_normalizer(const Limits& l) noexcept {
+    return proof_profile(l) == 4 ? 82 : 29;
+}
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+inline constexpr std::array<std::array<p::Hand,3>,2> expanded_holdings{
+    std::array{p::Hand{43,48},p::Hand{32,43},p::Hand{1,17}},
+    std::array{p::Hand{24,37},p::Hand{16,32},p::Hand{0,32}}
+};
+inline constexpr std::array<std::array<std::uint64_t,3>,2> expanded_weights{
+    std::array<std::uint64_t,3>{1,6,3}, std::array<std::uint64_t,3>{3,8,5}
+};
+#endif
 inline p::DeckDefinition proof_deck([[maybe_unused]] const Limits& l) {
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
-    if(l.proof_domain==PhysicalProofDomain::eleven) {
+    if(proof_profile(l)>=3) {
         constexpr std::array<std::uint8_t,11> cards{0,1,16,17,24,32,33,35,37,43,48};
         return p::DeckDefinition::reduced(cards);
     }
@@ -95,7 +117,7 @@ inline Forecast forecast(Limits l) {
     const bool typed=five||quota;
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     require(l.proof_domain==PhysicalProofDomain::nine ||
-        (l.proof_domain==PhysicalProofDomain::eleven && quota && l.proof9_quality),
+        ((proof_profile(l)==3 || proof_profile(l)==4) && quota && l.proof9_quality),
         "role named eleven-card proof requires bounded sampled contract");
 #endif
     auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
@@ -118,14 +140,14 @@ inline Forecast forecast(Limits l) {
         l.entries && l.entries<=e::entries_cap && l.payload_bits && l.payload_bits<=e::payload_bits_cap &&
         (l.persistent==PersistentCarrier::canonical || l.persistent==PersistentCarrier::compact || extended) &&
         (l.continuous_epochs==e::role_continuous_epochs || (typed && l.omit_uniform_policies)) &&
-        (!l.proof9_quality || (typed && l.holding_count==2)) &&
+        (!l.proof9_quality || (typed && l.holding_count==proof_holdings(l))) &&
         (!l.proof9_scheduled || l.proof9_quality) &&
         (!l.proof9_leased_catalog || l.proof9_scheduled) &&
         (!l.proof9_direct_stage || l.proof9_leased_catalog) &&
         (!l.omit_zero_families || continuous) &&
         (!l.omit_uniform_policies || l.omit_zero_families) &&
         (!extended || (l.rows<=e::role_resume_stage_rows && l.slots<=e::role_resume_stage_slots &&
-            l.holding_count==(l.proof9_quality?2U:1326U))),
+            l.holding_count==(l.proof9_quality?proof_holdings(l):1326U))),
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
     s.max_epochs=continuous?l.continuous_epochs:e::epoch_limit;
@@ -225,10 +247,17 @@ private:
             chance.purpose()==p::Purpose::joint_tickets_v1 && chance.declared_hand_counts()==hands &&
             ((l.persistent!=PersistentCarrier::compact_resume && l.persistent!=PersistentCarrier::compact_continuous) ||
                 hands==std::array<std::size_t,2>{l.holding_count,l.holding_count}) &&
-            (!l.proof9_quality || (hands==std::array<std::size_t,2>{2,2} && chance.normalizer_integer()==29 &&
-                history.supports_deck(proof_deck(l)))) &&
+            (!l.proof9_quality || (hands==std::array{proof_holdings(l),proof_holdings(l)} &&
+                chance.normalizer_integer()==proof_normalizer(l) && history.supports_deck(proof_deck(l)))) &&
             catalog.admitted_limits().seen_storage==c::Limits::SeenStorage::eager_bitmap,
             "role epoch same eager Catalog/History/range owner required");
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+        if (proof_profile(l) == 4) {
+            for (std::size_t seat = 0; seat < 2; ++seat)
+                require(chance.matches_normalized_ticket_range(seat,expanded_holdings[seat],expanded_weights[seat]),
+                        "role expanded proof exact ordered weighted range identity");
+        }
+#endif
         return l;
     }
     void healthy() const {require(!failed_ && !storage_.failed() && !chance_.failed(),"role epoch owner failed closed");}

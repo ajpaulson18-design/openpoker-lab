@@ -122,6 +122,7 @@ inline cold::Limits cold_limits(const Limits& l) {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
         ,budgeted(l)?l.max_rows_touched:0
 #endif
+        ,l.catalog_max_holding_count
     };
 }
 inline constexpr std::size_t cold_cache_node_bytes=512;
@@ -249,13 +250,18 @@ inline Forecast forecast(const Limits& limits) {
     const bool five=limits.max_epochs==role_five_epochs;
     const bool quota=budgeted(limits);
     const bool typed=five||quota;
+    [[maybe_unused]] const bool cold_dimensions=limits.catalog_max_holding_count==2
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+        || (quota && limits.catalog_max_holding_count==3)
+#endif
+        ;
     const bool scheduled=limits.final_only_export;
     std::size_t row_ceiling=1060,slot_ceiling=five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     if(quota) {
         if(limits.max_epochs!=role_budget_epochs || !limits.cold_backing || !scheduled ||
             !limits.direct_role_stage || !limits.resolve_view_leased || !limits.omit_uniform_policies ||
-            limits.catalog_max_holding_count!=2 || limits.max_restored_rows || limits.max_restored_slots ||
+            !cold_dimensions || limits.max_restored_rows || limits.max_restored_slots ||
             limits.max_reads!=limits.max_rows_touched || limits.max_stage_rows>limits.max_rows_touched ||
             limits.max_stage_slots>limits.max_slots_touched || limits.budget_quantized_rows>role_budget_quantized ||
             limits.budget_quantized_rows>limits.max_rows_touched ||
@@ -266,7 +272,7 @@ inline Forecast forecast(const Limits& limits) {
 #endif
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     if(limits.cold_backing && (!typed || !scheduled || !limits.direct_role_stage ||
-        !limits.resolve_view_leased || limits.catalog_max_holding_count!=2 || !limits.omit_uniform_policies))
+        !limits.resolve_view_leased || !cold_dimensions || !limits.omit_uniform_policies))
         throw Error(ErrorKind::invalid_limits,"cold backing limited to exact scheduled proof9 role contract");
 #endif
     if ((limits.direct_role_stage && !limits.resolve_view_leased) ||
@@ -1035,7 +1041,7 @@ public:
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
         if(limits_.cold_backing!=bool(cold_) || (cold_ &&
             (arithmetic_!=ArithmeticContract::weighted_joint_role_continuous ||
-             declared_hand_counts!=std::array<std::size_t,2>{2,2} ||
+             declared_hand_counts!=std::array{limits_.catalog_max_holding_count,limits_.catalog_max_holding_count} ||
              cold_->admitted_limits()!=cold_limits(limits_) ||
              cold_->failed() || cold_->receipt().work!=512 || cold_->receipt().directory || cold_->receipt().commits)))
             throw Error(ErrorKind::invalid_limits,"cold backing owner admission mismatch");

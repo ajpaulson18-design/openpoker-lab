@@ -1289,6 +1289,20 @@ public:
         return ticket_ ? std::array<std::size_t,2>{ticket_->rows[0].size(),ticket_->rows[1].size()} :
             std::array<std::size_t,2>{source_[0].size(),source_[1].size()};
     }
+#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+    [[nodiscard]] bool matches_normalized_ticket_range(std::size_t seat,
+            std::span<const Hand> holdings, std::span<const std::uint64_t> weights) const noexcept {
+        if (!ticket_ || failed_ || seat >= 2 || holdings.size() != weights.size()
+                || holdings.size() != ticket_->rows[seat].size())
+            return false;
+        for (std::size_t i = 0; i < holdings.size(); ++i) {
+            const auto& row = ticket_->rows[seat][i];
+            if (row.hand.first != holdings[i].first || row.hand.second != holdings[i].second || row.value != weights[i])
+                return false;
+        }
+        return true;
+    }
+#endif
     struct NormalizationReceipt { int power=0; Fixed128 gcd=0; };
     [[nodiscard]] NormalizationReceipt ticket_normalization(std::size_t seat) const {
         if (!ticket_ || seat>1 || failed_) fail(ErrorCode::invalid_query,"invalid ticket normalization receipt");
