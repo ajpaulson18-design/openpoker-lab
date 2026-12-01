@@ -20,4 +20,6 @@ One warm-up plus twelve measured pairs per seed, alternating order; no active ob
 
 **Speed gate passed:** pooled ratio 0.91019 (8.98% lower), 21/36 pairs faster. Zero-seed improvement was not established individually. Export medians were separately recorded (baseline/marked 11.976/13.081, 12.714/12.683 and 8.603/8.361 ms); no export speed claim. The result is scoped to the measured Windows fixture, not realistic-game throughput, and the candidate stays opt-in pending broader evidence. The exact earlier quality misses, exhaustive eleven-card refusal and larger-support certification constraints are unchanged.
 
+Both saved-only replays passed with identical 8,761-byte reports, 108 authenticated original exits and zero native calls during replay.
+
 [Original evidence](../benchmarks/results/role-proof11-stage-lease-mark-v1/manifest.json). Saved-only: `python -B -m scripts.replay_role_proof11_stage_mark` (also with `-O`). Fresh: build both `scripts.build_role_proof11_stage_study` variants, then use `scripts.run_role_proof11_stage_study`.

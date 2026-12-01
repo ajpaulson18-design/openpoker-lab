@@ -1,0 +1,315 @@
+{
+  "status": "saved-exact-proof11-cold-stage-lease-mark-replay-pass",
+  "source_head": "47d6336c362620e6061e8cfd856990b43c2d0f4a",
+  "original_native_exits": 108,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-proof11-cold-stage-lease-mark-study",
+    "source_head": "47d6336c362620e6061e8cfd856990b43c2d0f4a",
+    "source_files": 195,
+    "native_calls": 108,
+    "numerical_parity": true,
+    "direct_store_controls": [
+      {
+        "label": "duplicate-zero",
+        "reported": [
+          1,
+          0,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "duplicate-retained",
+        "reported": [
+          1,
+          0,
+          1
+        ],
+        "physical_bytes": 296,
+        "physical_sha256": "cd856bc5a084ac1f6e1dbcc5e939c2d7f456d08e15defc73d5ab7ec4abf398a7"
+      },
+      {
+        "label": "incomplete",
+        "reported": [
+          1,
+          0,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "fresh-generation",
+        "reported": [
+          2,
+          2,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "quota_controls": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          6,
+          222,
+          203,
+          203,
+          166,
+          434,
+          64,
+          6,
+          166,
+          203,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role lifetime row quota",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "f6329162c1de2805c8d4e92dfd32f214cd20be0c32bc38973fd650038c52983a",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          6,
+          227,
+          208,
+          208,
+          166,
+          434,
+          64,
+          6,
+          166,
+          208,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role lifetime observed slot quota",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "fa88765c8c4d6f903bdbf9f1a8fd84b88905ee0f42a72bef69e090c10aa0aa3b",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          6,
+          204,
+          185,
+          185,
+          166,
+          434,
+          64,
+          6,
+          166,
+          185,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role epoch role encounter bound",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "e1a7c91a838c24bd0b62ae08a1bc1b5007a38ac254567726714626949c561405",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          18,
+          17,
+          17,
+          2,
+          7,
+          1,
+          0,
+          2,
+          17,
+          2,
+          0,
+          592,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded",
+        "physical_sha256": "5cd45d348d4ed494bf5dac78f39c23adb5ef72fa638577f6924322c4a5de4b0e",
+        "spool_sha256": "61d368e53abcf3c4f3de55394c8eb55fcf0506b56637026235e2624a296032db",
+        "native_stdout_bytes": 0
+      }
+    ],
+    "early_request_controls": [
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed"
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes"
+      },
+      {
+        "label": "wrong-magic",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory"
+      }
+    ],
+    "result": {
+      "seeds": [
+        {
+          "seed_index": 0,
+          "pairs": 12,
+          "median_ratio": 0.9963733393383282,
+          "faster_pairs": 6,
+          "walk_medians_ns": {
+            "baseline": 46201000.0,
+            "marked": 44136850.0
+          },
+          "export_medians_ns": {
+            "baseline": 11976400.0,
+            "marked": 13080950.0
+          },
+          "successful_stage_census": 1018,
+          "eliminated_second_directory_insertions_per_trajectory": 1018
+        },
+        {
+          "seed_index": 1,
+          "pairs": 12,
+          "median_ratio": 0.8925425269984253,
+          "faster_pairs": 7,
+          "walk_medians_ns": {
+            "baseline": 50198600.0,
+            "marked": 44819450.0
+          },
+          "export_medians_ns": {
+            "baseline": 12713600.0,
+            "marked": 12683400.0
+          },
+          "successful_stage_census": 1009,
+          "eliminated_second_directory_insertions_per_trajectory": 1009
+        },
+        {
+          "seed_index": 2,
+          "pairs": 12,
+          "median_ratio": 0.891222036092364,
+          "faster_pairs": 8,
+          "walk_medians_ns": {
+            "baseline": 34576150.0,
+            "marked": 29804300.0
+          },
+          "export_medians_ns": {
+            "baseline": 8603300.0,
+            "marked": 8360600.0
+          },
+          "successful_stage_census": 774,
+          "eliminated_second_directory_insertions_per_trajectory": 774
+        }
+      ],
+      "paired_median_ratio": 0.910188110921418,
+      "faster_pairs": 21,
+      "speed_gate": true,
+      "promotion": "eligible-for-review",
+      "thresholds": {
+        "pooled": 0.95,
+        "min_seeds_at_pooled_threshold": 2,
+        "each_seed": 1.05
+      },
+      "measured_native_calls": 72,
+      "warmup_native_calls": 6,
+      "scope": "unobserved inclusive native walk; final export timed separately; unchanged numerical and resource model"
+    },
+    "unchanged_resource_model": {
+      "epochs": 32,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 4096,
+        "read": 2201600,
+        "stage": 6493968,
+        "commit": 2062336,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 29020928,
+        "role": 8651264
+      },
+      "component": 71046768,
+      "role_combined": 74729968,
+      "borrowed_catalog": 3136000,
+      "borrowed_history": 460800,
+      "role_extra_history": 86400,
+      "catalog_work": 3152928,
+      "catalog_entries": 177984,
+      "history_work": 5828480,
+      "chance_work": 544768,
+      "parent_work": 33273408,
+      "raw_per_world": 900886,
+      "seed_work": 2925568,
+      "cold": {
+        "work": 29020928,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 3200,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 993184,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 15890944,
+      "work": 188693776,
+      "entries": 613264,
+      "payload_bits": 60755876,
+      "input_bytes": 4096,
+      "role_headroom": 270032,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      }
+    },
+    "full_nlhe_quality_claim": false
+  }
+}
