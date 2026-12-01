@@ -371,3 +371,7 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-private-support-geometry-v1/** -text
 
 /benchmarks/results/role-private-support-geometry-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-T32-diagnostic-study-v1/** -text
+
+/benchmarks/results/role-proof11-T32-diagnostic-replay-v1/** -text whitespace=cr-at-eol

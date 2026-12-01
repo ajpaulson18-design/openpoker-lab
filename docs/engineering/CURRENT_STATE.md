@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Native proof11 T32 measured walk bottleneck
+
+The [source-frozen native timing study](../role-proof11-t32-diagnostic.md)
+retains all 156 actual benchmark exits and exact original native
+transcript/physical parity. The separate coarse observer passes
+predeclared overhead gates and identifies Stage as the largest
+measured walk phase (33-37% across seeds); traversal is 25-27%,
+raw serialization 16-18%, commit 15-19%. Final export is separately
+timed. The narrower cold observer misses its overhead gate and its
+subphase timings are not qualified attribution. Next: a controlled
+exact Stage-path study; no global cap increases or quality claim.
+
 ### Private-support geometry and larger-range preflight
 
 The [exact non-enumerative physical support count](../role-private-support-geometry.md)

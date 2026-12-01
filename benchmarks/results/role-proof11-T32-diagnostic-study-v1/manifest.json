@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 661528,
+      "expanded_bytes": 1233224,
+      "file": "observations.zip",
+      "manifest_sha256": "bec28f645588365fea990b0f9b833dfda157919b62d9861c7c16c94700cc28da",
+      "members": 1336,
+      "sha256": "92aebbf9d5c5319f79c7f175928423b63caa0c5887bca3df5d5b401a0b57679e"
+    },
+    {
+      "bytes": 194884,
+      "expanded_bytes": 316615,
+      "file": "builds.zip",
+      "manifest_sha256": "c20d02d3c98c0068f3ee07b7ec9848a9093fdc5eab588589f5bbaa272423c303",
+      "members": 302,
+      "sha256": "0e03eec006cc6be6cd486e00fc87f7087bb3040be138dde49b5ae4c7823fc838"
+    },
+    {
+      "bytes": 1366012,
+      "expanded_bytes": 4972786,
+      "file": "objects.zip",
+      "manifest_sha256": "93533713c35548c0e3ec9fd23a9be93fca959bba821e1fdd9d40a139d3388b74",
+      "members": 201,
+      "sha256": "daed046b9b7d00f4da6c4cdfb5e94798b259845faceb85207faa80ca1e01e6e9"
+    }
+  ],
+  "exact_shared_objects": 200,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "29e4e10b5c070c8668dd4754ca0ee210dd7241828409913f9147c1cf86295f90",
+  "scope": "Source-frozen original native proof11 T32 diagnostic benchmark (156 exact raw and physical parity invocations), two initial compiler-path refusals, two actual strict builds, balanced timed/direct/disabled/walk/cold observer study, all rejected observer attribution gates retained. Exact content-address pooling includes every identical private rows and wire spool. No quality or larger-game throughput claim.",
+  "stored_expanded_bytes": 6522625,
+  "version": "role-proof11-T32-diagnostic-study-package-v1"
+}
