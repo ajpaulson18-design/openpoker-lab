@@ -9,6 +9,13 @@ PACKET=ROOT/'benchmarks/results'/(VERSION+'-v1')
 PIN=(1645,'b427c9d3eac3af023bac10b480d0ad1972821b8d80840aa52ea3e41cfac70256')
 ORIGIN='2fc2ca034be809842ccfa163b8dcb57ad507b19d'
 SOURCE_COUNT=117
+# Exact original mixed checkout bytes: each had one final CRLF and otherwise LF.
+# No broad newline-normalized historical authentication is allowed.
+MIXED_CAPTURED={
+    'tests/role_private_support_geometry_reference.py':('3c04f283721cf784145b8126c6ad7eb6aafcaff40dd677594cf417f066399515','7bcafb79cb162843e03223db671f38112e3ffd54'),
+    'scripts/private_support_geometry.py':('039dcab337ad7c4221fd82c13812cb10619287246af0501dfd92f4d02e82c50b','40388138a79c2d9d89e1662c6f43c03883427401'),
+    'scripts/run_role_private_support_geometry.py':('73b666a537291847f5469d8b229e768b9f8db5f20db26c9dcb2f5a1e07d296e4','5396c18d2b0b3262124b115b2a0c142e5e5bce7f'),
+}
 
 def replay():
     from scripts import joint_evidence_archive as archive,replay_joint_cycles_packet as base
@@ -36,8 +43,11 @@ def replay():
     obj=helper.GitObjects();tree=obj.tree(ORIGIN);src={}
     for n,h in hashes.items():
         raw=files[prefix+'/source/'+helper.safe_name(n)];blob=tree.get(n)
+        canonical=obj.body(ORIGIN,n) if blob else b''
+        known_mixed=(MIXED_CAPTURED.get(n)==(h,blob) and raw.endswith(b'\r\n') and raw.count(b'\r\n')==1 and
+                     raw.replace(b'\r\n',b'\n')==canonical)
         need(blob and identity['committed_blobs'][n]==blob and digest(raw)==h and
-             (helper.source_bytes_match(raw,obj.body(ORIGIN,n),n,blob) or historical.HISTORICAL_CHECKOUTS.get(n)==(h,blob)),
+             (helper.source_bytes_match(raw,canonical,n,blob) or historical.HISTORICAL_CHECKOUTS.get(n)==(h,blob) or known_mixed),
              'geometry exact captured Git source '+n)
         src[n]=raw
     def current():
