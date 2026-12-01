@@ -22,7 +22,7 @@ The strict compiler recovered from an initial variable-shadowing error; both bui
 
 These are 15 **unique** training transitions, repeated under two independent verifier modes, not 30 distinct learning steps. Seven negative front-door cases per mode passed: wrong fixture, 32-world count, absolute start, seed, trailing bytes, old magic and existing scratch (sentinel retained). The earlier standalone owner covers actual short-read and commit visibility. Cold integration has not been timed as a speed optimization; the extra IO and codec work are real. Average-policy exploitability remains 3.082965, 3.178885 and 2.871929 BB, all missing the fixed 0.1 BB gate.
 
-## Scaling ledger — no resource-limit relaxation
+## Scaling ledger â€” no resource-limit relaxation
 
 Five-world complete predicted work: **111,633,926** (previous in-memory: 84,858,374); component 45,060,616 (previous 18,289,928). Entries 1,023,707; payload 56,736,940 bits. The reservation includes conservative legacy logical counters plus the cold directory/record cache; it does not claim a tighter global memory cap. Backing forecast: 297,040 modeled bytes incl. lease cache/scratch; file extent cap 600,880 bytes.
 

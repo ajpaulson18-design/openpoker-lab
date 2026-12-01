@@ -896,7 +896,7 @@ public:
                 if (needs_observation) {
                     seen_position = observed_.emplace_hint(observation, id,
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-                        Observed{Seen{info.actions,0}}
+                        Observed{Seen{info.actions,0}, {}, {}, {}}
 #else
                         Seen{info.actions,0}
 #endif
@@ -1121,12 +1121,14 @@ public:
     }
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     [[nodiscard]] const cold::Receipt& cold_receipt() const {
-        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold backing owner");return cold_->receipt();
+        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold backing owner");
+        return cold_->receipt();
     }
     [[nodiscard]] const ColdMetrics& cold_metrics() const noexcept{return cold_metrics_;}
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     [[nodiscard]] const cold::AppendReceipt& append_receipt() const {
-        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold append owner");return cold_->append_receipt();
+        if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold append owner");
+        return cold_->append_receipt();
     }
 #endif
     template<class Callback> void visit_committed_cold(Callback&& callback) {
