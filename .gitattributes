@@ -360,3 +360,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-proof9-budget32-native-v1/** -text
 /benchmarks/results/role-proof9-budget32-native-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-sampled-reference-v1/** -text
+/benchmarks/results/role-proof11-sampled-reference-replay-v1/** -text whitespace=cr-at-eol
