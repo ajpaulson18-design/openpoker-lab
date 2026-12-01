@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Expanded eleven-card native training and exact quality
+
+The [expanded-range experiment](../role-proof11-expanded-native-quality.md)
+trains with three holdings per seat and 2,940 physical worlds under the
+existing cumulative limits. The exact independent walk reproduces all 96
+distinct sampled transitions, physical append records and checkpoints.
+Both earlier bounded native matrices reproduce their archived bytes.
+The exact expanded-trained average policies measure 1.004775, 1.134720
+and 1.349207 BB exploitability. All three improve on the inherited-policy
+comparison in the same game and miss the 0.1 BB target.
+
 ### Exact own-holding quality on expanded eleven-card support
 
 The [factored certificate](../role-proof11-own-holding-quality.md) evaluates
