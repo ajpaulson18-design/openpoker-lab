@@ -36,7 +36,7 @@ def run(executable,output):
     need(Path.cwd().resolve()==ROOT and output.parent==ROOT.parent.resolve() and not output.exists(),
          'expanded proof11 fresh sibling evidence')
     builder.register()
-    names=closure(('scripts/run_role_proof11_budget32_matrix.py',))
+    names=closure(('scripts/run_role_proof11_expanded_matrix.py',))
     names.update({n:(ROOT/n).read_bytes() for n in (*builder.SOURCES,*builder.DEPENDENCIES)})
     need(not git('status','--porcelain','--untracked-files=all','--',*names),'expanded proof11 complete committed source')
     head=git('rev-parse','HEAD').decode().strip()
