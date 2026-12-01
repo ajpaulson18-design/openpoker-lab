@@ -1,0 +1,1252 @@
+{
+  "status": "saved-exact-proof11-native-training-and-quality-replay-pass",
+  "native_source_head": "c168d09e8dd58a04b7135e67907aba98ede04aef",
+  "quality_source_head": "e7fc40c6df7afa7c1ad0d05f864388ad93bbdf53",
+  "original_native_exits": 43,
+  "original_python_phase_exits": 36,
+  "native_calls_during_replay": 0,
+  "complete_unique_training_epochs": 96,
+  "native": {
+    "status": "verified-native-proof11-budget32-training-completed",
+    "source_head": "c168d09e8dd58a04b7135e67907aba98ede04aef",
+    "source_files": 172,
+    "physical_census": {
+      "deck": [
+        0,
+        1,
+        16,
+        17,
+        24,
+        32,
+        33,
+        35,
+        37,
+        43,
+        48
+      ],
+      "runouts_per_compatible_pair": 420,
+      "joint_worlds": 1260,
+      "normalizer": 29,
+      "chance_denominator": 12180,
+      "private_pairs": [
+        [
+          3,
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          8,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          18,
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "showdown_counts": {
+        "-1": 420,
+        "0": 60,
+        "1": 780
+      },
+      "prefix_support": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          60
+        ],
+        [
+          0,
+          0,
+          4,
+          260
+        ],
+        [
+          0,
+          0,
+          5,
+          820
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          3,
+          35
+        ],
+        [
+          0,
+          1,
+          4,
+          140
+        ],
+        [
+          0,
+          1,
+          5,
+          420
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          50
+        ],
+        [
+          1,
+          0,
+          4,
+          220
+        ],
+        [
+          1,
+          0,
+          5,
+          720
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          35
+        ],
+        [
+          1,
+          1,
+          4,
+          140
+        ],
+        [
+          1,
+          1,
+          5,
+          420
+        ]
+      ],
+      "source_menu_occurrences": [
+        [
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          0,
+          2,
+          9
+        ],
+        [
+          3,
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          4,
+          3
+        ],
+        [
+          3,
+          1,
+          2,
+          9
+        ],
+        [
+          3,
+          1,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          4,
+          0,
+          2,
+          37
+        ],
+        [
+          4,
+          0,
+          3,
+          14
+        ],
+        [
+          4,
+          0,
+          4,
+          7
+        ],
+        [
+          4,
+          1,
+          2,
+          37
+        ],
+        [
+          4,
+          1,
+          3,
+          14
+        ],
+        [
+          4,
+          1,
+          4,
+          7
+        ],
+        [
+          5,
+          0,
+          2,
+          105
+        ],
+        [
+          5,
+          0,
+          3,
+          24
+        ],
+        [
+          5,
+          0,
+          4,
+          11
+        ],
+        [
+          5,
+          1,
+          2,
+          105
+        ],
+        [
+          5,
+          1,
+          3,
+          24
+        ],
+        [
+          5,
+          1,
+          4,
+          11
+        ]
+      ],
+      "full_information_rows": 380172,
+      "full_action_slots": 892910
+    },
+    "forecast": {
+      "epochs": 32,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 4096,
+        "read": 2201600,
+        "stage": 6493968,
+        "commit": 2062336,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 29020928,
+        "role": 8651264
+      },
+      "component": 71046768,
+      "role_combined": 74729968,
+      "borrowed_catalog": 3136000,
+      "borrowed_history": 460800,
+      "role_extra_history": 86400,
+      "catalog_work": 3152928,
+      "catalog_entries": 177984,
+      "history_work": 5828480,
+      "chance_work": 544768,
+      "parent_work": 33273408,
+      "raw_per_world": 900886,
+      "seed_work": 2925568,
+      "cold": {
+        "work": 29020928,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 3200,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 993184,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 15890944,
+      "work": 188693776,
+      "entries": 613264,
+      "payload_bits": 60755876,
+      "input_bytes": 4096,
+      "role_headroom": 270032,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      }
+    },
+    "results": [
+      {
+        "native_sha256": "10a2ff48dc875563203111bd5b2d4cff7f025de8087d3aeea58e0b5f0a5a04f1",
+        "physical_sha256": "2be45fba05e0b3b0bcce1294a80a571f497216533986939de3cc7246bf0c278a",
+        "canonical_state_sha256": "de1bdd2a80744040e3597121a018fd4d07213a78b4839aae7e0837697c0d33e1",
+        "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+        "epochs": 32,
+        "rows": 1018,
+        "slots": 2672,
+        "encounters": 1111,
+        "quantized": 396,
+        "final_rows": 829,
+        "final_slots": 2173,
+        "typed_cells": [
+          851,
+          1438,
+          851
+        ],
+        "logical_peak_cells": [
+          864,
+          1453,
+          864
+        ],
+        "append_file_bytes": 300440,
+        "append_write_seeks": 32,
+        "peak_cached_records": 69,
+        "peak_cached_present": 16,
+        "component_work": 31077692,
+        "store_work": 12240700,
+        "quantizer_work": 275584,
+        "cold_work": 13081984,
+        "codec_work": 5049600,
+        "parent_work": 5370067,
+        "output_bytes": 476040,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 0
+      },
+      {
+        "native_sha256": "cf98b11a9da1560712984a62051ecb8aca6539af00f0f77d0224a9a9e3622c3c",
+        "physical_sha256": "74163b71f6e779498418bd37c674b2f2ffa57dcd2eda5f10b7ee3beb3fa251eb",
+        "canonical_state_sha256": "47b0e432e221f8750ff6ca18c059fb4b46021ae3afc3875ff6dddc5e089ada37",
+        "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+        "epochs": 32,
+        "rows": 1009,
+        "slots": 2614,
+        "encounters": 1121,
+        "quantized": 406,
+        "final_rows": 824,
+        "final_slots": 2127,
+        "typed_cells": [
+          854,
+          1423,
+          854
+        ],
+        "logical_peak_cells": [
+          865,
+          1439,
+          865
+        ],
+        "append_file_bytes": 298072,
+        "append_write_seeks": 32,
+        "peak_cached_records": 77,
+        "peak_cached_present": 17,
+        "component_work": 30837936,
+        "store_work": 12115504,
+        "quantizer_work": 293696,
+        "cold_work": 12977088,
+        "codec_work": 5003392,
+        "parent_work": 5326278,
+        "output_bytes": 468352,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 1
+      },
+      {
+        "native_sha256": "b8f931fc2275ae9fbd4310f90d18c80cd2cf7a118a93ce0433a34d22e7715c63",
+        "physical_sha256": "445e99de67bdf0b3fca32c3046f1c58c5513738f9d28ac960f5eaa7a8e4edbda",
+        "canonical_state_sha256": "2e0ff286e6c6d02fff1e3411c12d75eeefb62e01d1aa77a0b42df68824b50ee3",
+        "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+        "epochs": 32,
+        "rows": 774,
+        "slots": 2022,
+        "encounters": 860,
+        "quantized": 295,
+        "final_rows": 620,
+        "final_slots": 1613,
+        "typed_cells": [
+          629,
+          1110,
+          629
+        ],
+        "logical_peak_cells": [
+          646,
+          1129,
+          646
+        ],
+        "append_file_bytes": 229104,
+        "append_write_seeks": 32,
+        "peak_cached_records": 58,
+        "peak_cached_present": 10,
+        "component_work": 23756508,
+        "store_work": 9386232,
+        "quantizer_work": 199780,
+        "cold_work": 9978752,
+        "codec_work": 3900160,
+        "parent_work": 4469289,
+        "output_bytes": 363664,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 2
+      }
+    ],
+    "refusals": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          6,
+          222,
+          203,
+          203,
+          166,
+          434,
+          64,
+          6,
+          166,
+          203,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role lifetime row quota",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "f6329162c1de2805c8d4e92dfd32f214cd20be0c32bc38973fd650038c52983a",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          6,
+          227,
+          208,
+          208,
+          166,
+          434,
+          64,
+          6,
+          166,
+          208,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role lifetime observed slot quota",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "fa88765c8c4d6f903bdbf9f1a8fd84b88905ee0f42a72bef69e090c10aa0aa3b",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          6,
+          204,
+          185,
+          185,
+          166,
+          434,
+          64,
+          6,
+          166,
+          185,
+          165,
+          48840,
+          48840,
+          49752
+        ],
+        "diagnostic": "role epoch role encounter bound",
+        "physical_sha256": "2758e185a1a66523e1f49fd24834cb41ddc6499455dd54b002ad683dd575ea41",
+        "spool_sha256": "e1a7c91a838c24bd0b62ae08a1bc1b5007a38ac254567726714626949c561405",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          18,
+          17,
+          17,
+          2,
+          7,
+          1,
+          0,
+          2,
+          17,
+          2,
+          0,
+          592,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded",
+        "physical_sha256": "5cd45d348d4ed494bf5dac78f39c23adb5ef72fa638577f6924322c4a5de4b0e",
+        "spool_sha256": "61d368e53abcf3c4f3de55394c8eb55fcf0506b56637026235e2624a296032db",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-magic",
+        "diagnostic": "role input version magic",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory",
+        "native_stdout_bytes": 0
+      }
+    ],
+    "native_calls": 14,
+    "complete_unique_training_epochs": 96,
+    "native_T32_admitted": true,
+    "quality_evaluated": false,
+    "quality_gate": null,
+    "exhaustive_eleven_card_admitted": false,
+    "full_nlhe_quality_claim": false
+  },
+  "quality": {
+    "status": "verified-proof11-native-saved-policy-quality-completed",
+    "source_head": "e7fc40c6df7afa7c1ad0d05f864388ad93bbdf53",
+    "source_files": 119,
+    "native_parent_sha256": "b1e749dead50a214b8506ff0d08b9fdef7e7d4a0bc693bbb135d65603d04c858",
+    "phase_reservation": {
+      "work": 357187496,
+      "created_bits": 13753986560,
+      "entries": 7464640,
+      "world_occurrence_visits": 1392300,
+      "integer_bits": 832
+    },
+    "independent_scalar_phases": 18,
+    "actual_python_phase_exits": 36,
+    "native_calls": 0,
+    "quality_evaluated": true,
+    "results": [
+      {
+        "seed_index": 0,
+        "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+        "quality": {
+          "current": {
+            "profile_sb": "138497522656890619968556602907156399812637661114883567662235330605503519140443495430493718983494322407398030991250891328960186903/85884391465229097975832836819617613494506336410719416009461571482050800397421570049608582220327809807399050266291034710888939520",
+            "profile_bb": "-138497522656890619968556602907156399812637661114883567662235330605503519140443495430493718983494322407398030991250891328960186903/85884391465229097975832836819617613494506336410719416009461571482050800397421570049608582220327809807399050266291034710888939520",
+            "best_responses": [
+              "261534739942972954418000251122827909145562576899742322974218242759770978769022164762067654164261/52930342809075286465599292767629282136761354741015687536529473436024243693050540973469397417984",
+              "675258469128864001/3656922897424842752"
+            ],
+            "gains": [
+              "40838122147391588894920495233400920175434015380764789507587264488131032716570384847917841664670569330782012731703536323934535311/12269198780747013996547548117088230499215190915817059429923081640292971485345938578515511745761115686771292895184433530126991360",
+              "154356255348168689893167488875613972734086223207792834468378205898518581789940401454617202686486791792598170016586768486752176663/85884391465229097975832836819617613494506336410719416009461571482050800397421570049608582220327809807399050266291034710888939520"
+            ],
+            "exploitability": "271308438557425822379737120284598883544505415656650524891068702019476420012861540532544884457253/105860685618150572931198585535258564273522709482031375073058946872048487386101081946938794835968",
+            "exploitability_bb": 2.5628819327324295,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "current",
+                "phase": "profile",
+                "value": "138497522656890619968556602907156399812637661114883567662235330605503519140443495430493718983494322407398030991250891328960186903/85884391465229097975832836819617613494506336410719416009461571482050800397421570049608582220327809807399050266291034710888939520",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 338090,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 796,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 132895,
+                  "implicit_default_lookups": 129442,
+                  "work_bound_on_observed_visits": 289718056,
+                  "created_bits_bound_on_observed_visits": 6737164800
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "current",
+                "phase": "br0",
+                "value": "261534739942972954418000251122827909145562576899742322974218242759770978769022164762067654164261/52930342809075286465599292767629282136761354741015687536529473436024243693050540973469397417984",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1281276,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 252733,
+                  "implicit_default_lookups": 247054,
+                  "work_bound_on_observed_visits": 350081960,
+                  "created_bits_bound_on_observed_visits": 13015010816
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "current",
+                "phase": "br1",
+                "value": "675258469128864001/3656922897424842752",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 410167,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 81384,
+                  "implicit_default_lookups": 77598,
+                  "work_bound_on_observed_visits": 294330984,
+                  "created_bits_bound_on_observed_visits": 7216909312
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          },
+          "average": {
+            "profile_sb": "335637003195305219138241647445681032194154678755952525599536335009077389810238002393094522954084173593524330539324160271767904785973839112879256524042570257/340223126222293401401690884329473345484788907697531981959735371634439762263116254536347560315985174477634558401482083540414004776353144212390753843529383936",
+            "profile_bb": "-335637003195305219138241647445681032194154678755952525599536335009077389810238002393094522954084173593524330539324160271767904785973839112879256524042570257/340223126222293401401690884329473345484788907697531981959735371634439762263116254536347560315985174477634558401482083540414004776353144212390753843529383936",
+            "best_responses": [
+              "141137557747476899778326242628677091420488497628505233285367281069502777045553347/29382242643968984588731137445954556617767258608906293125012361942007956646133760",
+              "964649286229549855910439993444104458583624673875859191362237493/1304833691938300103740073218981024033248028830951627782264717312"
+            ],
+            "gains": [
+              "6493121324739830374599689572823325284781408869664927341972926882248191039990122928727847195315022921113704624777984722747999140001596221858943538687781981611/1701115631111467007008454421647366727423944538487659909798676858172198811315581272681737801579925872388172792007410417702070023881765721061953769217646919680",
+              "587160241671462174677154194158730472839053654602308257665569535852873862555977151581206273160091373840016606167688156417502779554332975514496444326284921361/340223126222293401401690884329473345484788907697531981959735371634439762263116254536347560315985174477634558401482083540414004776353144212390753843529383936"
+            ],
+            "exploitability": "162859528577509978125361565645157819724675077403818806813846304681118570311585987/58764485287937969177462274891909113235534517217812586250024723884015913292267520",
+            "exploitability_bb": 2.7713937726080724,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "average",
+                "phase": "profile",
+                "value": "335637003195305219138241647445681032194154678755952525599536335009077389810238002393094522954084173593524330539324160271767904785973839112879256524042570257/340223126222293401401690884329473345484788907697531981959735371634439762263116254536347560315985174477634558401482083540414004776353144212390753843529383936",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1385496,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 795,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 544236,
+                  "implicit_default_lookups": 531858,
+                  "work_bound_on_observed_visits": 356752040,
+                  "created_bits_bound_on_observed_visits": 13708699136
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "average",
+                "phase": "br0",
+                "value": "141137557747476899778326242628677091420488497628505233285367281069502777045553347/29382242643968984588731137445954556617767258608906293125012361942007956646133760",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1385508,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 272136,
+                  "implicit_default_lookups": 265816,
+                  "work_bound_on_observed_visits": 356752808,
+                  "created_bits_bound_on_observed_visits": 13708779008
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "bbd687fa98c26508058665f902243032757a013cc5ce9bfdc58f6fe970f0f1f8",
+                "kind": "average",
+                "phase": "br1",
+                "value": "964649286229549855910439993444104458583624673875859191362237493/1304833691938300103740073218981024033248028830951627782264717312",
+                "retained_rows": 829,
+                "retained_slots": 2173,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1392288,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 273420,
+                  "implicit_default_lookups": 267256,
+                  "work_bound_on_observed_visits": 357186728,
+                  "created_bits_bound_on_observed_visits": 13753906688
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          }
+        },
+        "quality_gate": false
+      },
+      {
+        "seed_index": 1,
+        "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+        "quality": {
+          "current": {
+            "profile_sb": "183981751730355629142392206538598201702254007122305372781709789376521995914335568787090863486127854006017733469148027226141487738793046676051063/145045842524905339730178277049563467422553731451642412633760573456714736094759922992955506650212601504236953815684252421823716521353650341150720",
+            "profile_bb": "-183981751730355629142392206538598201702254007122305372781709789376521995914335568787090863486127854006017733469148027226141487738793046676051063/145045842524905339730178277049563467422553731451642412633760573456714736094759922992955506650212601504236953815684252421823716521353650341150720",
+            "best_responses": [
+              "34211415780604195711692429232259269952696501113397616309717458992370855449716098572743238453609/7088885197644011580214190995664636000459110009957458152213768763753246923176411737518222868480",
+              "10614508460920475527861993811325422809991776639041099304906723209/6524168459691500518700366094905120166240144154758138911323586560"
+            ],
+            "gains": [
+              "172006270257434293883015075283325138911746337090927523111878577430737083211191799561920185852550368951240188364455570130610382349265056590384771/48348614174968446576726092349854489140851243817214137544586857818904912031586640997651835550070867168078984605228084140607905507117883447050240",
+              "419964365026448714930834297000627984706854294753896702586958471922087936470704853906506332992609516770344051099579659142968856923733805295178871/145045842524905339730178277049563467422553731451642412633760573456714736094759922992955506650212601504236953815684252421823716521353650341150720"
+            ],
+            "exploitability": "320212838593910131592229878144886489496976434820548546787262899259451408347689266758821345804767/99244392767016162122998673939304904006427540139404414130992762692545456924469764325255120158720",
+            "exploitability_bb": 3.226508114626026,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "current",
+                "phase": "profile",
+                "value": "183981751730355629142392206538598201702254007122305372781709789376521995914335568787090863486127854006017733469148027226141487738793046676051063/145045842524905339730178277049563467422553731451642412633760573456714736094759922992955506650212601504236953815684252421823716521353650341150720",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1113044,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 796,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 437765,
+                  "implicit_default_lookups": 430414,
+                  "work_bound_on_observed_visits": 339315112,
+                  "created_bits_bound_on_observed_visits": 11895258624
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "current",
+                "phase": "br0",
+                "value": "34211415780604195711692429232259269952696501113397616309717458992370855449716098572743238453609/7088885197644011580214190995664636000459110009957458152213768763753246923176411737518222868480",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1134665,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 223294,
+                  "implicit_default_lookups": 217940,
+                  "work_bound_on_observed_visits": 340698856,
+                  "created_bits_bound_on_observed_visits": 12039168000
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "current",
+                "phase": "br1",
+                "value": "10614508460920475527861993811325422809991776639041099304906723209/6524168459691500518700366094905120166240144154758138911323586560",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1316954,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 259833,
+                  "implicit_default_lookups": 253807,
+                  "work_bound_on_observed_visits": 352365352,
+                  "created_bits_bound_on_observed_visits": 13252483584
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          },
+          "average": {
+            "profile_sb": "42025916854053530519152838359550761941689524243373883778700826610749084422228739795078710242794947261826083429783852836142690841796758606175960012498232092359/54435700195566944224270541492715735277566225231605117113557659461510361962098600725815609650557627916421529344237133366466240764216503073982520614964701429760",
+            "profile_bb": "-42025916854053530519152838359550761941689524243373883778700826610749084422228739795078710242794947261826083429783852836142690841796758606175960012498232092359/54435700195566944224270541492715735277566225231605117113557659461510361962098600725815609650557627916421529344237133366466240764216503073982520614964701429760",
+            "best_responses": [
+              "81783633470045114134970399667916708390736917153405226790909750639970977285114451/16789852939410848336417792826259746638724147776517881785721349681147403797790720",
+              "221558840903101195340621456637464680128829147269911867476855585/186404813134042871962867602711574861892575547278803968894959616"
+            ],
+            "gains": [
+              "7694180038744080193230597818557512350461319470798742166690511376347241039938832456502660009032973317532614058212431661232406054384364378407756172421338507981/1877093110191963593940363499748818457847111214882935072881298602121046964210296576752262401743366479876604460146108047119525543593672519792500710860851773440",
+              "106727629413405352878604632734248467471512440958012723275302954001971726918632974356798715624618111573492688520348924276607000607447406079672565813757541557959/54435700195566944224270541492715735277566225231605117113557659461510361962098600725815609650557627916421529344237133366466240764216503073982520614964701429760"
+            ],
+            "exploitability": "101739879736682025150940645878508738287781384627815503559680820859802414921517651/33579705878821696672835585652519493277448295553035763571442699362294807595581440",
+            "exploitability_bb": 3.0298025868311163,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "average",
+                "phase": "profile",
+                "value": "42025916854053530519152838359550761941689524243373883778700826610749084422228739795078710242794947261826083429783852836142690841796758606175960012498232092359/54435700195566944224270541492715735277566225231605117113557659461510361962098600725815609650557627916421529344237133366466240764216503073982520614964701429760",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1364760,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 795,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 536448,
+                  "implicit_default_lookups": 523949,
+                  "work_bound_on_observed_visits": 355424936,
+                  "created_bits_bound_on_observed_visits": 13570680320
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "average",
+                "phase": "br0",
+                "value": "81783633470045114134970399667916708390736917153405226790909750639970977285114451/16789852939410848336417792826259746638724147776517881785721349681147403797790720",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1365204,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 268284,
+                  "implicit_default_lookups": 261845,
+                  "work_bound_on_observed_visits": 355453352,
+                  "created_bits_bound_on_observed_visits": 13573635584
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "b398aac5ab7196b0f460f206ba729bef335bc5fbd10c00d03cb3c33ff8250365",
+                "kind": "average",
+                "phase": "br1",
+                "value": "221558840903101195340621456637464680128829147269911867476855585/186404813134042871962867602711574861892575547278803968894959616",
+                "retained_rows": 824,
+                "retained_slots": 2127,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1391856,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 796,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 273420,
+                  "implicit_default_lookups": 267185,
+                  "work_bound_on_observed_visits": 357159080,
+                  "created_bits_bound_on_observed_visits": 13751031296
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          }
+        },
+        "quality_gate": false
+      },
+      {
+        "seed_index": 2,
+        "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+        "quality": {
+          "current": {
+            "profile_sb": "385816806491244551857127736052613618584345847297856810339171693751706113670992504705482745081339218303407191723/238377072151544072630782280574117708278631778714194466876790033610519216049132757011565448336054023357741400064",
+            "profile_bb": "-385816806491244551857127736052613618584345847297856810339171693751706113670992504705482745081339218303407191723/238377072151544072630782280574117708278631778714194466876790033610519216049132757011565448336054023357741400064",
+            "best_responses": [
+              "34097480805777385424045116179799845795569508701885925317295006599/6524168459691500518700366094905120166240144154758138911323586560",
+              "6582010855401982387/36569228974248427520"
+            ],
+            "gains": [
+              "4300106470856612710320329348215843802557706983731911086739453104467460520091328383026561560692400875116560428713/1191885360757720363153911402870588541393158893570972334383950168052596080245663785057827241680270116788707000320",
+              "2143608719001470169123033691342507332288887048443903977138513921999741151765362810485911257788245470988620222807/1191885360757720363153911402870588541393158893570972334383950168052596080245663785057827241680270116788707000320"
+            ],
+            "exploitability": "7054350156323928602175881520478089690165623261495950827297294107/2609667383876600207480146437962048066496057661903255564529434624",
+            "exploitability_bb": 2.7031606402823853,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "current",
+                "phase": "profile",
+                "value": "385816806491244551857127736052613618584345847297856810339171693751706113670992504705482745081339218303407191723/238377072151544072630782280574117708278631778714194466876790033610519216049132757011565448336054023357741400064",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 45312,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 796,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 19368,
+                  "implicit_default_lookups": 16869,
+                  "work_bound_on_observed_visits": 270980264,
+                  "created_bits_bound_on_observed_visits": 4788434432
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "current",
+                "phase": "br0",
+                "value": "34097480805777385424045116179799845795569508701885925317295006599/6524168459691500518700366094905120166240144154758138911323586560",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 499104,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 99954,
+                  "implicit_default_lookups": 95052,
+                  "work_bound_on_observed_visits": 300022952,
+                  "created_bits_bound_on_observed_visits": 7808873984
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "current",
+                "phase": "br1",
+                "value": "6582010855401982387/36569228974248427520",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 406065,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 80574,
+                  "implicit_default_lookups": 77596,
+                  "work_bound_on_observed_visits": 294068456,
+                  "created_bits_bound_on_observed_visits": 7189606400
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          },
+          "average": {
+            "profile_sb": "29046559754706159576639131815712822527102808779815407687876014855474503352837846350287394799592196479646692617384313192457154484136248707432219148528555505/23463663877399544924254543746860230723088890186036688411016232526513087052628707209403280021792080998457555751826350588994069294920906497406258885760647168",
+            "profile_bb": "-29046559754706159576639131815712822527102808779815407687876014855474503352837846350287394799592196479646692617384313192457154484136248707432219148528555505/23463663877399544924254543746860230723088890186036688411016232526513087052628707209403280021792080998457555751826350588994069294920906497406258885760647168",
+            "best_responses": [
+              "35602036663532943480382725785147770779988898632758589989332056184169048585998793/7345560660992246147182784361488639154441814652226573281253090485501989161533440",
+              "46092486198476058053994521271325381427167256847327213691651563/186404813134042871962867602711574861892575547278803968894959616"
+            ],
+            "gains": [
+              "12277985661063645006317603806637564106467226982477155692597134464899828996572556447037598605770631841130736967336010562826572633620870914369497498595441840767/3402231262222934014016908843294733454847889076975319819597353716344397622631162545363475603159851744776345584014820835404140047763531442123907538435293839360",
+              "1010604791190472359208981918318976279049883609321311001323011693815474919953965238106375564405523304137799890703956805019182125164167811768598428094141758541/680446252444586802803381768658946690969577815395063963919470743268879524526232509072695120631970348955269116802964167080828009552706288424781507687058767872"
+            ],
+            "exploitability": "37418380070628262897268894037943397222748584981321503200145869069834903547744713/14691121321984492294365568722977278308883629304453146562506180971003978323066880",
+            "exploitability_bb": 2.5470064027470536,
+            "passed_target": false,
+            "quality_scope": "complete physical eleven-card game",
+            "phases": {
+              "profile": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "average",
+                "phase": "profile",
+                "value": "29046559754706159576639131815712822527102808779815407687876014855474503352837846350287394799592196479646692617384313192457154484136248707432219148528555505/23463663877399544924254543746860230723088890186036688411016232526513087052628707209403280021792080998457555751826350588994069294920906497406258885760647168",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1380396,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 795,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 542880,
+                  "implicit_default_lookups": 531459,
+                  "work_bound_on_observed_visits": 356425640,
+                  "created_bits_bound_on_observed_visits": 13674753536
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br0": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "average",
+                "phase": "br0",
+                "value": "35602036663532943480382725785147770779988898632758589989332056184169048585998793/7345560660992246147182784361488639154441814652226573281253090485501989161533440",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1382088,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 797,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 271440,
+                  "implicit_default_lookups": 265368,
+                  "work_bound_on_observed_visits": 356533928,
+                  "created_bits_bound_on_observed_visits": 13686015488
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              },
+              "br1": {
+                "policy_sha256": "14c3b4f95ac3346a62e069172e4d5faabd4d9eff35ed7a9158f592437634011b",
+                "kind": "average",
+                "phase": "br1",
+                "value": "46092486198476058053994521271325381427167256847327213691651563/186404813134042871962867602711574861892575547278803968894959616",
+                "retained_rows": 620,
+                "retained_slots": 1613,
+                "joint_worlds": 1260,
+                "whole_game_scope": true,
+                "receipt": {
+                  "world_occurrence_visits": 1390608,
+                  "visit_bound": 1392300,
+                  "largest_integer_bits": 796,
+                  "integer_bits_bound": 832,
+                  "policy_lookups": 273420,
+                  "implicit_default_lookups": 267971,
+                  "work_bound_on_observed_visits": 357079208,
+                  "created_bits_bound_on_observed_visits": 13742724608
+                },
+                "reservation": {
+                  "work": 357187496,
+                  "created_bits": 13753986560,
+                  "entries": 7464640,
+                  "world_occurrence_visits": 1392300,
+                  "integer_bits": 832
+                }
+              }
+            }
+          }
+        },
+        "quality_gate": false
+      }
+    ],
+    "quality_gate": false,
+    "full_nlhe_quality_claim": false,
+    "exhaustive_eleven_card_admitted": false
+  }
+}

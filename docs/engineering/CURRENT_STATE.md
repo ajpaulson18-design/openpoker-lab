@@ -12,7 +12,7 @@ possible information rows and 892,910 slots, without a dense native state.
 All three 32-world trajectories fit the same cumulative caps and match
 independent raw frames, every physical append record and saved policy.
 Both native matrix modes and the unchanged proof9 T32 regression pass; the
-36 fresh whole-game profile/BR scalar processes agree exactly in both modes.
+36 fresh whole-game profile/BR scalar processes agree exactly in both modes. Both saved-only replays pass.
 Average-policy exploitability remains 2.771394 / 3.029803 / 2.547006 BB,
 all misses. Exhaustive eleven-card admission and realistic NLHE quality
 remain unproved. Native component work is dominated by Store/backing;
