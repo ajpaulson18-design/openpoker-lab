@@ -16,4 +16,6 @@ The normal and optimized controllers each completed 90 fresh scalar processes. T
 
 All six expanded policy evaluations missed the 0.1 BB quality target. The latest expanded policies here come from the narrow-range native trainer. Native training over the expanded range remains a separate admission and replay milestone.
 
+Both saved replays passed with identical 218,020-byte reports. Each authenticated 180 original scalar exits and independently reproduced all nine expanded average-policy contributions for seed zero.
+
 Fresh runs use `python -B -m scripts.run_role_proof11_factored_quality ../proof11-factored-current` and the optimized equivalent with a separate output directory. Saved replay uses `python -B -m scripts.replay_role_proof11_own_holding_quality` or its `-O` equivalent. [Original source and process packet](../benchmarks/results/role-proof11-own-holding-quality-v1/manifest.json).

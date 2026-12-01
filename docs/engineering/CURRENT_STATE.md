@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Exact own-holding quality on expanded eleven-card support
+
+The [factored certificate](../role-proof11-own-holding-quality.md) evaluates
+2,940 physical worlds using serial contributions of at most 1,260 worlds.
+The per-process admissions fit the existing limits. Both isolated modes
+completed 90 contributions. The six narrow recombinations equal their
+archived exact values and one expanded average policy matches an independent
+literal ordered-world and visible-token replay. Expanded inherited average
+policies measured 2.312352, 2.511786 and 2.222030 BB exploitability.
+All miss the 0.1 BB target. The expanded policies in this study inherit
+narrow native rows and use uniform defaults elsewhere.
+
 ### Native proof11 cold Stage lease marker
 
 The [controlled Stage study](../role-proof11-stage-lease-mark.md) removes the
