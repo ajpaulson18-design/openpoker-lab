@@ -167,7 +167,11 @@ inline constexpr std::size_t budget32_output_upper(Budget32 quota={}) {
         checkpoint::slot_bytes*quota.slot_visits+296+104+(8+t*4*8+16)+272+40+budget32_receipt_bytes+24;
 }
 static_assert(budget32_output_upper()==993184);
-inline forecast::Forecast admit_budget32(Budget32 quota={}) {
+inline forecast::Forecast admit_budget32(Budget32 quota={}
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+        ,role::PhysicalProofDomain domain=role::PhysicalProofDomain::nine
+#endif
+        ) {
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
     const auto former_catalog=model.catalog;
     const auto former_role=model.role;
@@ -176,6 +180,9 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}) {
     l.omit_zero_families=true;l.omit_uniform_policies=true;l.continuous_epochs=state::role_budget_epochs;
     l.proof9_quality=true;l.proof9_scheduled=true;l.proof9_leased_catalog=true;
     l.proof9_direct_stage=true;l.proof9_cold_backing=true;
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+    l.proof_domain=domain;
+#endif
     l.holding_count=2;l.rows=state::role_resume_stage_rows;l.slots=state::role_resume_stage_slots;
     l.catalog_blocks=quota.row_visits;l.total_rows=quota.row_visits;l.total_slots=quota.slot_visits;
     l.total_encounters=quota.encounters;l.total_quantized=quota.quantized;

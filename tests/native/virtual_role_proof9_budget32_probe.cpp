@@ -41,11 +41,21 @@ int main(int argc,char** argv) {
         t::require(argc==3 || argc==4,"budget32 explicit request and fresh scratch directory required");
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
         const auto quota=quota_for(control);
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+        constexpr std::uint64_t expected_profile=3;
+        const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::eleven);
+        constexpr const char* request_magic="OPLR9I08",*frame_magic="OPLR9E08",*footer_magic="OPLR9F08";
+        constexpr const char* domain_error="budget32 fixed proof11 version/profile/lifetime/start";
+#else
+        constexpr std::uint64_t expected_profile=2;
         const auto model=resume::admit_budget32(quota);
+        constexpr const char* request_magic="OPLR9I07",*frame_magic="OPLR9E07",*footer_magic="OPLR9F07";
+        constexpr const char* domain_error="budget32 fixed proof9 version/profile/lifetime/start";
+#endif
         Input input{std::filesystem::path(argv[argc==4?2:1])};
-        input.magic("OPLR9I07");
+        input.magic(request_magic);
         const auto version=input.word(),profile=input.word(),requested=input.word(),first=input.word();
-        t::require(version==1 && profile==2 && requested==count && first==0,"budget32 fixed proof9 version/profile/lifetime/start");
+        t::require(version==1 && profile==expected_profile && requested==count && first==0,domain_error);
         std::array<std::uint64_t,4> seed{},ascending{};
         for(auto& word:seed)word=input.word();
         input.end();
@@ -62,10 +72,17 @@ int main(int argc,char** argv) {
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
             Output out(model.output,dir/"wire.bin");
-            out.magic("OPLR9E07");write_model(out,model,profile,first,f::input_cap);words(out,seed);
+            out.magic(frame_magic);write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1044096;
             try {write_seeded_worlds(out,source,history,owner,model,schedule,parent,1);}
-            catch(...){if(control!=QuotaControl::none)refusal_receipt(owner,out);throw;}
+            catch(...){
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+                if(owner.failed())refusal_receipt(owner,out);
+#else
+                if(control!=QuotaControl::none)refusal_receipt(owner,out);
+#endif
+                throw;
+            }
             t::require(control==QuotaControl::none,"budget32 reduced-quota control unexpectedly completed");
             final_checkpoint(out,owner,catalog,history,chance,parent,count);
             const auto& s=owner.storage_receipt();const auto& x=owner.receipt();
@@ -103,7 +120,7 @@ int main(int argc,char** argv) {
                 s.work+s.quantizer_work+x.own_work+b.work<=model.component && complete_size<=model.output,
                 "budget32 actual complete composed ledger");
             owner.finish_cold();
-            publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F07");
+            publish_four_epochs(out,model,owner,history,catalog,chance,parent,footer_magic);
         },std::move(backing));
         return 0;
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 2;}

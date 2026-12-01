@@ -88,14 +88,15 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
         const auto proof=model.role_limits.proof9_quality;
-        t::require((proof && profile==2) || (!proof && profile<2),"checkpoint explicit fixture profile");
+        t::require((proof && profile==r::proof_profile(model.role_limits)) || (!proof && profile<2),
+            "checkpoint explicit fixture profile");
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
         if (proof) {
             for (std::size_t seat=0;seat<2;++seat) ranges[seat].assign(t::ranges[seat].begin(),t::ranges[seat].end());
         } else for(auto& side:ranges){side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
             side.push_back({{static_cast<std::uint8_t>(a),static_cast<std::uint8_t>(b)},
                 std::bit_cast<std::uint64_t>(profile?static_cast<double>(side.size()%7+1):1.)});}
-        const auto deck=proof?p::DeckDefinition::reduced(t::deck_cards):p::DeckDefinition::full52();t::chance::Limits chance_limits;
+        const auto deck=proof?r::proof_deck(model.role_limits):p::DeckDefinition::full52();t::chance::Limits chance_limits;
         const auto hands=model.role_limits.holding_count;
         chance_limits.max_hands_per_side=hands;chance_limits.max_integer_bits=181;chance_limits.max_modeled_work=model.chance;
         chance_limits.max_storage_entries=t::chance_entries;chance_limits.max_integer_payload_bits=t::chance_payload;
@@ -168,10 +169,15 @@ struct SeededSchedule {
         for(std::size_t i=0;i<seed.size();++i)seed[i]=static_cast<std::uint8_t>(source[i/8]>>(8*(i%8)));
         return seed;
     }
+    static seeded::stream::Stream stream_for(std::uint64_t p,const std::array<std::uint64_t,4>& seed) {
+        if(p==2)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof9Domain{});
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+        if(p==3)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11Domain{});
+#endif
+        return seeded::stream::Stream(seed_bytes(seed),static_cast<unsigned>(p));
+    }
     SeededSchedule(std::uint64_t p,std::uint64_t start,std::array<std::uint64_t,4> seed)
-        :profile(p),first(start),seed_words(seed),
-         stream(p==2?seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof9Domain{}):
-            seeded::stream::Stream(seed_bytes(seed),static_cast<unsigned>(p))) {
+        :profile(p),first(start),seed_words(seed),stream(stream_for(p,seed)) {
         for (std::size_t i=0;i<Epochs;++i) worlds[i]=stream.world_with_census(first+i);
     }
     void prefix(Output& out) const {

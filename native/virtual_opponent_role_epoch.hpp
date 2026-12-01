@@ -20,6 +20,9 @@ using Certificate=p::PreparedPublicChance::JointTicketCertificate;
 using Key=std::tuple<std::size_t,std::size_t,std::size_t>;
 inline constexpr std::size_t maximum_rows=204,maximum_slots=816,maximum_encounters=204;
 enum class PersistentCarrier { canonical, compact, compact_resume, compact_continuous };
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+enum class PhysicalProofDomain { nine, eleven };
+#endif
 
 struct Limits {
     std::size_t rows=maximum_rows,slots=maximum_slots,encounters=maximum_encounters;
@@ -40,7 +43,26 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     std::size_t total_rows=0,total_slots=0,total_encounters=0,total_quantized=0;
 #endif
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+    PhysicalProofDomain proof_domain=PhysicalProofDomain::nine;
+#endif
 };
+inline std::uint64_t proof_profile([[maybe_unused]] const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+    if(l.proof_domain==PhysicalProofDomain::eleven)return 3;
+#endif
+    return 2;
+}
+inline p::DeckDefinition proof_deck([[maybe_unused]] const Limits& l) {
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+    if(l.proof_domain==PhysicalProofDomain::eleven) {
+        constexpr std::array<std::uint8_t,11> cards{0,1,16,17,24,32,33,35,37,43,48};
+        return p::DeckDefinition::reduced(cards);
+    }
+#endif
+    constexpr std::array<std::uint8_t,9> cards{16,17,24,32,33,35,37,43,48};
+    return p::DeckDefinition::reduced(cards);
+}
 inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     return l.total_rows!=0;
@@ -71,6 +93,11 @@ inline Forecast forecast(Limits l) {
     const bool five=continuous && l.continuous_epochs==e::role_five_epochs;
     const bool quota=budgeted(l);
     const bool typed=five||quota;
+#ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
+    require(l.proof_domain==PhysicalProofDomain::nine ||
+        (l.proof_domain==PhysicalProofDomain::eleven && quota && l.proof9_quality),
+        "role named eleven-card proof requires bounded sampled contract");
+#endif
     auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     require(quota ? (continuous && l.continuous_epochs==e::role_budget_epochs && l.proof9_quality &&
@@ -193,14 +220,13 @@ private:
     bool active_=false,failed_=false,visiting_=false;
     static Limits admit(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits l) {
         (void)forecast(l);
-        constexpr std::array<std::uint8_t,9> proof_cards{16,17,24,32,33,35,37,43,48};
         require(hands[0] && hands[1] && hands[0]<=l.holding_count && hands[1]<=l.holding_count &&
             !catalog.failed() && catalog.owns_identity(history,hands) && !chance.failed() &&
             chance.purpose()==p::Purpose::joint_tickets_v1 && chance.declared_hand_counts()==hands &&
             ((l.persistent!=PersistentCarrier::compact_resume && l.persistent!=PersistentCarrier::compact_continuous) ||
                 hands==std::array<std::size_t,2>{l.holding_count,l.holding_count}) &&
             (!l.proof9_quality || (hands==std::array<std::size_t,2>{2,2} && chance.normalizer_integer()==29 &&
-                history.supports_deck(p::DeckDefinition::reduced(proof_cards)))) &&
+                history.supports_deck(proof_deck(l)))) &&
             catalog.admitted_limits().seen_storage==c::Limits::SeenStorage::eager_bitmap,
             "role epoch same eager Catalog/History/range owner required");
         return l;
