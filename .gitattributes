@@ -405,3 +405,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-proof11-t56-sparse-encode-replay-v1/** -text whitespace=cr-at-eol
 
 /benchmarks/results/role-proof11-t56-compact-append-reference-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-t56-native-compact-append-v1/** -text
+/benchmarks/results/role-proof11-t56-native-compact-append-replay-v1/** -text whitespace=cr-at-eol

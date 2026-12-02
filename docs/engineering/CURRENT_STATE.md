@@ -3,14 +3,23 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 native compact append
+
+The [native compact backing](../role-proof11-t56-native-compact-append.md)
+owns exact published and pending spans. It reproduces the independent
+numerical output and reduces actual append and read bytes from 1,076,848
+to 413,390 across three distinct traces. The short pending write and
+truncated read controls pass. The pooled paired walk ratio is 0.96818,
+which misses the speed gate. The compact trainer remains opt-in.
+
 ### Expanded T56 compact append reference
 
 The [compact append reference](../role-proof11-t56-compact-append-reference.md)
 round-trips all 3,638 exact physical records in both isolated modes. It
 reduces the three reference tapes from 1,076,848 to 413,390 bytes. Its
 289-byte maximum fits 1,600 records within the existing file ceiling.
-Native offset/length ownership, publication controls, and inclusive
-timing remain open.
+The native study above measures offset/length ownership, publication controls, and inclusive
+timing.
 
 ### Expanded T56 sparse regret encoder
 
