@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Expanded eleven-card T56 native training and exact quality
+
+The [T56 experiment](../role-proof11-t56-native-quality.md) adds 24 exact
+sampled transitions per seed on the expanded eleven-card game under the
+same cumulative quotas and integer widths. The transcript forecast now
+accounts for the encounter quota. Both independent controllers verify
+all 168 distinct transitions and complete exact saved-policy quality.
+Average exploitability is 0.906551, 1.137261 and 1.386415 BB. Only the first
+average improves on T32 and all three miss 0.1 BB. Transition 60 exceeds
+the current cumulative row and slot quotas on the ascending seed. The T64
+closed width bounds also exceed the existing numeric representation.
+
 ### Expanded eleven-card native training and exact quality
 
 The [expanded-range experiment](../role-proof11-expanded-native-quality.md)
@@ -57,8 +69,8 @@ The [exact non-enumerative physical support count](../role-private-support-geome
 reproduces the historical proof9 and proof11 information geometry and
 counts the proposed 3x3 eleven-card range's 2,940 joint worlds, 850,866
 information rows and 1,997,617 action slots. The existing scalar cost
-projection for that range refuses work and created-bit caps unchanged;
-no expanded-range native training or quality run is admitted. For the
+projection for exhaustive training on that range refuses work and created-bit caps
+under the existing ceilings. The sampled T32 and T56 experiments have distinct admission. For the
 same fixed betting template, full physical 52-card ranges yield over
 55.6 trillion joint worlds and 15.8 trillion information rows, counted
 with 124,644 bounded graph-recursion nodes and 10,608 prefix entries,
