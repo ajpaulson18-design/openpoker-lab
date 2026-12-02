@@ -1,0 +1,330 @@
+{
+  "status": "saved-exact-proof11-t56-sparse-encode-replay-pass",
+  "source_head": "6592d05ba35fd5e2ec3143aad1ffdd3330362ed4",
+  "original_native_exits": 108,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-proof11-t56-sparse-encode-study",
+    "source_head": "6592d05ba35fd5e2ec3143aad1ffdd3330362ed4",
+    "source_files": 216,
+    "native_calls": 108,
+    "numerical_parity": true,
+    "direct_store_controls": [
+      {
+        "label": "duplicate-zero",
+        "reported": [
+          1,
+          0,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "duplicate-retained",
+        "reported": [
+          1,
+          0,
+          1
+        ],
+        "physical_bytes": 296,
+        "physical_sha256": "cd856bc5a084ac1f6e1dbcc5e939c2d7f456d08e15defc73d5ab7ec4abf398a7"
+      },
+      {
+        "label": "incomplete",
+        "reported": [
+          1,
+          0,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "fresh-generation",
+        "reported": [
+          2,
+          2,
+          0
+        ],
+        "physical_bytes": 0,
+        "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "quota_controls": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          8,
+          232,
+          203,
+          203,
+          190,
+          485,
+          80,
+          8,
+          190,
+          203,
+          190,
+          56240,
+          56240,
+          56720
+        ],
+        "diagnostic": "role lifetime row quota",
+        "physical_sha256": "f694dcf3ec3d51369b46544b525961385066797840e205daf6d28f963e2ac11b",
+        "spool_sha256": "f2a3fa61b745806846c3371254ab7346a72d3fe98927132ddf764ef8c26ce8f2",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          8,
+          240,
+          211,
+          211,
+          190,
+          485,
+          80,
+          8,
+          190,
+          211,
+          190,
+          56240,
+          56240,
+          56720
+        ],
+        "diagnostic": "role lifetime observed slot quota",
+        "physical_sha256": "f694dcf3ec3d51369b46544b525961385066797840e205daf6d28f963e2ac11b",
+        "spool_sha256": "01883cf373ee5a5e952670da74c123297c3b3021cc1011b38f3764cf14d87c12",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          6,
+          204,
+          178,
+          178,
+          153,
+          387,
+          65,
+          6,
+          153,
+          178,
+          153,
+          45288,
+          45288,
+          45232
+        ],
+        "diagnostic": "role epoch role encounter bound",
+        "physical_sha256": "81400e00f98b332ace82dd664a58ff52419f86358a5275ed20ddb302c2199690",
+        "spool_sha256": "8196a2c45c58bdd31771e70af57270fe82389ddecb459b0b5b170d480308eba1",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          33,
+          29,
+          29,
+          3,
+          11,
+          1,
+          0,
+          3,
+          29,
+          3,
+          0,
+          888,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded",
+        "physical_sha256": "e54d6f9c7dcbe835fc8aa4085a0cbdb81f5cf0e3f476f3eaa37c977f5e723543",
+        "spool_sha256": "f3590dc98a2d9a62d8a6dd7117d38d775c4198e4699278a9bf9dc2bd90c3e458",
+        "native_stdout_bytes": 0
+      }
+    ],
+    "early_request_controls": [
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed"
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes"
+      },
+      {
+        "label": "wrong-magic",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory"
+      }
+    ],
+    "result": {
+      "seeds": [
+        {
+          "seed_index": 0,
+          "pairs": 12,
+          "median_ratio": 1.0096916902074446,
+          "faster_pairs": 5,
+          "exact_codec_census": {
+            "staged_rows": 950,
+            "appended_records": 946,
+            "implicit_regret_records": 529,
+            "implicit_regret_fields": 1374,
+            "implicit_zero_limbs": 8244
+          },
+          "walk_medians_ns": {
+            "baseline": 28363150.0,
+            "sparse": 29609300.0
+          },
+          "export_medians_ns": {
+            "baseline": 7937850.0,
+            "sparse": 6265600.0
+          }
+        },
+        {
+          "seed_index": 1,
+          "pairs": 12,
+          "median_ratio": 0.9529310043669039,
+          "faster_pairs": 7,
+          "exact_codec_census": {
+            "staged_rows": 1526,
+            "appended_records": 1524,
+            "implicit_regret_records": 879,
+            "implicit_regret_fields": 2264,
+            "implicit_zero_limbs": 13584
+          },
+          "walk_medians_ns": {
+            "baseline": 37511900.0,
+            "sparse": 38485950.0
+          },
+          "export_medians_ns": {
+            "baseline": 13495600.0,
+            "sparse": 12784950.0
+          }
+        },
+        {
+          "seed_index": 2,
+          "pairs": 12,
+          "median_ratio": 0.9579937756188277,
+          "faster_pairs": 8,
+          "exact_codec_census": {
+            "staged_rows": 1175,
+            "appended_records": 1168,
+            "implicit_regret_records": 639,
+            "implicit_regret_fields": 1605,
+            "implicit_zero_limbs": 9630
+          },
+          "walk_medians_ns": {
+            "baseline": 23109900.0,
+            "sparse": 21699700.0
+          },
+          "export_medians_ns": {
+            "baseline": 6818450.0,
+            "sparse": 7188150.0
+          }
+        }
+      ],
+      "paired_median_ratio": 0.9708781519931262,
+      "faster_pairs": 20,
+      "speed_gate": false,
+      "promotion": "keep-opt-in",
+      "thresholds": {
+        "pooled": 0.95,
+        "min_seeds_at_pooled_threshold": 2,
+        "each_seed": 1.05
+      },
+      "measured_native_calls": 72,
+      "warmup_native_calls": 6
+    },
+    "unchanged_resource_model": {
+      "epochs": 56,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 7168,
+        "read": 2201600,
+        "stage": 6518544,
+        "commit": 2111488,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 29051648,
+        "role": 8688128
+      },
+      "component": 71191152,
+      "role_combined": 74874352,
+      "borrowed_catalog": 3136000,
+      "borrowed_history": 460800,
+      "role_extra_history": 86400,
+      "catalog_work": 3152928,
+      "catalog_entries": 177984,
+      "history_work": 6393920,
+      "chance_work": 891392,
+      "parent_work": 57086544,
+      "raw_per_world": 900886,
+      "seed_work": 5117440,
+      "cold": {
+        "work": 29051648,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 3200,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 856096,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 13697536,
+      "work": 209176544,
+      "entries": 613264,
+      "payload_bits": 60755876,
+      "input_bytes": 4096,
+      "role_headroom": 125648,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      },
+      "ticket_wire_bound": 1800
+    },
+    "full_nlhe_quality_claim": false
+  }
+}

@@ -17,3 +17,5 @@ The fixed gate requires a pooled median paired ratio at most 0.95, at least two 
 The full traces show that 2,047 of 3,638 appends have an implicit zero regret family. That supports evaluating a sparse physical representation and its validation and append costs as a separate storage experiment. This study preserves the original fixed-width storage and admission contract.
 
 [Original packet](../benchmarks/results/role-proof11-t56-sparse-encode-v1/manifest.json). Use `python -B -m scripts.replay_role_proof11_t56_sparse_encode` for saved verification and repeat with `-O`. For a fresh study, build the `baseline` and `sparse` variants with `scripts.build_role_proof11_t56_codec_study` and pass both executable paths and a fresh sibling output directory to `scripts.run_role_proof11_t56_codec_study`.
+
+Both [saved replays](../benchmarks/results/role-proof11-t56-sparse-encode-replay-v1/normal.stdout) passed with byte-identical reports. Each authenticates 108 original native exits and independently reconstructs the operation census and speed gate.
