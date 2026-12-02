@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Full-deck all-holding sampled native T32 witness
+
+The [full uniform range study](../role-full52-uniform-native.md) admits all
+1,326 holdings per seat over 55,627,620,048,000 legal ordered private-pair
+and board worlds. Both 21-call matrices independently verify 96 sampled
+training transitions, complete sparse checkpoint and compact backing
+bytes without materializing the world table or raising a cap. An
+additional 20-call regression reproduces all 56 earlier three-holding
+artifacts byte for byte. The new all-holding path has no quality result.
+Sustained learning and the enormous visible-information support remain
+central scalability dependencies.
+
 ### Full-deck restricted-response quality misses
 
 The [board-blind response study](../role-full52-board-blind-study.md)
