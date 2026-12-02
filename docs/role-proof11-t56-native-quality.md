@@ -30,3 +30,5 @@ Each of two independent controller modes completed 54 exact profile and best-res
 Only the zero-seed average improved. All averages miss the 0.1 BB quality target. The evidence supports a longer exact training lifetime within the same ceilings. The three seeds leave convergence, exhaustive eleven-card training, and realistic heads-up NLHE performance unproved.
 
 The [original evidence](../benchmarks/results/role-proof11-t56-native-quality-v1/manifest.json) contains the original strict build sources and logs, the paired training and quality processes, both initial header refusals, and the independent prospective traces. Replay with `python -B -m scripts.replay_role_proof11_t56_native_quality` and `python -B -O -m scripts.replay_role_proof11_t56_native_quality`. The [CI workflow](../.github/workflows/proof11-t56-native-quality.yml) also rebuilds and reproduces the paired native and quality runs on Linux and Windows.
+
+Both [saved replays](../benchmarks/results/role-proof11-t56-native-quality-replay-v1/) exited successfully with byte-identical reports. Each authenticated 30 original native exits and 108 quality processes. The replay executes zero native calls.
