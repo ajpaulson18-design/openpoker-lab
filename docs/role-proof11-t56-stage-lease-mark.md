@@ -15,3 +15,5 @@ The fixed sequence uses one warm-up pair and twelve measured pairs per seed. The
 The pooled paired ratio was **1.01045** and the marked path was faster in 18 of 36 pairs. The larger-fixture speed gate missed. Keep the marker opt-in. The earlier T32 speed finding remains specific to that fixture. A qualified T56 phase decomposition is needed to identify whether Stage, traversal, serialization or commit now offers the greatest measured opportunity.
 
 [Original packet](../benchmarks/results/role-proof11-t56-stage-lease-mark-v1/manifest.json). Run the saved-only check with `python -B -m scripts.replay_role_proof11_t56_stage_mark` and repeat with `-O`. For a fresh benchmark, build the `baseline` and `marked` variants with `scripts.build_role_proof11_t56_stage_study` and pass both executable paths and a new sibling output directory to `scripts.run_role_proof11_t56_stage_study`.
+
+Both [saved replays](../benchmarks/results/role-proof11-t56-stage-lease-mark-replay-v1/normal.stdout) passed with byte-identical reports. Each authenticates 108 original native exits and reconstructs the missed gate from the raw clocks without running native code.
