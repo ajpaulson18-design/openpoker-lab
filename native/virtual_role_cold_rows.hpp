@@ -5,6 +5,9 @@
 #include <array>
 #include <bit>
 #include <compare>
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+#include "virtual_role_cold_compact_frame.hpp"
+#endif
 #include <cstdio>
 #ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
 #include <cstring>
@@ -36,6 +39,11 @@ namespace phase=virtual_role_cold_profile;
 #endif
 inline constexpr std::uint64_t grid=std::uint64_t{1}<<52;
 inline constexpr std::size_t record_bytes=296,descriptor_bytes=40,action_bytes=64;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+namespace compact = virtual_role_cold_compact_frame;
+static_assert(compact::fixed==record_bytes && compact::descriptor==descriptor_bytes &&
+    compact::cell_bytes==action_bytes && compact::grid==grid);
+#endif
 #ifdef OPENPOKER_ROLE_PROOF11_T56
 inline constexpr std::uint64_t max_epochs=56;
 #else
@@ -183,6 +191,9 @@ struct Limits {
     std::uint64_t cumulative_stages=0;
 #endif
     std::uint64_t holding_count=2;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+    bool compact_append=false;
+#endif
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -191,6 +202,11 @@ struct Forecast {
 };
 inline std::uint64_t map_work(std::uint64_t rows) {return 128+32*std::bit_width(rows+1);}
 inline constexpr std::uint64_t record_work=16*record_bytes+512;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+// The conservative record charge covers fixed-field validation and in-place
+// framing, with at most four byte passes reserved for physical transfer.
+static_assert(12*record_bytes+4*compact::maximum+512<=record_work);
+#endif
 inline Forecast forecast(const Limits& l) {
     require(l.epochs>0 && l.epochs<=max_epochs && l.directory_rows>0 && l.directory_rows<=max_directory_rows &&
         l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
@@ -201,6 +217,9 @@ inline Forecast forecast(const Limits& l) {
             "cold row admitted holding dimensions");
 #else
     require(l.holding_count==2,"cold row admitted holding dimensions");
+#endif
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+    require(!l.compact_append || l.append_records,"cold compact backing requires append ownership");
 #endif
     auto stage_total=l.epochs*l.stage_rows;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
@@ -258,6 +277,9 @@ class Owner final {
         // Only the current offset is readable. The next offset belongs to
         // an uncommitted immutable append; no bank rewrite is involved.
         std::uint64_t current_offset=0,next_offset=0;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+        std::uint16_t current_size=0,next_size=0;
+#endif
 #endif
     };
     static_assert(sizeof(Key)+sizeof(Meta)+64<=160,"cold row bounded modeled directory node");
@@ -274,6 +296,9 @@ class Owner final {
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     AppendReceipt append_{};
     bool append_positioned_=false;
+#if defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND) && defined(OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK)
+    std::size_t short_pending_write_=0;
+#endif
 #endif
 
     void charge(std::uint64_t n) {
@@ -293,15 +318,28 @@ class Owner final {
     Record read(const Shape& s,const Meta& m) {
         require(receipt_.reads<reservation_.read_records,"cold row read record cap");
         charge(record_work);
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+        const auto bytes=limits_.compact_append?m.current_size:record_bytes;
+#else
+        constexpr auto bytes=record_bytes;
+#endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
         const auto at=limits_.append_records?m.current_offset:offset(m,m.bank);
-        if(limits_.append_records)require(m.present && at%record_bytes==0 &&
-            at<=append_.committed_extent && record_bytes<=append_.committed_extent-at,
-            "cold append committed offset outside published extent");
+        if(limits_.append_records) {
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+            const bool layout=limits_.compact_append?
+                bytes>=compact::minimum && bytes<=compact::maximum:at%record_bytes==0;
+#else
+            const bool layout=at%record_bytes==0;
+#endif
+            require(m.present && layout && at<=append_.committed_extent &&
+                bytes<=append_.committed_extent-at,"cold append committed offset outside published extent");
+        }
 #else
         const auto at=offset(m,m.bank);
 #endif
-        require(at+record_bytes<=receipt_.file_extent,"cold row committed record outside written extent");
+        require(at<=receipt_.file_extent && bytes<=receipt_.file_extent-at,
+            "cold row committed record outside written extent");
         Record r{};
         {
 #ifdef OPENPOKER_ROLE_COLD_KERNEL_PROFILE
@@ -312,7 +350,7 @@ class Owner final {
                 append_positioned_=false;
                 require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0,"cold append committed seek");
                 ++append_.read_seeks;
-                require(std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
+                require(std::fread(r.data(),1,bytes,file_.get())==bytes,"cold row short committed read");
             }else
 #endif
             {
@@ -320,16 +358,33 @@ class Owner final {
                     std::fread(r.data(),1,r.size(),file_.get())==r.size(),"cold row short committed read");
             }
         }
-        ++receipt_.reads;receipt_.read_bytes+=r.size();validate_record(r,s,receipt_.commits,limits_.holding_count);
+        ++receipt_.reads;receipt_.read_bytes+=bytes;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+        if(limits_.compact_append)compact::unpack(r,bytes);
+#endif
+        validate_record(r,s,receipt_.commits,limits_.holding_count);
         return r;
     }
     void write(const Meta& m,const Record& r) {
         require(receipt_.writes<reservation_.write_records,"cold row write record cap");charge(record_work);
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+        const auto bytes=limits_.compact_append?m.next_size:record_bytes;
+#else
+        constexpr auto bytes=record_bytes;
+#endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
         const auto at=limits_.append_records?m.next_offset:offset(m,m.next_bank);
-        if(limits_.append_records)require(at==receipt_.file_extent && at%record_bytes==0 &&
-            at<=reservation_.file_bytes && record_bytes<=reservation_.file_bytes-at &&
-            at<=static_cast<std::uint64_t>(std::numeric_limits<long>::max()),"cold append bounded monotone write");
+        if(limits_.append_records) {
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+            const bool layout=limits_.compact_append?
+                bytes>=compact::minimum && bytes<=compact::maximum:at%record_bytes==0;
+#else
+            const bool layout=at%record_bytes==0;
+#endif
+            require(at==receipt_.file_extent && layout && at<=reservation_.file_bytes &&
+                bytes<=reservation_.file_bytes-at && at<=static_cast<std::uint64_t>(std::numeric_limits<long>::max()),
+                "cold append bounded monotone write");
+        }
 #else
         const auto at=offset(m,m.next_bank);
 #endif
@@ -345,7 +400,15 @@ class Owner final {
                     require(std::fseek(file_.get(),static_cast<long>(at),SEEK_SET)==0,"cold append pending seek");
                     ++append_.write_seeks;append_positioned_=true;
                 }
-                require(std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
+#if defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND) && defined(OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK)
+                if(short_pending_write_) {
+                    const auto count=std::exchange(short_pending_write_,0);
+                    require(count<bytes && std::fwrite(r.data(),1,count,file_.get())==count &&
+                        std::fflush(file_.get())==0,"cold compact control could not write partial frame");
+                    throw std::runtime_error("cold compact short pending write control");
+                }
+#endif
+                require(std::fwrite(r.data(),1,bytes,file_.get())==bytes,"cold row short pending write");
             }else
 #endif
             {
@@ -353,8 +416,8 @@ class Owner final {
                     std::fwrite(r.data(),1,r.size(),file_.get())==r.size(),"cold row short pending write");
             }
         }
-        ++receipt_.writes;receipt_.write_bytes+=r.size();
-        receipt_.file_extent=std::max(receipt_.file_extent,at+r.size());
+        ++receipt_.writes;receipt_.write_bytes+=bytes;
+        receipt_.file_extent=std::max(receipt_.file_extent,at+bytes);
     }
 public:
     Owner(const std::filesystem::path& path,Limits limits={}):
@@ -395,7 +458,11 @@ public:
             ++receipt_.hits;return read(s,m);
         }catch(...){failed_=true;throw;}
     }
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+    void stage(const Shape& s,std::optional<Record> next) {
+#else
     void stage(const Shape& s,const std::optional<Record>& next) {
+#endif
         try {healthy();require(active_&&!visiting_&&pending_.size()<limits_.stage_rows&&receipt_.staged<reservation_.write_records,
                 "cold row staging cap or phase");
             validate_shape(s,limits_.holding_count);charge(map_work(limits_.directory_rows)+1024);
@@ -414,6 +481,9 @@ public:
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
             if(limits_.append_records)m.next_offset=next?receipt_.file_extent:0;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+            if(limits_.compact_append)m.next_size=next?static_cast<std::uint16_t>(compact::pack(*next,s.actions)):0;
+#endif
             if(next)write(m,*next);
             m.pending=true;pending_.push_back(it);++receipt_.staged;
             receipt_.peak_pending=std::max(receipt_.peak_pending,static_cast<std::uint64_t>(pending_.size()));
@@ -424,9 +494,30 @@ public:
                 "cold row commit outside active epoch");
             charge(1024+128*pending_.size());
             auto projected=receipt_.visible;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+            auto next_extent=append_.committed_extent;
+            auto projected_bytes=append_.live_bytes;
+#endif
             for(const auto it:pending_) {
                 const auto& m=it->second;require(m.pending && m.next_bank!=m.bank,"cold row pending publication identity");
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+                if(limits_.compact_append) {
+                    require(m.current_size<=projected_bytes &&
+                        (m.present?(m.current_size>=compact::minimum && m.current_size<=compact::maximum &&
+                            m.current_offset<=append_.committed_extent &&
+                            m.current_size<=append_.committed_extent-m.current_offset):m.current_size==0),
+                        "cold compact prior publication extent");
+                    projected_bytes-=m.current_size;
+                    if(m.next_present) {
+                        require(m.next_offset==next_extent && m.next_size>=compact::minimum &&
+                            m.next_size<=compact::maximum && next_extent<=receipt_.file_extent &&
+                            m.next_size<=receipt_.file_extent-next_extent,"cold compact pending contiguous extent");
+                        next_extent+=m.next_size;
+                        projected_bytes+=m.next_size;
+                    } else require(!m.next_offset && !m.next_size,"cold compact absent pending extent");
+                } else
+#endif
                 if(limits_.append_records && m.next_present)require(m.next_offset>=append_.committed_extent &&
                     m.next_offset%record_bytes==0 && m.next_offset<=receipt_.file_extent &&
                     record_bytes<=receipt_.file_extent-m.next_offset,"cold append pending publication offset");
@@ -436,6 +527,13 @@ public:
             }
             require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+            if(limits_.compact_append)require(next_extent==receipt_.file_extent &&
+                receipt_.file_extent==receipt_.write_bytes && projected_bytes<=receipt_.file_extent &&
+                projected*compact::minimum<=projected_bytes && projected_bytes<=projected*compact::maximum,
+                "cold compact projected byte census");
+            else
+#endif
             if(limits_.append_records)require(receipt_.file_extent==receipt_.writes*record_bytes &&
                 projected*record_bytes<=receipt_.file_extent,"cold append projected byte census");
 #endif
@@ -453,13 +551,20 @@ public:
                 auto& m=it->second;
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
                 if(limits_.append_records)m.current_offset=m.next_present?m.next_offset:0;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+                if(limits_.compact_append)m.current_size=m.next_size;
+#endif
 #endif
                 m.present=m.next_present;m.bank=m.next_bank;m.pending=false;
             }
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
             if(limits_.append_records) {
                 append_.committed_extent=receipt_.file_extent;
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+                append_.live_bytes=limits_.compact_append?projected_bytes:projected*record_bytes;
+#else
                 append_.live_bytes=projected*record_bytes;
+#endif
                 append_positioned_=false;
             }
 #endif
@@ -467,6 +572,14 @@ public:
         }catch(...){failed_=true;throw;}
     }
 #ifdef OPENPOKER_ROLE_COLD_ROWS_TEST_HOOK
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+    void short_next_append_for_control(std::size_t bytes) {
+        healthy();
+        require(limits_.compact_append && active_ && !visiting_ && !short_pending_write_ &&
+            bytes>0 && bytes<compact::minimum,"cold compact short pending control phase");
+        short_pending_write_=bytes;
+    }
+#endif
     // Only the closed synthetic probe can deliberately damage its own file.
     // Preserve the published logical extent, so the next exact native read
     // encounters a genuine short backing-file read and fails closed.

@@ -127,7 +127,11 @@ int main(int argc,char** argv) {
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
         constexpr std::uint64_t expected_profile=4;
         const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::eleven_expanded);
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+        constexpr const char* request_magic="OPLR9I10",*frame_magic="OPLR9E10",*footer_magic="OPLR9F10";
+#else
         constexpr const char* request_magic="OPLR9I09",*frame_magic="OPLR9E09",*footer_magic="OPLR9F09";
+#endif
         constexpr const char* domain_error="budget32 fixed expanded proof11 version/profile/lifetime/start";
 #elif defined(OPENPOKER_ROLE_PROOF11_SAMPLED)
         constexpr std::uint64_t expected_profile=3;
@@ -256,7 +260,14 @@ int main(int argc,char** argv) {
                 b.visible==s.current_rows && b.export_rows==b.visible && b.exports==1 &&
                 s.committed_cells.fits(logical_limit) && s.requested_peak_cells.fits(logical_limit) &&
                 a.read_seeks==b.reads && a.write_seeks<=count && a.committed_extent==b.file_extent &&
-                b.file_extent==b.write_bytes && a.live_bytes==b.visible*r::e::cold::record_bytes &&
+                b.file_extent==b.write_bytes &&
+#ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
+                b.visible*r::e::cold::compact::minimum<=a.live_bytes &&
+                a.live_bytes<=b.visible*r::e::cold::compact::maximum &&
+                b.file_extent<=b.writes*r::e::cold::compact::maximum &&
+#else
+                a.live_bytes==b.visible*r::e::cold::record_bytes &&
+#endif
                 b.work<=c.work && m.codec_work<=f.codec_work &&
                 s.work+s.quantizer_work+x.own_work+b.work<=model.component && complete_size<=model.output,
                 "budget32 actual complete composed ledger");
