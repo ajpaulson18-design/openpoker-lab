@@ -29,3 +29,5 @@ All six exact lower bounds exceed the 0.1 BB target. These are proven misses, re
 The next architectural bottleneck is the full visible-information best response across ordered public prefixes and broad private ranges. The restriction avoids that chance-state expansion; it does not justify treating the restricted result as an exact full-game exploitability certificate. The failure evidence makes sustained training and principled resource improvements necessary.
 
 [Original evidence](../benchmarks/results/role-full52-board-blind-study-v1/manifest.json). Saved replay uses `python -B -m scripts.replay_role_full52_board_blind_study` and the optimized equivalent. Fresh reproduction builds the literal rank oracle using `scripts.build_role_full52_literal_rank_census` and runs `scripts.run_role_full52_board_blind_study`.
+
+Both [saved-only replays](../benchmarks/results/role-full52-board-blind-study-replay-v1/manifest.json) pass with byte-identical exact reports and authenticate all 68 original supplemental native exits, without rerunning the native oracle.
