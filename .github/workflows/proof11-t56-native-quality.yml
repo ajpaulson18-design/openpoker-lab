@@ -45,6 +45,13 @@ jobs:
             python -B -O -m "scripts.replay_role_proof11_t56_$study" > "$RUNNER_TEMP/t56-$study-saved-optimized.json"
             cmp "$RUNNER_TEMP/t56-$study-saved-normal.json" "$RUNNER_TEMP/t56-$study-saved-optimized.json"
           done
+      - name: Reconstruct the exact compact append reference
+        shell: bash
+        run: |
+          python -B -m scripts.forecast_role_proof11_t56_compact_append > "$RUNNER_TEMP/t56-compact-normal.json"
+          python -B -O -m scripts.forecast_role_proof11_t56_compact_append > "$RUNNER_TEMP/t56-compact-optimized.json"
+          cmp "$RUNNER_TEMP/t56-compact-normal.json" "$RUNNER_TEMP/t56-compact-optimized.json"
+          python -B -c "import json,sys; from pathlib import Path; read=lambda name: json.loads(Path(name).read_bytes()); sys.exit(int(read(sys.argv[1]) != read(sys.argv[2])))" "$RUNNER_TEMP/t56-compact-normal.json" benchmarks/results/role-proof11-t56-compact-append-reference-v1/normal.stdout
       - name: Reproduce exact expanded T56 native training and saved-policy quality
         shell: bash
         run: |

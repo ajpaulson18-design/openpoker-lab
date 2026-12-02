@@ -3,6 +3,15 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 compact append reference
+
+The [compact append reference](../role-proof11-t56-compact-append-reference.md)
+round-trips all 3,638 exact physical records in both isolated modes. It
+reduces the three reference tapes from 1,076,848 to 413,390 bytes. Its
+289-byte maximum fits 1,600 records within the existing file ceiling.
+Native offset/length ownership, publication controls, and inclusive
+timing remain open.
+
 ### Expanded T56 sparse regret encoder
 
 The [paired codec experiment](../role-proof11-t56-sparse-encode.md) skips
