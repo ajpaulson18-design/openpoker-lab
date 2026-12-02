@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_FULL52_UNIFORM) && (!defined(OPENPOKER_ROLE_FULL52_SAMPLED) || !defined(OPENPOKER_ROLE_PROOF11_EXPANDED) || !defined(OPENPOKER_ROLE_PROOF11_SAMPLED) || !defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND) || !defined(OPENPOKER_ROLE_COLD_SHARED_READS) || defined(OPENPOKER_ROLE_PROOF11_T56))
+#error "full52 uniform requires sampled expanded compact shared T32"
+#endif
 // Scoped role facade: the existing sparse Store remains the only policy owner.
 // This is not a recursive-walk completeness proof or a longer learning contract.
 #include "virtual_sparse_strategy_epoch.hpp"
@@ -26,6 +29,9 @@ enum class PhysicalProofDomain { nine, eleven
     , eleven_expanded
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
     , full52_expanded
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    , full52_uniform
+#endif
 #endif
 #endif
 };
@@ -61,16 +67,19 @@ inline std::uint64_t proof_profile([[maybe_unused]] const Limits& l) noexcept {
     if(l.proof_domain==PhysicalProofDomain::eleven_expanded)return 4;
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
     if(l.proof_domain==PhysicalProofDomain::full52_expanded)return 5;
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    if(l.proof_domain==PhysicalProofDomain::full52_uniform)return 6;
+#endif
 #endif
 #endif
 #endif
     return 2;
 }
 inline std::size_t proof_holdings(const Limits& l) noexcept {
-    return proof_profile(l) >= 4 ? 3 : 2;
+    return proof_profile(l)==6 ? 1326 : proof_profile(l) >= 4 ? 3 : 2;
 }
 inline std::uint64_t proof_normalizer(const Limits& l) noexcept {
-    return proof_profile(l) >= 4 ? 82 : 29;
+    return proof_profile(l)==6 ? 1624350 : proof_profile(l) >= 4 ? 82 : 29;
 }
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
 inline constexpr std::array<std::array<p::Hand,3>,2> expanded_holdings{
@@ -83,7 +92,7 @@ inline constexpr std::array<std::array<std::uint64_t,3>,2> expanded_weights{
 #endif
 inline p::DeckDefinition proof_deck([[maybe_unused]] const Limits& l) {
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
-    if(proof_profile(l)==5)return p::DeckDefinition::full52();
+    if(proof_profile(l)>=5)return p::DeckDefinition::full52();
     if(proof_profile(l)>=3) {
         constexpr std::array<std::uint8_t,11> cards{0,1,16,17,24,32,33,35,37,43,48};
         return p::DeckDefinition::reduced(cards);
@@ -124,7 +133,7 @@ inline Forecast forecast(Limits l) {
     const bool typed=five||quota;
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     require(l.proof_domain==PhysicalProofDomain::nine ||
-        ((proof_profile(l)==3 || proof_profile(l)==4 || proof_profile(l)==5) && quota && l.proof9_quality),
+        ((proof_profile(l)==3 || proof_profile(l)==4 || proof_profile(l)==5 || proof_profile(l)==6) && quota && l.proof9_quality),
         "role named eleven-card proof requires bounded sampled contract");
 #endif
     auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
@@ -175,7 +184,11 @@ inline Forecast forecast(Limits l) {
     s.max_stage_rows=l.rows;s.max_stage_slots=l.slots;
     s.max_rows_touched=s.max_epochs*l.rows;s.max_slots_touched=s.max_epochs*l.slots;
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
-    s.catalog_max_holding_count=l.holding_count;s.max_work=l.work;s.max_entries=l.entries;s.max_payload_bits=l.payload_bits;
+    s.catalog_max_holding_count=l.holding_count;
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    s.named_full52_uniform=proof_profile(l)==6;
+#endif
+    s.max_work=l.work;s.max_entries=l.entries;s.max_payload_bits=l.payload_bits;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     if(quota) {
         s.max_rows_touched=l.total_rows;s.max_slots_touched=l.total_slots;
@@ -257,17 +270,22 @@ private:
             (!l.proof9_quality || (hands==std::array{proof_holdings(l),proof_holdings(l)} &&
                 chance.normalizer_integer()==proof_normalizer(l) && history.supports_deck(proof_deck(l))
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
-                && (proof_profile(l)!=5 || chance.is_full52_ticket_deck())
+                && (proof_profile(l)<5 || chance.is_full52_ticket_deck())
 #endif
                 )) &&
             catalog.admitted_limits().seen_storage==c::Limits::SeenStorage::eager_bitmap,
             "role epoch same eager Catalog/History/range owner required");
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
-        if (proof_profile(l) >= 4) {
+        if (proof_profile(l) == 4 || proof_profile(l) == 5) {
             for (std::size_t seat = 0; seat < 2; ++seat)
                 require(chance.matches_normalized_ticket_range(seat,expanded_holdings[seat],expanded_weights[seat]),
                         "role expanded proof exact ordered weighted range identity");
         }
+#endif
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        if (proof_profile(l)==6)for(std::size_t seat=0;seat<2;++seat)
+            require(chance.matches_full52_uniform_ticket_range(seat),
+                    "role full52 uniform exact ordered weighted range identity");
 #endif
         return l;
     }

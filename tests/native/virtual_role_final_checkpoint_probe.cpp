@@ -86,6 +86,9 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
 #endif
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         ,bool inject_wrong_deck=false
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        ,bool inject_wrong_range=false
+#endif
 #endif
         ) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
@@ -95,6 +98,13 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
             "checkpoint explicit fixture profile");
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
         if (proof) {
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+            if(profile==6) {
+                for(auto& side:ranges) {side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
+                    side.push_back({{static_cast<std::uint8_t>(a),static_cast<std::uint8_t>(b)},std::bit_cast<std::uint64_t>(1.)});}
+                if(inject_wrong_range)std::swap(ranges[0][0],ranges[0][1]);
+            } else
+#endif
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
             if(profile==4
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
@@ -200,6 +210,9 @@ struct SeededSchedule {
         if(p==4)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11ExpandedDomain{});
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         if(p==5)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52ExpandedDomain{});
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        if(p==6)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52UniformDomain{});
+#endif
 #endif
 #endif
 #endif

@@ -28,6 +28,9 @@ struct Proof11Domain {};
 struct Proof11ExpandedDomain {};
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
 struct Full52ExpandedDomain {};
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+struct Full52UniformDomain {};
+#endif
 #endif
 inline constexpr Word proof11_expanded_normalizer = 82;
 #endif
@@ -151,6 +154,9 @@ public:
     Stream(const Seed& seed, Proof11ExpandedDomain) : profile_(4), keyed_(detail::keyed_state(seed)) {}
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
     Stream(const Seed& seed, Full52ExpandedDomain) : profile_(5), keyed_(detail::keyed_state(seed)) {}
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    Stream(const Seed& seed, Full52UniformDomain) : profile_(6), keyed_(detail::keyed_state(seed)) {}
+#endif
 #endif
 #endif
 #endif
@@ -168,6 +174,9 @@ public:
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         if (profile_ == 5) { pairs = proof11_expanded_normalizer; boards = board_count; }
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        if (profile_ == 6) { pairs = normalizers[0]; boards = board_count; }
+#endif
 #endif
         if (profile_ == 4) {
             pairs = proof11_expanded_normalizer;

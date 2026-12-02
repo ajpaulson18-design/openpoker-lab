@@ -113,6 +113,9 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     std::size_t budget_quantized_rows=0;
 #endif
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    bool named_full52_uniform=false;
+#endif
 };
 inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
@@ -132,10 +135,21 @@ inline cold::Limits cold_limits(const Limits& l) {
 #endif
         ,l.catalog_max_holding_count
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
-        ,budgeted(l) && l.catalog_max_holding_count==3
+        ,budgeted(l) && (l.catalog_max_holding_count==3
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+            || l.named_full52_uniform
+#endif
+        )
 #endif
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
-        ,budgeted(l) && l.catalog_max_holding_count==3
+        ,budgeted(l) && (l.catalog_max_holding_count==3
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+            || l.named_full52_uniform
+#endif
+        )
+#endif
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        ,l.named_full52_uniform
 #endif
     };
 }
@@ -267,8 +281,15 @@ inline Forecast forecast(const Limits& limits) {
     [[maybe_unused]] const bool cold_dimensions=limits.catalog_max_holding_count==2
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
         || (quota && limits.catalog_max_holding_count==3)
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        || (quota && limits.named_full52_uniform && limits.catalog_max_holding_count==1326)
+#endif
 #endif
         ;
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    if(limits.named_full52_uniform && (!quota || limits.catalog_max_holding_count!=1326))
+        throw Error(ErrorKind::invalid_limits,"full52 uniform named cold dimensions");
+#endif
     const bool scheduled=limits.final_only_export;
     std::size_t row_ceiling=1060,slot_ceiling=five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32

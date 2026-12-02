@@ -1278,6 +1278,17 @@ public:
         } catch (...) { failed_=true; throw; }
     }
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    [[nodiscard]] bool matches_full52_uniform_ticket_range(std::size_t seat) const noexcept {
+        if (!ticket_ || failed_ || seat>=2 || ticket_->rows[seat].size()!=1326) return false;
+        std::size_t i=0;
+        for (std::uint8_t a=0;a<52;++a) for (std::uint8_t b=a+1;b<52;++b) {
+            const auto& row=ticket_->rows[seat][i++];
+            if (row.hand.first!=a || row.hand.second!=b || row.value!=1) return false;
+        }
+        return i==1326;
+    }
+#endif
     [[nodiscard]] bool is_full52_ticket_deck() const noexcept {
         return ticket_ && deck_.mode==chance::DeckMode::full52 && deck_.count==52;
     }

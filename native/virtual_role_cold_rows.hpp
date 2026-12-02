@@ -197,6 +197,9 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
     bool shared_reads=false;
 #endif
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    bool named_full52_uniform=false;
+#endif
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -216,10 +219,19 @@ inline Forecast forecast(const Limits& l) {
         l.directory_rows<=l.epochs*l.stage_rows && !(l.export_mask>>l.epochs) &&
         (l.lookups_per_stage==1 || l.lookups_per_stage==2),"cold row bounded limits");
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
-    require(l.holding_count==2 || (l.holding_count==3 && l.cumulative_stages && l.epochs==max_epochs),
+    require(l.holding_count==2 || (l.holding_count==3 && l.cumulative_stages && l.epochs==max_epochs)
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        || (l.holding_count==1326 && l.named_full52_uniform && l.cumulative_stages && l.epochs==32)
+#endif
+        ,
             "cold row admitted holding dimensions");
 #else
     require(l.holding_count==2,"cold row admitted holding dimensions");
+#endif
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+    require(!l.named_full52_uniform || (l.holding_count==1326 && l.cumulative_stages && l.epochs==32 &&
+        l.compact_append && l.shared_reads && l.append_records && l.lookups_per_stage==1 &&
+        l.export_mask==(std::uint64_t{1}<<31)),"cold full52 uniform named contract");
 #endif
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
     require(!l.compact_append || l.append_records,"cold compact backing requires append ownership");

@@ -123,13 +123,23 @@ int main(int argc,char** argv) {
 #else
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         const bool wrong_deck=argc==4 && std::string_view(argv[1])=="--wrong-deck";
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        const bool wrong_range=argc==4 && std::string_view(argv[1])=="--wrong-range";
+        const auto control=argc==4 && !wrong_deck && !wrong_range?parse_control(argv[1]):QuotaControl::none;
+#else
         const auto control=argc==4 && !wrong_deck?parse_control(argv[1]):QuotaControl::none;
+#endif
 #else
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
 #endif
 #endif
         const auto quota=quota_for(control);
-#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        constexpr std::uint64_t expected_profile=6;
+        const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::full52_uniform);
+        constexpr const char* request_magic="OPLR9I13",*frame_magic="OPLR9E13",*footer_magic="OPLR9F13";
+        constexpr const char* domain_error="budget32 fixed full52 uniform version/profile/lifetime/start";
+#elif defined(OPENPOKER_ROLE_FULL52_SAMPLED)
         constexpr std::uint64_t expected_profile=5;
         const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::full52_expanded);
         constexpr const char* request_magic="OPLR9I12",*frame_magic="OPLR9E12",*footer_magic="OPLR9F12";
@@ -197,12 +207,22 @@ int main(int argc,char** argv) {
             !std::filesystem::is_symlink(dir) && std::filesystem::create_directory(dir),"budget32 fresh bounded scratch directory");
         auto backing=std::make_unique<r::e::cold::Owner>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits));
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        if(wrong_range) {
+            with_checkpoint_owners(model,profile,[](const auto&,auto&,auto&,auto&,auto&) {
+                throw std::runtime_error("full52 wrong-range control unexpectedly admitted");
+            },std::move(backing),false,true);
+            throw std::runtime_error("full52 wrong-range control unexpectedly returned");
+        }
+        t::require(!wrong_deck,"full52 uniform wrong-deck control is unsupported");
+#else
         if(wrong_deck) {
             with_checkpoint_owners(model,profile,[](const auto&,auto&,auto&,auto&,auto&) {
                 throw std::runtime_error("full52 wrong-deck control unexpectedly admitted");
             },std::move(backing),true);
             throw std::runtime_error("full52 wrong-deck control unexpectedly returned");
         }
+#endif
 #endif
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
@@ -212,6 +232,9 @@ int main(int argc,char** argv) {
             Output out(model.output,dir/"wire.bin");
             out.magic(frame_magic);write_model(out,model,profile,first,f::input_cap);words(out,seed);
             std::uint64_t parent=1044096;
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+            parent+=512+128*2652;
+#endif
 #ifdef OPENPOKER_ROLE_BUDGET32_TIMING
             const auto begin=timed?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
 #endif
