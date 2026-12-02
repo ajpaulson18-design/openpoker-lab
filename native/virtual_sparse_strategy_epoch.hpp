@@ -45,7 +45,12 @@ inline constexpr std::size_t epoch_limit = 2;
 inline constexpr std::size_t role_continuous_epochs = 4;
 inline constexpr std::size_t role_five_epochs = 5;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
-inline constexpr std::size_t role_budget_epochs=32,role_budget_rows=1600,role_budget_slots=4200,
+#ifdef OPENPOKER_ROLE_PROOF11_T56
+inline constexpr std::size_t role_budget_epochs=56;
+#else
+inline constexpr std::size_t role_budget_epochs=32;
+#endif
+inline constexpr std::size_t role_budget_rows=1600,role_budget_slots=4200,
     role_budget_encounters=1800,role_budget_quantized=640;
 #endif
 inline constexpr std::size_t legacy_slot_ceiling = 2'564;

@@ -36,7 +36,12 @@ namespace phase=virtual_role_cold_profile;
 #endif
 inline constexpr std::uint64_t grid=std::uint64_t{1}<<52;
 inline constexpr std::size_t record_bytes=296,descriptor_bytes=40,action_bytes=64;
-inline constexpr std::uint64_t max_epochs=32,max_stage_rows=203,max_directory_rows=max_epochs*max_stage_rows;
+#ifdef OPENPOKER_ROLE_PROOF11_T56
+inline constexpr std::uint64_t max_epochs=56;
+#else
+inline constexpr std::uint64_t max_epochs=32;
+#endif
+inline constexpr std::uint64_t max_stage_rows=203,max_directory_rows=32*max_stage_rows;
 inline constexpr std::uint64_t numeric_buffer_bytes=8*record_bytes+3*4096+512;
 inline constexpr std::uint64_t work_cap=500000000;
 inline void require(bool ok,const char* msg) {if(!ok)throw std::runtime_error(msg);}

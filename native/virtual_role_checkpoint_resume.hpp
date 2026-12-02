@@ -162,11 +162,22 @@ inline constexpr std::size_t budget32_output_upper(Budget32 quota={}) {
     constexpr auto t=state::role_budget_epochs;
     // Each charged row, slot, and ticket appears once in the raw transcript.
     // The latest full-key image cannot exceed the same cumulative row/slot quota.
-    return 200+t*(432+32)+48*quota.row_visits+72*quota.slot_visits+64*tickets_per_world*t+
+    auto tickets=tickets_per_world*t;
+#ifdef OPENPOKER_ROLE_PROOF11_T56
+    // Each recorded ticket belongs to one charged opponent decision.
+    // The encounter reservation therefore bounds cumulative choice bytes.
+    tickets=std::min(tickets,quota.encounters);
+#endif
+    return 200+t*(432+32)+48*quota.row_visits+72*quota.slot_visits+64*tickets+
         checkpoint::header_bytes+checkpoint::row_bytes*quota.row_visits+
         checkpoint::slot_bytes*quota.slot_visits+296+104+(8+t*4*8+16)+272+40+budget32_receipt_bytes+24;
 }
-static_assert(budget32_output_upper()==993184);
+inline constexpr std::size_t published_budget32_wire_ceiling=993184;
+#ifdef OPENPOKER_ROLE_PROOF11_T56
+static_assert(budget32_output_upper()==856096 && budget32_output_upper()<=published_budget32_wire_ceiling);
+#else
+static_assert(budget32_output_upper()==published_budget32_wire_ceiling);
+#endif
 inline forecast::Forecast admit_budget32(Budget32 quota={}
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
         ,role::PhysicalProofDomain domain=role::PhysicalProofDomain::nine
@@ -220,7 +231,8 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
         model.chance<=training::chance_cap && model.component<=training::state_cap &&
         model.parent<=training::parent_cap && model.work<=training::work_cap &&
         model.entries<=training::entries_cap && model.payload<=training::payload_cap &&
-        model.output<=budget32_output_upper(),"bounded cold T32 composed preflight exceeds unchanged caps");
+        model.output<=budget32_output_upper() && model.output<=published_budget32_wire_ceiling,
+        "bounded cold role composed preflight exceeds unchanged caps");
     return model;
 }
 #endif
