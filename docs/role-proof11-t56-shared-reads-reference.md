@@ -12,6 +12,6 @@ The independent model exhaustively checks 9,906 publication transitions within a
 | Ascending | 1,526 | 266 | 1,260 | 1,258 | 1,524 |
 | FF | 1,175 | 285 | 890 | 883 | 1,168 |
 
-Both committed-source Python modes produced matching reports. With the 1,600 lookup allowance, the proposed physical read reservation is 1,600 instead of 3,200. At the existing 5,248-unit record charge, this releases 8,396,800 modeled work units. The combined component forecast becomes 66,477,552 and total modeled work becomes 200,779,744. The numbers specify a candidate native reservation under the existing caps. Native admission and failure controls still need to establish it.
+Both committed-source Python modes produced matching reports. With the 1,600 lookup allowance, the proposed physical read reservation is 1,600 instead of 3,200. At the existing 5,248-unit record charge, this releases 8,396,800 modeled work units. The combined component forecast becomes 66,477,552 and total modeled work becomes 200,779,744. The numbers specify a candidate native reservation under the existing caps. The [subsequent native study](role-proof11-t56-native-shared-reads.md) enforces and exercises the reservation and failure controls.
 
 Run `python -B -m scripts.forecast_role_proof11_t56_shared_reads` and repeat with `-O`. The [retained report](../benchmarks/results/role-proof11-t56-shared-reads-reference-v1/normal.stdout) includes the symbolic and exact-trajectory census.

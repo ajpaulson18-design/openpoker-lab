@@ -412,3 +412,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-proof11-t56-shared-reads-reference-v1/** -text whitespace=cr-at-eol
 
 /benchmarks/results/role-proof11-t56-native-compact-append-replay-v1/legacy-regression/build-compiler-version.log -text whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
+
+/benchmarks/results/role-proof11-t56-native-shared-reads-v1/** -text
+/benchmarks/results/role-proof11-t56-native-shared-reads-replay-v1/** -text whitespace=cr-at-eol

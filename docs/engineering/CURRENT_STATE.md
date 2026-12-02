@@ -3,6 +3,14 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 native shared physical reads
+
+The [native shared-read study](../role-proof11-t56-native-shared-reads.md)
+enforces the terminal export and publication-credit contract. Both strict
+builds and both 17-call matrices reproduce the verified T56 training
+and compact files. The 1,600-read allowance releases 8,396,800 modeled
+work units. The saturated and failed-owner controls pass.
+
 ### Expanded T56 prospective shared physical reads
 
 The [shared-read proof](../role-proof11-t56-shared-reads-reference.md)
@@ -10,7 +18,7 @@ verifies 9,906 symbolic publication steps and all 168 exact T56
 transitions. With the fresh Store and one terminal export, total hit
 and export reads fit the existing 1,600 lookup allowance. A native
 publication guard is required. The proposed reservation releases
-8,396,800 modeled work units, with native admission pending.
+8,396,800 modeled work units. The native study above applies the bound.
 
 ### Expanded T56 native compact append
 
