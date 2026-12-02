@@ -1,0 +1,22 @@
+{
+  "actual_exit_observed": true,
+  "automatic_retries": 0,
+  "duration_seconds": 0.029660799999874143,
+  "failures": [],
+  "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "returncode": 2,
+  "status": "exited",
+  "streams": [
+    {
+      "observed_bytes": 0,
+      "saved_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "observed_bytes": 26,
+      "saved_bytes": 26,
+      "sha256": "24466d05eb7be895135544e7469aefea443c4ff19e499b38a504549d0ba66e7d"
+    }
+  ],
+  "version": "bounded-child-observation-v1"
+}

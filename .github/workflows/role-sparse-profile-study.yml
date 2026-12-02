@@ -1,0 +1,27 @@
+name: Exact sparse profile correction
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  sparse-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay the exact profile study and full-deck forecast
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_sparse_profile_study > "$RUNNER_TEMP/profile-normal.json"
+          python -B -O -m scripts.replay_role_sparse_profile_study > "$RUNNER_TEMP/profile-optimized.json"
+          cmp "$RUNNER_TEMP/profile-normal.json" "$RUNNER_TEMP/profile-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sparse-profile-study
+          path: ${{ runner.temp }}/profile-*.json
+          if-no-files-found: warn

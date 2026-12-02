@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 53951,
+      "expanded_bytes": 97457,
+      "file": "observations.zip",
+      "manifest_sha256": "7674b2b8d96f9b95f33eaf0a6876caf3141401033ada77bc8418b4ea8ec52266",
+      "members": 71,
+      "sha256": "e25f99ed1e68c4ac92fcc2a2a079e4ee9a1727d1992d1ee232bfdd232fdedb68"
+    },
+    {
+      "bytes": 1046849,
+      "expanded_bytes": 1218068,
+      "file": "builds.zip",
+      "manifest_sha256": "f7d9f6264922916eb7cca92b35c9aaa29efe2d9573e42e062d116cdb34316e7e",
+      "members": 34,
+      "sha256": "57411e00f8a3953e82b8715de4e893cc2c785c6ec5e4a1ce5d4387bf2f1303ef"
+    },
+    {
+      "bytes": 561830,
+      "expanded_bytes": 726314,
+      "file": "objects.zip",
+      "manifest_sha256": "143ba2e871c21f2c3159239cbcd65d2c407aafec668b9d511eb2ec806087c4ab",
+      "members": 22,
+      "sha256": "496d60040825b1778c878f67614145f20d968c53d33965ee72db318b672519c8"
+    }
+  ],
+  "exact_shared_objects": 21,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "ff28dbcd5ec55286bc94614d711c298886db01180e8982bc64f82f08c1104b58",
+  "scope": "Fixed address native/reference ticket words and bounded rejection controls. No integrated seeded walk, sampled policy, longer lifetime or quality.",
+  "stored_expanded_bytes": 2041839,
+  "version": "role-ticket-stream-package-v1"
+}

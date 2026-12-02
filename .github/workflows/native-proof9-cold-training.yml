@@ -1,0 +1,76 @@
+name: Native proof9 cold-backed training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cold-training:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Rebuild saved mathematical and physical evidence without native execution
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_cold_training > "$RUNNER_TEMP/cold-training-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof9_cold_training > "$RUNNER_TEMP/cold-training-saved-optimized.json"
+      - name: Build fresh and independently validate the composed native trainer
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_cold_training --output-dir "$RUNNER_TEMP/cold-training-native" ${{ matrix.flags }}
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python "${flags[@]}" -B -m scripts.run_role_proof9_cold_training_matrix "$RUNNER_TEMP/cold-training-native/native-role-proof9-cold-training-five-worlds$suffix" "../cold-training-fresh-$mode" > "$RUNNER_TEMP/cold-training-fresh-$mode.jsonl"
+          done
+          python -B - <<'PY'
+          from pathlib import Path
+          root=Path.cwd().parent
+          for n in range(3):
+              for name in (f'seed{n}/stdout.bin',f'seed{n}-storage/rows.bin',f'seed{n}/canonical-state.bin'):
+                  if (root/'cold-training-fresh-normal'/name).read_bytes()!=(root/'cold-training-fresh-optimized'/name).read_bytes():
+                      raise ValueError('cold training paired-mode bytes differ: '+name)
+          PY
+      - name: Retain complete fresh process and physical backing evidence
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'cold-training-evidence';out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              p=Path.cwd().parent/('cold-training-fresh-'+mode)
+              if p.is_dir():shutil.copytree(p,out/p.name)
+          src=temp/'cold-training-native'
+          if src.is_dir():
+              dst=out/src.name;dst.mkdir()
+              for n in ('build.log','compiler-version.log','build-failure.json','source-identity.json','native-exact-build-manifest.json'):
+                  if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+              if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('cold-training-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-training-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/cold-training-evidence
+          if-no-files-found: warn

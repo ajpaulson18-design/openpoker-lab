@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1692027,
+      "expanded_bytes": 12274094,
+      "file": "observations.zip",
+      "manifest_sha256": "f1f523380f0078f5b0c5add8a581f2b90438f805efd8b5e83d9fc3eb2f55c8e7",
+      "members": 1480,
+      "sha256": "6c21ec88499989ce8501bf94aa19ab1e93d21847b19dd44fa778684ec0f3389e"
+    },
+    {
+      "bytes": 151949,
+      "expanded_bytes": 278566,
+      "file": "builds.zip",
+      "manifest_sha256": "68bd7471fd73781480e8ad482518940d65886c6d2675f9ec1abea8369dfd79d2",
+      "members": 215,
+      "sha256": "614c1b048818cc9c6c9179c50a0b5c72b18dc6f557281e9757e4afb676f648ac"
+    },
+    {
+      "bytes": 1423959,
+      "expanded_bytes": 5714782,
+      "file": "objects.zip",
+      "manifest_sha256": "dfea36037dac717d377332c96126de7b474dbd4ac3e3fe3c8c9ab425269ca3ba",
+      "members": 205,
+      "sha256": "61d80fc5a6b9b9f442d63b352457a1d2f6a6742468be7ceca0060c246315e1eb"
+    }
+  ],
+  "exact_shared_objects": 204,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "ebd190b674548a20101b4054b9b61640045d6e86064e5031c8d25605e52915d8",
+  "scope": "Actual named eleven-card shared native sampled T32 training, exact independent full raw/state/immutable append replay, quota and domain guards; original deck-guard refusal and quality source-capture failure; fresh separate whole-game profile and both legal BR scalar evaluations for current/average native saved policies, unchanged proof9 T32 regression. No exhaustive eleven-card or full NLHE quality admission.",
+  "stored_expanded_bytes": 18267442,
+  "version": "role-proof11-budget32-native-quality-package-v1"
+}

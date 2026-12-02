@@ -1,0 +1,75 @@
+{
+  "seed_index": 0,
+  "final_receipt": {
+    "work": 15439872,
+    "commits": 32,
+    "staged": 1016,
+    "lookups": 2032,
+    "hits": 514,
+    "misses": 1518,
+    "reads": 1312,
+    "read_bytes": 388352,
+    "writes": 1014,
+    "write_bytes": 300144,
+    "flushes": 32,
+    "directory": 759,
+    "visible": 757,
+    "peak_pending": 87,
+    "file_extent": 449328,
+    "exports": 2,
+    "export_rows": 798,
+    "peak_directory": 759
+  },
+  "physical_file_bytes": 449328,
+  "output_bytes": 241992
+}
+{
+  "seed_index": 1,
+  "final_receipt": {
+    "work": 23820768,
+    "commits": 32,
+    "staged": 1537,
+    "lookups": 3074,
+    "hits": 698,
+    "misses": 2376,
+    "reads": 2074,
+    "read_bytes": 613904,
+    "writes": 1533,
+    "write_bytes": 453768,
+    "flushes": 32,
+    "directory": 1188,
+    "visible": 1184,
+    "peak_pending": 85,
+    "file_extent": 703296,
+    "exports": 2,
+    "export_rows": 1376,
+    "peak_directory": 1188
+  },
+  "physical_file_bytes": 703296,
+  "output_bytes": 413080
+}
+{
+  "seed_index": 2,
+  "final_receipt": {
+    "work": 16275744,
+    "commits": 32,
+    "staged": 1055,
+    "lookups": 2110,
+    "hits": 588,
+    "misses": 1522,
+    "reads": 1410,
+    "read_bytes": 417360,
+    "writes": 1052,
+    "write_bytes": 311392,
+    "flushes": 32,
+    "directory": 761,
+    "visible": 758,
+    "peak_pending": 73,
+    "file_extent": 450512,
+    "exports": 2,
+    "export_rows": 822,
+    "peak_directory": 761
+  },
+  "physical_file_bytes": 450512,
+  "output_bytes": 249096
+}

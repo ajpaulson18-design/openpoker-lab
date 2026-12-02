@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 72090,
+      "expanded_bytes": 123429,
+      "file": "observations.zip",
+      "manifest_sha256": "908275d67a92980235c812971a21b6e3bcd02142cf684be9fe3a05fc04dc1cc2",
+      "members": 133,
+      "sha256": "6a5fedae2daa967c8e8b928297606cb7168e3edba7c2cd6e2cc025334052739d"
+    },
+    {
+      "bytes": 5416,
+      "expanded_bytes": 11514,
+      "file": "builds.zip",
+      "manifest_sha256": "844f6c4dba4ef66d4a24eaead7807fab72a1da8b93a8df85f73b100268de7c85",
+      "members": 4,
+      "sha256": "0d0aea032903832753b2106d927a805e99fcfabb0c48e9e01c5dcc388105bd0e"
+    },
+    {
+      "bytes": 413692,
+      "expanded_bytes": 1207918,
+      "file": "objects.zip",
+      "manifest_sha256": "6cfc29fd273243e48da609cc1cce76a2feb544e53e65a86ee841862d79694a33",
+      "members": 119,
+      "sha256": "7f58546716cc27553a02b5433bf62fecb5202406af5f4fbfb0e15a7527987991"
+    }
+  ],
+  "exact_shared_objects": 118,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "67134caf58d481d019a07a91ae1ddb6deade2966cc87521c819efdac5975577a",
+  "scope": "Exact non-enumerative blocker-conditioned physical range support geometry; old reference and prospective expanded ranges, full support on the same fixed betting template, random literal crosschecks, invalid input controls, and projected old scalar resource refusal. No actual native expanded-range admission or quality result.",
+  "stored_expanded_bytes": 1342861,
+  "version": "role-private-support-geometry-package-v1"
+}

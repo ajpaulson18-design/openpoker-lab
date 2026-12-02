@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 407433,
+      "expanded_bytes": 967894,
+      "file": "observations.zip",
+      "manifest_sha256": "39a430d720604c26dff289c00e8bd6e4ef3e0affc0d9211c436ac4d90bd77b01",
+      "members": 761,
+      "sha256": "df29e73809a66a44524c330bd80ad7b4ad0a82c508edf101292f97c3a97c5045"
+    },
+    {
+      "bytes": 84228,
+      "expanded_bytes": 149094,
+      "file": "builds.zip",
+      "manifest_sha256": "bd0c3217a6db0bb8eefdbce2bd800094a49ba96da8799bc1fe5387a1a5594382",
+      "members": 110,
+      "sha256": "db74170625767057b4b0aa5a923a554b234e735b031610c149780deb6c7d37c9"
+    },
+    {
+      "bytes": 1076085,
+      "expanded_bytes": 3119334,
+      "file": "objects.zip",
+      "manifest_sha256": "ff63675069f85dba469ec0e72130a7cf43718cb6287b13213daf72ef9cbb9ebc",
+      "members": 143,
+      "sha256": "a38214fb4cd37379df98a1c420b5eb6b87dc5d8ee897fab6c035d7fcb3e6c2fa"
+    }
+  ],
+  "exact_shared_objects": 142,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "a7041d7fbe3cb0e491959617414f298e53d466ff660b5a6bb271f6f5a3264272",
+  "scope": "Exact same-trajectory uninterrupted and checkpoint-split four-epoch parity for the fixed full52 research template. Includes a fresh rebuilt continuation regression. No comparative runtime or quality admission.",
+  "stored_expanded_bytes": 4236322,
+  "version": "role-checkpoint-continuous-package-v1"
+}

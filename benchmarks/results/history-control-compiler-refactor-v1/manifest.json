@@ -1,0 +1,135 @@
+{
+  "version": "history-controls-compiler-refactor-v1",
+  "scope": "Local strict MSVC 14.44 baseline and named-recursive-function refactor both passed complete independent control test with byte-identical native stdout. Latest MSVC 14.52 CI remains unverified on refactor.",
+  "historical_windows_failure": {
+    "run": 46932336847,
+    "job": 143644270408,
+    "compiler": "MSVC 14.52.37025",
+    "exit": "0xC00000FD",
+    "source": "virtual_dyadic_history_controls.cpp"
+  },
+  "baseline_commit": "983cdb70f57d0ba42750bfb505bbd060e463ca92",
+  "refactor_commit": "8ead8f3",
+  "archive": {
+    "bytes": 205374,
+    "sha256": "d2e8e7c323136081ef666b5404a7cb7bba27f25d84a999a8e8fd319ef160797c"
+  },
+  "members": {
+    "history-compiler-baseline-controls1/native-identity.json": {
+      "bytes": 258,
+      "sha256": "fb1c992fc0146620c7a8df46ed8c23e2a63693c7fe8c0e1a55acf1076e62248b"
+    },
+    "history-compiler-baseline-controls1/process.json": {
+      "bytes": 618,
+      "sha256": "a2574aa96f78c83e4fe2f23d213d9cbd9cadb84292e35729505242afbc2763c4"
+    },
+    "history-compiler-baseline-controls1/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-compiler-baseline-controls1/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-compiler-baseline-controls1/stdout.bin": {
+      "bytes": 600954,
+      "sha256": "74de3b1babcd916b152b15a60fe6373d5595fd420b71dc8db377a28a82b8e5ec"
+    },
+    "history-compiler-baseline1/build.log": {
+      "bytes": 37,
+      "sha256": "cf8487652b48b265388a1c227593efbc4bd8704cadaeb965197a940403b1fce4"
+    },
+    "history-compiler-baseline1/compiler-version.log": {
+      "bytes": 192,
+      "sha256": "7ab3c29b079e023c33e4f786d2aa6642bf4615ec683304477750f1c010ce0868"
+    },
+    "history-compiler-baseline1/native-exact-build-manifest.json": {
+      "bytes": 6489,
+      "sha256": "4501a80a054916b978d233d638d6039a6e1d20be52f54260ee62a4ef904977ac"
+    },
+    "history-compiler-refactor-controls1/native-identity.json": {
+      "bytes": 258,
+      "sha256": "170461a3bf8e780dfd5219105ae31f31cfdb37bd5a7f0d7675d8baa5cf50f935"
+    },
+    "history-compiler-refactor-controls1/process.json": {
+      "bytes": 619,
+      "sha256": "e632d1970e31ecaed9c2df0d3e8bc24443a6037804c6142449b886e0b40c73a6"
+    },
+    "history-compiler-refactor-controls1/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-compiler-refactor-controls1/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history-compiler-refactor-controls1/stdout.bin": {
+      "bytes": 600954,
+      "sha256": "74de3b1babcd916b152b15a60fe6373d5595fd420b71dc8db377a28a82b8e5ec"
+    },
+    "history-compiler-refactor1/build.log": {
+      "bytes": 37,
+      "sha256": "cf8487652b48b265388a1c227593efbc4bd8704cadaeb965197a940403b1fce4"
+    },
+    "history-compiler-refactor1/compiler-version.log": {
+      "bytes": 192,
+      "sha256": "7ab3c29b079e023c33e4f786d2aa6642bf4615ec683304477750f1c010ce0868"
+    },
+    "history-compiler-refactor1/native-exact-build-manifest.json": {
+      "bytes": 6489,
+      "sha256": "0e7a0ec34bb7cb8cf53906d24c323f5d5d1c8e762e34620ad8995753505df4ef"
+    },
+    "logs/history-compiler-baseline-controls1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/history-compiler-baseline-controls1.stderr": {
+      "bytes": 288,
+      "sha256": "e9734f85ee28aed0d8e8fcd4fe0eb2ce1a559639f90268179e68211d8fac05e6"
+    },
+    "logs/history-compiler-baseline-controls1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/history-compiler-baseline1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/history-compiler-baseline1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/history-compiler-baseline1.stdout": {
+      "bytes": 6655,
+      "sha256": "b70228dffc8efdd3e328f748f84f8600af7ddaad457398215783cf6f65a164b5"
+    },
+    "logs/history-compiler-refactor-controls1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/history-compiler-refactor-controls1.stderr": {
+      "bytes": 288,
+      "sha256": "7ccc415ae25d37595ac138af4d3e03e06cd6c88278f769448a62e1afde8442e3"
+    },
+    "logs/history-compiler-refactor-controls1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/history-compiler-refactor1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/history-compiler-refactor1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/history-compiler-refactor1.stdout": {
+      "bytes": 6655,
+      "sha256": "12384c204974e372eced46b7d972c97dd023b1245a88a84b1c20d921608579b4"
+    }
+  },
+  "stdout": {
+    "bytes": 600954,
+    "sha256": "74de3b1babcd916b152b15a60fe6373d5595fd420b71dc8db377a28a82b8e5ec"
+  }
+}

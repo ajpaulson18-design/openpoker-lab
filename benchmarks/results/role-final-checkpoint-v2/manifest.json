@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 276069,
+      "expanded_bytes": 870497,
+      "file": "observations.zip",
+      "manifest_sha256": "e14509e0d6dea64d50b4b9215e17fd4e8015b76088e5e956250e63a705dea757",
+      "members": 497,
+      "sha256": "6cfacab5f87b22ed52bdb8f0abe4a6a7e20740c20f98ca48c4fa9daae4a547f7"
+    },
+    {
+      "bytes": 35922,
+      "expanded_bytes": 65122,
+      "file": "builds.zip",
+      "manifest_sha256": "87180d8a4758ee6f75347cdadbca1d1c4358dc1bf700e2b0c4541271f7bea4c7",
+      "members": 47,
+      "sha256": "18cf839fe805f789d657be936d6331e999be311310ff59dd93c60b9de616b8d3"
+    },
+    {
+      "bytes": 941550,
+      "expanded_bytes": 2215853,
+      "file": "objects.zip",
+      "manifest_sha256": "a1a77ec92a2377cf468847c90c5287c10249db2c0eef62a482012926212a2ef4",
+      "members": 111,
+      "sha256": "e2ef7bd4c64cbcc647ba7d9d7b43ab4484b4aed0078890b64632f6fd2998a242"
+    }
+  ],
+  "exact_shared_objects": 110,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "4a9f5c64da2ac9bd3adc906dd213f5227f74fd2103b19fd8e46590f1f1f1436e",
+  "scope": "Native final compact checkpoint in the same full52 T2 role walk. All raw worlds, policies, source, process receipts and refusals. No resume, time-to-quality, or longer lifetime.",
+  "stored_expanded_bytes": 3151472,
+  "version": "role-final-checkpoint-package-v1"
+}

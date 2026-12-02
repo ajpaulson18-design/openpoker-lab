@@ -1,0 +1,67 @@
+name: Native proof9 cold-row kernel study
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cold-kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Authenticate and independently replay original measurements and missed gates
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_cold_kernel > "$RUNNER_TEMP/cold-kernel-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof9_cold_kernel > "$RUNNER_TEMP/cold-kernel-saved-optimized.json"
+      - name: Reproduce fresh numerical parity, physical bytes and fixed-limb controls
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for mode in baseline limb; do
+            python -B -m scripts.build_role_proof9_cold_kernel --variant "$mode" --output-dir "$RUNNER_TEMP/cold-kernel-$mode" ${{ matrix.flags }}
+          done
+          # Timing gates are measured and retained, but are not machine-independent CI assertions.
+          python -B -m scripts.run_role_proof9_cold_kernel_study "$RUNNER_TEMP/cold-kernel-baseline/native-role-proof9-cold-kernel-baseline$suffix" "$RUNNER_TEMP/cold-kernel-limb/native-role-proof9-cold-kernel-limb$suffix" ../cold-kernel-current > "$RUNNER_TEMP/cold-kernel-fresh.jsonl"
+      - name: Preserve actual execution and physical bank files
+        shell: python
+        if: always()
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'cold-kernel-evidence';out.mkdir(exist_ok=True)
+          p=Path.cwd().parent/'cold-kernel-current'
+          if p.is_dir():shutil.copytree(p,out/p.name)
+          for label in ('cold-kernel-baseline','cold-kernel-limb'):
+              src=temp/label
+              if src.is_dir():
+                  dst=out/label;dst.mkdir()
+                  for n in ('build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json','source-identity.json'):
+                      if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+                  if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('cold-kernel-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-kernel-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/cold-kernel-evidence
+          if-no-files-found: warn

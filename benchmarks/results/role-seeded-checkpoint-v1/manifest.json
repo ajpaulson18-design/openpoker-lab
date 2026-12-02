@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 430842,
+      "expanded_bytes": 1076829,
+      "file": "observations.zip",
+      "manifest_sha256": "a3a4ad32127233972e51c20910cc07b813b872def2802f63a9076a27ac48bf0d",
+      "members": 835,
+      "sha256": "a7b21cffa1979a012ec79bb01524b61417c868b76ab0068365f84145dfe0c4e0"
+    },
+    {
+      "bytes": 71849,
+      "expanded_bytes": 129259,
+      "file": "builds.zip",
+      "manifest_sha256": "761fa4139dbbc1274192a0e277527227f5d76a6e91a7424cae11ea25721ec36d",
+      "members": 96,
+      "sha256": "90077a30e49c885a91814aa40294296dcd73a70e1b865c98f7ee0d0322286a3d"
+    },
+    {
+      "bytes": 1024034,
+      "expanded_bytes": 2917939,
+      "file": "objects.zip",
+      "manifest_sha256": "127401b5c72703abe1b252cb4bfa282d986202ed7463a1b0444a293e65429cc4",
+      "members": 142,
+      "sha256": "a99f4addd7a761acc3de94d377968db2016048da95480ead7bf559c99303aba8"
+    }
+  ],
+  "exact_shared_objects": 141,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "268ed0d89ffb555183db8ea5b4a0ff72d4fcff4b6952c58c8f2c58539624e63b",
+  "scope": "Exact seed/tape parity on twelve new full52 T2 requests. Source-frozen native rejections and historical supplied-checkpoint regression. No checkpoint import, expanded epoch count or solver-quality claim.",
+  "stored_expanded_bytes": 4124027,
+  "version": "role-seeded-checkpoint-package-v1"
+}

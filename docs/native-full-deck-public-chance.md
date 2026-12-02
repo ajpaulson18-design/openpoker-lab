@@ -197,3 +197,9 @@ Growing row storage, complete policy export, sampling variance, finite-run
 convergence and an independent full-game exploitability bound remain unsolved.
 The current selected-game certificate and a sampled best response cannot certify
 a full52 strategy. No component-only result satisfies the overall goal.
+
+## History control compiler compatibility
+
+The Windows 14.52 compiler stack-overflow exit in the [previous component build](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/46932336847/job/143644270408) is preserved as a build failure. The history test probe now uses concrete named recursive walkers rather than recursive generic closures. Both local strict MSVC 14.44 builds and independent checks passed with byte-identical complete native output, including all 5,525 literal rows and rejection diagnostics. The [local observations](../benchmarks/results/history-control-compiler-refactor-v1/manifest.json) retain the manifests, actual child exits and output. The new Windows 14.52 CI result remains necessary to establish whether this addresses the compiler failure. No solver arithmetic or acceptance check changed.
+
+The subsequent fresh [component workflow](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/46948446883) passed all three jobs, including [the Windows 14.52 compiled component](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/46948446883/job/143703003495). This confirms the compiler-complexity refactor with all independent tests still enabled.

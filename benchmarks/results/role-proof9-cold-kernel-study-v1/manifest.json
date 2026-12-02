@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 645759,
+      "expanded_bytes": 7911031,
+      "file": "observations.zip",
+      "manifest_sha256": "2b3247afc46a156b75225f186da5a5409a4142ac51642f7cdd054038569db9cb",
+      "members": 912,
+      "sha256": "e5c52851f929eadd4ef23e87935a37f421b720fdbceb9d10091304d1447f881b"
+    },
+    {
+      "bytes": 106239,
+      "expanded_bytes": 194273,
+      "file": "builds.zip",
+      "manifest_sha256": "c08887f3a4e85eb9fa602618ae27b3bb73cca354dd8f9446d2d4a0dcefee03fc",
+      "members": 148,
+      "sha256": "c2a22f6ad7addd1d74cba4cc900e6a831aee5fdecf451b3d144bc77087ff6bd1"
+    },
+    {
+      "bytes": 1203494,
+      "expanded_bytes": 2928052,
+      "file": "objects.zip",
+      "manifest_sha256": "eba4e203e64ce3299dfe9b70ca9f0881a388c5889dce2eb25d7e10fc3e0acd15",
+      "members": 180,
+      "sha256": "1f147af0945d11b86d2520939ed395e838e9209c85a62c1fedb9081beab94a65"
+    }
+  ],
+  "exact_shared_objects": 179,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "c15bcd04999e5b65d70f6116f5075dfb87cec8b62d115211ba9f43046423d9f9",
+  "scope": "121 actual exits; independent fixed-limb signed controls and identical native training transcripts plus physical backing bytes, predeclared whole-walk speed miss and candidate observer-gate miss. Unchanged resource reservation and quality refusal.",
+  "stored_expanded_bytes": 11033356,
+  "version": "role-proof9-cold-kernel-study-package-v1"
+}

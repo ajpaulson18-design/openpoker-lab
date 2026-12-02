@@ -1,0 +1,63 @@
+name: Native proof9 direct Stage
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  direct-stage:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Reproduce the original exact data and measured timing pass
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_direct_stage > "$RUNNER_TEMP/direct-stage-replay-normal.json"
+          python -O -B -m scripts.replay_role_proof9_direct_stage > "$RUNNER_TEMP/direct-stage-replay-optimized.json"
+      - name: Build and independently validate portable direct Stage math and authorization
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_direct_stage --output-dir "$RUNNER_TEMP/direct-stage-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_direct_stage_matrix "$RUNNER_TEMP/direct-stage-build/native-role-proof9-direct-stage-five-worlds$suffix" ../direct-stage-current > "$RUNNER_TEMP/direct-stage-fresh.jsonl"
+      - name: Retain actual fresh native evidence
+        shell: python
+        if: always()
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'direct-stage-evidence';out.mkdir(exist_ok=True)
+          p=Path.cwd().parent/'direct-stage-current'
+          if p.is_dir():shutil.copytree(p,out/p.name)
+          p=temp/'direct-stage-build'
+          if p.is_dir():
+              dst=out/p.name;dst.mkdir()
+              for n in ('build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json','source-identity.json'):
+                  if (p/n).is_file():shutil.copyfile(p/n,dst/n)
+              if (p/'source').is_dir():shutil.copytree(p/'source',dst/'source')
+          for p in temp.glob('direct-stage-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof9-direct-stage-${{ matrix.label }}
+          path: ${{ runner.temp }}/direct-stage-evidence
+          if-no-files-found: warn

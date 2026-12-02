@@ -1,0 +1,3120 @@
+{
+  "status": "saved-exact-expanded-native-training-and-quality-replay-pass",
+  "original_native_exits": 56,
+  "original_python_partition_exits": 108,
+  "native_calls_during_replay": 0,
+  "training": {
+    "status": "verified-native-proof11-expanded-training-completed",
+    "source_head": "a6c903306687f4e76d0dfe9ef6d567013787c519",
+    "source_files": 178,
+    "physical_census": {
+      "deck": [
+        0,
+        1,
+        16,
+        17,
+        24,
+        32,
+        33,
+        35,
+        37,
+        43,
+        48
+      ],
+      "holding_counts": [
+        3,
+        3
+      ],
+      "compatible_pairs": 7,
+      "normalizer": 82,
+      "runouts_per_compatible_pair": 420,
+      "joint_worlds": 2940,
+      "chance_denominator": 34440,
+      "prefix_support": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          69
+        ],
+        [
+          0,
+          0,
+          4,
+          324
+        ],
+        [
+          0,
+          0,
+          5,
+          1100
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          3,
+          35
+        ],
+        [
+          0,
+          1,
+          4,
+          140
+        ],
+        [
+          0,
+          1,
+          5,
+          420
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          3,
+          69
+        ],
+        [
+          0,
+          2,
+          4,
+          324
+        ],
+        [
+          0,
+          2,
+          5,
+          1100
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          69
+        ],
+        [
+          1,
+          0,
+          4,
+          324
+        ],
+        [
+          1,
+          0,
+          5,
+          1100
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          60
+        ],
+        [
+          1,
+          1,
+          4,
+          260
+        ],
+        [
+          1,
+          1,
+          5,
+          820
+        ],
+        [
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          60
+        ],
+        [
+          1,
+          2,
+          4,
+          260
+        ],
+        [
+          1,
+          2,
+          5,
+          820
+        ]
+      ],
+      "prefix_aggregate_by_seat": [
+        [
+          3,
+          173,
+          788,
+          2620
+        ],
+        [
+          3,
+          189,
+          844,
+          2740
+        ]
+      ],
+      "full_information_rows": 850866,
+      "full_action_slots": 1997617,
+      "geometry_counting_bounds": {
+        "pair_checks": 18,
+        "cover_recursion_nodes": 660,
+        "cover_edge_inspections": 1540,
+        "cover_edge_descriptor_checks": 56,
+        "peak_compatible_opponent_edges": 3,
+        "support_entries": 24
+      },
+      "geometry_counting_observed": {
+        "pair_checks": 18,
+        "cover_recursion_nodes": 147,
+        "cover_edge_inspections": 330,
+        "cover_edge_descriptor_checks": 56,
+        "peak_compatible_opponent_edges": 3,
+        "support_entries": 24
+      },
+      "native_training_admitted": false,
+      "quality_evaluated": false,
+      "scope": "exact counting geometry with separately counted graph recursion and edge descriptor checks, not complete native work or timing"
+    },
+    "forecast": {
+      "epochs": 32,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 4096,
+        "read": 2201600,
+        "stage": 6493968,
+        "commit": 2062336,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 29020928,
+        "role": 8651264
+      },
+      "component": 71046768,
+      "role_combined": 74729968,
+      "borrowed_catalog": 3136000,
+      "borrowed_history": 460800,
+      "role_extra_history": 86400,
+      "catalog_work": 3152928,
+      "catalog_entries": 177984,
+      "history_work": 5828480,
+      "chance_work": 579584,
+      "parent_work": 33273408,
+      "raw_per_world": 900886,
+      "seed_work": 2925568,
+      "cold": {
+        "work": 29020928,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 3200,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 993184,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 15890944,
+      "work": 188728592,
+      "entries": 613264,
+      "payload_bits": 60755876,
+      "input_bytes": 4096,
+      "role_headroom": 270032,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      }
+    },
+    "results": [
+      {
+        "native_sha256": "5e6da40aa83e4a9be0162b87b7bbf9c2a0894c1233ec8fa18329a792da784b88",
+        "physical_sha256": "13d8ee61daed887a9299759da5ef670003d76a7722bab32cd47074dff2eae0be",
+        "canonical_state_sha256": "fcaa1c139eb3ada080ee434693789b2703f08cd6eb99f70b72fa3ad2ebe5c1f9",
+        "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+        "epochs": 32,
+        "rows": 572,
+        "slots": 1498,
+        "encounters": 621,
+        "quantized": 215,
+        "final_rows": 427,
+        "final_slots": 1110,
+        "typed_cells": [
+          424,
+          731,
+          424
+        ],
+        "logical_peak_cells": [
+          432,
+          742,
+          432
+        ],
+        "append_file_bytes": 168720,
+        "append_write_seeks": 32,
+        "peak_cached_records": 59,
+        "peak_cached_present": 9,
+        "component_work": 17637036,
+        "store_work": 7063244,
+        "quantizer_work": 119392,
+        "cold_work": 7360640,
+        "codec_work": 2993664,
+        "parent_work": 3709067,
+        "output_bytes": 266280,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 0
+      },
+      {
+        "native_sha256": "e851348b02cffea8445894d09e22e996cf1c85beb7133d3895b53be022d2410c",
+        "physical_sha256": "46c0189dc51d1c328f3ba3283fe9cc5d956942fb275e82f83791fee383a7b08e",
+        "canonical_state_sha256": "cbc3a866fd75c1c7d8a9eb75ef5cab3621c2d720583db5d5fb82888985d71932",
+        "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+        "epochs": 32,
+        "rows": 961,
+        "slots": 2523,
+        "encounters": 1040,
+        "quantized": 367,
+        "final_rows": 809,
+        "final_slots": 2117,
+        "typed_cells": [
+          823,
+          1399,
+          823
+        ],
+        "logical_peak_cells": [
+          830,
+          1410,
+          830
+        ],
+        "append_file_bytes": 284160,
+        "append_write_seeks": 32,
+        "peak_cached_records": 75,
+        "peak_cached_present": 15,
+        "component_work": 29258850,
+        "store_work": 11479978,
+        "quantizer_work": 238712,
+        "cold_work": 12374208,
+        "codec_work": 4673664,
+        "parent_work": 5139782,
+        "output_bytes": 455632,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 1
+      },
+      {
+        "native_sha256": "a3061baf528dc41f28f031b75671d2eac674cc9266ae5fa807814513633c5271",
+        "physical_sha256": "4992445f4deab2d50be331b6f098bafe8a31e61cb099dc019df7ca00517ba3a9",
+        "canonical_state_sha256": "f1a96da37bd4d82fc2d9df8f4e89a3b8ac96aa426d85ecd865dedf3440632620",
+        "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+        "epochs": 32,
+        "rows": 672,
+        "slots": 1725,
+        "encounters": 733,
+        "quantized": 256,
+        "final_rows": 523,
+        "final_slots": 1339,
+        "typed_cells": [
+          517,
+          891,
+          517
+        ],
+        "logical_peak_cells": [
+          526,
+          902,
+          526
+        ],
+        "append_file_bytes": 198024,
+        "append_write_seeks": 32,
+        "peak_cached_records": 69,
+        "peak_cached_present": 6,
+        "component_work": 20594542,
+        "store_work": 8176198,
+        "quantizer_work": 151336,
+        "cold_work": 8636160,
+        "codec_work": 3424256,
+        "parent_work": 4055207,
+        "output_bytes": 310400,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "seed_index": 2
+      }
+    ],
+    "refusals": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          8,
+          232,
+          203,
+          203,
+          190,
+          485,
+          80,
+          8,
+          190,
+          203,
+          190,
+          56240,
+          56240,
+          56720
+        ],
+        "diagnostic": "role lifetime row quota",
+        "physical_sha256": "f694dcf3ec3d51369b46544b525961385066797840e205daf6d28f963e2ac11b",
+        "spool_sha256": "936a64e5e41c78671546d58363865a071e30bcc4cfe33799d5f14306a662b64d",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          8,
+          240,
+          211,
+          211,
+          190,
+          485,
+          80,
+          8,
+          190,
+          211,
+          190,
+          56240,
+          56240,
+          56720
+        ],
+        "diagnostic": "role lifetime observed slot quota",
+        "physical_sha256": "f694dcf3ec3d51369b46544b525961385066797840e205daf6d28f963e2ac11b",
+        "spool_sha256": "90cf5cdb55ac4fe6b21228fedf792c8391867719fc74a4cc67bc0945a11721e2",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          6,
+          204,
+          178,
+          178,
+          153,
+          387,
+          65,
+          6,
+          153,
+          178,
+          153,
+          45288,
+          45288,
+          45232
+        ],
+        "diagnostic": "role epoch role encounter bound",
+        "physical_sha256": "81400e00f98b332ace82dd664a58ff52419f86358a5275ed20ddb302c2199690",
+        "spool_sha256": "06b1d11953849312d06bb4590d7f26d935ddc3c58b3d666a04ed5a7f9eb2542d",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          33,
+          29,
+          29,
+          3,
+          11,
+          1,
+          0,
+          3,
+          29,
+          3,
+          0,
+          888,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded",
+        "physical_sha256": "e54d6f9c7dcbe835fc8aa4085a0cbdb81f5cf0e3f476f3eaa37c977f5e723543",
+        "spool_sha256": "78b1f8ede757ee352d82d400cb25655140fb36a4194c454fe15c53b319550e6d",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "wrong-magic",
+        "diagnostic": "role input version magic",
+        "native_stdout_bytes": 0
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory",
+        "native_stdout_bytes": 0
+      }
+    ],
+    "native_calls": 14,
+    "complete_unique_training_epochs": 96,
+    "native_T32_admitted": true,
+    "range": "expanded",
+    "wire_domain": 4,
+    "quality_evaluated": false,
+    "quality_gate": null,
+    "exhaustive_eleven_card_admitted": false,
+    "full_nlhe_quality_claim": false
+  },
+  "quality": {
+    "status": "verified-exact-expanded-native-saved-policy-quality",
+    "source_head": "a6c903306687f4e76d0dfe9ef6d567013787c519",
+    "source_files": 149,
+    "native_parent_sha256": "c08582c25d45c89a91f256170b4b5897614aa12d60053c2848e68a663402fd95",
+    "joint_worlds": 2940,
+    "quality_gate": false,
+    "actual_python_partition_exits": 54,
+    "native_calls": 0,
+    "controls": [
+      "missing",
+      "duplicate",
+      "denominator",
+      "wrong_policy",
+      "wrong_phase",
+      "excessive_payoff"
+    ],
+    "max_partition_reservation": {
+      "work": 359233052,
+      "created_bits": 13755235840,
+      "entries": 7472832
+    },
+    "max_observed_world_visits": 1392300,
+    "full_nlhe_quality_claim": false,
+    "results": [
+      {
+        "seed_index": 0,
+        "kind": "current",
+        "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+        "quality": {
+          "profile_sb": "-7/41",
+          "profile_bb": "7/41",
+          "best_responses": [
+            "7931319062167025949891119413156446303233350810981485919139794021693777430549181/5934344573412455015458012981695255277480086714114078907022201180405547894046720",
+            "7/41"
+          ],
+          "gains": [
+            "8944499842993542659847365531982465496949463176805840854485047881763017314898621/5934344573412455015458012981695255277480086714114078907022201180405547894046720",
+            "0"
+          ],
+          "exploitability": "8944499842993542659847365531982465496949463176805840854485047881763017314898621/11868689146824910030916025963390510554960173428228157814044402360811095788093440",
+          "exploitability_bb": 0.7536215442449564,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -42733246792748089525047878297468998333752418447459128225195744032911615598806846161483787908417553743164528845966216445728657481303865559902230980559981515798339327749571016152259718018844022985628743084366949048344575716792909450413342720,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 2520,
+                "largest_integer_bits": 793,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270287124,
+                  "created_bits": 4504860160,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 96149805283683201431357726169305246250942941506783038506690424074051135097315403863338522793939495922120189903423987002889479332933697509780019706259958410546263487436534786342584365542399051717664671939825635358775295362784046263430021120,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1260,
+                "largest_integer_bits": 794,
+                "policy_lookups": 840,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 191280004,
+                  "created_bits": 2309330944,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -128199740378244268575143634892406995001257255342377384675587232098734846796420538484451363725252661229493586537898649337185972443911596679706692941679944547395017983248713048456779154056532068956886229253100847145033727150378728351240028160,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 2520,
+                "largest_integer_bits": 795,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270287124,
+                  "created_bits": 4504860160,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -19950822577310803988635255790313732883294244882210579860473834736913480214184792279532022268413712253745171512254501893922807597218178446429756619134758438777464476766034040898543396892546391554045072574842129135407374828904983985309876224,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 981120,
+                "largest_integer_bits": 797,
+                "policy_lookups": 193620,
+                "implicit_default_lookups": 188851,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 332917524,
+                  "created_bits": 11018421760,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 708203571464516025756487269685518806092778168394483902694829327682761507710571100267237204078831430993956281212191529525151626417500781722240261268198150684530293036995180418868801688204641833897033793706951391903042746922679886295880171520,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 463680,
+                "largest_integer_bits": 797,
+                "policy_lookups": 91140,
+                "implicit_default_lookups": 89437,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220874884,
+                  "created_bits": 5387198464,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -102839674284205652649463942501845233215382415387226134610567539245172485622754648574950342732023024196428413328666737710221550184503268214616294685069753035215755517238526545917945481022254526829964288022367787807570226252432802446177206272,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 980820,
+                "largest_integer_bits": 798,
+                "policy_lookups": 193560,
+                "implicit_default_lookups": 189049,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 332898324,
+                  "created_bits": 11016424960,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -64099870189122134287571817446203497500628627671188692337793616049367423398210269242225681862626330614746793268949324668592986221955798339853346470839972273697508991624356524228389577028266034478443114626550423572516863575189364175620014080,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 3360,
+                "largest_integer_bits": 797,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270340892,
+                  "created_bits": 4510451200,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 85466493585496179050095756594937996667504836894918256450391488065823231197613692322967575816835107486329057691932432891457314962607731119804461961119963031596678655499142032304519436037688045971257486168733898096689151433585818900826685440,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1680,
+                "largest_integer_bits": 794,
+                "policy_lookups": 840,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 230906448,
+                  "created_bits": 3491461888,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 53416558490935111906309847871836247917190523059323910281494680041139519498508557701854734885521942178955661057457770557160821851629831949877788725699976894747924159686963770190324647523555028732035928855458686310430719645991136813016678400,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1680,
+                "largest_integer_bits": 794,
+                "policy_lookups": 840,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 230906448,
+                  "created_bits": 3491461888,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seed_index": 0,
+        "kind": "average",
+        "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+        "quality": {
+          "profile_sb": "-2300908152503914281981235818507928444112265493944143644672369072559736264509065778179945074566302744747334465181220874174024819731735509564001/13670987456370388342384619216165752101895868941419169926400421866035182022724498488991208672778658992353368060788630688033959488219539457441792",
+          "profile_bb": "2300908152503914281981235818507928444112265493944143644672369072559736264509065778179945074566302744747334465181220874174024819731735509564001/13670987456370388342384619216165752101895868941419169926400421866035182022724498488991208672778658992353368060788630688033959488219539457441792",
+          "best_responses": [
+            "163427044844584676566941597617413952489046240974691235026518183115616105501045399/124621236041661555324618272615600360827081820996395657047466224788516505774981120",
+            "206070709364686982506613153325780527542049414815382512766452721011/295162379969491333811547597121224746831278245898023387988156743680"
+          ],
+          "gains": [
+            "303433569368859910548603756351180137082916227634405770767740781152575537546167318954460704314073216005439961054100600921279607248576837168540591/205064811845555825135769288242486281528438034121287548896006327990527730340867477334868130091679884885300520911829460320509392323293091861626880",
+            "5174025024769457018645159769640032098509539007183229099829456045474071663457422397869065579453497521881904217347024562013356090898400890852941/9764991040264563101703299440118394358497049243870835661714587047167987159088927492136577623413327851680977186277593348595685348728242469601280"
+          ],
+          "exploitability": "250432667023345121091190121738231059380623617885035994246714355482009323959235223/249242472083323110649236545231200721654163641992791314094932449577033011549962240",
+          "exploitability_bb": 1.0047752492986994,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -123892963386549071394122830191113401670829703458494082481460628165451585857768021856171330230187358420450285301476574154642024032065532775171001458387680807662882980446773534374704422983743216334154276080642324281254019664228512776815902720,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 795,
+                "policy_lookups": 546840,
+                "implicit_default_lookups": 537536,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 217601384276707358278332594680461138507259739303199488867562584631324338995427019121425016933979119545512139741782335241704957831933356099777880539615297607249041381469827632013695038382165559621279124056821379107095527621185192784381870080,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 464100,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 179519,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -167429070659054685024744924876733548369299460682228500517293701993810894156238849396864921473586192833289095512777320031690931866520636222643595981522232933345190093913643790857939697228842582481916475742687421138687679539191631080062976000,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 795,
+                "policy_lookups": 546840,
+                "implicit_default_lookups": 538020,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -22715687864390514546959930731094945773683710889297837742964435547601131497545426255404730792214083817129325829969842850952103730489920031773466614022792485233316934833408994977032548299298846354207577030337970113189641975859236315013840896,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 796,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268546,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 708203571464516025756487269685518806092778168394483902694829327682761507710571100267237204078831430993956281212191529525151626417500781722240261268198150684530293036995180418868801688204641833897033793706951391903042746922679886295880171520,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 464100,
+                "largest_integer_bits": 797,
+                "policy_lookups": 91140,
+                "implicit_default_lookups": 89437,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -111078362933928974318092823672358453378605299438058932220077428557371435817803263044785505657811958665916057815898811609891749954893648056751179531587618829165668813646984749880464654088220036996209079461726540098840469848880208057464782848,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 798,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268897,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -65382377599510883640349104376694663943717911682401509035592519949176755770772490773233699360939133474482264325853829032055760733396518183960911784269471214450971225438743163014785874257941994929725682270893227892548862004085976930203992064,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 797,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 269629,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 228423190937602292309155453906154490583922016584325464193248728428742652306427354033375190043235651812649549642439922232210690730371628597060576058372556523582147702115353983374262928834433002650196134545348156594940454739953619862961520640,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 928200,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 179272,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 142764494336001432693222158691346556614951260365203415120780455267964157691517096270859493777022282382905968526524951395131681706482267873162860036482847827238842313822096239608914330521520626656372584090842597871837784212471012414350950400,
+              "retained_rows": 427,
+              "retained_slots": 1110,
+              "receipt": {
+                "world_occurrence_visits": 928200,
+                "largest_integer_bits": 795,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 179294,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seed_index": 1,
+        "kind": "current",
+        "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+        "quality": {
+          "profile_sb": "199951093690639980180068391867179929263345110540193959347629517157103030597099140575810807479809659519622820238690657531637719/867305431052806161824912884138995604254866944049136959701459219400020398102040485722648244096906453720039670176830646095183872",
+          "profile_bb": "-199951093690639980180068391867179929263345110540193959347629517157103030597099140575810807479809659519622820238690657531637719/867305431052806161824912884138995604254866944049136959701459219400020398102040485722648244096906453720039670176830646095183872",
+          "best_responses": [
+            "39859713854438167178387596508748448770200685687273973432182237187923024893016263/20770206006943592554103045435933393471180303499399276174577704131419417629163520",
+            "97973887625311513/252201579132747776"
+          ],
+          "gains": [
+            "51256748782630257373388185521140474132789506339567231199513135178680126462878581176302914026358663544949003083202131718907098523/30355690086848215663871950944864846148920343041719793589551072679000713933571417000292688543391725880201388456189072613331435520",
+            "3758140088485889451065035526522963274090334925142076044423816126799534168806488709042924321518554316695013934594500859113295585/6071138017369643132774390188972969229784068608343958717910214535800142786714283400058537708678345176040277691237814522666287104"
+          ],
+          "exploitability": "47928409682102910980211079589541775632655695113412286100873050412212255817038023/41540412013887185108206090871866786942360606998798552349155408262838835258327040",
+          "exploitability_bb": 1.1537779082711117,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -42733246792748089525047878297468998333752418447459128225195744032911615598806846161483787908417553743164528845966216445728657481303865559902230980559981515798339327749571016152259718018844022985628743084366949048344575716792909450413342720,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 2520,
+                "largest_integer_bits": 793,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270287124,
+                  "created_bits": 4504860160,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 271914407388316235468398026681571652014528877872612342091658739731386846122227156101516601446632999184749072458457669168239561282889123625786125271687047351351469980838513481732788127410941906698347430107296084667118278847368120219876720640,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 376017,
+                "largest_integer_bits": 796,
+                "policy_lookups": 147513,
+                "implicit_default_lookups": 145662,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 215264452,
+                  "created_bits": 4803713536,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -128199740378244268575143634892406995001257255342377384675587232098734846796420538484451363725252661229493586537898649337185972443911596679706692941679944547395017983248713048456779154056532068956886229253100847145033727150378728351240028160,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 2520,
+                "largest_integer_bits": 795,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270287124,
+                  "created_bits": 4504860160,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 50208451024054150530181529152796546057555388503865331421832930391823097021417862828643642161889310755175366840837024957830240303890195043656803225833887599387532414794713205418082709950308613942761560321013261722050720026547931354123730944,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1300763,
+                "largest_integer_bits": 796,
+                "policy_lookups": 256179,
+                "implicit_default_lookups": 251460,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 353374676,
+                  "created_bits": 13145965568,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 707822744609306241142462880426575547344267807326250172982880700547539623488341694686866331876851871212351196434611341016990468894010556222688658439571663554310178865700711668478159292892131663310353269726513566886417224870361650955062083584,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 429054,
+                "largest_integer_bits": 797,
+                "policy_lookups": 84570,
+                "implicit_default_lookups": 82906,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 218658820,
+                  "created_bits": 5156727808,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 82556694239810377817292793467936485432807688190331940845323947024706521298659732033784593004239242446561730914040633362885639555274266233152200471498424930017409276455701333321264249110849716147317311141901775507604660771991554823756447744,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1311082,
+                "largest_integer_bits": 797,
+                "policy_lookups": 258146,
+                "implicit_default_lookups": 253416,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 354035092,
+                  "created_bits": 13214648832,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 31274918062884564129933348982639718213544663034690104440085523435132464718038538755141182472046122122724478595922292825363243754104683863247773665173482682324425788005325894132063028749416368103061425483449807900142606869352371671636377600,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 409791,
+                "largest_integer_bits": 797,
+                "policy_lookups": 81321,
+                "implicit_default_lookups": 78426,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 296352476,
+                  "created_bits": 7215655936,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 85466493585496179050095756594937996667504836894918256450391488065823231197613692322967575816835107486329057691932432891457314962607731119804461961119963031596678655499142032304519436037688045971257486168733898096689151433585818900826685440,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1680,
+                "largest_integer_bits": 794,
+                "policy_lookups": 840,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 230906448,
+                  "created_bits": 3491461888,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 53416558490935111906309847871836247917190523059323910281494680041139519498508557701854734885521942178955661057457770557160821851629831949877788725699976894747924159686963770190324647523555028732035928855458686310430719645991136813016678400,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1680,
+                "largest_integer_bits": 794,
+                "policy_lookups": 840,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 230906448,
+                  "created_bits": 3491461888,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seed_index": 1,
+        "kind": "average",
+        "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+        "quality": {
+          "profile_sb": "3816446011417664732402626829273989822541144607775539907438550092463331771039232043943914779982239222433685920004901856715918054136618542587941913755558234033/38480408758935253675777451744850778385865779905100168994066621343481462766311079823421379235739012837470391432995214965950273643670286655746264572647461355520",
+          "profile_bb": "-3816446011417664732402626829273989822541144607775539907438550092463331771039232043943914779982239222433685920004901856715918054136618542587941913755558234033/38480408758935253675777451744850778385865779905100168994066621343481462766311079823421379235739012837470391432995214965950273643670286655746264572647461355520",
+          "best_responses": [
+            "96380556456167834760824638015405758672106619023868788869891956933272593861879689/62310618020830777662309136307800180413540910498197828523733112394258252887490560",
+            "15235966278064541502900879970645551071757529164980032781087845049/21083027140677952415110542651516053345091303278430241999154053120"
+          ],
+          "gains": [
+            "33422471573676689136709279131634804902121202730761909622291180066743315651845945903615749373315825323214013564821888663884729483761894493825694970571374371273/23088245255361152205466471046910467031519467943060101396439972806088877659786647894052827541443407702482234859797128979570164186202171993447758743588476813312",
+            "31624891464019977174713562538374602983029654635509573811852953088128224840985696286340482172831220921245921776083125663495849252849749735229597287882705749937/38480408758935253675777451744850778385865779905100168994066621343481462766311079823421379235739012837470391432995214965950273643670286655746264572647461355520"
+          ],
+          "exploitability": "141410260615634683232309409242625340635019119214690009714833585392198046930872201/124621236041661555324618272615600360827081820996395657047466224788516505774981120",
+          "exploitability_bb": 1.1347204144914793,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -65330555968428425832694326289683684954625844433118450928433967659046094134927231183677417439734675738535137446287885388846633991969012517360680460631300928451996805886229105190923576944653924168391776811016812083078292810340028803417374720,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1243620,
+                "largest_integer_bits": 794,
+                "policy_lookups": 486360,
+                "implicit_default_lookups": 476933,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 349717524,
+                  "created_bits": 12765621760,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 259617290169606558328186619214904110281106444991154845335717691391399992716211658864662341073702898479784192361873846020405707148134290592544275689095713915612954319009311196326373384304412814753547671675804570639319178025764289304242159616,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 463680,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 178076,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220874884,
+                  "created_bits": 5387198464,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -150844795068912174054306649591943171325246044721750918862836708522095456686768554504313118455734959746601487260545057863336299184029190158888523873085837855956387025824519869498821070465704420246705602034188740385244437640123757082332626944,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 795,
+                "policy_lookups": 546840,
+                "implicit_default_lookups": 537388,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 7927901888995960472400562401976735081796601218436125995276850225879610764373999314295920225955941774958198034239934179958049044640379068820738120371536080231454524944133268485274701338335734042396380141524241940237551546899722130035834880,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 796,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268414,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 705450206781178093760902243658340047566971055692110460346557896625605835956077244607188027825741035973328168315233030285517473482892174541880748474591863587064144675703907739402204642509207897765263322941589070148237661475441663568410312704,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 464100,
+                "largest_integer_bits": 797,
+                "policy_lookups": 91140,
+                "implicit_default_lookups": 89154,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -35865897785169682631984186358213139041638027249618775383180902361663885553189611418562671839226417266345424646486443653258429853485896635435376245847378229199369624112614960751063871602953922308553968219990155081672929897930958938268762112,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 797,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268467,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 2258087294533113900414338826598355417096746751621129398168686842242141359993309866785350677509017390954771690709191773331902128959047974285404272710288718519086268162465712208336122185953657454255252007568879042276307656624368912156327936,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 1342320,
+                "largest_integer_bits": 797,
+                "policy_lookups": 263340,
+                "implicit_default_lookups": 258450,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 356034332,
+                  "created_bits": 13422568960,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 193403443594926307496400508111209428299402117247479881183372356910205037278309648109931866808123247243106226960054765654609073492534201798343471771333568519276254962496224874680567323953530942203749859484295707574103985652759753443969597440,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 878640,
+                "largest_integer_bits": 795,
+                "policy_lookups": 172200,
+                "implicit_default_lookups": 168973,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 287031888,
+                  "created_bits": 9328507648,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 120877152246828942185250317569505892687126323279674925739607723068878148298943530068707416755077029526941391850034228534130670932833876123964669857083480324547659351560140546675354577470956838877343662177684817233814991032974845902480998400,
+              "retained_rows": 809,
+              "retained_slots": 2117,
+              "receipt": {
+                "world_occurrence_visits": 878640,
+                "largest_integer_bits": 795,
+                "policy_lookups": 172200,
+                "implicit_default_lookups": 168919,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 287031888,
+                  "created_bits": 9328507648,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seed_index": 2,
+        "kind": "current",
+        "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+        "quality": {
+          "profile_sb": "12062546038787863496209357682982458535996611016889692316664996642187033704104644771373337808670894437536080217197296586661431/1897230630428013478991996934054052884307521440107487099346942042437544620848213562518293033961982867512586778511817038333214720",
+          "profile_bb": "-12062546038787863496209357682982458535996611016889692316664996642187033704104644771373337808670894437536080217197296586661431/1897230630428013478991996934054052884307521440107487099346942042437544620848213562518293033961982867512586778511817038333214720",
+          "best_responses": [
+            "296433430233000857804952241689894726640006457348401518341509559477/147581189984745666905773798560612373415639122949011693994078371840",
+            "28917100682442188077915056246976916422483741640051959306071517071/29516237996949133381154759712122474683127824589802338798815674368"
+          ],
+          "gains": [
+            "759747741402806008848447691826060079327328481317654122366321420614894818338206329096237301636102878075192842989028912349772277/379446126085602695798399386810810576861504288021497419869388408487508924169642712503658606792396573502517355702363407666642944",
+            "1870782114690146372561221455117559981701011528809347212154506902775606775919138925817262479518303331299274014280621129138249271/1897230630428013478991996934054052884307521440107487099346942042437544620848213562518293033961982867512586778511817038333214720"
+          ],
+          "exploitability": "3445460419103217173394746272849838349628321605848916522436462069/2305956093511651045402715602509568334619361296078307718657474560",
+          "exploitability_bb": 1.4941569914526254,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -130812852330491902563073413685971688946810604961465248872298726872900958721010055128022818946453561317046308474507153010969546320376174973868606610668933944333271055481359555273490513361156737876794467917801158636416124068982851572334592000,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 155454,
+                "largest_integer_bits": 795,
+                "policy_lookups": 63786,
+                "implicit_default_lookups": 59868,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 280074900,
+                  "created_bits": 5522788864,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 261797486344075700888998517479666888546767913579916778260585633643926981952055491102481584685109638443479227788867111962269690594870966606437365145013621478386386630346100219274891262590216188246625110882486700240796404600609724343028547584,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 46362,
+                "largest_integer_bits": 796,
+                "policy_lookups": 19620,
+                "implicit_default_lookups": 18051,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 194166532,
+                  "created_bits": 2609529856,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -128199740378244268575143634892406995001257255342377384675587232098734846796420538484451363725252661229493586537898649337185972443911596679706692941679944547395017983248713048456779154056532068956886229253100847145033727150378728351240028160,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 2520,
+                "largest_integer_bits": 795,
+                "policy_lookups": 1260,
+                "implicit_default_lookups": 0,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 270287124,
+                  "created_bits": 4504860160,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 59776152802511401387046074318786584030244854843052612090184223595607781011968269638100066609257124838629180945019916148340035682610197538994262906430270904573668515023788483914871230889312307416202904476206230193895765163491211629538836480,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 563328,
+                "largest_integer_bits": 796,
+                "policy_lookups": 112656,
+                "implicit_default_lookups": 108580,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 306178836,
+                  "created_bits": 8237598208,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 713477647585949004316898552037957787161175649008929079296849747249162680304815415465624678716903131213306255944216194606802085411165207573416597242152771732850580440530057961446067848454012348446316745649688771953440637206669239180800819200,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 98724,
+                "largest_integer_bits": 797,
+                "policy_lookups": 20580,
+                "implicit_default_lookups": 19114,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 197517700,
+                  "created_bits": 2958051328,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 106550191326471100111053411483507950570902923120769586529588470465043009746580418348336674106753588327927678138980709659323244953464005065478818212076571084097965510776413543348550172708058416685460501838976547931756653671746781277306486784,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 563580,
+                "largest_integer_bits": 798,
+                "policy_lookups": 112725,
+                "implicit_default_lookups": 108198,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 306194964,
+                  "created_bits": 8239275520,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 18385903288117982833992814601513612792673598731244121974446163220549040324236725902947518950442961930356657857063620301189004997616852614511241060916356394140489393630849100256343902255979586121951767491380278646366292226762394616064901120,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 464160,
+                "largest_integer_bits": 797,
+                "policy_lookups": 91920,
+                "implicit_default_lookups": 89099,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 299832092,
+                  "created_bits": 7577536000,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 252762328606448434491411226826567379512293130910561208640347955119408288125868233139453952787709889473763180755724211299076333841809932522542773499648540082771668497321113927226768760788024709476614379837349375439600181934750487793201315840,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 53262,
+                "largest_integer_bits": 796,
+                "policy_lookups": 10914,
+                "implicit_default_lookups": 10020,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 234207696,
+                  "created_bits": 3834791680,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "current",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 157976455379030271557132016766604612195183206819100755400217471949630180078667645712158720492318680921101987972327632061922708651131207826589233437280337551732292810825696204516730475492515443422883987398343359649750113709219054870750822400,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 53328,
+                "largest_integer_bits": 795,
+                "policy_lookups": 10920,
+                "implicit_default_lookups": 10068,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 234211920,
+                  "created_bits": 3835230976,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seed_index": 2,
+        "kind": "average",
+        "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+        "quality": {
+          "profile_sb": "906791652905561888295646184832911274182827821256923133929551799191901969799898684770405444708955986782235812053286673762194661596064412582314239186058939421/15392163503574101470310980697940311354346311962040067597626648537392585106524431929368551694295605134988156573198085986380109457468114662298505829058984542208",
+          "profile_bb": "-906791652905561888295646184832911274182827821256923133929551799191901969799898684770405444708955986782235812053286673762194661596064412582314239186058939421/15392163503574101470310980697940311354346311962040067597626648537392585106524431929368551694295605134988156573198085986380109457468114662298505829058984542208",
+          "best_responses": [
+            "14832435886501024246888470371864987919576466900535655483906746313922687533271923/10385103003471796277051522717966696735590151749699638087288852065709708814581760",
+            "13389540237221194318248104807161799321993779661383041318493611249/10541513570338976207555271325758026672545651639215120999577026560"
+          ],
+          "gains": [
+            "15054954440166863809026146675022124268599881480742782525925315095944596310558477955005857845837772911434214372355801515589885086161385106330881720069096798041/10994402502552929621650700498528793824533079972885762569733320383851846504660308520977536924496860810705826123712918561700078183905796187356075592184988958720",
+            "102287469273082988473993421479610319911746349385413653136463808890302621145547840949160056236692141330540997614644248861540008801425864958513542697403461221521/76960817517870507351554903489701556771731559810200337988133242686962925532622159646842758471478025674940782865990429931900547287340573311492529145294922711040"
+          ],
+          "exploitability": "683495310464263879066794486197828252121300868661299379202466609557955863474747/506590390413258354978123059413009596858056182912177467672626930034619942174720",
+          "exploitability_bb": 1.349207018922512,
+          "passed_target": false
+        },
+        "parts": {
+          "profile": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -163792005794416601804592590456631249137648756839716794009221666191407926999153798934287925047109481576624432573522017815621542655175208816150277787174485848668984298706578167817366263112628688324129250033469772190585331420594893405164666880,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 795,
+                "policy_lookups": 546840,
+                "implicit_default_lookups": 538246,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 341611421434886826930771449376127934654037418479774991138371139362800188665298512522637433446622506321773324599262073662506515206149779607886706525757175156015328023521278975611509961533430277685610855840393022399626893809369027496997027840,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 464100,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 178548,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "profile",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -152014787674216527887400151778998675396237783185131720334157891448871472506766401608572319664228932698608236344580620123408142664098077546969840010319357541976766467487250822565346581522910250695102703058942499693554050793019408801752678400,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 795,
+                "policy_lookups": 546840,
+                "implicit_default_lookups": 537411,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br0": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 6720,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -15674745225957694325529216773584110513552747030148711628050533599235675949871815570371335732392755162686411981581905743556337150699544783305274265268394411446179136767659469603256895926719427377675969579033439443098952361582397884087664640,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 796,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268968,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 1,
+                "worlds": 420,
+                "chance_mass": 7560,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 134966,
+                "slots": 317115,
+                "visit_bound": 464100,
+                "reservation": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 721861445208142464825892567635336649876323310216149064652667812233400399859243823974171401963643666684494143443921742562077201930613425822647707564283268676417695918902002989309574948144929835851339720149642753879308690265192208123601879040,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 464100,
+                "largest_integer_bits": 797,
+                "policy_lookups": 91140,
+                "implicit_default_lookups": 89358,
+                "ranked_board_sets": 21,
+                "rank_seven_card_calls": 42,
+                "bound_on_observed_visits": {
+                  "work": 220901764,
+                  "created_bits": 5389993984,
+                  "entries": 7419072
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br0",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 0,
+                "holding": 2,
+                "worlds": 1260,
+                "chance_mass": 20160,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883833,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -80594352327900377675942284662936860219940479522982312666127885570228916147518771813601547288960907341201462933254815870949894957770296292855434709694340098333523179608408044443344521493836815173097265612417534842330149200964977766774603776,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 797,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268709,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233044,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            }
+          ],
+          "br1": [
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 0,
+                "worlds": 1260,
+                "chance_mass": 12600,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 376348,
+                "slots": 883835,
+                "visit_bound": 1392300,
+                "reservation": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": -6299987506723490579340270999352095553411083066097591493419988358929573593125680177201323000425698457088944746896344605397813222839432580297591050279237377181354714008393945441148420030733828075475158977401766522297975945574114058869669888,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 1392300,
+                "largest_integer_bits": 797,
+                "policy_lookups": 273420,
+                "implicit_default_lookups": 268466,
+                "ranked_board_sets": 63,
+                "rank_seven_card_calls": 126,
+                "bound_on_observed_visits": {
+                  "work": 359233052,
+                  "created_bits": 13755235840,
+                  "entries": 7472832
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 1,
+                "worlds": 840,
+                "chance_mass": 13440,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 346249580548907066422084041973453149200919243028393188797416598181628542129138059475216386806116525434500061294983175084009103979719941787242997372249131507287322931700709990411246137857497146860293140968341295458235826847997165019217264640,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 928200,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 179329,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                }
+              }
+            },
+            {
+              "domain": "expanded",
+              "kind": "average",
+              "phase": "br1",
+              "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52",
+              "admission": {
+                "partition_seat": 1,
+                "holding": 2,
+                "worlds": 840,
+                "chance_mass": 8400,
+                "chance_denominator": 34440,
+                "value_denominator": 438015779625667917631740752549057232920962289086456064308256376337344059887770173155208826061279925867436420671153718568718739183364621988997867550739810536932978109433102915560662109693151235602694616614761227745531901097127321866736762880,
+                "rows": 265809,
+                "slots": 624403,
+                "visit_bound": 928200,
+                "reservation": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                },
+                "caps": {
+                  "work": 500000000,
+                  "created_bits": 16000000000,
+                  "entries": 8000000
+                }
+              },
+              "numerator": 216405987843066916513802526233408218250574526892745742998385373863517838830711287172010241753822828396562538309364484427505689987324963617026873357655707192054576832312943744007028836160935716787683213105213309661397391779998228137010790400,
+              "retained_rows": 523,
+              "retained_slots": 1339,
+              "receipt": {
+                "world_occurrence_visits": 928200,
+                "largest_integer_bits": 796,
+                "policy_lookups": 182280,
+                "implicit_default_lookups": 179375,
+                "ranked_board_sets": 42,
+                "rank_seven_card_calls": 84,
+                "bound_on_observed_visits": {
+                  "work": 290203728,
+                  "created_bits": 9658379008,
+                  "entries": 7445952
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "literal_crosscheck": [
+    {
+      "phase": "profile",
+      "holding": 0,
+      "numerator": -123892963386549071394122830191113401670829703458494082481460628165451585857768021856171330230187358420450285301476574154642024032065532775171001458387680807662882980446773534374704422983743216334154276080642324281254019664228512776815902720,
+      "world_occurrence_visits": 1392300,
+      "ordered_worlds_ranked": 1260
+    },
+    {
+      "phase": "profile",
+      "holding": 1,
+      "numerator": 217601384276707358278332594680461138507259739303199488867562584631324338995427019121425016933979119545512139741782335241704957831933356099777880539615297607249041381469827632013695038382165559621279124056821379107095527621185192784381870080,
+      "world_occurrence_visits": 464100,
+      "ordered_worlds_ranked": 420
+    },
+    {
+      "phase": "profile",
+      "holding": 2,
+      "numerator": -167429070659054685024744924876733548369299460682228500517293701993810894156238849396864921473586192833289095512777320031690931866520636222643595981522232933345190093913643790857939697228842582481916475742687421138687679539191631080062976000,
+      "world_occurrence_visits": 1392300,
+      "ordered_worlds_ranked": 1260
+    },
+    {
+      "phase": "br0",
+      "holding": 0,
+      "numerator": -22715687864390514546959930731094945773683710889297837742964435547601131497545426255404730792214083817129325829969842850952103730489920031773466614022792485233316934833408994977032548299298846354207577030337970113189641975859236315013840896,
+      "world_occurrence_visits": 1392300,
+      "ordered_worlds_ranked": 1260
+    },
+    {
+      "phase": "br0",
+      "holding": 1,
+      "numerator": 708203571464516025756487269685518806092778168394483902694829327682761507710571100267237204078831430993956281212191529525151626417500781722240261268198150684530293036995180418868801688204641833897033793706951391903042746922679886295880171520,
+      "world_occurrence_visits": 464100,
+      "ordered_worlds_ranked": 420
+    },
+    {
+      "phase": "br0",
+      "holding": 2,
+      "numerator": -111078362933928974318092823672358453378605299438058932220077428557371435817803263044785505657811958665916057815898811609891749954893648056751179531587618829165668813646984749880464654088220036996209079461726540098840469848880208057464782848,
+      "world_occurrence_visits": 1392300,
+      "ordered_worlds_ranked": 1260
+    },
+    {
+      "phase": "br1",
+      "holding": 0,
+      "numerator": -65382377599510883640349104376694663943717911682401509035592519949176755770772490773233699360939133474482264325853829032055760733396518183960911784269471214450971225438743163014785874257941994929725682270893227892548862004085976930203992064,
+      "world_occurrence_visits": 1392300,
+      "ordered_worlds_ranked": 1260
+    },
+    {
+      "phase": "br1",
+      "holding": 1,
+      "numerator": 228423190937602292309155453906154490583922016584325464193248728428742652306427354033375190043235651812649549642439922232210690730371628597060576058372556523582147702115353983374262928834433002650196134545348156594940454739953619862961520640,
+      "world_occurrence_visits": 928200,
+      "ordered_worlds_ranked": 840
+    },
+    {
+      "phase": "br1",
+      "holding": 2,
+      "numerator": 142764494336001432693222158691346556614951260365203415120780455267964157691517096270859493777022282382905968526524951395131681706482267873162860036482847827238842313822096239608914330521520626656372584090842597871837784212471012414350950400,
+      "world_occurrence_visits": 928200,
+      "ordered_worlds_ranked": 840
+    }
+  ]
+}

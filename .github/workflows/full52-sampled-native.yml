@@ -1,0 +1,73 @@
+name: Native full-deck sampled training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  full52-sampled:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay saved full-deck evidence
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_sampled_native > "$RUNNER_TEMP/full52-normal-replay.json"
+          python -B -O -m scripts.replay_role_full52_sampled_native > "$RUNNER_TEMP/full52-optimized-replay.json"
+          cmp "$RUNNER_TEMP/full52-normal-replay.json" "$RUNNER_TEMP/full52-optimized-replay.json"
+      - name: Reproduce native sampled training and refusal matrices
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_full52_sampled --output-dir "$RUNNER_TEMP/full52-build"
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python -B "${flags[@]}" -m scripts.run_role_full52_sampled \
+              "$RUNNER_TEMP/full52-build/native-role-full52-sampled$suffix" \
+              "../full52-$mode" > "$RUNNER_TEMP/full52-$mode.log"
+          done
+          cmp ../full52-normal/result.json ../full52-optimized/result.json
+      - name: Retain original receipts and source snapshots
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+
+          temp = Path(os.environ['RUNNER_TEMP'])
+          out = temp/'full52-evidence'
+          out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              study = Path.cwd().parent/('full52-'+mode)
+              if study.is_dir():
+                  shutil.copytree(study, out/study.name)
+          build = temp/'full52-build'
+          if build.is_dir():
+              target = out/build.name
+              target.mkdir()
+              for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (build/name).is_file():
+                      shutil.copyfile(build/name,target/name)
+              if (build/'source').is_dir():
+                  shutil.copytree(build/'source',target/'source')
+          for pattern in ('full52-*.json','full52-*.log'):
+              for path in temp.glob(pattern):
+                  shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-native-${{ matrix.os }}
+          path: ${{ runner.temp }}/full52-evidence
+          if-no-files-found: warn

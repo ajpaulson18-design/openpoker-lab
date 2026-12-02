@@ -1,0 +1,18 @@
+{
+  "replay_head": "f673d03ca51e0df8a334b5f8d553b51a0b9fb0d2",
+  "build_head": "c469c1f84cf3db920b8135a9a7fdce215d6f05be",
+  "source_head": "e7d6d22a3e8fbc60630f7531b669280348eec914",
+  "all_original_native_exits": 72,
+  "reproduced_earlier_binary_members": 84,
+  "native_calls_during_saved_replay": 0,
+  "normal_optimized_byte_match": true,
+  "raw_sha256": {
+    "normal.stdout": "e3e0866701603b15d5787df4c76e605b65c570234c780452d9da657759e937c6",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "e3e0866701603b15d5787df4c76e605b65c570234c780452d9da657759e937c6",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "quality_gate": null
+}

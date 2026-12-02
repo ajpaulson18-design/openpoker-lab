@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\native-role-proof9-cold-rows.exe",
+    "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact1\\seed2-input.bin",
+    "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact1\\seed2-storage"
+  ],
+  "cwd": "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\dyprofile-repo",
+  "source_head": "672f64ea4226ccd365f0e398c8ac35ea4e433670",
+  "build_manifest_sha256": "43ea62a2d31f99e8a8674790c620fab53a9b26d42705046f771b4b664a933109",
+  "executable_sha256": "75028eba9a94db4d903184107275d420ec9d8faadffdfa68259e92575a2080be",
+  "stdin_bytes": 0,
+  "automatic_retries": 0,
+  "request_sha256": "290dea02c37de1ef32c86378fa5e82a1a5ca79a241b88a8fa6e141890999c5b8"
+}

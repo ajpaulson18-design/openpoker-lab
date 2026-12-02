@@ -1,0 +1,16 @@
+{
+  "status": "native-role-ticket-reference-replayed",
+  "study_head": "f57ce0383bd4b6ed9278a2e2042d25e6d5dcde92",
+  "first_unexecuted_build": "ad9dddb7834483537565b20977c8ada24b10b3db",
+  "original_native_processes": 2,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "world_selectors": 48,
+  "action_tickets": 960,
+  "unused_zero_lanes": 192,
+  "reference_wire_sha256": "d9f261b0d06a7e68c7382dfb2876e9c8989e67ad1bd821ed6214569e6d4c97bc",
+  "native_stdout_sha256": "dc1aa5781c97fedd848313373ef10ae5d51e75aea647445d5b6f112159b0571b",
+  "stored_expanded_bytes": 879985,
+  "seeded_native_walk_implemented": false,
+  "quality_gate": null
+}

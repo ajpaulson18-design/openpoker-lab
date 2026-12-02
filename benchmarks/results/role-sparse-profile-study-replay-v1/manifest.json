@@ -1,0 +1,31 @@
+{
+  "status": "paired saved profile replays passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 50553,
+      "sha256": "aff97bf093349c900f90ebf383229a0a4031d024df4e55e4c0e98003b985c491"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 50553,
+      "sha256": "aff97bf093349c900f90ebf383229a0a4031d024df4e55e4c0e98003b985c491"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "aff97bf093349c900f90ebf383229a0a4031d024df4e55e4c0e98003b985c491",
+  "native_calls_during_replay": 0
+}

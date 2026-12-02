@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 618491,
+      "expanded_bytes": 1347431,
+      "file": "observations.zip",
+      "manifest_sha256": "85b8f632c092539ab7c99621200f183cc4948f665e03504440be5ab93bcc3034",
+      "members": 1087,
+      "sha256": "db0b1893301818fe541ee7146a9c8f487e209e97e36a8616eab55aef0f97524c"
+    },
+    {
+      "bytes": 121807,
+      "expanded_bytes": 218452,
+      "file": "builds.zip",
+      "manifest_sha256": "8d6ef721102fafb6f7820eda1dcd2a0a1a3d5f4bfbb960f0f64cd673dfdcdb0e",
+      "members": 164,
+      "sha256": "4024fb7f8fbfa55e8f4a032d329f332fbc091754544c53457b6d1aa0397c5d1c"
+    },
+    {
+      "bytes": 1461288,
+      "expanded_bytes": 5791363,
+      "file": "objects.zip",
+      "manifest_sha256": "8831283cc1454d4a4456d88cbe0bc0db15ca7c37b1e9bdef66b10e930243e4a6",
+      "members": 225,
+      "sha256": "e5bd0576286ef5ce2aca3ac572a3a1677e7e88bd9276f99e3b67ea37d2dbe160"
+    }
+  ],
+  "exact_shared_objects": 224,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "8371c83ef27dca88bfd911109f8ec8930fc60bc008243f618462a31b938734d9",
+  "scope": "Expanded T56 coarse native walk attribution. Two strict builds and 117 actual native exits, exact raw/transcript/append parity, independently checked clocks and fixed observer overhead gates. Includes warm-ups and any attribution misses.",
+  "stored_expanded_bytes": 7357246,
+  "version": "role-proof11-t56-walk-diagnostic-package-v1"
+}

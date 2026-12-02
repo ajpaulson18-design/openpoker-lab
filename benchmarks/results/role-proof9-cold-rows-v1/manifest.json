@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1466452,
+      "expanded_bytes": 27184076,
+      "file": "observations.zip",
+      "manifest_sha256": "3d5982e6886644622502d398d77f29d5bc3c99e00e93600dd808e43a51b81731",
+      "members": 783,
+      "sha256": "290299d9be75c105de9ede9baca87c430e8140121ff88b00df5e6b6dcef8f35b"
+    },
+    {
+      "bytes": 24539,
+      "expanded_bytes": 50374,
+      "file": "builds.zip",
+      "manifest_sha256": "4f4b5e056ae1bffb85bb241b96d3e798c44c6d85f02462f2abcc6d786745671b",
+      "members": 32,
+      "sha256": "610ed18472245eb72deb2a39a22e7a856446116751a9f8a610bf03a138598bf9"
+    },
+    {
+      "bytes": 913226,
+      "expanded_bytes": 1743106,
+      "file": "objects.zip",
+      "manifest_sha256": "cafe326636325c397569e0b9e6a4001f37b3a6f69e0be31096979b38a6c73cdb",
+      "members": 126,
+      "sha256": "09e4bebb30dd41d6476ca0ec5ea9759d2d4321ecca34302a01ab5c90b9bc8240"
+    }
+  ],
+  "exact_shared_objects": 125,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "2e45aa8221728c34a0c5538d5e9d24002abce46985af47e82402c8d4b7d447a5",
+  "scope": "Two native cold-row owner revisions; all 96 independently supplied 32-epoch storage transitions per mode, exact physical bank files and ordered checkpoint images, true short-read and all private refusal evidence. No native training or T32 solver admission.",
+  "stored_expanded_bytes": 28977556,
+  "version": "role-proof9-cold-rows-package-v1"
+}

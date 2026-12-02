@@ -1,0 +1,44 @@
+name: Exact private physical support geometry
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  geometry:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Authenticate and independently recompute the saved support geometry
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_private_support_geometry > "$RUNNER_TEMP/geometry-saved-normal.json"
+          python -O -B -m scripts.replay_role_private_support_geometry > "$RUNNER_TEMP/geometry-saved-optimized.json"
+      - name: Reproduce exact full-support and independent literal geometry
+        shell: bash
+        run: |
+          python -B -m scripts.run_role_private_support_geometry "../private-support-geometry-current" > "$RUNNER_TEMP/geometry-fresh.json"
+      - name: Preserve fresh raw geometry/source/process evidence
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);dst=temp/'geometry-evidence';dst.mkdir(exist_ok=True)
+          src=Path.cwd().parent/'private-support-geometry-current'
+          if src.is_dir():shutil.copytree(src,dst/src.name)
+          for p in temp.glob('geometry-*.json'):shutil.copyfile(p,dst/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-support-geometry-${{ matrix.os }}
+          path: ${{ runner.temp }}/geometry-evidence
+          if-no-files-found: warn

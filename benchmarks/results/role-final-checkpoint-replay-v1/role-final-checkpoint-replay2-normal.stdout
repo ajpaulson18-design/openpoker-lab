@@ -1,0 +1,1146 @@
+{
+  "status": "role-final-checkpoint-replayed",
+  "source_heads": {
+    "build": "e2e92867f5d902f7b745784d2eb7b54f3a72d522",
+    "study": "312d8b1293a83c1c27cdac754a0ebbd61fcdb8d2"
+  },
+  "original_native_processes": 38,
+  "stored_expanded_bytes": 3151472,
+  "parent_numeric_coordinates": 6780,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null,
+  "output_bytes": 184912,
+  "old_output_bytes": 329360,
+  "checkpoint_numeric_coordinates": 5226,
+  "cases": [
+    {
+      "case": "profile-0-same-world",
+      "sha256": "78dd87b0ca7c4d045903c157d3df0a08e230b08ca4d6743393e98da65e692b39",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 49304,
+      "wire_bytes": 29376,
+      "wire_bytes_saved": 19928,
+      "parent_actual": 1273715,
+      "old_parent_actual": 1292639,
+      "encoder_work": 12608,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 7852,
+        "catalog": 115672
+      },
+      "final_rows": 36,
+      "final_slots": 117,
+      "raw_numeric_coordinates": 550,
+      "final_numeric_coordinates": 351,
+      "first_coordinate_offset": 20168,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-0-boundaries",
+      "sha256": "1e96354ce8ba039e831e990684f82948183f46a40f4e7f7ea4d36b3ad971638b",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 14600,
+      "wire_bytes": 8400,
+      "wire_bytes_saved": 6200,
+      "parent_actual": 1121044,
+      "old_parent_actual": 1127232,
+      "encoder_work": 4608,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 2712,
+        "catalog": 42616
+      },
+      "final_rows": 14,
+      "final_slots": 36,
+      "raw_numeric_coordinates": 112,
+      "final_numeric_coordinates": 108,
+      "first_coordinate_offset": 5256,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-0-shared-flop-future",
+      "sha256": "9b04ff4a99d595c1592f5f7f718cecb8302dff2c5e6ea83f4b5593a76d8ae5b5",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 30400,
+      "wire_bytes": 15736,
+      "wire_bytes_saved": 14664,
+      "parent_actual": 1192200,
+      "old_parent_actual": 1205876,
+      "encoder_work": 7488,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 9124,
+        "catalog": 152200
+      },
+      "final_rows": 25,
+      "final_slots": 59,
+      "raw_numeric_coordinates": 256,
+      "final_numeric_coordinates": 177,
+      "first_coordinate_offset": 10680,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-0-sb-loss",
+      "sha256": "df9645f1a4125bc0c063b5254e62e6feed04900b2981c61f3b6093829f2dc856",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 17568,
+      "wire_bytes": 10184,
+      "wire_bytes_saved": 7384,
+      "parent_actual": 1141080,
+      "old_parent_actual": 1148748,
+      "encoder_work": 3776,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 4220,
+        "catalog": 66968
+      },
+      "final_rows": 11,
+      "final_slots": 29,
+      "raw_numeric_coordinates": 178,
+      "final_numeric_coordinates": 87,
+      "first_coordinate_offset": 7608,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-0-sb-win",
+      "sha256": "3d52e75352ed3e6527307fc1130774eefa1fc85b5c4ec4a12456779f9e35632a",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 30400,
+      "wire_bytes": 15736,
+      "wire_bytes_saved": 14664,
+      "parent_actual": 1192200,
+      "old_parent_actual": 1205876,
+      "encoder_work": 7488,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 9124,
+        "catalog": 152200
+      },
+      "final_rows": 25,
+      "final_slots": 59,
+      "raw_numeric_coordinates": 256,
+      "final_numeric_coordinates": 177,
+      "first_coordinate_offset": 10680,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-0-shared-board-distinct-holding",
+      "sha256": "4f69b5ab289c07bbbb5d0ed389cbc26225ce2d309a867fccb08578dbe5909a2d",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 22408,
+      "wire_bytes": 13024,
+      "wire_bytes_saved": 9384,
+      "parent_actual": 1159582,
+      "old_parent_actual": 1168420,
+      "encoder_work": 6656,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 4220,
+        "catalog": 66968
+      },
+      "final_rows": 21,
+      "final_slots": 54,
+      "raw_numeric_coordinates": 199,
+      "final_numeric_coordinates": 162,
+      "first_coordinate_offset": 8448,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-same-world",
+      "sha256": "fc7f8a592ccb3db3e3cbe99af29a04f9c17e66606586d8c608a1149ef62a8cc7",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 49304,
+      "wire_bytes": 29376,
+      "wire_bytes_saved": 19928,
+      "parent_actual": 1273715,
+      "old_parent_actual": 1292639,
+      "encoder_work": 12608,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 7852,
+        "catalog": 115672
+      },
+      "final_rows": 36,
+      "final_slots": 117,
+      "raw_numeric_coordinates": 550,
+      "final_numeric_coordinates": 351,
+      "first_coordinate_offset": 20168,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-boundaries",
+      "sha256": "8808dde5fa55474bbb336d0c9435480f701e71857be8754aa7de0db92afbd7cd",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 14600,
+      "wire_bytes": 8400,
+      "wire_bytes_saved": 6200,
+      "parent_actual": 1121044,
+      "old_parent_actual": 1127232,
+      "encoder_work": 4608,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 2712,
+        "catalog": 42616
+      },
+      "final_rows": 14,
+      "final_slots": 36,
+      "raw_numeric_coordinates": 112,
+      "final_numeric_coordinates": 108,
+      "first_coordinate_offset": 5256,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-shared-flop-future",
+      "sha256": "0d882b6fff8d1c426c7edddf1559b62687f37562e89eae49191d371ce69ea866",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 30400,
+      "wire_bytes": 15736,
+      "wire_bytes_saved": 14664,
+      "parent_actual": 1192200,
+      "old_parent_actual": 1205876,
+      "encoder_work": 7488,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 9124,
+        "catalog": 152200
+      },
+      "final_rows": 25,
+      "final_slots": 59,
+      "raw_numeric_coordinates": 256,
+      "final_numeric_coordinates": 177,
+      "first_coordinate_offset": 10680,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-sb-loss",
+      "sha256": "f5af726482b8835f29ebed30303b4eb1832c98dbe36290b54c7d2d0db4ca0bd8",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 17568,
+      "wire_bytes": 10184,
+      "wire_bytes_saved": 7384,
+      "parent_actual": 1141080,
+      "old_parent_actual": 1148748,
+      "encoder_work": 3776,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 4220,
+        "catalog": 66968
+      },
+      "final_rows": 11,
+      "final_slots": 29,
+      "raw_numeric_coordinates": 178,
+      "final_numeric_coordinates": 87,
+      "first_coordinate_offset": 7608,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-sb-win",
+      "sha256": "cc86e9694669b324c0083bbf4cbf8cabed425f8153d78d6b0f246652d06bf12f",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 30400,
+      "wire_bytes": 15736,
+      "wire_bytes_saved": 14664,
+      "parent_actual": 1192200,
+      "old_parent_actual": 1205876,
+      "encoder_work": 7488,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 9124,
+        "catalog": 152200
+      },
+      "final_rows": 25,
+      "final_slots": 59,
+      "raw_numeric_coordinates": 256,
+      "final_numeric_coordinates": 177,
+      "first_coordinate_offset": 10680,
+      "canonical_default_work_ceiling": 124410460
+    },
+    {
+      "case": "profile-1-shared-board-distinct-holding",
+      "sha256": "97257bd4ffee5b46e953749325ed4bf8e770c287430f935c6aa4aeb9a6dfdde2",
+      "native_forecast": {
+        "work": 124809084,
+        "entries": 978410,
+        "payload": 49838772,
+        "output": 549280,
+        "input": 4096,
+        "catalog_work": 11185120,
+        "history_work": 4711568,
+        "chance_work": 43715840,
+        "component_work": 10098048,
+        "parent_work": 3244492,
+        "catalog_lookups": 1836,
+        "catalog_words": 153208,
+        "role_own_work": 2144768,
+        "store_component_work": 7953280,
+        "role_combined_work": 17686848,
+        "raw": [
+          5715,
+          30292,
+          199143,
+          26112,
+          471040,
+          168584
+        ],
+        "observation_work": 157696,
+        "expansion_work": 240928
+      },
+      "reference_admission": {
+        "complete": {
+          "work": 499975808,
+          "entries": 1983056,
+          "created_bits": 15974336064,
+          "integer_bits": 4096
+        },
+        "limits": {
+          "work": 500000000,
+          "entries": 8000000,
+          "created_bits": 16000000000,
+          "integer_bits": 4096
+        },
+        "native": {
+          "work": 124410460,
+          "entries": 978410,
+          "payload": 49838772,
+          "output": 549280,
+          "input": 4096,
+          "catalog_work": 11185120,
+          "history_work": 4711568,
+          "chance_work": 43715840,
+          "component_work": 10098048,
+          "parent_work": 2845868,
+          "catalog_lookups": 1836,
+          "catalog_words": 153208,
+          "role_own_work": 2144768,
+          "store_component_work": 7953280,
+          "role_combined_work": 17686848,
+          "raw": [
+            5715,
+            30292,
+            199143,
+            26112,
+            471040,
+            168584
+          ]
+        },
+        "sample_allowance": {
+          "work": 1000000,
+          "entries": 500000,
+          "created_bits": 227840000,
+          "integer_bits": 4096
+        },
+        "scope": "Full1326 independent chance law, literal source and direct T2 ticket transcripts. No old full-raw walk reservation, larger limits, stochastic convergence or quality."
+      },
+      "old_wire_bytes": 22408,
+      "wire_bytes": 13024,
+      "wire_bytes_saved": 9384,
+      "parent_actual": 1159582,
+      "old_parent_actual": 1168420,
+      "encoder_work": 6656,
+      "skipped_export_work": {
+        "role": 256,
+        "store": 4220,
+        "catalog": 66968
+      },
+      "final_rows": 21,
+      "final_slots": 54,
+      "raw_numeric_coordinates": 199,
+      "final_numeric_coordinates": 162,
+      "first_coordinate_offset": 8448,
+      "canonical_default_work_ceiling": 124410460
+    }
+  ]
+}

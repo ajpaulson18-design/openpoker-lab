@@ -1,0 +1,4 @@
+#define OPENPOKER_ROLE_PROOF11_SAMPLED
+#define OPENPOKER_ROLE_PROOF11_EXPANDED
+#define OPENPOKER_ROLE_PROOF11_T56
+#include "virtual_role_proof9_budget32_probe.cpp"

@@ -1,0 +1,419 @@
+{
+  "status": "saved-exact-native-budget32-training-replay-pass",
+  "source_head": "8631c538ab9c3b62cd26e0b7b74a0c40e2051d9e",
+  "original_native_exits": 38,
+  "native_calls_during_replay": 0,
+  "complete_unique_training_epochs": 96,
+  "forecast": {
+    "epochs": 32,
+    "quotas": {
+      "encounters": 1800,
+      "rows": 1600,
+      "slots": 4200,
+      "quantized": 640
+    },
+    "per_epoch": {
+      "encounters": 204,
+      "rows": 203,
+      "slots": 546,
+      "quantized": 76
+    },
+    "component_costs": {
+      "constructor": 2048,
+      "lease": 4096,
+      "read": 2201600,
+      "stage": 6493968,
+      "commit": 2062336,
+      "enumeration": 1024000,
+      "export": 594528,
+      "quantizer": 7680000,
+      "codec": 13312000,
+      "backing": 29020928,
+      "role": 8651264
+    },
+    "component": 71046768,
+    "role_combined": 74729968,
+    "borrowed_catalog": 3136000,
+    "borrowed_history": 460800,
+    "role_extra_history": 86400,
+    "catalog_work": 3152928,
+    "catalog_entries": 177984,
+    "history_work": 5828480,
+    "chance_work": 544768,
+    "parent_work": 33273408,
+    "raw_per_world": 900886,
+    "seed_work": 2925568,
+    "cold": {
+      "work": 29020928,
+      "metadata_bytes": 263344,
+      "numeric_bytes": 15168,
+      "file_bytes": 473600,
+      "lookups": 1600,
+      "reads": 3200,
+      "writes": 1600,
+      "export_rows": 1600,
+      "exports": 1,
+      "codec_work": 13312000,
+      "backing_bytes": 390640
+    },
+    "output_disk_bytes": 993184,
+    "spool_buffer_bytes": 12288,
+    "spool_extra_work": 15890944,
+    "work": 188693776,
+    "entries": 613264,
+    "payload_bits": 60755876,
+    "input_bytes": 4096,
+    "role_headroom": 270032,
+    "caps": {
+      "work": 500000000,
+      "component": 75000000,
+      "entries": 2000000,
+      "payload_bits": 1073741824,
+      "catalog": 42000000,
+      "history": 42000000,
+      "chance": 110000000,
+      "parent": 115000000
+    }
+  },
+  "results": [
+    {
+      "native_sha256": "bdf6d52af5300afb02c7f3088d53c93a9f79fd62445726c18348940cae1031d5",
+      "physical_sha256": "669f343b3898b304bcdb2c05003f3e25b3d4d6575a51efe5b1d540d4086642f5",
+      "canonical_state_sha256": "bf631773d59d49f60d82c47d3e20948ddbc75a8d8e4de3752ba6eaa598bfe0bb",
+      "training_epochs": 32,
+      "rows": 1016,
+      "slots": 2650,
+      "encounters": 1132,
+      "quantized": 407,
+      "final_rows": 757,
+      "final_slots": 1945,
+      "typed_cells": [
+        838,
+        1335,
+        838
+      ],
+      "logical_peak_cells": [
+        861,
+        1377,
+        861
+      ],
+      "append_file_bytes": 300144,
+      "append_write_seeks": 32,
+      "peak_cached_records": 87,
+      "peak_cached_present": 22,
+      "component_work": 31270968,
+      "store_work": 12478288,
+      "quantizer_work": 242536,
+      "cold_work": 13057664,
+      "codec_work": 5336064,
+      "parent_work": 5369806,
+      "output_bytes": 457528,
+      "quality": {
+        "current": {
+          "exploitability": "37333670992013176437733496735085644754147948399872532717036393854978359212182093/16789852939410848336417792826259746638724147776517881785721349681147403797790720",
+          "exploitability_bb": 2.2235853480514884,
+          "passed_target": false,
+          "profile_sb": "471897663467585093671398840402705515974079097709507438204248790215941776967025894336739749231879999154554034955/272430939601764654435179749227563095175579175673365105002045752697736246913294579441789083812633169551704457216",
+          "best_responses": [
+            "38210254202653760588058165572727062054814485318641362513121848083460699419904589/8394926469705424168208896413129873319362073888258940892860674840573701898895360",
+            "-2456709413847136433627793508352891/23527595140235937691778811491778560"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 78152,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "1489439264106013164465913635538631070105788363108875909049803974773900264955177326583253602257/590740433137000965017849249638719666704925834163121512684480730312770576931367644793185239040",
+          "exploitability_bb": 2.5213091580623046,
+          "passed_target": false,
+          "profile_sb": "10229899504733931426409316172387690622360058161914564117117583054853959156103839075362977427703163871880071599548813605141740150802481429387797/6906944882138349510960870335693498448693034831030591077798122545557844575940948713950262221438695309725569229318297734372557929588269063864320",
+          "best_responses": [
+            "1336474809408312907497524221730551961881505261317782590209782543568351768997287009516928143313/295370216568500482508924624819359833352462917081560756342240365156385288465683822396592619520",
+            "965341425595730211419004223860449847469786140326527983471007677/1864048131340428719628676027115748618925755472788039688949596160"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 194660,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "seed_index": 0
+    },
+    {
+      "native_sha256": "25a938adff351324112a8fdc0cc1776aa31a07d1b788cecaaf13450effd9e7a6",
+      "physical_sha256": "ed1db07a7b0dca4c95f2144561366b58e2d3970846af5c8ee1b70624cd76151a",
+      "canonical_state_sha256": "7191f906f46bd5ff1475c115d81bf032ae58db682c8ea11453d2c630eb805c23",
+      "training_epochs": 32,
+      "rows": 1537,
+      "slots": 4015,
+      "encounters": 1681,
+      "quantized": 605,
+      "final_rows": 1184,
+      "final_slots": 3049,
+      "typed_cells": [
+        1272,
+        2048,
+        1272
+      ],
+      "logical_peak_cells": [
+        1281,
+        2059,
+        1281
+      ],
+      "append_file_bytes": 453768,
+      "append_write_seeks": 32,
+      "peak_cached_records": 85,
+      "peak_cached_present": 29,
+      "component_work": 47052642,
+      "store_work": 18673026,
+      "quantizer_work": 397216,
+      "cold_work": 19727040,
+      "codec_work": 7905408,
+      "parent_work": 7260329,
+      "output_bytes": 690952,
+      "quality": {
+        "current": {
+          "exploitability": "9831336528492840144906720078172122936723408823073619949749172071/3728096262680857439257352054231497237851510945576079377899192320",
+          "exploitability_bb": 2.6370929921812616,
+          "passed_target": false,
+          "profile_sb": "1225106752434938053384119664580708592487332264297227193950209748850041390307027959326354044919648338674616410840547893753727029/766824923796688374784221757318014406200949432238566214370192602518310717834121161157219484110069730423205805949027095632936960",
+          "best_responses": [
+            "8688978732436181993836559402412788202985361100504653510380499363/1864048131340428719628676027115748618925755472788039688949596160",
+            "285589449014164537767540168939833683434511930642241609842168177/466012032835107179907169006778937154731438868197009922237399040"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 97137,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "23726888878672891141499910419751744977010211426227835236642555822853170542638993/8394926469705424168208896413129873319362073888258940892860674840573701898895360",
+          "exploitability_bb": 2.826336712333999,
+          "passed_target": false,
+          "profile_sb": "9177414046192677785037363097311447016442366372863905584039374767000303666067574753999890092981229126663756878493737647889187800916147987829288295732632207167/6221222879493365054202347599167512603150425740754870527263732509886898509954125797236069674349443190448174782198529527596141801624743208455145213138823020544",
+          "best_responses": [
+            "3901218042168975725070951128585564009405354384663886288477371642814792435125021/839492646970542416820889641312987331936207388825894089286067484057370189889536",
+            "468602786332984746058855615927099528271009221448251546499685639/466012032835107179907169006778937154731438868197009922237399040"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 192096,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "seed_index": 1
+    },
+    {
+      "native_sha256": "e081221c8b56f0a2266e6c9dffdbcf294ca79d206fb8690a9ca7160ccd363a25",
+      "physical_sha256": "b161bf1f6bfc7dfe8796312391aaf07bfb14729ea857ab9fc9b32e14c14dc8ea",
+      "canonical_state_sha256": "0463df7995563bd687a433fbaf20f4c5e5f44c4f7318de1039ac7e3beaa1792d",
+      "training_epochs": 32,
+      "rows": 1055,
+      "slots": 2726,
+      "encounters": 1159,
+      "quantized": 419,
+      "final_rows": 758,
+      "final_slots": 1923,
+      "typed_cells": [
+        813,
+        1293,
+        813
+      ],
+      "logical_peak_cells": [
+        836,
+        1336,
+        836
+      ],
+      "append_file_bytes": 311392,
+      "append_write_seeks": 32,
+      "peak_cached_records": 73,
+      "peak_cached_present": 36,
+      "component_work": 32520884,
+      "store_work": 13035552,
+      "quantizer_work": 256340,
+      "cold_work": 13544128,
+      "codec_work": 5648256,
+      "parent_work": 5448650,
+      "output_bytes": 464464,
+      "quality": {
+        "current": {
+          "exploitability": "2162527681013046550416104935309772587313834239038220327770946697/932024065670214359814338013557874309462877736394019844474798080",
+          "exploitability_bb": 2.3202487582313474,
+          "passed_target": false,
+          "profile_sb": "1275253180504059684849868915673326559085832526693063934123286237715227596104056541115506443555287537400809514247/681077349004411636087949373068907737938947939183412762505114381744340617283236448604472709531582923879261143040",
+          "best_responses": [
+            "426519691987744563171515329844012364736141615793680884861035957/93202406567021435981433801355787430946287773639401984447479808",
+            "41939771529887801/653021945968721920"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 80429,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "16456023179343948143823476353257862020889964109057237112468700095856238443091789/6715941175764339334567117130503898655489659110607152714288539872458961519116288",
+          "exploitability_bb": 2.4502929297130263,
+          "passed_target": false,
+          "profile_sb": "3964314763918724264117330830694286482420227703678258145173128625332136017373817800444832148483696732854441549191497216389506932947376257335327/2762777952855339804384348134277399379477213932412236431119249018223137830376379485580104888575478123890227691727319093749023171835307625545728",
+          "best_responses": [
+            "76139461032027918790412291034111685937908586852602806544735096741546020631426177/16789852939410848336417792826259746638724147776517881785721349681147403797790720",
+            "170437410426433398022569041590435605830234735777000660217572851/466012032835107179907169006778937154731438868197009922237399040"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 196578,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "seed_index": 2
+    }
+  ],
+  "refusals": [
+    {
+      "label": "quota-rows",
+      "receipt": [
+        4,
+        220,
+        203,
+        203,
+        162,
+        422,
+        67,
+        4,
+        162,
+        203,
+        162,
+        47952,
+        47952,
+        47192
+      ],
+      "diagnostic": "role lifetime row quota",
+      "spool_sha256": "7edc243d3ddb5330c3f8434d0e43a82b12e3a34dabc10b4e246222615ac86a4c",
+      "physical_sha256": "7621889041c4da27667c3687bbc51602cb6f62e7e3cc872d441c0b7c1b4dabe3",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "quota-slots",
+      "receipt": [
+        4,
+        227,
+        208,
+        208,
+        162,
+        422,
+        67,
+        4,
+        162,
+        208,
+        162,
+        47952,
+        47952,
+        47192
+      ],
+      "diagnostic": "role lifetime observed slot quota",
+      "spool_sha256": "d4804f61f3eea22ed7c9d9669ef84fa0da8a4c44ba98ea68f0cd62b941d6acb5",
+      "physical_sha256": "7621889041c4da27667c3687bbc51602cb6f62e7e3cc872d441c0b7c1b4dabe3",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "quota-encounters",
+      "receipt": [
+        4,
+        204,
+        187,
+        187,
+        162,
+        422,
+        67,
+        4,
+        162,
+        187,
+        162,
+        47952,
+        47952,
+        47192
+      ],
+      "diagnostic": "role epoch role encounter bound",
+      "spool_sha256": "a86b333e7263567159c9b59f8cf96743374ed04d85cda2fffdb18b5959c5793d",
+      "physical_sha256": "7621889041c4da27667c3687bbc51602cb6f62e7e3cc872d441c0b7c1b4dabe3",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "quota-quantized",
+      "receipt": [
+        0,
+        58,
+        53,
+        53,
+        1,
+        4,
+        1,
+        0,
+        1,
+        53,
+        1,
+        0,
+        296,
+        200
+      ],
+      "diagnostic": "sparse scheduled quantized row bound exceeded",
+      "spool_sha256": "8bf383027ba7e08946d3cf8784d23bfdad84aa20de2cfee6a0debf9ec2933cfe",
+      "physical_sha256": "79fcf0b294d4655ec1bf11d2af90ae3d00e1f7e309d139fd372dd17df9ab65fe",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "wrong-profile",
+      "diagnostic": "budget32 fixed proof9 version/profile/lifetime/start",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "wrong-count",
+      "diagnostic": "budget32 fixed proof9 version/profile/lifetime/start",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "wrong-start",
+      "diagnostic": "budget32 fixed proof9 version/profile/lifetime/start",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "unknown-seed",
+      "diagnostic": "budget32 fixed study seed",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "trailing",
+      "diagnostic": "role input trailing bytes",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "wrong-magic",
+      "diagnostic": "role input version magic",
+      "native_stdout_bytes": 0
+    },
+    {
+      "label": "existing-scratch",
+      "diagnostic": "budget32 fresh bounded scratch directory",
+      "native_stdout_bytes": 0
+    }
+  ],
+  "native_T32_admitted": true,
+  "quality_gate": false,
+  "full_nlhe_quality_claim": false
+}

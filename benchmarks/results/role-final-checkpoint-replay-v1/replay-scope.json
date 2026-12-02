@@ -1,0 +1,14 @@
+{
+  "native_calls": 0,
+  "created_after_runs": true,
+  "report_sha256": "f23867043b09e0243a1ad326b0020d4b3067fdc932789310a5fd8b93e1b1ea1a",
+  "passed_original_exit_codes": [
+    0,
+    0
+  ],
+  "is_original_execution_receipt": false,
+  "first_reader_head": "deed239d08030269163efe81a691c1dde8b60c52",
+  "preserved_first_metadata_failures": 2,
+  "passed_reader_head": "8390e24f43370dfba46507663633c7f798b308c6",
+  "archived_source_executed": false
+}

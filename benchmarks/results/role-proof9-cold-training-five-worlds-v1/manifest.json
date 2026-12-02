@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 419114,
+      "expanded_bytes": 1209025,
+      "file": "observations.zip",
+      "manifest_sha256": "7b05405ccafc6244468c3015a72463ffd48621de7b3cf365ceb89d1c95dceab5",
+      "members": 712,
+      "sha256": "ec0f9fc136ceaf5a6f513b71cdeaf8dff2eef1f4a6e2b71e44878c4eb22d7960"
+    },
+    {
+      "bytes": 135369,
+      "expanded_bytes": 229325,
+      "file": "builds.zip",
+      "manifest_sha256": "029699f361d450adfb5a5d257ed90cbabb4fa4a7a1761f0930609884b49636c4",
+      "members": 202,
+      "sha256": "da859895f82aa9ecfeae13feb8ccb74bdc25ae412a8917d03a456d95d1a84e6a"
+    },
+    {
+      "bytes": 1168071,
+      "expanded_bytes": 2964266,
+      "file": "objects.zip",
+      "manifest_sha256": "3de5d094cb6869eaf59a98a1b64e8ff7c3f288cff6be6d130712f7a0ebd0198c",
+      "members": 177,
+      "sha256": "ad77c381cf71739e5b1a0cca8e23dda5493fcb904a606484e8d54738a90672ef"
+    }
+  ],
+  "exact_shared_objects": 176,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "e0dff8e471718a42f261abab331fa8ebf93305c94438be6631705ba124dfbcdb",
+  "scope": "Actual sampled five-epoch unified native Store cold backing across three seeds and independent exact integer plus entire physical bank replay; seven pre-admission controls per mode, one initial compiler rejection and unchanged direct-Stage regression. No T32 native training admission, speed or quality pass.",
+  "stored_expanded_bytes": 4402616,
+  "version": "role-proof9-cold-training-five-worlds-package-v1"
+}

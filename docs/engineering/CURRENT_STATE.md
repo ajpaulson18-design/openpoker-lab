@@ -2,6 +2,600 @@
 
 ## Unified solver foundation in development
 
+
+### Full-deck all-holding sampled native T32 witness
+
+The [full uniform range study](../role-full52-uniform-native.md) admits all
+1,326 holdings per seat over 55,627,620,048,000 legal ordered private-pair
+and board worlds. Both 21-call matrices independently verify 96 sampled
+training transitions, complete sparse checkpoint and compact backing
+bytes without materializing the world table or raising a cap. An
+additional 20-call regression reproduces all 56 earlier three-holding
+artifacts byte for byte. The new all-holding path has no quality result.
+Sustained learning and the enormous visible-information support remain
+central scalability dependencies.
+
+### Full-deck restricted-response quality misses
+
+The [board-blind response study](../role-full52-board-blind-study.md)
+computes exact optimal legal responses restricted to own holding and
+betting history. It aggregates hidden opponent hands and boards before
+each maximum, independently verifies all twelve complete deterministic
+witnesses, and reproduces 34 additional rank queries per mode. All six
+full52 T32 profiles provably miss 0.1 BB; the average-policy exploitability
+lower bounds are 0.727, 0.928 and 1.307 BB. Full visible-information
+best response remains unevaluated.
+
+### Full-deck exact sparse-profile rank census
+
+The [rank-pattern study](../role-full52-rank-profile-study.md) resolves all
+74 conditional rank queries across the six saved full52 profiles. Two
+92-call native validation matrices match every win/tie/loss count, and
+the candidate contracts exact integer coefficients into six full-deck
+profile values. It uses 491,106 rank/flush score calls across the union,
+compared with 24,078,342 literal rank calls. No elapsed-time speedup or
+full-range claim follows. Legal best response and exploitability remain open.
+
+### Exact sparse-policy profile correction
+
+The [sparse profile study](../role-sparse-profile-study.md) replaces literal
+ordered-world traversal with exact default fold/showdown coefficients and
+sparse corrections weighted by actual preceding reach. It reproduces all
+six certified expanded eleven-card profile values. The six full52 saved
+policies reduce to 7--41 aggregated rank queries each; the original method's
+full scalar projection would visit up to 264.9 billion world-occurrences.
+Full52 rank execution, legal best response and quality remain open.
+
+### Full-deck sampled native T32 witness
+
+The [full52 native study](../role-full52-sampled-native.md) connects the
+persistent exact four-street trainer to the real 52-card chance owner
+over seven compatible weighted private pairs and 239,722,560 physical
+worlds, without building a world table. Two 20-call matrices independently
+verify all 96 distinct sampled transitions, exact sparse rows and compact
+backing bytes, four quota failures and thirteen domain controls. All
+original quotas remain unchanged. The new profile is bounded to three
+holdings per seat, 32 transitions and the fixed public menu. Full-deck
+whole-game quality, broader ranges and longer learning remain open.
+
+### Expanded T56 native shared physical reads
+
+The [native shared-read study](../role-proof11-t56-native-shared-reads.md)
+enforces the terminal export and publication-credit contract. Both strict
+builds and both 17-call matrices reproduce the verified T56 training
+and compact files. The 1,600-read allowance releases 8,396,800 modeled
+work units. The saturated and failed-owner controls pass.
+
+### Expanded T56 prospective shared physical reads
+
+The [shared-read proof](../role-proof11-t56-shared-reads-reference.md)
+verifies 9,906 symbolic publication steps and all 168 exact T56
+transitions. With the fresh Store and one terminal export, total hit
+and export reads fit the existing 1,600 lookup allowance. A native
+publication guard is required. The proposed reservation releases
+8,396,800 modeled work units. The native study above applies the bound.
+
+### Expanded T56 native compact append
+
+The [native compact backing](../role-proof11-t56-native-compact-append.md)
+owns exact published and pending spans. It reproduces the independent
+numerical output and reduces actual append and read bytes from 1,076,848
+to 413,390 across three distinct traces. The short pending write and
+truncated read controls pass. The pooled paired walk ratio is 0.96818,
+which misses the speed gate. The compact trainer remains opt-in.
+
+### Expanded T56 compact append reference
+
+The [compact append reference](../role-proof11-t56-compact-append-reference.md)
+round-trips all 3,638 exact physical records in both isolated modes. It
+reduces the three reference tapes from 1,076,848 to 413,390 bytes. Its
+289-byte maximum fits 1,600 records within the existing file ceiling.
+The native study above measures offset/length ownership, publication controls, and inclusive
+timing.
+
+### Expanded T56 sparse regret encoder
+
+The [paired codec experiment](../role-proof11-t56-sparse-encode.md) skips
+encoding 5,243 zero regret fields across 2,047 of 3,638 physical appends.
+All 78 measured or warm-up calls and 30 controls reproduce the exact bytes.
+The pooled paired ratio is 0.97088, with 20 of 36 pairs faster. Its speed
+gate misses and the candidate stays opt-in. The observed zero-family census
+supports studying sparse physical backing and its validation costs.
+
+### Expanded T56 Stage row measurements
+
+The [sampled Stage profile](../role-proof11-t56-stage-diagnostic.md)
+reproduces the exact bytes in all 117 native calls and passes the three
+observer gates. Average-only updates account for 2,268 of 3,651 Stage
+visits. For sampled average-only visits without a prior record, median
+backing and publication costs 1.5–2.2 microseconds and the numerical
+update costs 0.4–0.5. This isolates the measured interval to examine in
+paired encoder experiments.
+
+### Expanded T56 native walk attribution
+
+The [T56 phase profile](../role-proof11-t56-walk-diagnostic.md) preserves
+117 actual native exits and independently verified transcript, append and
+spool parity. The coarse observer passes all three overhead gates. Stage
+takes 29–35% of the walk, traversal about 26%, commit 17–24% and raw
+serialization 16–17%. The timing supports a targeted Stage subdivision
+after the marker missed on this fixture.
+
+### Expanded T56 cold Stage benchmark
+
+The [T56 Stage comparison](../role-proof11-t56-stage-lease-mark.md) passes
+78 exact timing/warm-up reproductions and 30 quota, input and Store controls.
+The lease marker removes 950–1,526 map insertions per trajectory, but the
+pooled paired ratio is 1.01045 with 18 of 36 pairs faster. The original
+speed gate misses on the expanded fixture. The marker stays opt-in.
+The profiled walk above measures the larger-fixture phase distribution.
+
+### Expanded eleven-card T56 native training and exact quality
+
+The [T56 experiment](../role-proof11-t56-native-quality.md) adds 24 exact
+sampled transitions per seed on the expanded eleven-card game under the
+same cumulative quotas and integer widths. The transcript forecast now
+accounts for the encounter quota. Both independent controllers verify
+all 168 distinct transitions and complete exact saved-policy quality.
+Average exploitability is 0.906551, 1.137261 and 1.386415 BB. Only the first
+average improves on T32 and all three miss 0.1 BB. Transition 60 exceeds
+the current cumulative row and slot quotas on the ascending seed. The T64
+closed width bounds also exceed the existing numeric representation.
+
+### Expanded eleven-card native training and exact quality
+
+The [expanded-range experiment](../role-proof11-expanded-native-quality.md)
+trains with three holdings per seat and 2,940 physical worlds under the
+existing cumulative limits. The exact independent walk reproduces all 96
+distinct sampled transitions, physical append records and checkpoints.
+Both earlier bounded native matrices reproduce their archived bytes.
+The exact expanded-trained average policies measure 1.004775, 1.134720
+and 1.349207 BB exploitability. All three improve on the inherited-policy
+comparison in the same game and miss the 0.1 BB target.
+
+### Exact own-holding quality on expanded eleven-card support
+
+The [factored certificate](../role-proof11-own-holding-quality.md) evaluates
+2,940 physical worlds using serial contributions of at most 1,260 worlds.
+The per-process admissions fit the existing limits. Both isolated modes
+completed 90 contributions. The six narrow recombinations equal their
+archived exact values and one expanded average policy matches an independent
+literal ordered-world and visible-token replay. Expanded inherited average
+policies measured 2.312352, 2.511786 and 2.222030 BB exploitability.
+All miss the 0.1 BB target. The expanded policies in this study inherit
+narrow native rows and use uniform defaults elsewhere.
+
+### Native proof11 cold Stage lease marker
+
+The [controlled Stage study](../role-proof11-stage-lease-mark.md) removes the
+second Stage-ID insertion for every successful cold Stage by marking the
+sealed lease's existing row. Logical work charges and all caps remain
+unchanged. Each of 78 timed/warm-up calls reproduces the independently
+validated transcript, append file and spool; 30 numeric-store, quota and
+request controls pass. Both saved-only replays pass. The frozen Windows speed gate passes at a pooled
+0.91019 paired walk ratio (21/36 faster); the first seed alone is not a
+speed pass. Keep the candidate opt-in pending broader evidence. This is
+not a quality pass or a reason to loosen admission. Native larger-range
+support and a legally factored exact certificate remain separate needs.
+
+### Native proof11 T32 measured walk bottleneck
+
+The [source-frozen native timing study](../role-proof11-t32-diagnostic.md)
+retains all 156 actual benchmark exits and exact original native
+transcript/physical parity. Both saved timing replays pass. The separate coarse observer passes
+predeclared overhead gates and identifies Stage as the largest
+measured walk phase (33-37% across seeds); traversal is 25-27%,
+raw serialization 16-18%, commit 15-19%. Final export is separately
+timed. The narrower cold observer misses its overhead gate and its
+subphase timings are not qualified attribution. Next: a controlled
+exact Stage-path study; no global cap increases or quality claim.
+
+### Private-support geometry and larger-range preflight
+
+The [exact non-enumerative physical support count](../role-private-support-geometry.md)
+reproduces the historical proof9 and proof11 information geometry and
+counts the proposed 3x3 eleven-card range's 2,940 joint worlds, 850,866
+information rows and 1,997,617 action slots. The existing scalar cost
+projection for exhaustive training on that range refuses work and created-bit caps
+under the existing ceilings. The sampled T32 and T56 experiments have distinct admission. For the
+same fixed betting template, full physical 52-card ranges yield over
+55.6 trillion joint worlds and 15.8 trillion information rows, counted
+with 124,644 bounded graph-recursion nodes and 10,608 prefix entries,
+not a dense table. Paired actual geometry processes pass. Both corrected saved replays pass. This is exact
+geometry, not a full NLHE solver claim.
+
+### Latest opt-in foundation evidence (eleven-card sampled native T32)
+
+The [native eleven-card sampled and exact independent quality proof](../role-proof11-budget32-native-quality.md)
+extends the unchanged bounded four-street role/Store carrier to a distinct
+fixed eleven-card chance domain: 1,260 physical joint worlds, 380,172
+possible information rows and 892,910 slots, without a dense native state.
+All three 32-world trajectories fit the same cumulative caps and match
+independent raw frames, every physical append record and saved policy.
+Both native matrix modes and the unchanged proof9 T32 regression pass; the
+36 fresh whole-game profile/BR scalar processes agree exactly in both modes. Both saved-only replays pass.
+Average-policy exploitability remains 2.771394 / 3.029803 / 2.547006 BB,
+all misses. Exhaustive eleven-card admission and realistic NLHE quality
+remain unproved. Native component work is dominated by Store/backing;
+about 80% of record reads are final export, distinct from the training walk.
+Next: closed walk/export profiling, private-support and exact-quality
+scaling without global cap increases.
+
+
+
+### Latest opt-in foundation evidence (PR #337)
+
+The [actual native bounded T32 proof](../role-proof9-budget32-native.md)
+completes 32 shared four-street sampled worlds across each of three proof9
+seeds, with 96 unique complete training transitions. The independently
+frozen cumulative quotas and streamed private output exactly match the
+complete native preflight inside unchanged global caps. Every raw native
+world, ordered final policy, append byte, complete receipt and first
+reduced-quota refusal matches an independent replay. Both formal modes
+and the fresh legacy T5 regression pass; both saved-only replays pass.
+Average-policy exploitability remains 2.521309 / 2.826336 / 2.450292 BB,
+all misses. This is bounded sampled admission and exactness, not an
+NLHE quality result or arbitrary 32-world completion guarantee.
+
+The [append layout study](../role-proof9-cold-append-study.md) separately
+passed its predeclared matched timing gate with a pooled 43.35 percent
+lower native walk time on the fixed T5 fixture (34/36 faster pairs).
+The preceding codec-only and observer-gate misses remain preserved.
+The [independent cumulative envelope](../role-proof9-budget32-forecast.md)
+remains immutable prospective evidence for its own earlier observation.
+
+The earlier checkpoints, exhaustive eleven-card refusal and full-deck
+certification boundaries below are historical, not overwritten by the
+new sampled proof9 evidence. Larger physical ranges/decks and independent
+whole-game quality on them remain separate gates. No main-branch merge
+or live CI pass is asserted here.
+
+
+The [four-epoch reference split study](../role-checkpoint-split-reference.md)
+matches one-shot exact policies and third/fourth epoch updates across ten
+actual saved native checkpoints, for 17,866 continued coordinates per
+Python mode. Two old upper-boundary inputs refuse before preparation.
+The reference complete work reservations are 498,873,472 for one shot and
+499,981,728 for resume under 500M. Paired saved-only replay passes. Native Store installation and
+end-to-end native continuation remain open.
+
+The [native checkpoint image validator](../role-checkpoint-image.md)
+replays every full action/reveal route, verifies visible-card blockers
+and recreates exact policies through fresh owners. Both local matrices
+and saved replays pass 634 rows and 1,643 slots from the twelve original
+seeded images, with sixteen no-output native refusals per mode. Numerical
+Store installation and complete combined admission remain open.
+
+The [menu-weighted bound](../role-menu-bounds.md) independently checks six
+maximizing literal witnesses and bounds the two target passes at 203
+distinct rows, 546 slots and 129 tickets per world. At four epochs it
+projects 812 rows, 2,184 slots and a 404,304-byte seeded final wire. A
+tighter reference bit reservation fits the existing 16B ceiling in the
+worksheet, while the original projection exceeds it. Both saved replays
+pass. This supports a longer-run checkpoint design, with complete native
+and import admission still open.
+
+The [seeded native checkpoint](../role-seeded-checkpoint.md) now performs
+both full52 role walks from a 72-byte seed request through the shared
+update kernel. Twelve matched cases in both Python modes reproduce 12,270
+raw/intermediate/final coordinates and every supplied core wire. The
+historical supplied checkpoint regression also reproduces all twelve
+original wires. The complete replay authenticates 83 original native
+processes and passes both modes. Checkpoint import and longer lifetimes
+still require their own resource and correctness proofs.
+
+The [final compact checkpoint](../role-final-checkpoint.md) retains both raw
+transcripts and emits a single same-Store final state after two commits.
+Across the twelve fixed full52 requests, output drops from 329,360 to
+184,912 bytes. Both Python modes independently verify 5,226 raw/final
+coordinates, all owner work changes, seven no-output native refusals and
+seven altered output checks. Saved-only replay authenticates all 38 native
+processes and reproduces identical results in both Python modes at
+`8390e24`. Checkpoint import and longer training remain separate work.
+
+The [reference ticket stream](../role-ticket-stream.md) separates private
+chance, board chance and each target's action draws by absolute epoch.
+It bounds chance rejection to 64 attempts and supports exact seed replay.
+Its uniformity argument is for an ideal independent-word source. The
+deterministic reference requires a separately checked native integration.
+The independent native component now matches all 48 selector and 960
+ticket coordinates in both Python modes. It precomputes the keyed state
+and uses one compression per address. A seeded native training entry point
+still needs bounded source accounting, state binding and full-policy replay.
+Both saved ticket replays pass at `1d064ed` and preserve the first archive
+path failures alongside the corrected source closure.
+
+The [longer-run frontier](../role-training-frontier.md) now independently
+reproduces current framing/width/Catalog bounds with zero preparation.
+At N=3, ticket input projects 5,024/4,096 bytes and repeated snapshots exceed
+the 549,280-byte reservation while existing 371/54 compact widths still fit.
+Packed input and a final-only snapshot postpone some bounds but do not supply
+complete future admission. All four original source-frozen children pass,
+with identical paired worksheet bytes and preserved commands/sources.
+Saved-only replay also passes both modes at `302c51b`, report SHA256
+`c8534ebf...`, with five accounting/domain/packet methods passing per mode.
+Prioritize a complete bounded state/checkpoint and reproducible stream contract;
+local value-width optimization is a separate measured arithmetic candidate.
+No lifetime or resource ceilings change; the eleven-card refusal stays fixed.
+
+The [structural per-row carrier audit](../role-row-depth-carriers.md) proves
+that exact regret denominators depend on remaining own decisions, including
+the current one. Paired source-frozen audits preserve every raw/cumulative
+value and Q52 policy: across 24 separate snapshots, magnitude bits decrease
+prospectively from 243,294 to 147,614 and used-limb models from 9,238 to 6,130.
+This is not a native row-specific carrier, capacity/RSS or runtime result;
+normalized Quantizer division widths stay unchanged. Both first incomplete
+metadata and complete primary studies remain preserved. Saved-only reader
+`6c57e7b` passes both Python modes with identical report hash `8769b897...`;
+five original structural/packet-admission methods pass per mode. Both first serialized
+report-comparison failures remain in the linked receipts. Fresh cross-platform
+run 46089133508 first fails on Linux derived-file LF/CRLF transport after math;
+the decoded job log remains preserved. Head `858f094` accepts only exact LF or
+CRLF forms of derived reports, rejecting numeric, whitespace and mixed-newline
+changes. Six methods pass per Python mode. At `d32ac86`, fresh compact
+run 46091163436 passes Linux 140812125106, ASan/UBSan 140812125372 and
+Windows 140812125419, including both row-carrier and frontier saved replays.
+The full Python suite and documentation pass there. The separate Windows
+chance compile gate still fails.
+
+The [compact persistent role Store](../compact-role-persistent-store.md)
+now passes original local native execution with one policy authority. An
+explicit contract retains R/A on compact scales; canonical defaults stay
+unchanged. Both twelve-case matrices pass all 6,780 numeric coordinates per
+representation, and every fresh default wire matches historical bytes.
+Native R/A backend capacity totals fall from 29,792 to 16,192 limbs across
+24 separate snapshots; this is a partial backend observation, not total
+memory/RSS. The frozen 260-call same-policy comparison passes its original
+nonregression gate (median ratio 0.943026, two pairs above 1.10), with all
+observations preserved. Independent saved state/timing replay passes both
+Python modes with no native or archived-code calls. Solver ceilings and T2
+lifetime remain unchanged. At `45fad5d`, new compact workflow 46085258753
+passes Windows 140793226611, Linux 140793226796 and sanitized 140793226858,
+including both fresh twelve-case matrices and saved replays. The separate
+Windows chance workflow still fails compiling the History control translation
+unit with MSVC 19.52/`0xC00000FD` before execution; the PR is not globally green.
+The full Python suite also passes at `45fad5d` on 3.11/3.12/3.13 (run
+46085258640, jobs 140793226015/140793225958/140793225714).
+
+The [native full four-street role walk](../opponent-role-four-street-walk.md)
+now passes twelve full1326-range named cases in both Python modes through the
+shared History/Catalog/chance/Store owners. Supplied deterministic Q52 tickets
+drive both target passes and two actual signed-regret commits. All 6,780
+numeric coordinates per mode agree with independent literal histories,
+explicit rational reaches and the full physical joint law; paired native
+streams match byte for byte. Original evidence retains 342 native processes,
+both compiler/reporting failures, and every raw policy. Saved-only replay
+passes both modes with identical reports and no native or archived-code calls.
+The complete request fits unchanged caps. This is deterministic T2 research,
+with no RNG, longer lifetime, timing/equal-quality or solved-quality claim.
+An independent retention argument and 772-vector controls show that nonzero
+rows cannot disappear under coupled centered regret matching. Long-run
+numerical storage remains a scaling gate; the old eleven-card exhaustive
+refusal is unchanged. At `98f21a6`, all three complete role-walk CI jobs pass:
+Windows 140701586449, Linux 140701586759 and sanitized 140701586736,
+run 46056927692. Each executes saved replay/admission, fresh source builds,
+both full twelve-case matrices and artifact publication. The shared-role
+workflow and full test suite also pass at that head. The standalone Windows
+full-deck chance translation unit remains a separate compiler-failure gate;
+the entire PR is not globally green.
+
+The [complete-call role/full cost study](../opponent-role-walk-cost.md)
+retains 136 original processes and both initial pre-observation refusals.
+Each estimator's full wire is independently verified; they use the same
+physical schedule but produce different updates and output sizes. Its frozen
+cost rule passes (median ratio 0.460285, seven of eight pairs faster), with
+large dispersion 0.089345..2.852288. No stable-throughput or equal-quality
+speedup is admitted. Paired saved-only cost replay passes with identical
+reports and no native/archived-code calls. Next resolve persistent-state
+scaling and random-stream ownership before longer learning or quality claims.
+
+The [persistent-role representation audit](../opponent-role-persistent-storage.md)
+now independently replays the native states and checks exact lossless carrier
+conversion over 24 snapshots/2,452 R/A coordinates in both Python modes.
+Removing the canonical 260/312 padding bits reduces summed integer magnitude
+cells 680,510 to 243,294 and the same-descriptor logical row model 1,701,054
+to 1,263,838 (25.70%). Every signed coordinate roundtrips exactly and policies
+stay unchanged. These are finite-trace logical models, not native memory/RSS
+or speed. The subsequent same-owner implementation above adds native backend
+observations and a separately frozen complete-call comparison under unchanged
+T2/global caps. Longer-run state/export schedules and random-stream ownership
+remain separate architectural gates.
+
+The [shared Store role facade](../opponent-role-epoch.md) now passes paired
+original native component execution: 44 refusal guards, three compile-time
+scope checks, seven parser mutations and independent R/A/policy/resource
+verification. A bound chance owner creates the callback-scoped certificate;
+the existing Store remains the only numerical policy owner. Full-history
+cache keys preserve distinct rows sharing a numeric source, while role bits
+separate regrets from averages. Stale/foreign tokens, recycled Store addresses
+and caught or late producer failures cannot authorize publication. The
+maximum component forecast fits unchanged caps. These synthetic phases do
+not establish complete native sampled traversal or saved-policy quality.
+
+The [native compact-row gate](../opponent-role-row-native.md) passes paired
+original execution over 85 authenticated role-witness rows and twelve
+synthetic cases (109 cumulative images). Every exact R/A/policy coordinate
+agrees with the canonical native comparator and independent rational
+allocation. No shared solver owner/default changes. Compact input widths
+decrease, but both Quantizers still reach the same 421-bit division forecast
+after exact common-power cancellation. This supports compact representation,
+not a division speedup. All first refusals and raw evidence are preserved;
+History role ownership, native traversal integration and quality remain open.
+
+The [conditional moment gate](../opponent-action-moment-gate.md) now passes
+all raw R/A first moments against the unchanged four-street literal authority
+on three named full52 worlds, two frozen profiles and two proposals. All
+24,936 first-moment coordinates, marginal second moments and supported
+transcript factors are preserved in paired-mode source-frozen evidence.
+Independent small pure-map enumeration validates the analytic recurrence.
+Policy-role averaging repairs the zero-opponent-prefix bias and supports
+compact per-transcript denominators `2^365`/`2^52`, without forming a global
+proposal product. Original resource ceilings are unchanged. This justifies
+an explicit native role/read contract next; it is not full1326 moment-law
+admission, a native sampler, faster learning, longer lifetime or solved quality.
+
+The [opponent-action structural study](../opponent-action-sampling-study.md)
+now passes independent normal/optimized controls on the same four-street
+numeric template. A fixed uniform menu proposal projects 52.6156 expected
+visits (367 componentwise worst bound) for two target traversals, against the
+current full walk's 1,105. At one million uniform worlds, projected seen rows
+remain about 20.4 million versus roughly 427 million for full walks. This
+warrants the conditional estimator/variance gate above, not native adoption.
+No native sampled R/A operator, timing, longer lifetime or saved-policy quality
+is admitted. Policy-proportional role-split averaging is a separate candidate;
+its law must not borrow this uniform proposal's encounter figures.
+
+The [own-thread CPU diagnostic](../joint-thread-cycles.md) now passes exact
+all-row wire parity across four requests/four offsets in both Python modes and
+its fixed observer-overhead gate (260 calls; median ratio 1.01435, two pairs
+above 1.10). Sampled frozen-policy reads account for a median empirically
+corrected proxy of 20.3% of walk cycles on this fixture. Most walk cost remains
+unattributed; staging is also substantial. Preserve the 304-process immutable
+packet and both previous lazy-storage elapsed misses. A separate four-family
+arithmetic observer passes all-row parity and synthetic controls but misses
+its own unchanged overhead gate (median 1.29551, six pairs above 1.10). Its
+532-process packet and saved replay preserve that failure; arithmetic helper
+shares are not admitted. A typed-TLS revision also passes all-row/guard checks
+but misses the same gate (median 1.19879, seven pairs above 1.10). Both original
+misses are immutable; stop per-helper observer tuning and next separate Store
+staging from row joins using the admitted coarse evidence. Branch-work changes
+also require independent unbiasedness/variance/storage proof. This is CPU
+evidence, not faster solver code, longer learning, quality or eleven-card
+admission. At `33a108f`, lazy component/whole checks pass Windows/Linux/sanitizers,
+and saved numerical/storage replay passes Windows and Linux. The broader
+standalone Windows History compiler crash remains separate and unresolved.
+
+The [sparse catalog and policy epochs](../sparse-policy-epochs.md) separate
+full-history identity from numerical policy storage. The native catalog keeps
+encountered public blocks and declared seen holding indices; its local controls
+and the legacy State/complete-training regressions pass. The independent
+reference checks two signed vanilla-regret transitions and exact average
+scales. The native Store now couples to the exact four-street walk for two
+selected uniform PROOF9 observations. Six normal/optimized requests agree with
+independent cumulative R/A, roots and all-row policy reconstruction; seven
+invalid requests reject without output. Source-frozen saved replay passes,
+and the complete request stays within existing modeled caps. Windows, Linux
+and sanitized epoch CI pass at `8652d5d`.
+Longer learning, sampling, quality and realistic-range resource gates remain
+open. Generic holding indices do not imply physical support or eleven-card
+admission.
+
+The same epoch work now has a separate exact target-public-board proposal proof:
+two full frozen Q52 policies match the literal joint raw expectation in every
+slot, with normal/optimized saved-table replay. It proves a fixture-specific
+regret second-moment bound, without a native sampler or learning-quality claim.
+The [next architecture gate](../joint-chance-sampling-foundation.md) samples a
+private pair together with a board, aiming to remove the full-hand per-board
+update cost while keeping the same raw mathematical targets. The deterministic
+joint-sample reference now passes seven normal/optimized controls, including
+full-coordinate expectations for two frozen Q52 policies. Native coupling now
+also passes six complete two-observation requests and seven real selector
+rejections, normally and optimized, with all-row independent saved replay.
+The path ranks only selected holdings and performs no weighted contractions.
+Legacy shared-owner numerical streams remain exact. The new path passes
+Windows, Linux and sanitizer checks at `2920bdc`; its source-inclusive immutable
+evidence is published separately. Realistic-range preparation, longer learning,
+RNG and saved-policy quality remain open. The older Windows standalone History
+compiler failure is still unresolved.
+
+The [weighted-range preparation design](../joint-chance-weighted-range-design.md)
+keeps the existing resource ceilings and implements a compact ticket-only purpose
+on the same Prepared owner. Local normal/optimized component controls pass on
+full52 uniform and weighted ranges. Generic selected-world reference gates also
+pass. The shared native walk now also passes six full52 two-observation cases
+and eight selector rejections normally and optimized, with independent
+retained-row arithmetic replay. This fixed-tree T2 witness is not longer
+learning or saved-policy quality. Its 162.9-million-work whole forecast stays
+inside the existing caps; the old eleven-card exhaustive refusal is unchanged.
+Full52 two-observation
+admission would leave a much larger lifetime-storage gate: the fixed template
+has approximately 15.9 trillion possible exact information rows with complete
+positive ranges. Measure retained sparse-union growth before longer learning;
+reassess validated compression or abstraction when that forecast fails.
+
+The opt-in [single global-value joint walk](../joint-single-pass-walk.md)
+removes duplicate conditional-value traversal across the two seats while
+preserving simultaneous updates and every exact numerical coordinate.
+Local ten-case tie/loss/win coverage passes in both Python modes, alongside
+typed read-contract guards and legacy N9 regressions. A frozen 132-call,
+three-world comparison passes its predeclared gate with median elapsed ratio
+0.846840 and seven of eight pairs faster. This is one host and a fixed-tree
+T2 mix, not longer learning or solved quality. The original two-pass baseline
+and historical evidence remain explicit. Windows/Linux/sanitizer jobs pass,
+and source-authenticated saved replay passes in both Python modes without
+native execution.
+
+The [uniform lifetime worksheet](../joint-learning-lifetime.md) independently
+checks both-seat physical marginals and bounds encountered identities without
+confusing them with nonzero numerical retention. At 100 iid uniform worlds,
+the present Catalog ledger's expected lower bound exceeds two million words;
+at one million worlds, expected encountered rows are about 427 million.
+This justifies investigating exact lazy holding bitmaps before extending
+learning lifetimes. The existing two-epoch limit and all resource ceilings
+remain unchanged.
+
+The opt-in [lazy holding-bitmap candidate](../lazy-catalog-bitmaps.md) now passes
+full52 twelve-case arithmetic/storage parity normally and optimized, including
+a shared-board/opponent-holding change that promotes 217 public blocks. Its
+Catalog reservation decreases from 185,908 to 167,680 logical words without
+changing ceilings or information identity. Component and whole-walk Windows,
+Linux and sanitizer checks pass at `04e6c11`. Both complete-call elapsed
+studies miss their unchanged nonregression gates; this is an exact storage
+candidate, not an accepted runtime improvement. The revised membership path
+also passes local parity. The next investigation is
+[bounded own-thread compute observation](../joint-thread-cycles.md), rather
+than further kernel tuning without attribution. Longer learning and quality
+remain unadmitted.
+
+The [immutable two-board policy session](../native-frozen-policy-session.md)
+shares native template/catalog/import/readback under one cumulative request.
+Normal/optimized conformance checks both raw results independently, including
+order changes, replacement and zero-target prefix averages. Its complete
+request stays within the existing caps. Dedicated Windows/Linux/sanitizer and
+saved-archive checks pass. A matched cold-setup comparison yields a 0.5105
+median elapsed ratio, eight of eight pairs faster, on its named fixture.
+This is separate from evolving-policy training and the unresolved eleven-card
+State/quantizer/storage barriers. Broader Windows component compilation remains
+under investigation.
+
+The [native fixed-policy raw operator](../native-frozen-grid-raw.md) now passes
+twenty complete raw cases and six rejection controls normally and optimized,
+with exact independent regrets/averages/root replay. It reuses the same History,
+immutable State and Prepared owners; State numerical values are not updated.
+This is raw arithmetic conformance, without sampled training, quality, timing
+acceptance or eleven-card capability. Repeated full-policy preparation and
+persistent sparse/paged learning lifetimes remain the scaling gates.
+
+The [shared native snapshot, forecast and exact-reach contracts](../native-frozen-grid-shared-owners.md)
+preserve complete output parity while moving the validated code into reusable
+headers. A complete existing ten-card training wire and checkpoint regression
+also passes after reach extraction. That shared-owner packet establishes parity;
+the separate raw-operator packet above establishes fixed-policy raw arithmetic.
+Neither establishes new capacity or a speed improvement.
+
+The [provisional native Q52 update envelope](../frozen-grid-update-envelope.md)
+matches independent rank-free geometry and word-ledger equations for all 2,520
+boards under two proposal laws. Its largest proposed V2 request is 312,947,940
+modeled work units under the unchanged 500-million cap. The preflight itself
+keeps update admission false. The separate producer above now executes and
+meters the schedule with independent raw-row replay for twenty cases; it does
+not establish evolving-policy training or resolve eleven-card State/quantizer failures.
+
+The opt-in [native immutable policy State boundary](../native-frozen-policy-state.md)
+adds complete external Q52 import and bounded read lifetime through the existing
+History/State owners. It is resident-only conformance work, with no raw update,
+training, speedup or larger-game capacity acceptance. The separate workflow
+retains Windows, Linux and sanitizer checks and saved-only independent replay.
+
+The [frozen Q52 update reference](../frozen-grid-update-reference.md) connects
+the accepted trainer's policy representation to independent whole-game raw
+regret/average expectation checks. Two profiles under two proposal laws match
+all 24,420 rows exactly, with saved-only replay. A 421-bit per-board witness
+exceeds the old frozen probe's 384-bit cap. The separate State boundary and
+raw operator above now validate native input and raw arithmetic using the
+existing wider carrier; the old refusal remains preserved. No sampled learner,
+larger native capacity or new quality result is claimed.
+
 The explicit [two-sweep native trainer](../native-dyadic-two-sweep.md)
 now connects exact chance, reach and payoff operators to changing-policy
 four-street CFR+ training. Its production traversal does not retain complete
@@ -26,6 +620,23 @@ they do not establish convergence or unrestricted full-deck NLHE support.
 Larger-game work, integer/payload admission and scalable independent
 verification remain open. PR #285 is the integration review; development
 publication and merge acceptance are separate gates.
+
+The [ten-card initial-policy profile](../native-dyadic-two-sweep.md#initial-policy-from-virtual-zero)
+uses State's fresh zero image to build the first sweep's uniform policy.
+It retires 119,196 synthetic regret reads and 49,726,752 modeled work units
+with matching policy and checkpoint bytes. The projected eleven-card
+State and quantizer work remain above their caps.
+
+The [N9 32-sweep study](../native-dyadic-quality32.md#frozen-result-and-preserved-target-miss)
+passes recovered source-only replay of every checkpoint and the complete wire
+hash. Fixed-game exploitability improves from 2.242 at T4 to 0.397 at T32;
+the predeclared 0.1-big-blind target remains a miss. The original controller
+interruption and fresh zero-producer recovery are preserved.
+
+The [linear-weight 32-sweep study](../native-dyadic-linear32.md#frozen-result)
+passed the same fixed-game quality target at 0.08004 big blinds. All 32
+current policies and root values match the equal-weight study. Independently
+replayed checkpoints and the full output hash verify the weighted average.
 
 ## Earlier component records
 
@@ -1034,3 +1645,49 @@ The [completed 8x8 accuracy record](../native-river-range-quality-results.md) pr
 ## Blocker-sensitive AK/KK source counts
 
 One [complete seven-stage physical observation](../preflop-ak-kk-basis-results.md) passed exact native/best-five agreement for three new AK/KK suit classes after current-build all-five conformance and published AA calibration. The original reports and thirteen small raw streams retain all 783 stable source identities and both build identities. These are source counts only; 84-pair joint-suit transport and strategy accuracy remain separate prerequisites. No shared solver or Coach behavior changes.
+
+## Compact exact training evidence
+
+The [compact numerical transport](../native-dyadic-two-sweep.md#compact-exact-numerical-transport)
+passes a frozen ten-card training and independent replay study. It
+preserves the complete legacy numerical stream through exact expansion,
+records additional encoder work within the existing cap, and reduces
+retained numerical output by 68.4 percent. The eleven-card output-size
+projection fits the current ceiling. Whole-request work admission
+and eleven-card quality remain unresolved.
+
+## Factored exact traversal
+
+The opt-in ten-card profile keeps powers of two implicit in traversal
+values and updates packed regret and average words directly. Both sweep
+checkpoints, the complete compact stream, and independent replay match
+the earlier two-sweep result. The additional scalar work reservation
+leaves 12,626,222 units in the existing ten-card budget. The eleven-card
+work limits remain open.
+[Factored training contract](../native-dyadic-two-sweep.md#factored-payoff-arithmetic-and-direct-packed-updates)
+
+## Checked History traversal
+
+The factored ten-card trainer has an opt-in checked cursor that preserves
+complete physical board order and literal betting paths. Its exact
+History reservation is 62.9 million work units. Independent saved replay
+matches the earlier numerical result and checkpoints. The eleven-card
+History projection is 185.7 million units against the 100-million cap.
+[Checked History contract](../native-dyadic-two-sweep.md#checked-history-cursor)
+
+The ten-card visit profile reduces the verified History schedule to
+34.7 million units. Its eleven-card rank-free projection is 98.7 million
+against the 100-million History cap. Wider training remains gated by
+State, quantizer and aggregate work admission.
+[Visit reuse evidence](../native-dyadic-two-sweep.md#reusing-a-validated-public-visit)
+
+The opt-in equal-weight quantizer preserves exact largest-remainder
+allocation and avoids 60.8 percent of wide divisions on the verified
+two-sweep ten-card fixture. Its whole-request forecast allows every
+potentially mixed row to use the generic path.
+[Equal-weight quantizer](../native-dyadic-two-sweep.md#equal-positive-weights-in-the-policy-quantizer)
+
+The owned State row snapshot reuses the frozen policy and authenticated
+row descriptor during staging. On the ten-card fixture, it eliminates
+238,392 directory lookups and 238,392 policy loads across two sweeps.
+[Snapshot contract](../native-dyadic-two-sweep.md#reusing-an-owned-frozen-row-during-staging)

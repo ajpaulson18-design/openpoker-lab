@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1543621,
+      "expanded_bytes": 5922226,
+      "file": "observations.zip",
+      "manifest_sha256": "5fbd10838da9be5140c6bc709346a4c60e7d07f6a50eff654ad6641ff80c6cae",
+      "members": 1955,
+      "sha256": "203b60bd56f05bbeb3a06e541ade933769b6971affcd16b329965e358ce94b32"
+    },
+    {
+      "bytes": 57109,
+      "expanded_bytes": 106631,
+      "file": "builds.zip",
+      "manifest_sha256": "a7033679c0c35c4f34320dec5d9cd00b5dd461478d053b562fc3f05e8f213c8b",
+      "members": 79,
+      "sha256": "3806e5dba47c6b475f42b21352acde0472a2a55735b5b945ff0da4478dcfbde0"
+    },
+    {
+      "bytes": 1521493,
+      "expanded_bytes": 6106962,
+      "file": "objects.zip",
+      "manifest_sha256": "e33dec99237f29f738d283869ba0331e28b03a35e695cd3c8664f5ebdfb91ccf",
+      "members": 277,
+      "sha256": "38bc9ab4120e10a4182f3360be8148421e43dc923e079e381d196f26bbd57667"
+    }
+  ],
+  "exact_shared_objects": 276,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "b1fe10fc4e92d6ad632d8f55b4367a5c07f001b0759a77ee65799e376c9589d8",
+  "scope": "Exact native T56 training and quota controls for the expanded eleven-card range, paired saved-policy quality, original header-verifier refusals, and authenticated prospective continuation.",
+  "stored_expanded_bytes": 12135819,
+  "version": "role-proof11-t56-native-quality-package-v1"
+}

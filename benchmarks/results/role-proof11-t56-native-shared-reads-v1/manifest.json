@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 353450,
+      "expanded_bytes": 552454,
+      "file": "observations.zip",
+      "manifest_sha256": "cbea73929963d0f30a470bfd168e4d39001b4855132a3d7af1f8ceb524cc37a4",
+      "members": 699,
+      "sha256": "96fc0c192b60166eba944671179a623aace72e8b309aef3b0153f5fe34e9ddf6"
+    },
+    {
+      "bytes": 123290,
+      "expanded_bytes": 220875,
+      "file": "builds.zip",
+      "manifest_sha256": "9871cbcd4e52efd00eea771d6f7f3c4e21502f69dcd150c811c1e89dea99d5ca",
+      "members": 164,
+      "sha256": "b777ffca59bbafd27d794ade8317ade3e2b5ea5939292e49539e4937c4da6079"
+    },
+    {
+      "bytes": 1484427,
+      "expanded_bytes": 5365180,
+      "file": "objects.zip",
+      "manifest_sha256": "3df9af89056a236a2d75e0cd4f7cb1b45515e539be41aab9d3901631afafc24d",
+      "members": 236,
+      "sha256": "a045ff2cfaf34b09721bbf90701ef5a8c377a45ad09373dd3b5fc838429cd7b1"
+    }
+  ],
+  "exact_shared_objects": 235,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "319f0243347e323942fe84919e397beddaf06da4be424b945b649ce85f0b2179",
+  "scope": "Native shared-read backing reservation with paired 17-call matrices, independently reconstructed exact numerical and physical bytes, bounded owner controls and actual failure receipts.",
+  "stored_expanded_bytes": 6138509,
+  "version": "role-proof11-t56-native-shared-reads-package-v1"
+}

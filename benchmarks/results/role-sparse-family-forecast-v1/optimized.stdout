@@ -1,0 +1,229 @@
+{
+  "status": "role-sparse-family-layout-forecast",
+  "parent_manifest_sha256": "a008a34eaa9351480369b84eb35f4a6005e1a5a43471e1b6656f98e85db17135",
+  "parent_archive_sha256": {
+    "observations.zip": "df29e73809a66a44524c330bd80ad7b4ad0a82c508edf101292f97c3a97c5045",
+    "builds.zip": "db74170625767057b4b0aa5a923a554b234e735b031610c149780deb6c7d37c9",
+    "objects.zip": "a38214fb4cd37379df98a1c420b5eb6b87dc5d8ee897fab6c035d7fcb3e6c2fa"
+  },
+  "parent_stored_expanded_bytes": 4236322,
+  "geometry": {
+    "regret_slots": {
+      "targets": [
+        {
+          "maximum": 78,
+          "regret_slots": 78,
+          "average_slots": 160
+        },
+        {
+          "maximum": 120,
+          "regret_slots": 120,
+          "average_slots": 192
+        }
+      ],
+      "combined_upper": 198
+    },
+    "average_slots": {
+      "targets": [
+        {
+          "maximum": 160,
+          "regret_slots": 58,
+          "average_slots": 160
+        },
+        {
+          "maximum": 192,
+          "regret_slots": 88,
+          "average_slots": 192
+        }
+      ],
+      "combined_upper": 352
+    },
+    "all_numeric_family_slots": {
+      "targets": [
+        {
+          "maximum": 238,
+          "regret_slots": 78,
+          "average_slots": 160
+        },
+        {
+          "maximum": 312,
+          "regret_slots": 120,
+          "average_slots": 192
+        }
+      ],
+      "combined_upper": 550
+    },
+    "numeric_payload_bytes": {
+      "targets": [
+        {
+          "maximum": 5024,
+          "regret_slots": 78,
+          "average_slots": 160
+        },
+        {
+          "maximum": 7296,
+          "regret_slots": 120,
+          "average_slots": 192
+        }
+      ],
+      "combined_upper": 12320
+    }
+  },
+  "cases": [
+    {
+      "case": "profile-0-zero",
+      "epoch_row_visits": 104,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 29,
+      "average_only_rows": 62,
+      "both_families_rows": 12,
+      "action_slots": 277,
+      "regret_slots": 111,
+      "average_slots": 202,
+      "implicit_uniform_slots": 166,
+      "dense_compact_regret_average_bytes": 15512,
+      "zero_family_omitted_regret_average_bytes": 6944
+    },
+    {
+      "case": "profile-0-ascending",
+      "epoch_row_visits": 154,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 49,
+      "average_only_rows": 90,
+      "both_families_rows": 14,
+      "action_slots": 404,
+      "regret_slots": 167,
+      "average_slots": 278,
+      "implicit_uniform_slots": 237,
+      "dense_compact_regret_average_bytes": 22624,
+      "zero_family_omitted_regret_average_bytes": 10240
+    },
+    {
+      "case": "profile-0-ones",
+      "epoch_row_visits": 107,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 32,
+      "average_only_rows": 61,
+      "both_families_rows": 14,
+      "action_slots": 269,
+      "regret_slots": 120,
+      "average_slots": 191,
+      "implicit_uniform_slots": 149,
+      "dense_compact_regret_average_bytes": 15064,
+      "zero_family_omitted_regret_average_bytes": 7288
+    },
+    {
+      "case": "profile-0-repeat-seed-adjacent",
+      "epoch_row_visits": 134,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 42,
+      "average_only_rows": 78,
+      "both_families_rows": 13,
+      "action_slots": 347,
+      "regret_slots": 145,
+      "average_slots": 240,
+      "implicit_uniform_slots": 202,
+      "dense_compact_regret_average_bytes": 19432,
+      "zero_family_omitted_regret_average_bytes": 8880
+    },
+    {
+      "case": "profile-0-mixed",
+      "epoch_row_visits": 82,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 27,
+      "average_only_rows": 46,
+      "both_families_rows": 9,
+      "action_slots": 223,
+      "regret_slots": 95,
+      "average_slots": 155,
+      "implicit_uniform_slots": 128,
+      "dense_compact_regret_average_bytes": 12488,
+      "zero_family_omitted_regret_average_bytes": 5800
+    },
+    {
+      "case": "profile-1-zero",
+      "epoch_row_visits": 188,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 57,
+      "average_only_rows": 116,
+      "both_families_rows": 14,
+      "action_slots": 478,
+      "regret_slots": 188,
+      "average_slots": 331,
+      "implicit_uniform_slots": 290,
+      "dense_compact_regret_average_bytes": 26768,
+      "zero_family_omitted_regret_average_bytes": 11672
+    },
+    {
+      "case": "profile-1-ascending",
+      "epoch_row_visits": 66,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 20,
+      "average_only_rows": 37,
+      "both_families_rows": 9,
+      "action_slots": 165,
+      "regret_slots": 72,
+      "average_slots": 120,
+      "implicit_uniform_slots": 93,
+      "dense_compact_regret_average_bytes": 9240,
+      "zero_family_omitted_regret_average_bytes": 4416
+    },
+    {
+      "case": "profile-1-ones",
+      "epoch_row_visits": 48,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 14,
+      "average_only_rows": 28,
+      "both_families_rows": 6,
+      "action_slots": 121,
+      "regret_slots": 52,
+      "average_slots": 89,
+      "implicit_uniform_slots": 69,
+      "dense_compact_regret_average_bytes": 6776,
+      "zero_family_omitted_regret_average_bytes": 3208
+    },
+    {
+      "case": "profile-1-repeat-seed-adjacent",
+      "epoch_row_visits": 78,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 23,
+      "average_only_rows": 45,
+      "both_families_rows": 9,
+      "action_slots": 187,
+      "regret_slots": 79,
+      "average_slots": 135,
+      "implicit_uniform_slots": 108,
+      "dense_compact_regret_average_bytes": 10472,
+      "zero_family_omitted_regret_average_bytes": 4872
+    },
+    {
+      "case": "profile-1-mixed",
+      "epoch_row_visits": 71,
+      "cross_epoch_revisits": 0,
+      "regret_only_rows": 21,
+      "average_only_rows": 40,
+      "both_families_rows": 10,
+      "action_slots": 182,
+      "regret_slots": 81,
+      "average_slots": 131,
+      "implicit_uniform_slots": 101,
+      "dense_compact_regret_average_bytes": 10192,
+      "zero_family_omitted_regret_average_bytes": 4936
+    }
+  ],
+  "totals": {
+    "epoch_row_visits": 1032,
+    "cross_epoch_revisits": 0,
+    "regret_only_rows": 314,
+    "average_only_rows": 603,
+    "both_families_rows": 110,
+    "action_slots": 2653,
+    "regret_slots": 1110,
+    "average_slots": 1872,
+    "implicit_uniform_slots": 1543,
+    "dense_compact_regret_average_bytes": 148568,
+    "zero_family_omitted_regret_average_bytes": 68256
+  },
+  "native_calls": 0,
+  "scope": "Fixed full52 template and ten four-epoch trajectories. Numeric payload only. Metadata, caching, residency, runtime, and training admission require separate evidence."
+}

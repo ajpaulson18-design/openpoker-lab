@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 957995,
+      "expanded_bytes": 8712358,
+      "file": "observations.zip",
+      "manifest_sha256": "73aa605830d96e15ea3d8bdf9d0478925a71f2bd3677cdf48f5470096af92a71",
+      "members": 817,
+      "sha256": "ab935d0c89c3d49808c363a455db296722b2c11e2569684b09385bbceb618905"
+    },
+    {
+      "bytes": 100101,
+      "expanded_bytes": 183748,
+      "file": "builds.zip",
+      "manifest_sha256": "17bbda3b5af27819840ef6d5306c66a73863e1cd8e9255d5f9ab47c641209897",
+      "members": 140,
+      "sha256": "17d60a25dfa27d23d80cab3fd2d22c9b168f03bf7069fe9a4725d0a665686458"
+    },
+    {
+      "bytes": 1305850,
+      "expanded_bytes": 4492101,
+      "file": "objects.zip",
+      "manifest_sha256": "51c36a102c663c345e8a630ff756d8199c55f41cbb2c518414529e9387d411a6",
+      "members": 183,
+      "sha256": "ea0deff467c80de5df5c963483cde29ac14ff7d1264cca7b51284876f82a79f1"
+    }
+  ],
+  "exact_shared_objects": 182,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "367b3dafa3a866f44622fd48550539bc4cd3395a52ff562effc6756e6d125a2a",
+  "scope": "Actual native 32-world bounded proof9 sampled training across three fixed seeds; 96 unique complete worlds, exact independent raw and final policies, complete append log and streamed wire, four cumulative quota and seven pre-admission refusals each verifier mode, unchanged legacy T5 regression and initial smoke. All equilibrium quality gates remain misses.",
+  "stored_expanded_bytes": 13388207,
+  "version": "role-proof9-budget32-native-package-v1"
+}

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 1534760,
+      "expanded_bytes": 5935329,
+      "file": "observations.zip",
+      "manifest_sha256": "02512876a54d294382245328134ed3bd9a6bb7099599e3f8adefb0982c47c6c5",
+      "members": 2019,
+      "sha256": "74176ebd5b05d83768fbdbdd902f4f1652c007cda63854a47c98b8d7140cbd1f"
+    },
+    {
+      "bytes": 160824,
+      "expanded_bytes": 287643,
+      "file": "builds.zip",
+      "manifest_sha256": "b98455fdb19ec98d04bd3e5e796f68a886b5eac701fd30fffd99a88a4b705bb8",
+      "members": 217,
+      "sha256": "5a7ce20d958e63c195ecbb307fdba57b81ff8bf0891cc1b8c5c76a97b555e099"
+    },
+    {
+      "bytes": 1798219,
+      "expanded_bytes": 10153579,
+      "file": "objects.zip",
+      "manifest_sha256": "b5618927848f3d50c3f124103d8ed47cdd0fc325a79e2d5dc5cc7bd815d91409",
+      "members": 291,
+      "sha256": "8b794b08597c6d9ebd21f19ec3029ff2d1d227f303eacbfa1ad7f3a1bfa3be32"
+    }
+  ],
+  "exact_shared_objects": 290,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "ddc79d3de47400d4edc91f6d76525c82e1894f3db916354d52d1d8d97c27c4b1",
+  "scope": "Exact expanded eleven-card shared native budget32 training with seven compatible pairs, two complete training/control matrices, two historical native regressions, and paired factored exact saved-policy quality. Original raw bytes and initial prospective-reference refusal retained. No unrestricted NLHE claim.",
+  "stored_expanded_bytes": 16376551,
+  "version": "role-proof11-expanded-native-quality-package-v1"
+}

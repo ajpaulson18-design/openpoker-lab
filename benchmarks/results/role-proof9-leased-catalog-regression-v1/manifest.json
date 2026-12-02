@@ -1,0 +1,44 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 114834,
+      "expanded_bytes": 183156,
+      "file": "observations.zip",
+      "manifest_sha256": "ef9c1e12aa19afe36e24d09f78507f1da07172c5c7a6e94fd914e84c50c8b909",
+      "members": 205,
+      "sha256": "fc77121e413b81885e0f0befec5c603c6f4c1f0634181bfbe9c220db369baa64"
+    },
+    {
+      "bytes": 21254,
+      "expanded_bytes": 54175,
+      "file": "builds.zip",
+      "manifest_sha256": "72da02aad3e7419a0d85629c3fa3453f7395c366e2684f793be9ef63fa1dac19",
+      "members": 16,
+      "sha256": "9af2a45a1091880ffe133de80ee35af75a62be23dbe3556f153f6099b15b4f08"
+    },
+    {
+      "bytes": 724178,
+      "expanded_bytes": 1433961,
+      "file": "objects.zip",
+      "manifest_sha256": "4dd4e8195722291ec4cc2741a3891c601edb6445f7f180bbcc67a1fc6be4fc5e",
+      "members": 45,
+      "sha256": "5871db98ad1fb50a0e056811f3c14d9c771d0196e750267b530133c4d386508e"
+    }
+  ],
+  "exact_shared_objects": 44,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "fac538fdfdf3fb8a37f75e7219fc2a56788532e39f10912a298e6f9455f8f140",
+  "paired_binary_members": {
+    "generic": 3,
+    "lazy": 3
+  },
+  "scope": "Independent existing generic Catalog (4 tests each mode) and lazy Catalog (1 test each mode) compatibility controls and source/receipt capture.",
+  "stored_expanded_bytes": 1671292,
+  "version": "role-proof9-leased-catalog-regression-package-v1"
+}

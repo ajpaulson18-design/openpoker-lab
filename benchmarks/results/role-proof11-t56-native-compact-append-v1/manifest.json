@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 425680,
+      "expanded_bytes": 642355,
+      "file": "observations.zip",
+      "manifest_sha256": "b4296e5a00bd15cf31b8be0a50a472a6dc8e365d262dd986180a00a7a853d6c0",
+      "members": 1022,
+      "sha256": "ace2e8b305fc318d39e052a992768120f4374967ec82edf1f4f2479d5e9f20ad"
+    },
+    {
+      "bytes": 329263,
+      "expanded_bytes": 554323,
+      "file": "builds.zip",
+      "manifest_sha256": "a6b3bd008939c0f2102e84d8baa234c0106589d0c70f8ac89242e0754e426754",
+      "members": 484,
+      "sha256": "1764cb8e2c23c8a2dd746d2a2277b14e2f8a8d6fdfbcad70eb29537850de6932"
+    },
+    {
+      "bytes": 1684979,
+      "expanded_bytes": 8390441,
+      "file": "objects.zip",
+      "manifest_sha256": "a8ec9dd56a49011e163d740fa16de42468c1c0cd6ecbe16800baa21339b07fbc",
+      "members": 249,
+      "sha256": "a125f749edcb6846ae55577d1acbde52fed747c3caf2080cb0c68457cfcedd73"
+    }
+  ],
+  "exact_shared_objects": 248,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "c06f61ff0d6f59c81f08352403a9fbdf90e2f8925a63142d9055c6bca7f553db",
+  "scope": "Native compact and fixed T56 append owners, actual fault controls, 103 original process exits, independently reconstructed physical and numerical output, paired walk timing, and original strict compiler failures.",
+  "stored_expanded_bytes": 9587119,
+  "version": "role-proof11-t56-native-compact-append-package-v1"
+}

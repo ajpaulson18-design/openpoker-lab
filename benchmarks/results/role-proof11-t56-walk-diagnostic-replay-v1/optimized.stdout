@@ -1,0 +1,155 @@
+{
+  "status": "saved-exact-proof11-t56-walk-diagnostic-replay-pass",
+  "source_head": "0e77508cad54eae2d7596e5749833706f5709e2f",
+  "original_native_exits": 117,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-proof11-t56-walk-diagnostic-study",
+    "source_head": "0e77508cad54eae2d7596e5749833706f5709e2f",
+    "source_files": 218,
+    "native_calls": 117,
+    "numerical_parity": true,
+    "observer_reservation": {
+      "direct": {
+        "work": 1024,
+        "entries": 32,
+        "payload_bits": 2048
+      },
+      "profile": {
+        "work": 1000000,
+        "entries": 1024,
+        "payload_bits": 65536
+      },
+      "stderr_bytes": 12288
+    },
+    "malformed_frame_controls": [
+      "short-trace",
+      "bad-scope",
+      "nonmonotone",
+      "disabled-observer-frame",
+      "zero-walk"
+    ],
+    "result": {
+      "seeds": [
+        {
+          "seed_index": 0,
+          "median_walk_ns": {
+            "direct": 21940000.0,
+            "disabled": 23337050.0,
+            "walk": 22336950.0
+          },
+          "median_export_ns": {
+            "direct": 5366050.0,
+            "disabled": 5779500.0,
+            "walk": 5366400.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 1.012297902830301,
+            "walk_over_disabled": 1.0040944683006092,
+            "walk_over_direct": 0.9885106971175457
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.007368891074032474,
+            "walk_construction": 0.019639433900256235,
+            "traversal": 0.2600863421852787,
+            "seal": 0.00022083545184910523,
+            "stage": 0.288137667030125,
+            "raw_serialization": 0.15829127077000324,
+            "lease_finalize": 0.028269549066690443,
+            "commit": 0.23746973304649593,
+            "return": 0.0002607499676393996,
+            "outer_residual": 0.0002555275076294545
+          }
+        },
+        {
+          "seed_index": 1,
+          "median_walk_ns": {
+            "direct": 37383850.0,
+            "disabled": 38272400.0,
+            "walk": 35705500.0
+          },
+          "median_export_ns": {
+            "direct": 11533150.0,
+            "disabled": 12260350.0,
+            "walk": 12189400.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 1.0123561908892384,
+            "walk_over_disabled": 1.0483197437912382,
+            "walk_over_direct": 1.0243107060150622
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.004777867446894026,
+            "walk_construction": 0.012508735668995826,
+            "traversal": 0.2600784964150617,
+            "seal": 0.00016713097829948472,
+            "stage": 0.35419826442538654,
+            "raw_serialization": 0.1703321304003402,
+            "lease_finalize": 0.024391154359668835,
+            "commit": 0.17316147970302437,
+            "return": 0.00017540268915440844,
+            "outer_residual": 0.0002093379131746084
+          }
+        },
+        {
+          "seed_index": 2,
+          "median_walk_ns": {
+            "direct": 27612200.0,
+            "disabled": 26791850.0,
+            "walk": 27227200.0
+          },
+          "median_export_ns": {
+            "direct": 6719000.0,
+            "disabled": 7201150.0,
+            "walk": 7317000.0
+          },
+          "median_observer_ratios": {
+            "disabled_over_direct": 0.9560145712198598,
+            "walk_over_disabled": 1.0252359122657573,
+            "walk_over_direct": 0.9894366820552731
+          },
+          "observed_walk_phase_shares": {
+            "chance_lease_setup": 0.006849689363093559,
+            "walk_construction": 0.016584024259689766,
+            "traversal": 0.25543207719860905,
+            "seal": 0.00018185808798168877,
+            "stage": 0.33397625691859534,
+            "raw_serialization": 0.16915250846207483,
+            "lease_finalize": 0.026274760993978376,
+            "commit": 0.1907443490361372,
+            "return": 0.00024277606819230374,
+            "outer_residual": 0.0005616996116478761
+          }
+        }
+      ],
+      "pooled_median_ratios": {
+        "disabled_over_direct": 1.0012362992547867,
+        "walk_over_disabled": 1.0252359122657573,
+        "walk_over_direct": 1.0028952793350474
+      },
+      "observer_gates": {
+        "disabled_over_direct": true,
+        "walk_over_disabled": true,
+        "walk_over_direct": true
+      },
+      "walk_attribution_qualified": true,
+      "thresholds": {
+        "disabled_over_direct": {
+          "pooled": 1.05,
+          "each_seed": 1.1
+        },
+        "walk_over_disabled": {
+          "pooled": 1.05,
+          "each_seed": 1.1
+        },
+        "walk_over_direct": {
+          "pooled": 1.1,
+          "each_seed": 1.15
+        }
+      },
+      "measured_native_calls": 108,
+      "warmup_native_calls": 9
+    },
+    "full_nlhe_quality_claim": false
+  }
+}

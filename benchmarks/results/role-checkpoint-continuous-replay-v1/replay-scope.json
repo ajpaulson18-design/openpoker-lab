@@ -1,0 +1,18 @@
+{
+  "replay_head": "9e5a7ba81ff15dc57c065189bd586b4ef5b4916c",
+  "source_head": "07138a9c2150fde77e33992c1ccca14f950e7c25",
+  "raw_sha256": {
+    "normal.stdout": "e99ffb864aab0dc3462cada7b2fd42b5147e7c3675f6f9267621669b9a5c95e8",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "e99ffb864aab0dc3462cada7b2fd42b5147e7c3675f6f9267621669b9a5c95e8",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "same_bytes_both_modes": true,
+  "coordinates_per_mode": 16031,
+  "retained_processes": 59,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}

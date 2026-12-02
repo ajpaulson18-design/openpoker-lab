@@ -1,0 +1,199 @@
+name: Native compact persistent role Store
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compact-storage:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Admit original state and timing sources before current exact replay
+        shell: bash
+        run: |
+          python -B -m scripts.replay_compact_role_storage > "$RUNNER_TEMP/compact-storage-replay-normal.json"
+          python -O -B -m scripts.replay_compact_role_storage > "$RUNNER_TEMP/compact-storage-replay-optimized.json"
+          python -B -m scripts.replay_compact_role_cost > "$RUNNER_TEMP/compact-storage-cost-normal.json"
+          python -O -B -m scripts.replay_compact_role_cost > "$RUNNER_TEMP/compact-storage-cost-optimized.json"
+          python -B -m scripts.replay_role_row_depth > "$RUNNER_TEMP/compact-row-depth-normal.json"
+          python -O -B -m scripts.replay_role_row_depth > "$RUNNER_TEMP/compact-row-depth-optimized.json"
+          python -B -m scripts.replay_role_training_frontier > "$RUNNER_TEMP/compact-storage-frontier-normal.json"
+          python -O -B -m scripts.replay_role_training_frontier > "$RUNNER_TEMP/compact-storage-frontier-optimized.json"
+          python -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-normal.json"
+          python -O -B -m scripts.replay_role_final_checkpoint > "$RUNNER_TEMP/compact-storage-checkpoint-optimized.json"
+          python -B -m scripts.replay_role_ticket_stream > "$RUNNER_TEMP/compact-storage-tickets-normal.json"
+          python -O -B -m scripts.replay_role_ticket_stream > "$RUNNER_TEMP/compact-storage-tickets-optimized.json"
+          python -B -m scripts.replay_role_seeded_checkpoint > "$RUNNER_TEMP/compact-storage-seeded-normal.json"
+          python -O -B -m scripts.replay_role_seeded_checkpoint > "$RUNNER_TEMP/compact-storage-seeded-optimized.json"
+          python -B -m scripts.replay_role_menu_bounds > "$RUNNER_TEMP/compact-storage-menu-bounds.json"
+          python -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-normal.json"
+          python -O -B -m scripts.replay_role_checkpoint_image > "$RUNNER_TEMP/compact-storage-image-optimized.json"
+          python -B -m scripts.replay_role_checkpoint_split > "$RUNNER_TEMP/compact-storage-split-reference.json"
+          python -B -m scripts.replay_role_checkpoint_resume > "$RUNNER_TEMP/compact-storage-resume-replay.json"
+          python -B -m scripts.replay_role_checkpoint_continuous > "$RUNNER_TEMP/compact-storage-continuous-replay.json"
+          python -B -m scripts.replay_role_checkpoint_cost > "$RUNNER_TEMP/compact-storage-checkpoint-cost.json"
+          python -B -m scripts.replay_role_family_storage > "$RUNNER_TEMP/compact-storage-family-replay.json"
+          python -B -m scripts.replay_role_policy_storage > "$RUNNER_TEMP/compact-storage-policy-replay.json"
+          python -B -m scripts.replay_role_five_worlds > "$RUNNER_TEMP/compact-storage-five-world-replay.json"
+          python -B -m scripts.replay_role_proof9_quality > "$RUNNER_TEMP/compact-storage-proof9-quality-replay.json"
+          python -B -m scripts.replay_role_proof9_five_worlds > "$RUNNER_TEMP/compact-storage-proof9-native-replay.json"
+          python -B -m scripts.replay_role_proof9_row_residency > "$RUNNER_TEMP/compact-storage-proof9-residency-replay.json"
+          python -B -m scripts.replay_role_proof9_scheduled > "$RUNNER_TEMP/compact-storage-proof9-scheduled-replay.json"
+          python -B -m scripts.forecast_role_sparse_families > "$RUNNER_TEMP/compact-storage-sparse-family-forecast.json"
+          python -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          original = Path('benchmarks/results/role-sparse-family-forecast-v1/report.json')
+          observed = Path(os.environ['RUNNER_TEMP'])/'compact-storage-sparse-family-forecast.json'
+          if json.loads(original.read_bytes()) != json.loads(observed.read_bytes()):
+              raise ValueError('sparse numeric family forecast differs from the archived result')
+          PY
+          python -B -m unittest tests.test_compact_role_storage_admission tests.test_compact_role_storage_packet_admission tests.test_compact_role_cost_packet_admission -v
+          python -B -m unittest tests.test_role_row_depth_reference tests.test_role_row_depth_packet_admission -v
+          python -B -m unittest tests.test_role_training_frontier tests.test_role_training_frontier_packet -v
+          python -B -m unittest tests.test_role_ticket_stream -v
+      - name: Build explicit same-Store variants and untouched default protocol
+        shell: bash
+        run: |
+          python -B -m scripts.build_compact_role_storage --target role-storage-canonical --output-dir "$RUNNER_TEMP/compact-canonical-build" ${{ matrix.flags }}
+          python -B -m scripts.build_compact_role_storage --target role-storage-compact --output-dir "$RUNNER_TEMP/compact-compact-build" ${{ matrix.flags }}
+          python -B -m scripts.build_compact_role_storage --target role-storage-controls --output-dir "$RUNNER_TEMP/compact-controls-build" ${{ matrix.flags }}
+          python -B -m scripts.build_frozen_role_walk --target opponent-role-four-street --output-dir "$RUNNER_TEMP/compact-default-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_final_checkpoint --output-dir "$RUNNER_TEMP/compact-checkpoint-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_ticket_stream --output-dir "$RUNNER_TEMP/compact-ticket-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_seeded_checkpoint --output-dir "$RUNNER_TEMP/compact-seeded-build" ${{ matrix.flags }}
+          python -B -m scripts.build_role_checkpoint_image --output-dir "$RUNNER_TEMP/compact-image-build" ${{ matrix.flags }}
+      - name: Compare native ticket words to the independent reference
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_ticket_stream_controls "$RUNNER_TEMP/compact-ticket-build/native-role-ticket-stream-controls$suffix" ../compact-ticket-normal > "$RUNNER_TEMP/compact-storage-ticket-native.json"
+      - name: Verify final compact checkpoint and all raw transcripts
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python "${flags[@]}" -B -m scripts.run_role_final_checkpoint_matrix "$RUNNER_TEMP/compact-checkpoint-build/native-role-final-checkpoint$suffix" "../compact-checkpoint-$mode" > "$RUNNER_TEMP/compact-storage-checkpoint-$mode.jsonl"
+          done
+          python -B - <<'PY'
+          from pathlib import Path
+          from scripts.run_frozen_role_walk_matrix import cases
+          root=Path.cwd().parent
+          for label,_,_,_ in cases():
+              relative=Path(label)/'checkpoint/stdout.bin'
+              if (root/'compact-checkpoint-normal'/relative).read_bytes() != (root/'compact-checkpoint-optimized'/relative).read_bytes():
+                  raise ValueError('final checkpoint paired-mode wire differs: '+label)
+          PY
+      - name: Verify seeded and independent supplied-ticket checkpoints
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_seeded_checkpoint_matrix "$RUNNER_TEMP/compact-seeded-build/native-role-seeded-checkpoint$suffix" "$RUNNER_TEMP/compact-checkpoint-build/native-role-final-checkpoint$suffix" ../compact-seeded-normal > "$RUNNER_TEMP/compact-storage-seeded-native.jsonl"
+      - name: Validate imported compact rows, full history and exact policies
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_checkpoint_image_matrix "$RUNNER_TEMP/compact-image-build/native-role-checkpoint-image$suffix" ../compact-image-normal > "$RUNNER_TEMP/compact-storage-image-native.jsonl"
+      - name: Resume native checkpoints and compare the uninterrupted reference
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_checkpoint_resume --output-dir "$RUNNER_TEMP/compact-resume-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_checkpoint_resume_matrix "$RUNNER_TEMP/compact-resume-build/native-role-checkpoint-resume$suffix" ../compact-resume-normal > "$RUNNER_TEMP/compact-storage-resume-native.jsonl"
+      - name: Verify uninterrupted native four-epoch parity
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_checkpoint_continuous --output-dir "$RUNNER_TEMP/compact-continuous-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_checkpoint_continuous_matrix "$RUNNER_TEMP/compact-continuous-build/native-role-checkpoint-continuous$suffix" ../compact-continuous-normal > "$RUNNER_TEMP/compact-storage-continuous-native.jsonl"
+      - name: Verify optional numeric family storage and repeated-row updates
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_family_storage --output-dir "$RUNNER_TEMP/compact-family-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_family_storage_matrix "$RUNNER_TEMP/compact-family-build/native-role-family-storage$suffix" ../compact-family-normal > "$RUNNER_TEMP/compact-storage-family-native.jsonl"
+          python -B -m scripts.run_role_policy_storage_matrix "$RUNNER_TEMP/compact-family-build/native-role-family-storage$suffix" ../compact-policy-normal > "$RUNNER_TEMP/compact-storage-policy-native.jsonl"
+      - name: Verify five worlds with separate semantic and typed storage bounds
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_five_worlds --output-dir "$RUNNER_TEMP/compact-five-world-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_five_worlds_matrix "$RUNNER_TEMP/compact-five-world-build/native-role-five-worlds$suffix" ../compact-five-world-normal > "$RUNNER_TEMP/compact-storage-five-world-native.jsonl"
+      - name: Verify native nine-card policies with independent exact quality
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_five_worlds --output-dir "$RUNNER_TEMP/compact-proof9-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_five_worlds_matrix "$RUNNER_TEMP/compact-proof9-build/native-role-proof9-five-worlds$suffix" ../compact-proof9-normal > "$RUNNER_TEMP/compact-storage-proof9-native.jsonl"
+      - name: Verify scheduled native proof9 admission and exact historical parity
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_scheduled --output-dir "$RUNNER_TEMP/compact-proof9-scheduled-build" ${{ matrix.flags }}
+          python -B -m scripts.run_role_proof9_scheduled_matrix "$RUNNER_TEMP/compact-proof9-scheduled-build/native-role-proof9-scheduled-five-worlds$suffix" ../compact-proof9-scheduled-normal > "$RUNNER_TEMP/compact-storage-proof9-scheduled-native.jsonl"
+      - name: Execute both full exact-policy matrices and historical-default byte comparisons
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_compact_role_storage_matrix "$RUNNER_TEMP/compact-canonical-build/native-role-storage-canonical$suffix" "$RUNNER_TEMP/compact-compact-build/native-role-storage-compact$suffix" "$RUNNER_TEMP/compact-controls-build/native-role-storage-controls$suffix" "$RUNNER_TEMP/compact-default-build/native-opponent-role-four-street$suffix" ../compact-storage-normal > "$RUNNER_TEMP/compact-storage-fresh-normal.jsonl"
+          python -O -B -m scripts.run_compact_role_storage_matrix "$RUNNER_TEMP/compact-canonical-build/native-role-storage-canonical$suffix" "$RUNNER_TEMP/compact-compact-build/native-role-storage-compact$suffix" "$RUNNER_TEMP/compact-controls-build/native-role-storage-controls$suffix" "$RUNNER_TEMP/compact-default-build/native-opponent-role-four-street$suffix" ../compact-storage-optimized > "$RUNNER_TEMP/compact-storage-fresh-optimized.jsonl"
+          python -B - <<'PY'
+          from pathlib import Path
+          from scripts.run_frozen_role_walk_matrix import cases
+          root=Path.cwd().parent
+          for label,_,_,_ in cases():
+              first=root/('compact-storage-normal-'+label)
+              second=root/('compact-storage-optimized-'+label)
+              for name in ('default/stdout.bin','canonical/stdout.bin','compact/stdout.bin','controls/stdout.bin','request.bin'):
+                  if (first/name).read_bytes()!=(second/name).read_bytes():
+                      raise ValueError('compact storage paired-mode wire differs: '+label+'/'+name)
+          PY
+      - name: Stage complete original source, controls and process evidence
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'compact-storage-evidence';out.mkdir(exist_ok=True)
+          root=Path.cwd().parent
+          for source in root.glob('compact-storage-*-profile-*'):
+              if source.is_dir():shutil.copytree(source,out/source.name)
+          for name in ('compact-checkpoint-normal','compact-checkpoint-optimized','compact-ticket-normal','compact-seeded-normal','compact-image-normal','compact-resume-normal','compact-continuous-normal','compact-family-normal','compact-policy-normal','compact-five-world-normal','compact-proof9-normal','compact-proof9-scheduled-normal'):
+              if (root/name).is_dir():shutil.copytree(root/name,out/name)
+          for name in ('compact-canonical-build','compact-compact-build','compact-controls-build','compact-default-build','compact-checkpoint-build','compact-ticket-build','compact-seeded-build','compact-image-build','compact-resume-build','compact-continuous-build','compact-family-build','compact-five-world-build','compact-proof9-build','compact-proof9-scheduled-build'):
+              source=temp/name
+              if source.is_dir():
+                  target=out/name;target.mkdir()
+                  for member in ('source-identity.json','build.log','build-failure.json','compiler-version.log','native-exact-build-manifest.json'):
+                      if (source/member).is_file():shutil.copyfile(source/member,target/member)
+                  if (source/'source').is_dir():shutil.copytree(source/'source',target/'source')
+          for pattern in ('compact-storage-*.json','compact-storage-*.jsonl','compact-row-depth-*.json'):
+              for path in temp.glob(pattern):shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-persistent-role-store-${{ matrix.label }}
+          path: ${{ runner.temp }}/compact-storage-evidence
+          if-no-files-found: warn

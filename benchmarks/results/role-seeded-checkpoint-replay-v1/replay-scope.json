@@ -1,0 +1,12 @@
+{
+  "report_sha256": "e6a6096a6f78acb04aa9b99d1f31f3ea88b1e744b289df42e6c28bfa76414a52",
+  "passed_exit_codes": [
+    0,
+    0
+  ],
+  "created_after_runs": true,
+  "reader_head": "80f338a2a844f08898276cadef85159a66a1ff96",
+  "is_original_execution_receipt": false,
+  "native_calls": 0,
+  "archived_source_executed": false
+}

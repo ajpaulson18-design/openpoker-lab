@@ -1,0 +1,110 @@
+{
+  "source_head": "708123c9ab75d624151e86b128c9e06dd101cb0e",
+  "packet_sha256": "949da4d2c8d4e3bd3af3fca9754bead75c8ad68f1f4c8a6a4dc2cb19d6906a22",
+  "native_calls": 0,
+  "normal_and_optimized_equal": true,
+  "diagnostic_overhead_gate": false,
+  "initial_refusals": [
+    "Build-specific absolute include path not identical.",
+    "Incorrectly expected nine flags; actual ten verified."
+  ],
+  "parser_tests_per_mode": 4,
+  "original_receipts": {
+    "role-proof9-phase-replay-normal1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-normal1.stderr": {
+      "bytes": 986,
+      "sha256": "7bdc9579f7d142c418bff4d78e865fe241b4be9552b8cacd87427747a7ed7634"
+    },
+    "role-proof9-phase-replay-normal1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-phase-replay-optimized1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-optimized1.stderr": {
+      "bytes": 986,
+      "sha256": "7bdc9579f7d142c418bff4d78e865fe241b4be9552b8cacd87427747a7ed7634"
+    },
+    "role-proof9-phase-replay-optimized1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-phase-replay-normal2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-normal2.stderr": {
+      "bytes": 962,
+      "sha256": "f06b1cc6f95a1ccef90f370b535844b4b60419c4952b26afe4a5b2bb76c438e1"
+    },
+    "role-proof9-phase-replay-normal2.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-phase-replay-optimized2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-optimized2.stderr": {
+      "bytes": 962,
+      "sha256": "f06b1cc6f95a1ccef90f370b535844b4b60419c4952b26afe4a5b2bb76c438e1"
+    },
+    "role-proof9-phase-replay-optimized2.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-phase-replay-normal3.stdout": {
+      "bytes": 7694,
+      "sha256": "9eb841e61928dc1609703e77afbaa9e03af0abefdaa53b0a1b880256ab4bae2f"
+    },
+    "role-proof9-phase-replay-normal3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-normal3.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-phase-replay-optimized3.stdout": {
+      "bytes": 7694,
+      "sha256": "9eb841e61928dc1609703e77afbaa9e03af0abefdaa53b0a1b880256ab4bae2f"
+    },
+    "role-proof9-phase-replay-optimized3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-replay-optimized3.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-phase-parser-normal1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-parser-normal1.stderr": {
+      "bytes": 707,
+      "sha256": "76f78d91e680663706c1e2dd8e92583a5d55c6bdba89831e4c55d563dba20559"
+    },
+    "role-proof9-phase-parser-normal1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-phase-parser-optimized1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-phase-parser-optimized1.stderr": {
+      "bytes": 707,
+      "sha256": "c3bb088badd0eb1ae4445624197ba7b6cb5902479aff085461d3ff1742f3c096"
+    },
+    "role-proof9-phase-parser-optimized1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

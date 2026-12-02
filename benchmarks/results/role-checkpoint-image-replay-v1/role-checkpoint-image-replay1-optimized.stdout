@@ -1,0 +1,217 @@
+{
+  "status": "compact-checkpoint-image-saved-replay-passed",
+  "build_head": "da1a677272aebb0bf876c33fe39dce344999b8f5",
+  "study_head": "6fc942085c8da7a5f2bc723b0846a1cd97dd6bcc",
+  "original_native_processes": 56,
+  "stored_expanded_bytes": 3810658,
+  "validated_rows": 634,
+  "validated_slots": 1643,
+  "cases": [
+    {
+      "case": "profile-0-zero",
+      "native_response_sha256": "c4695c8aaefa33c1cb7743ada19b82c11fee67ddc57ab4d6d440a559d64176ae",
+      "rows": 30,
+      "slots": 79,
+      "image_bytes": 6312,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 16288,
+      "history_work": 4556296,
+      "catalog_work": 372832,
+      "decode_work": 99648
+    },
+    {
+      "case": "profile-0-ascending",
+      "native_response_sha256": "c964b038a6413bb20951ba5340b8ba7cd788db5b42bb2edceb8c8cadef0b8b64",
+      "rows": 82,
+      "slots": 218,
+      "image_bytes": 17288,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 44048,
+      "history_work": 4613696,
+      "catalog_work": 1005984,
+      "decode_work": 271936
+    },
+    {
+      "case": "profile-0-ones",
+      "native_response_sha256": "e43ffe552fe89f7ae7ca60b501099ae147627eeb395fda6d8a9ddb9ccb79ae9c",
+      "rows": 49,
+      "slots": 116,
+      "image_bytes": 9440,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 26736,
+      "history_work": 4577872,
+      "catalog_work": 604176,
+      "decode_work": 148480
+    },
+    {
+      "case": "profile-0-near-end",
+      "native_response_sha256": "f329de43b5e1073481ef97495050bdb37d3c4401863b146264cad8f34f24090a",
+      "rows": 83,
+      "slots": 207,
+      "image_bytes": 16624,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 40604,
+      "history_work": 4613864,
+      "catalog_work": 1018160,
+      "decode_work": 261248
+    },
+    {
+      "case": "profile-0-repeat-seed-adjacent",
+      "native_response_sha256": "ee69eed304104da7f16897c6e36aef132bfe5123129861ecd8ba08073f4879a6",
+      "rows": 56,
+      "slots": 148,
+      "image_bytes": 11768,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 28368,
+      "history_work": 4584872,
+      "catalog_work": 689408,
+      "decode_work": 185280
+    },
+    {
+      "case": "profile-0-mixed",
+      "native_response_sha256": "69fb69434205373b2b7c19a0a13429c1802aeb2a3d757125c1ce6daf5a43453b",
+      "rows": 55,
+      "slots": 156,
+      "image_bytes": 12240,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 27408,
+      "history_work": 4582016,
+      "catalog_work": 677232,
+      "decode_work": 192896
+    },
+    {
+      "case": "profile-1-zero",
+      "native_response_sha256": "2ed3c67bff896b779eab28382bf4ba9eb73e8dbc51babe7ffef6bbba8ba94159",
+      "rows": 100,
+      "slots": 264,
+      "image_bytes": 20952,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 50280,
+      "history_work": 4636392,
+      "catalog_work": 1225152,
+      "decode_work": 329408
+    },
+    {
+      "case": "profile-1-ascending",
+      "native_response_sha256": "7b4ce074965ea3672e96e12ff966e291d04f7e8ce14d2807847ae3f1da4b8484",
+      "rows": 45,
+      "slots": 114,
+      "image_bytes": 9152,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 22028,
+      "history_work": 4571592,
+      "catalog_work": 555472,
+      "decode_work": 144128
+    },
+    {
+      "case": "profile-1-ones",
+      "native_response_sha256": "a6c6dde242c908904e0bf09f4f31780efd68815b4bb3dbe7c827c7013e0ed678",
+      "rows": 11,
+      "slots": 30,
+      "image_bytes": 2416,
+      "board_sizes": [
+        0,
+        3
+      ],
+      "quantizer_work": 5916,
+      "history_work": 4534984,
+      "catalog_work": 141488,
+      "decode_work": 38528
+    },
+    {
+      "case": "profile-1-near-end",
+      "native_response_sha256": "ac49105b177e35f421961fbf5708188f7a5837957b681b360ed949191f07c872",
+      "rows": 49,
+      "slots": 130,
+      "image_bytes": 10336,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 23260,
+      "history_work": 4577848,
+      "catalog_work": 604176,
+      "decode_work": 162816
+    },
+    {
+      "case": "profile-1-repeat-seed-adjacent",
+      "native_response_sha256": "8ab2129115fcbfa94d522ea4c2351b00556fc902e483be1cebf313359723a3f3",
+      "rows": 46,
+      "slots": 113,
+      "image_bytes": 9128,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 22560,
+      "history_work": 4574000,
+      "catalog_work": 567648,
+      "decode_work": 143680
+    },
+    {
+      "case": "profile-1-mixed",
+      "native_response_sha256": "3bebcc7df4ec6bef92641214d3de54fc337f3f8acc71ae7f64a738c0ccf52b0a",
+      "rows": 28,
+      "slots": 68,
+      "image_bytes": 5528,
+      "board_sizes": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "quantizer_work": 12632,
+      "history_work": 4552240,
+      "catalog_work": 348480,
+      "decode_work": 87232
+    }
+  ],
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "training_calls": 0,
+  "quality_gate": null
+}

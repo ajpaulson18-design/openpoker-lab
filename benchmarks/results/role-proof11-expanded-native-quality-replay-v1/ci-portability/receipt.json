@@ -1,0 +1,21 @@
+{
+  "repository": "ajpaulson18-design/openpoker-lab",
+  "original_head": "cdc14934b2bbbc3e110a4eb8b0bec7ac0ac4de72",
+  "workflow_run": 46734557706,
+  "workflow_job": 142954781621,
+  "workflow_artifact": 15536500784,
+  "original_zip_sha256": "324f7fef458425c9158e1800c07bf2f77efc4e8a5d9733eacd84e1cbc24a41b4",
+  "raw_members": {
+    "build.log": {
+      "bytes": 4586,
+      "sha256": "e3a9680c7dab9bfb8b469cae2ce366581a696ea6717210e5958465121b684aa9"
+    },
+    "build-failure.json": {
+      "bytes": 565,
+      "sha256": "707e122e38fdb17c4f9158e23b0db4f302ff6f71bacd0899b5e3458001f6115e"
+    }
+  },
+  "fix_commit": "d3a382a532a24b5d2a341a4ad1d2353a6b7758bc",
+  "verified_ubuntu_success_job": 142966373738,
+  "verified_windows_success_job": 142966373930
+}

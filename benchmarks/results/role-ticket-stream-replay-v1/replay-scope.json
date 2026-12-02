@@ -1,0 +1,14 @@
+{
+  "report_sha256": "d4e6ffaeffe126c93102de03564e16ca2fbffb6d78930d83f900e7ff0b5ea1be",
+  "is_original_execution_receipt": false,
+  "native_calls": 0,
+  "first_reader_head": "e2f7fe242d99b7461b8b6b6f987ba61dea27cd32",
+  "passed_original_exit_codes": [
+    0,
+    0
+  ],
+  "passed_reader_head": "1d064ed6e249c8dbd14a8103ac641b8b83964935",
+  "created_after_runs": true,
+  "preserved_first_path_failures": 2,
+  "archived_source_executed": false
+}

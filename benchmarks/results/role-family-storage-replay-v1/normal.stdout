@@ -1,0 +1,17 @@
+{
+  "status": "native-role-family-storage-saved-replay-passed",
+  "source_head": "4f95c181f3728c9d1ca92f084f2618835daeb92b",
+  "actual_vector_bytes_dense": 169792,
+  "actual_vector_bytes_optional": 95424,
+  "controls": {
+    "published_rows": 14,
+    "numeric_coordinates": 168,
+    "legacy_mode_guards": 1
+  },
+  "original_native_processes": 48,
+  "first_compiler_returncode": 2,
+  "stored_expanded_bytes": 3850204,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}

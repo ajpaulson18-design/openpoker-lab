@@ -1,0 +1,58 @@
+{
+  "source_head": "2a44dc3be8b79b7fe40c0a9ae347dd066920c7d4",
+  "packet_sha256": "66e5b994a12b742777f22b155d331769764aaf8917517562f3bd19c7e107da47",
+  "native_calls": 0,
+  "normal_and_optimized_equal": true,
+  "quality_gate": false,
+  "first_attempt": "Both original saved-only checks refused the reader because local line-ending normalization left index status modified. Refresh of the index showed zero staged content change. Second runs succeeded.",
+  "original_receipts": {
+    "role-proof9-row-residency-replay-normal1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-row-residency-replay-normal1.stderr": {
+      "bytes": 943,
+      "sha256": "98d64e317c8f2673fc8eb13cedffb21ec396b157083e7ca9e272612698e96ec8"
+    },
+    "role-proof9-row-residency-replay-normal1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-row-residency-replay-optimized1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-row-residency-replay-optimized1.stderr": {
+      "bytes": 943,
+      "sha256": "98d64e317c8f2673fc8eb13cedffb21ec396b157083e7ca9e272612698e96ec8"
+    },
+    "role-proof9-row-residency-replay-optimized1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "role-proof9-row-residency-replay-normal2.stdout": {
+      "bytes": 1100,
+      "sha256": "6e5f1345842f94d847a8857f7f3fcf8bcc069ec778d6942cf02c05d9b112ecf5"
+    },
+    "role-proof9-row-residency-replay-normal2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-row-residency-replay-normal2.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-row-residency-replay-optimized2.stdout": {
+      "bytes": 1100,
+      "sha256": "6e5f1345842f94d847a8857f7f3fcf8bcc069ec778d6942cf02c05d9b112ecf5"
+    },
+    "role-proof9-row-residency-replay-optimized2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-row-residency-replay-optimized2.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

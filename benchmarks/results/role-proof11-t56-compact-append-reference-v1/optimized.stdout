@@ -1,0 +1,82 @@
+{
+  "status": "verified-t56-reference-compact-append-roundtrip",
+  "malformed_record_controls": [
+    "truncated-header",
+    "truncated-field",
+    "reserved-tag-bit",
+    "unsupported-menu",
+    "empty-families",
+    "explicit-zero-regrets",
+    "explicit-default-policy",
+    "wrong-descriptor",
+    "regret-overbound",
+    "wrong-policy"
+  ],
+  "maximum_compact_record_bytes": 289,
+  "fixed_record_bytes": 296,
+  "same_quota_worst_compact_bytes": 462400,
+  "same_quota_fixed_bytes": 473600,
+  "native_execution_attempted": false,
+  "results": [
+    {
+      "seed": 0,
+      "records": 946,
+      "extent_histogram": {
+        "49": 274,
+        "57": 194,
+        "65": 61,
+        "145": 160,
+        "161": 81,
+        "201": 78,
+        "225": 10,
+        "257": 29,
+        "289": 59
+      },
+      "original_bytes": 280016,
+      "compact_bytes": 107122,
+      "saved_bytes": 172894,
+      "compact_sha256": "f96403ed40288166ca6ac8612a8ab2be95dd243ec89687602e400ed06b9ede37",
+      "restored_sha256": "61c8a75f1e03623fa8e32257b3ef778eca59ed211f33248217e5fbbd406117fb"
+    },
+    {
+      "seed": 1,
+      "records": 1524,
+      "extent_histogram": {
+        "49": 513,
+        "57": 226,
+        "65": 140,
+        "145": 249,
+        "161": 78,
+        "201": 118,
+        "225": 67,
+        "257": 72,
+        "289": 61
+      },
+      "original_bytes": 451104,
+      "compact_bytes": 170708,
+      "saved_bytes": 280396,
+      "compact_sha256": "caa4a0eec2c6d738af57b11b2282e1d5da7bb654bcc402ee59661ece5141b92b",
+      "restored_sha256": "c63742d00a3020484bcc04b3e34320461801f30d25690a64c1b3b4c0a61864a3"
+    },
+    {
+      "seed": 2,
+      "records": 1168,
+      "extent_histogram": {
+        "49": 396,
+        "57": 159,
+        "65": 84,
+        "145": 180,
+        "161": 99,
+        "201": 74,
+        "225": 75,
+        "257": 42,
+        "289": 59
+      },
+      "original_bytes": 345728,
+      "compact_bytes": 135560,
+      "saved_bytes": 210168,
+      "compact_sha256": "2d3adefb317a8d509a91d68a8be79431e0692d86caecaa14904ce48fc66aa100",
+      "restored_sha256": "ace7aee0f487937bf1aa4f117aca58f8dde35561aeb641787160929dbd60bd20"
+    }
+  ]
+}

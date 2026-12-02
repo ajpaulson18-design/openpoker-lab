@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 428185,
+      "expanded_bytes": 633154,
+      "file": "observations.zip",
+      "manifest_sha256": "56eca9c7561cfb0c6d7bf9e44a95f714a4ef471eaa9c82f3fe712276fe30b811",
+      "members": 995,
+      "sha256": "723a8b265c7d22d0df48e32327369c132058d98d8ff7b8d9de085205167bd1d6"
+    },
+    {
+      "bytes": 117541,
+      "expanded_bytes": 212617,
+      "file": "builds.zip",
+      "manifest_sha256": "7bf957fa57b6ce7bf133dbfbccb5a05431660dc5aca9b07ecd5b314c86af7195",
+      "members": 160,
+      "sha256": "4f5ecc903fb897996f1a93e04dc25f9b453cd38d5dc6b0a576e77183820b36d8"
+    },
+    {
+      "bytes": 1484024,
+      "expanded_bytes": 6051195,
+      "file": "objects.zip",
+      "manifest_sha256": "b968df030bb51e8132e69566f563252dc15835040314dbc05868ec6cfc93e7b8",
+      "members": 236,
+      "sha256": "db74fe200d78dafdb576092df1b83fadd86213895cd12e3b6e93fd6f281458ae"
+    }
+  ],
+  "exact_shared_objects": 235,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "379b7c3966e3476530c73cef196a9bae8709e0efa8493574a21e0081bba78012",
+  "scope": "Paired exact T56 sparse regret encoding. Two strict native builds, 78 original timing or warm-up calls and 30 numeric Store, cumulative quota and request controls. Includes exact raw and backing parity, reference work census, and the predeclared speed gate.",
+  "stored_expanded_bytes": 6896966,
+  "version": "role-proof11-t56-sparse-encode-package-v1"
+}
