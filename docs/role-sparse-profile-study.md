@@ -37,3 +37,5 @@ The new plan is constructed from the six saved policies of the independently ver
 This is an exact finite query decomposition for profile values and removes the ordered-world and full betting-traversal expansion. The remaining full-deck rank workload is still substantial. The full52 rank operations were not executed here, and no full52 profile value or best-response certificate exists in this study. The visible-information maximum in best response cannot be replaced with a per-world maximum or the policy-profile identity.
 
 The [source-frozen evidence](../benchmarks/results/role-sparse-profile-study-v1/manifest.json) retains the paired matching reports and independent control outputs. Replay with `python -B -m scripts.replay_role_sparse_profile_study` and `-O`.
+
+Both original [saved replays](../benchmarks/results/role-sparse-profile-study-replay-v1/manifest.json) completed with byte-identical mathematical reports.
