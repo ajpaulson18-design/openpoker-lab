@@ -3,6 +3,15 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 sparse regret encoder
+
+The [paired codec experiment](../role-proof11-t56-sparse-encode.md) skips
+encoding 5,243 zero regret fields across 2,047 of 3,638 physical appends.
+All 78 measured or warm-up calls and 30 controls reproduce the exact bytes.
+The pooled paired ratio is 0.97088, with 20 of 36 pairs faster. Its speed
+gate misses and the candidate stays opt-in. The observed zero-family census
+supports studying sparse physical backing and its validation costs.
+
 ### Expanded T56 Stage row measurements
 
 The [sampled Stage profile](../role-proof11-t56-stage-diagnostic.md)

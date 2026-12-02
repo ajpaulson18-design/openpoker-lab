@@ -37,6 +37,14 @@ jobs:
           python -B -m scripts.replay_role_proof11_t56_profile > "$RUNNER_TEMP/t56-profile-saved-normal.json"
           python -B -O -m scripts.replay_role_proof11_t56_profile > "$RUNNER_TEMP/t56-profile-saved-optimized.json"
           cmp "$RUNNER_TEMP/t56-profile-saved-normal.json" "$RUNNER_TEMP/t56-profile-saved-optimized.json"
+      - name: Reconstruct sampled Stage timings and the sparse encoder comparison
+        shell: bash
+        run: |
+          for study in stage_profile sparse_encode; do
+            python -B -m "scripts.replay_role_proof11_t56_$study" > "$RUNNER_TEMP/t56-$study-saved-normal.json"
+            python -B -O -m "scripts.replay_role_proof11_t56_$study" > "$RUNNER_TEMP/t56-$study-saved-optimized.json"
+            cmp "$RUNNER_TEMP/t56-$study-saved-normal.json" "$RUNNER_TEMP/t56-$study-saved-optimized.json"
+          done
       - name: Reproduce exact expanded T56 native training and saved-policy quality
         shell: bash
         run: |
