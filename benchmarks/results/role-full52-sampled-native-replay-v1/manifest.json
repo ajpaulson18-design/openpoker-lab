@@ -1,0 +1,58 @@
+{
+  "version": "full52-saved-replay-receipts-v1",
+  "attempt1": "Raw mixed LF/CRLF replay script failed its committed source authentication before reading evidence. Failure retained.",
+  "attempt2": "Exact mixed historical source pair pinning, canonical newline equality and normalized replay script, with both independent replays completing.",
+  "native_calls_during_replay": 0,
+  "original_native_exits_authenticated": 40,
+  "paired_report_sha256": "c4a3698b414f53b80738156238c2d3c46131fc97714e41573fef962cc9aaf8a1",
+  "members": {
+    "normal-attempt1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-attempt1.stderr": {
+      "bytes": 1129,
+      "sha256": "a52df0df1f3f733e04366a2ef8e878485c6bc4be773108dbd063b9235a3f4533"
+    },
+    "normal-attempt1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "optimized-attempt1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized-attempt1.stderr": {
+      "bytes": 1129,
+      "sha256": "a52df0df1f3f733e04366a2ef8e878485c6bc4be773108dbd063b9235a3f4533"
+    },
+    "optimized-attempt1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "normal-attempt2.stdout": {
+      "bytes": 97024,
+      "sha256": "c4a3698b414f53b80738156238c2d3c46131fc97714e41573fef962cc9aaf8a1"
+    },
+    "normal-attempt2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-attempt2.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized-attempt2.stdout": {
+      "bytes": 97024,
+      "sha256": "c4a3698b414f53b80738156238c2d3c46131fc97714e41573fef962cc9aaf8a1"
+    },
+    "optimized-attempt2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized-attempt2.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}
