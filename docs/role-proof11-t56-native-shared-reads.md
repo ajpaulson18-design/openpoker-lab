@@ -19,3 +19,5 @@ The standalone control saturates four physical reads exactly over two epochs and
 The study establishes exact reservation and training parity within this finite domain. Its timing evidence comes from the separate [compact backing experiment](role-proof11-t56-native-compact-append.md). Quality of these reproduced policies is covered by the earlier [exact T56 saved-policy evaluation](role-proof11-t56-native-quality.md), including the unmet target.
 
 [Evidence packet](../benchmarks/results/role-proof11-t56-native-shared-reads-v1/manifest.json). Replay with `python -B -m scripts.replay_role_proof11_t56_native_shared_reads` and repeat with `-O`. The fresh native matrix uses the `trainer` and `controls` variants of `scripts.build_role_proof11_t56_shared_reads` and `scripts.run_role_proof11_t56_shared_reads`.
+
+Both [saved replays](../benchmarks/results/role-proof11-t56-native-shared-reads-replay-v1/normal.stdout) passed with byte-identical reports. Each authenticates all 34 actual native exits and independently reconstructs the exact reservation, complete training output and refusal controls.
