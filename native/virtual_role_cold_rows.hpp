@@ -194,6 +194,9 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
     bool compact_append=false;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+    bool shared_reads=false;
+#endif
     bool operator==(const Limits&) const=default;
 };
 struct Forecast {
@@ -221,6 +224,11 @@ inline Forecast forecast(const Limits& l) {
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
     require(!l.compact_append || l.append_records,"cold compact backing requires append ownership");
 #endif
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+    require(!l.shared_reads || (l.compact_append && l.append_records &&
+        l.lookups_per_stage==1 && l.export_mask==(std::uint64_t{1}<<(l.epochs-1))),
+        "cold shared reads require compact backing and one terminal export");
+#endif
     auto stage_total=l.epochs*l.stage_rows;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     if(l.cumulative_stages) {
@@ -244,6 +252,9 @@ inline Forecast forecast(const Limits& l) {
         ++f.export_calls;f.export_rows+=std::min(l.directory_rows,i*l.stage_rows);
     }
     f.read_records=f.lookup_calls+f.export_rows;
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+    if(l.shared_reads)f.read_records=f.lookup_calls;
+#endif
     const auto m=map_work(l.directory_rows);
     f.work=512+256*l.epochs+f.lookup_calls*(m+128)+f.write_records*(m+1024)+
         (f.read_records+f.write_records)*record_work+1024*l.epochs+128*stage_total+
@@ -526,6 +537,11 @@ public:
                 else if(!m.present&&m.next_present)++projected;
             }
             require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+            if(limits_.shared_reads)require(receipt_.hits<=receipt_.lookups &&
+                projected<=receipt_.lookups-receipt_.hits,
+                "cold shared read publication exceeds lookup credits");
+#endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
             if(limits_.compact_append)require(next_extent==receipt_.file_extent &&
@@ -605,6 +621,13 @@ public:
         try {healthy();require(!active_&&!visiting_&&receipt_.commits>0&&receipt_.commits!=last_export_&&
                 (limits_.export_mask&(std::uint64_t{1}<<(receipt_.commits-1)))&&receipt_.exports<reservation_.export_calls,
                 "cold row export outside explicit schedule");
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+            if(limits_.shared_reads)require(receipt_.reads==receipt_.hits &&
+                receipt_.hits<=receipt_.lookups && receipt_.visible<=receipt_.lookups-receipt_.hits &&
+                receipt_.reads<=reservation_.read_records &&
+                receipt_.visible<=reservation_.read_records-receipt_.reads,
+                "cold shared terminal read reservation");
+#endif
             charge(256+128*directory_.size());visiting_=true;
             std::uint64_t count=0;
             for(const auto& [k,m]:directory_) if(m.present) {

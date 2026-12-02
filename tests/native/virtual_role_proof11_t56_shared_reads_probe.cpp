@@ -1,0 +1,3 @@
+#define OPENPOKER_ROLE_COLD_COMPACT_APPEND
+#define OPENPOKER_ROLE_COLD_SHARED_READS
+#include "virtual_role_proof11_t56_probe.cpp"

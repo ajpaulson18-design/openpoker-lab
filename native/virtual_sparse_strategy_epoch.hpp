@@ -134,6 +134,9 @@ inline cold::Limits cold_limits(const Limits& l) {
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
         ,budgeted(l) && l.catalog_max_holding_count==3
 #endif
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+        ,budgeted(l) && l.catalog_max_holding_count==3
+#endif
     };
 }
 inline constexpr std::size_t cold_cache_node_bytes=512;
