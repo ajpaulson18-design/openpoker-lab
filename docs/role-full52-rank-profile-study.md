@@ -34,3 +34,5 @@ The actual saved policies now have exact full52 profile values. The table gives 
 The domain remains the fixed weighted three-by-three private ranges, 239,722,560 ordered physical worlds, 388-node and 1,105-occurrence action template, and 32 sampled training transitions. The values measure the saved strategy profile, not best responses or exploitability. Independently verified legal-response computation is the next mathematical requirement. No quality pass or realistic full-range support is claimed.
 
 [Source-frozen native evidence](../benchmarks/results/role-full52-rank-profile-study-v1/manifest.json) contains all 184 original process exits. Saved replay uses `python -B -m scripts.replay_role_full52_rank_profile_study` and the optimized equivalent. Fresh reproduction builds `scripts.build_role_full52_literal_rank_census` and runs `scripts.run_role_full52_rank_profile_study`.
+
+Both [saved-only replays](../benchmarks/results/role-full52-rank-profile-study-replay-v1/manifest.json) completed with byte-identical reports, authenticating all 184 original native exits and reconstructing the exact full-deck values without rerunning the literal native oracle.
