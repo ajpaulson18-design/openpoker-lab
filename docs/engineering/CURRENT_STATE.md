@@ -3,6 +3,15 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 native walk attribution
+
+The [T56 phase profile](../role-proof11-t56-walk-diagnostic.md) preserves
+117 actual native exits and independently verified transcript, append and
+spool parity. The coarse observer passes all three overhead gates. Stage
+takes 29–35% of the walk, traversal about 26%, commit 17–24% and raw
+serialization 16–17%. The timing supports a targeted Stage subdivision
+after the marker missed on this fixture.
+
 ### Expanded T56 cold Stage benchmark
 
 The [T56 Stage comparison](../role-proof11-t56-stage-lease-mark.md) passes
@@ -10,8 +19,7 @@ The [T56 Stage comparison](../role-proof11-t56-stage-lease-mark.md) passes
 The lease marker removes 950–1,526 map insertions per trajectory, but the
 pooled paired ratio is 1.01045 with 18 of 36 pairs faster. The original
 speed gate misses on the expanded fixture. The marker stays opt-in.
-The expanded walk needs qualified phase attribution before choosing the
-next optimization.
+The profiled walk above measures the larger-fixture phase distribution.
 
 ### Expanded eleven-card T56 native training and exact quality
 

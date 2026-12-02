@@ -31,6 +31,12 @@ jobs:
           python -B -m scripts.replay_role_proof11_t56_stage_mark > "$RUNNER_TEMP/t56-stage-saved-normal.json"
           python -B -O -m scripts.replay_role_proof11_t56_stage_mark > "$RUNNER_TEMP/t56-stage-saved-optimized.json"
           cmp "$RUNNER_TEMP/t56-stage-saved-normal.json" "$RUNNER_TEMP/t56-stage-saved-optimized.json"
+      - name: Reconstruct qualified T56 native phase timings
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof11_t56_profile > "$RUNNER_TEMP/t56-profile-saved-normal.json"
+          python -B -O -m scripts.replay_role_proof11_t56_profile > "$RUNNER_TEMP/t56-profile-saved-optimized.json"
+          cmp "$RUNNER_TEMP/t56-profile-saved-normal.json" "$RUNNER_TEMP/t56-profile-saved-optimized.json"
       - name: Reproduce exact expanded T56 native training and saved-policy quality
         shell: bash
         run: |
