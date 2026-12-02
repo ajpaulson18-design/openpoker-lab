@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Prospective exact full52 suit-orbit policy representation
+
+The [suit-orbit study](../role-full52-suit-orbit-study.md) independently
+counts 686,363,758,366 visible-history row orbits in the uniform full52
+fixed-menu game, a 23.13-fold theoretical row-space reduction. The
+prospective tied-policy walk keeps all original physical chance tickets,
+reproduces nonuniform sampled arithmetic under all 24 suit images, and
+caches eight seat/street carriers per sampled world. Short-trace retained
+row counts vary with changed exploration. Native quotient training and
+whole-game quality remain unproved.
+
 ### Full-deck all-holding sampled native T32 witness
 
 The [full uniform range study](../role-full52-uniform-native.md) admits all

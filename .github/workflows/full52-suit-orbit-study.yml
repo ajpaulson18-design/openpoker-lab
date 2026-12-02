@@ -1,0 +1,27 @@
+name: Exact full52 suit orbit geometry and tied policy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  suit-orbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay exact geometry and prospective trajectories
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_suit_orbit_study > "$RUNNER_TEMP/suit-orbit-normal.json"
+          python -B -O -m scripts.replay_role_full52_suit_orbit_study > "$RUNNER_TEMP/suit-orbit-optimized.json"
+          cmp "$RUNNER_TEMP/suit-orbit-normal.json" "$RUNNER_TEMP/suit-orbit-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-suit-orbit-study
+          path: ${{ runner.temp }}/suit-orbit-*.json
+          if-no-files-found: warn
