@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 cold Stage benchmark
+
+The [T56 Stage comparison](../role-proof11-t56-stage-lease-mark.md) passes
+78 exact timing/warm-up reproductions and 30 quota, input and Store controls.
+The lease marker removes 950–1,526 map insertions per trajectory, but the
+pooled paired ratio is 1.01045 with 18 of 36 pairs faster. The original
+speed gate misses on the expanded fixture. The marker stays opt-in.
+The expanded walk needs qualified phase attribution before choosing the
+next optimization.
+
 ### Expanded eleven-card T56 native training and exact quality
 
 The [T56 experiment](../role-proof11-t56-native-quality.md) adds 24 exact

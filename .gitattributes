@@ -391,3 +391,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-proof11-t56-native-quality-v1/** -text
 /benchmarks/results/role-proof11-t56-native-quality-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-t56-stage-lease-mark-v1/** -text
+/benchmarks/results/role-proof11-t56-stage-lease-mark-replay-v1/** -text whitespace=cr-at-eol

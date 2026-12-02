@@ -25,6 +25,12 @@ jobs:
           python -B -m scripts.replay_role_proof11_t56_native_quality > "$RUNNER_TEMP/t56-saved-normal.json"
           python -B -O -m scripts.replay_role_proof11_t56_native_quality > "$RUNNER_TEMP/t56-saved-optimized.json"
           cmp "$RUNNER_TEMP/t56-saved-normal.json" "$RUNNER_TEMP/t56-saved-optimized.json"
+      - name: Reconstruct the original T56 Stage performance comparison
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof11_t56_stage_mark > "$RUNNER_TEMP/t56-stage-saved-normal.json"
+          python -B -O -m scripts.replay_role_proof11_t56_stage_mark > "$RUNNER_TEMP/t56-stage-saved-optimized.json"
+          cmp "$RUNNER_TEMP/t56-stage-saved-normal.json" "$RUNNER_TEMP/t56-stage-saved-optimized.json"
       - name: Reproduce exact expanded T56 native training and saved-policy quality
         shell: bash
         run: |
