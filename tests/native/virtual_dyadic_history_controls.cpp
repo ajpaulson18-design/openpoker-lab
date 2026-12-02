@@ -27,6 +27,98 @@ template<class F> void rejected(std::string_view label,F&& attempt) {
     try {attempt();} catch(const h::Error&) {std::cout<<"REJECT "<<label<<'\n';return;}
     throw std::runtime_error("expected compact history rejection");
 }
+void compare_visits(const b::Template& source,h::History& visited,
+                    const std::array<std::uint8_t,5>& board,h::History::Cursor cursor) {
+    const auto id=visited.source_node(cursor);
+    const auto visible=visited.visible_size(cursor);
+    const auto& node=source.nodes().at(id);
+    const auto before=visited.receipt().work;
+    std::size_t key=0;
+    const auto active=visited.enter_visit(cursor,id,visible,key);
+    if (visited.receipt().work-before!=8 ||
+        key!=(node.state.phase==b::Phase::decision?visited.ordinal(cursor):0))
+        throw std::runtime_error("visit entry work or ordinal differs");
+    if (node.state.phase==b::Phase::reveal) {
+        const std::span<const std::uint8_t> prefix(board.data(),node.state.next_street);
+        const auto legacy=visited.append_reveal(cursor,prefix);
+        const auto edge_work=visited.receipt().work;
+        const auto next=visited.visit_reveal(active,prefix);
+        if (visited.receipt().work-edge_work!=48 ||
+            visited.ordinal(legacy)!=visited.ordinal(next))
+            throw std::runtime_error("visit reveal work or ordinal differs");
+        compare_visits(source,visited,board,next);
+    } else for (std::size_t j=0;j<node.edges.size();++j) {
+        const auto legacy=visited.append_action(cursor,j);
+        const auto edge_work=visited.receipt().work;
+        const auto next=visited.visit_action(active,j);
+        if (visited.receipt().work-edge_work!=16 ||
+            visited.ordinal(legacy)!=visited.ordinal(next))
+            throw std::runtime_error("visit action work or ordinal differs");
+        compare_visits(source,visited,board,next);
+    }
+}
+void walk_literal(const b::Template& source,h::History& history,
+                  const std::array<std::uint8_t,5>& board,std::size_t variant,h::History::Cursor cursor) {
+    const auto key=history.ordinal(cursor),literal=history.literal_ordinal(cursor);
+    const auto visible=history.visible_size(cursor),id=history.source_node(cursor);
+    if (!history.identity_matches(cursor,id,visible) || history.identity_matches(cursor,id,visible+1))
+        throw std::runtime_error("history identity parity mismatch");
+    const auto& node=source.nodes().at(id);const auto tokens=history.materialize(cursor);
+    std::cout<<"ROW "<<variant<<' '<<key<<' '<<literal<<' '<<id<<' '<<visible<<' '
+        <<static_cast<unsigned>(node.state.phase)<<' '<<tokens.size();
+    for (const auto& token:tokens) std::cout<<' '<<token;
+    std::cout<<'\n';
+    if (node.state.phase==b::Phase::reveal) {
+        walk_literal(source,history,board,variant,history.append_reveal(cursor,{board.data(),node.state.next_street}));
+    } else {
+        for (std::size_t j=0;j<node.edges.size();++j) walk_literal(source,history,board,variant,history.append_action(cursor,j));
+    }
+}
+void check_decision_paths(const b::Template& source,h::History& ordered,
+                          h::History::DecisionPath& previous,bool& have_previous,std::size_t& checked,
+                          h::History::Cursor cursor,std::vector<std::uint8_t> expected,
+                          std::vector<std::size_t> selected) {
+    const auto id=ordered.source_node(cursor);
+    const auto& node=source.nodes().at(id);
+    if (node.state.phase==b::Phase::decision) {
+        h::History::DecisionPath actual{};
+        actual.fill(255); // verifies zero padding is written
+        const auto plain=ordered.decision_key(cursor);
+        const auto keyed=ordered.decision_key(cursor,&actual);
+        if (plain.ordinal!=keyed.ordinal || plain.source!=keyed.source ||
+            plain.depth!=keyed.depth || plain.actor!=keyed.actor || plain.actions!=keyed.actions ||
+            expected.size()>actual.size() ||
+            !std::equal(expected.begin(),expected.end(),actual.begin()) ||
+            !std::all_of(actual.begin()+expected.size(),actual.end(),[](auto v){return v==0;}))
+            throw std::runtime_error("independent decision path mismatch");
+        if (have_previous && !(previous<actual))
+            throw std::runtime_error("decision paths are not strictly canonical");
+        previous=actual;have_previous=true;++checked;
+        for (std::size_t j=0;j<node.edges.size();++j) {
+            auto next=expected;next.push_back(static_cast<std::uint8_t>(1+j));
+            check_decision_paths(source,ordered,previous,have_previous,checked,
+                                 ordered.append_action(cursor,j),std::move(next),selected);
+        }
+    } else if (node.state.phase==b::Phase::reveal) {
+        const auto prior=ordered.visible_size(cursor);
+        const auto next=static_cast<std::size_t>(node.state.next_street);
+        std::sort(selected.begin(),selected.end(),[&](auto a,auto b){
+            return std::lexicographical_compare(boards[a].begin(),boards[a].begin()+next,
+                                                boards[b].begin(),boards[b].begin()+next);
+        });
+        for (std::size_t i=0;i<selected.size();) {
+            const auto chosen=selected[i];std::size_t end=i+1;
+            while (end<selected.size() &&
+                   std::equal(boards[chosen].begin(),boards[chosen].begin()+next,boards[selected[end]].begin())) ++end;
+            auto path=expected;
+            for (auto k=prior;k<next;++k) path.push_back(static_cast<std::uint8_t>(1+boards[chosen][k]));
+            check_decision_paths(source,ordered,previous,have_previous,checked,
+                                     ordered.append_reveal(cursor,{boards[chosen].data(),next}),std::move(path),
+                  std::vector<std::size_t>(selected.begin()+i,selected.begin()+end));
+            i=end;
+        }
+    }
+}
 }
 int main() {
     try {
@@ -51,36 +143,7 @@ int main() {
         {
             h::History visited(source,physical);
             for (const auto& board:boards) {
-                const auto compare=[&](auto&& self,auto cursor)->void {
-                    const auto id=visited.source_node(cursor);
-                    const auto visible=visited.visible_size(cursor);
-                    const auto& node=source.nodes().at(id);
-                    const auto before=visited.receipt().work;
-                    std::size_t key=0;
-                    const auto active=visited.enter_visit(cursor,id,visible,key);
-                    if (visited.receipt().work-before!=8 ||
-                        key!=(node.state.phase==b::Phase::decision?visited.ordinal(cursor):0))
-                        throw std::runtime_error("visit entry work or ordinal differs");
-                    if (node.state.phase==b::Phase::reveal) {
-                        const std::span<const std::uint8_t> prefix(board.data(),node.state.next_street);
-                        const auto legacy=visited.append_reveal(cursor,prefix);
-                        const auto edge_work=visited.receipt().work;
-                        const auto next=visited.visit_reveal(active,prefix);
-                        if (visited.receipt().work-edge_work!=48 ||
-                            visited.ordinal(legacy)!=visited.ordinal(next))
-                            throw std::runtime_error("visit reveal work or ordinal differs");
-                        self(self,next);
-                    } else for (std::size_t j=0;j<node.edges.size();++j) {
-                        const auto legacy=visited.append_action(cursor,j);
-                        const auto edge_work=visited.receipt().work;
-                        const auto next=visited.visit_action(active,j);
-                        if (visited.receipt().work-edge_work!=16 ||
-                            visited.ordinal(legacy)!=visited.ordinal(next))
-                            throw std::runtime_error("visit action work or ordinal differs");
-                        self(self,next);
-                    }
-                };
-                compare(compare,visited.root());
+                compare_visits(source,visited,board,visited.root());
             }
             const auto check_reject=[](auto&& call) {
                 try { call(); } catch (const h::Error&) { return; }
@@ -101,23 +164,7 @@ int main() {
         }
         for (std::size_t variant=0;variant<boards.size();++variant) {
             const auto& board=boards[variant];
-            std::function<void(h::History::Cursor)> walk=[&](auto cursor) {
-                const auto key=history.ordinal(cursor),literal=history.literal_ordinal(cursor);
-                const auto visible=history.visible_size(cursor),id=history.source_node(cursor);
-                if (!history.identity_matches(cursor,id,visible) || history.identity_matches(cursor,id,visible+1))
-                    throw std::runtime_error("history identity parity mismatch");
-                const auto& node=source.nodes().at(id);const auto tokens=history.materialize(cursor);
-                std::cout<<"ROW "<<variant<<' '<<key<<' '<<literal<<' '<<id<<' '<<visible<<' '
-                    <<static_cast<unsigned>(node.state.phase)<<' '<<tokens.size();
-                for (const auto& token:tokens) std::cout<<' '<<token;
-                std::cout<<'\n';
-                if (node.state.phase==b::Phase::reveal) {
-                    walk(history.append_reveal(cursor,{board.data(),node.state.next_street}));
-                } else {
-                    for (std::size_t j=0;j<node.edges.size();++j) walk(history.append_action(cursor,j));
-                }
-            };
-            walk(history.root());
+            walk_literal(source,history,board,variant,history.root());
         }
         const auto& rec=history.receipt();
         std::cout<<"RECEIPT "<<rec.work<<' '<<rec.nodes<<' '<<rec.entries<<' '<<rec.owned_bytes
@@ -130,48 +177,7 @@ int main() {
             h::History::DecisionPath previous{};
             bool have_previous=false;
             std::size_t checked=0;
-            std::function<void(h::History::Cursor,std::vector<std::uint8_t>,std::vector<std::size_t>)> check;
-            check=[&](auto cursor,auto expected,auto selected) {
-                const auto id=ordered.source_node(cursor);
-                const auto& node=source.nodes().at(id);
-                if (node.state.phase==b::Phase::decision) {
-                    h::History::DecisionPath actual{};
-                    actual.fill(255); // verifies zero padding is written
-                    const auto plain=ordered.decision_key(cursor);
-                    const auto keyed=ordered.decision_key(cursor,&actual);
-                    if (plain.ordinal!=keyed.ordinal || plain.source!=keyed.source ||
-                        plain.depth!=keyed.depth || plain.actor!=keyed.actor || plain.actions!=keyed.actions ||
-                        expected.size()>actual.size() ||
-                        !std::equal(expected.begin(),expected.end(),actual.begin()) ||
-                        !std::all_of(actual.begin()+expected.size(),actual.end(),[](auto v){return v==0;}))
-                        throw std::runtime_error("independent decision path mismatch");
-                    if (have_previous && !(previous<actual))
-                        throw std::runtime_error("decision paths are not strictly canonical");
-                    previous=actual;have_previous=true;++checked;
-                    for (std::size_t j=0;j<node.edges.size();++j) {
-                        auto next=expected;next.push_back(static_cast<std::uint8_t>(1+j));
-                        check(ordered.append_action(cursor,j),std::move(next),selected);
-                    }
-                } else if (node.state.phase==b::Phase::reveal) {
-                    const auto prior=ordered.visible_size(cursor);
-                    const auto next=static_cast<std::size_t>(node.state.next_street);
-                    std::sort(selected.begin(),selected.end(),[&](auto a,auto b){
-                        return std::lexicographical_compare(boards[a].begin(),boards[a].begin()+next,
-                                                            boards[b].begin(),boards[b].begin()+next);
-                    });
-                    for (std::size_t i=0;i<selected.size();) {
-                        const auto chosen=selected[i];std::size_t end=i+1;
-                        while (end<selected.size() &&
-                               std::equal(boards[chosen].begin(),boards[chosen].begin()+next,boards[selected[end]].begin())) ++end;
-                        auto path=expected;
-                        for (auto k=prior;k<next;++k) path.push_back(static_cast<std::uint8_t>(1+boards[chosen][k]));
-                        check(ordered.append_reveal(cursor,{boards[chosen].data(),next}),std::move(path),
-                              std::vector<std::size_t>(selected.begin()+i,selected.begin()+end));
-                        i=end;
-                    }
-                }
-            };
-            check(ordered.root(),{}, {0,1,2,3,4});
+            check_decision_paths(source,ordered,previous,have_previous,checked,ordered.root(),{}, {0,1,2,3,4});
             if (checked<1000) throw std::runtime_error("decision path coverage incomplete");
         }
         rejected("raised_work",[&]{h::Limits l;l.work=500000001;h::History x(source,physical,l);});
@@ -188,7 +194,7 @@ int main() {
         rejected("reveal_phase",[&]{h::History other(source,physical);(void)other.append_reveal(other.root(),boards[0]);});
         rejected("export_scratch",[&]{h::Limits l;l.owned_bytes=rec.owned_bytes;h::History other(source,physical,l);(void)other.materialize(other.root());});
         const auto first_reveal=[&](h::History& owner) {
-            std::function<h::History::Cursor(h::History::Cursor)> seek=[&](auto cursor)->h::History::Cursor {
+            std::function<h::History::Cursor(h::History::Cursor)> seek=[&](h::History::Cursor cursor)->h::History::Cursor {
                 const auto& node=source.nodes()[owner.source_node(cursor)];
                 if (node.state.phase==b::Phase::reveal) return cursor;
                 if (node.state.phase!=b::Phase::decision) return {};
@@ -206,7 +212,7 @@ int main() {
         };
         const auto later_reveal=[&](h::History& owner,h::History::Cursor start,std::size_t street) {
             bool matched=false;
-            std::function<h::History::Cursor(h::History::Cursor)> seek=[&](auto cursor)->h::History::Cursor {
+            std::function<h::History::Cursor(h::History::Cursor)> seek=[&](h::History::Cursor cursor)->h::History::Cursor {
                 const auto& node=source.nodes()[owner.source_node(cursor)];
                 if (node.state.phase==b::Phase::reveal && node.state.next_street==street) {matched=true;return cursor;}
                 if (node.state.phase!=b::Phase::decision) return {};
