@@ -76,12 +76,12 @@ inline void unpack(Record& row,std::size_t extent) {
             } else if(f==3) {
                 const auto units=share(actions,i-1);
                 for(std::size_t b=0;b<width;++b)row[field+b]=static_cast<unsigned char>(units>>(8*b));
-            } else std::fill_n(row.data()+field,width,0);
+            } else std::fill_n(row.data()+field,width,std::uint8_t{});
         }
     }
     row[key_bytes]=static_cast<unsigned char>(actions);
-    std::fill(row.data()+prefix,row.data()+descriptor,0);
-    std::fill(row.data()+descriptor+actions*cell_bytes,row.data()+fixed,0);
+    std::fill(row.data()+prefix,row.data()+descriptor,std::uint8_t{});
+    std::fill(row.data()+descriptor+actions*cell_bytes,row.data()+fixed,std::uint8_t{});
     require(cursor==prefix && flags_for(row,actions)==flags,"cold compact noncanonical frame families");
 }
 static_assert(prefix+2*8==minimum && prefix+4*cell_bytes==maximum && maximum<fixed);
