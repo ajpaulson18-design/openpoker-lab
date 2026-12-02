@@ -778,11 +778,21 @@ private:
         const auto actions=static_cast<std::size_t>(shape.actions);
         cold::put(r,0,shape.actor);cold::put(r,8,shape.holding);cold::put(r,16,shape.ordinal);
         cold::put(r,24,shape.source);cold::put(r,32,shape.actions);
-        const auto rr=family_values(e.regrets,actions),aa=family_values(e.averages,actions);
+#ifdef OPENPOKER_ROLE_COLD_SPARSE_ENCODE
+        const auto rr=e.regrets.view();
+#else
+        const auto rr=family_values(e.regrets,actions);
+#endif
+        const auto aa=family_values(e.averages,actions);
         const auto pp=policy_values(e,actions);
         for(std::size_t i=0;i<actions;++i) {
             const auto at=cold::descriptor_bytes+i*cold::action_bytes;
+#ifdef OPENPOKER_ROLE_COLD_SPARSE_ENCODE
+            // The value-initialized record already represents an omitted zero family.
+            if(!rr.empty())encode_regret(r,at,rr[i]);
+#else
             encode_regret(r,at,rr[i]);
+#endif
             if(aa[i]<0 || magnitude_bits(aa[i])>64)throw Error(ErrorKind::arithmetic,"cold average codec width");
             cold::put(r,at+48,aa[i].convert_to<std::uint64_t>());cold::put(r,at+56,pp[i]);
         }
