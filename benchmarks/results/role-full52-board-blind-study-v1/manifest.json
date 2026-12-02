@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 451888,
+      "expanded_bytes": 1729231,
+      "file": "observations.zip",
+      "manifest_sha256": "c1d3fba1fdfea65db396b274bbb341a1d3b384dc03a8b10f06a4bdff8834c085",
+      "members": 722,
+      "sha256": "694298bd6252826532b74ad960a134fee115d9ef20d5a12e69297a81bd6f4124"
+    },
+    {
+      "bytes": 5443,
+      "expanded_bytes": 11554,
+      "file": "builds.zip",
+      "manifest_sha256": "87999745c68933045cb21c3e37f2d8f182be41457ac979a8458efa4f34505e99",
+      "members": 4,
+      "sha256": "d83c79e85d5f5a5afc8367beeb055e0d99d8bec772deafef1d2f03a0e7d1d203"
+    },
+    {
+      "bytes": 1131615,
+      "expanded_bytes": 2326331,
+      "file": "objects.zip",
+      "manifest_sha256": "f468664e82384db014a3a377537755aa97062049fb8746a8f37960b66becfd51",
+      "members": 218,
+      "sha256": "99c258de2ebbe1c688f3fb28a42f11ea7724617e724b6994c3d2e4519054394c"
+    }
+  ],
+  "exact_shared_objects": 217,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "8553d2403d67d9061793f60b8a51bfbb39e8ff0d8335006cddab6df77db786a9",
+  "scope": "Full52 legal board-blind restricted-response optimal values and complete own-holding/betting-history witnesses with independent sparse-profile recombination, 68 actual supplemental native rank exits, and rigorous exploitability lower-bound misses. No full visible-information BR or upper quality certificate.",
+  "stored_expanded_bytes": 4067116,
+  "version": "role-full52-board-blind-study-package-v1"
+}

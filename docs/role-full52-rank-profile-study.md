@@ -36,3 +36,5 @@ The domain remains the fixed weighted three-by-three private ranges, 239,722,560
 [Source-frozen native evidence](../benchmarks/results/role-full52-rank-profile-study-v1/manifest.json) contains all 184 original process exits. Saved replay uses `python -B -m scripts.replay_role_full52_rank_profile_study` and the optimized equivalent. Fresh reproduction builds `scripts.build_role_full52_literal_rank_census` and runs `scripts.run_role_full52_rank_profile_study`.
 
 Both [saved-only replays](../benchmarks/results/role-full52-rank-profile-study-replay-v1/manifest.json) completed with byte-identical reports, authenticating all 184 original native exits and reconstructing the exact full-deck values without rerunning the literal native oracle.
+
+The subsequent [exact board-blind restricted response study](role-full52-board-blind-study.md) establishes rigorous exploitability lower-bound misses for all six saved profiles. No full visible-information best response has been evaluated.

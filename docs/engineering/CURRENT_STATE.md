@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Full-deck restricted-response quality misses
+
+The [board-blind response study](../role-full52-board-blind-study.md)
+computes exact optimal legal responses restricted to own holding and
+betting history. It aggregates hidden opponent hands and boards before
+each maximum, independently verifies all twelve complete deterministic
+witnesses, and reproduces 34 additional rank queries per mode. All six
+full52 T32 profiles provably miss 0.1 BB; the average-policy exploitability
+lower bounds are 0.727, 0.928 and 1.307 BB. Full visible-information
+best response remains unevaluated.
+
 ### Full-deck exact sparse-profile rank census
 
 The [rank-pattern study](../role-full52-rank-profile-study.md) resolves all
