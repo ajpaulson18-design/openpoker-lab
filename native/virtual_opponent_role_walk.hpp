@@ -1,6 +1,9 @@
 #pragma once
 // Two literal target walks sharing one update kernel and a bounded ticket source.
 #include "virtual_opponent_role_walk_forecast.hpp"
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+#include "virtual_role_stage_diagnostics.hpp"
+#endif
 #include <boost/multiprecision/cpp_int/import_export.hpp>
 
 namespace openpoker::virtual_opponent_role_walk {
@@ -174,10 +177,22 @@ public:
 #ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
         virtual_role_phase_diagnostics::mark(virtual_role_phase_diagnostics::Mark::seal_end);
 #endif
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        virtual_role_stage_diagnostics::begin_epoch();
+#endif
         for(auto& row:rows_) {
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+            virtual_role_stage_diagnostics::begin_row(row.actions);
+#endif
             charge(Family::stage,256+512*row.actions);std::array<Integer,4> rr{};
             for(std::size_t a=0;a<row.actions;++a)rr[a]=unpack(row.regrets[a]);
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+            virtual_role_stage_diagnostics::mark(virtual_role_stage_diagnostics::Boundary::facade);
+#endif
             epoch_.stage(row.token,std::span(rr).first(row.actions),std::span(row.averages).first(row.actions));row.token={};
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+            virtual_role_stage_diagnostics::mark(virtual_role_stage_diagnostics::Boundary::end);
+#endif
         }
         world_.require_active();complete_=true;
     }

@@ -4,6 +4,9 @@
 #include "dyadic_policy.hpp"
 #include "virtual_dyadic_history.hpp"
 #include "virtual_strategy_catalog.hpp"
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+#include "virtual_role_stage_diagnostics.hpp"
+#endif
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 #include "virtual_role_cold_rows.hpp"
 #ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
@@ -985,6 +988,9 @@ public:
         void stage(RowId id, std::span<const Integer> raw_regrets,
                    std::span<const Integer> raw_averages, const Integer& raw_average_denominator,
                    const Integer& raw_regret_denominator) {
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+            virtual_role_stage_diagnostics::mark(virtual_role_stage_diagnostics::Boundary::store);
+#endif
             if (!owner_) throw Error(ErrorKind::lease_generation, "moved-from sparse epoch lease");
             owner_->stage_impl(*this, id, raw_regrets, raw_averages,
                                raw_average_denominator, raw_regret_denominator);
@@ -1286,6 +1292,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             reject(ErrorKind::arithmetic,"cold decoded policy differs from frozen lease");
 #endif
         if (frozen.size()!=actions) reject(ErrorKind::row_or_menu,"sparse staged policy width");
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        virtual_role_stage_diagnostics::mark(virtual_role_stage_diagnostics::Boundary::frozen);
+#endif
         Integer regret_dot=0,raw_mass=0;
         for(std::size_t i=0;i<actions;++i) {
             if(magnitude_bits(raw_regrets[i])>(compact_role()?370U:648U) || raw_averages[i]<0 ||
@@ -1319,6 +1328,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         }
         const bool regret_changed = std::any_of(raw_regrets.begin(), raw_regrets.end(),
                                                 [](const Integer& x) { return x != 0; });
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        virtual_role_stage_diagnostics::classify(old!=nullptr,regret_changed,raw_mass!=0);
+#endif
         const bool update_regrets = !omit || regret_changed;
         const bool update_averages = !omit || raw_mass != 0;
         // Reject before copying/allocating a candidate row or entering the
@@ -1409,6 +1421,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             if (!retain_regrets) next.regrets.clear();
             if (!retain_averages) next.averages.clear();
         }
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        virtual_role_stage_diagnostics::mark(virtual_role_stage_diagnostics::Boundary::update_checked);
+#endif
         if (retain_regrets || retain_averages) {
             const auto payload = next.payload_bits;
             const auto counts = next.cells();

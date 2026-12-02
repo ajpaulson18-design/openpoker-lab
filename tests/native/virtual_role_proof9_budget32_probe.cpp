@@ -104,7 +104,15 @@ int main(int argc,char** argv) {
         const bool profile_cold=argc==4 && std::string_view(argv[1])=="--profile-cold";
         const bool timed=argc==4 && (profile_walk || profile_cold || std::string_view(argv[1])=="--timed");
 #else
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        namespace stage_phase=openpoker::virtual_role_stage_diagnostics;
+        static_assert(stage_phase::epochs==count && stage_phase::max_rows==r::e::role_budget_rows &&
+            stage_phase::max_epoch_rows==r::e::role_resume_stage_rows);
+        const bool profile_stage=argc==4 && std::string_view(argv[1])=="--profile-stage";
+        const bool timed=profile_stage || (argc==4 && std::string_view(argv[1])=="--timed");
+#else
         const bool timed=argc==4 && std::string_view(argv[1])=="--timed";
+#endif
 #endif
 #ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
         const bool stage_control=argc==4 && stage_test(argv[1]);
@@ -145,7 +153,12 @@ int main(int argc,char** argv) {
             64*(7*quota.row_visits+count)+role_phase::work<=diagnostic_work &&
             role_phase::output_bytes<=12288,"budget32 diagnostic fixed geometry");
 #else
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+        constexpr auto diagnostic_work=stage_phase::work,diagnostic_entries=stage_phase::entries,
+            diagnostic_bits=stage_phase::payload_bits;
+#else
         constexpr std::uint64_t diagnostic_work=1024,diagnostic_entries=32,diagnostic_bits=2048;
+#endif
 #endif
         t::require(model.work<=t::work_cap-diagnostic_work && model.entries<=t::entries_cap-diagnostic_entries &&
             model.payload<=t::payload_cap-diagnostic_bits,"budget32 diagnostic reservation exceeds unchanged caps");
@@ -183,7 +196,14 @@ int main(int argc,char** argv) {
             cold_phase::Recorder cold_recorder;
             if(profile_walk)role_recorder.start(begin);
 #endif
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+            std::optional<stage_phase::Recorder> stage_recorder;
+            if(profile_stage)stage_recorder.emplace(begin);
+#endif
             try {
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+                stage_phase::Scope stage_scope(stage_recorder?&*stage_recorder:nullptr);
+#endif
 #ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
                 role_phase::Scope role_scope(profile_walk?&role_recorder:nullptr);
                 cold_phase::Scope cold_scope(profile_cold?&cold_recorder:nullptr);
@@ -249,6 +269,9 @@ int main(int argc,char** argv) {
                 t::require(walk_ns>0 && walk_ns<=120000000000LL && export_ns>0 && export_ns<=120000000000LL,
                     "budget32 diagnostic inclusive clock bounds");
                 std::cerr<<"ROLE_COLD_WALK_NS "<<walk_ns<<" ROLE_COLD_EXPORT_NS "<<export_ns<<'\n';
+#ifdef OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+                if(stage_recorder)stage_recorder->emit(std::cerr,static_cast<std::uint64_t>(walk_ns),s.staged_rows);
+#endif
 #ifdef OPENPOKER_ROLE_BUDGET32_PROFILE
                 if(profile_walk)role_recorder.emit(std::cerr,static_cast<std::uint64_t>(walk_ns));
                 if(profile_cold) {
