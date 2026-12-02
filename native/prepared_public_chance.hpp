@@ -1277,6 +1277,11 @@ public:
             return result;
         } catch (...) { failed_=true; throw; }
     }
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+    [[nodiscard]] bool is_full52_ticket_deck() const noexcept {
+        return ticket_ && deck_.mode==chance::DeckMode::full52 && deck_.count==52;
+    }
+#endif
     [[nodiscard]] const Integer& normalizer_integer() const noexcept { return normalizer_; }
     [[nodiscard]] const Receipt& receipt() const noexcept { return receipt_; }
     [[nodiscard]] const chance::Receipt& prior_receipt() const {

@@ -84,6 +84,9 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
         ,std::unique_ptr<r::e::cold::Owner> backing={}
 #endif
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        ,bool inject_wrong_deck=false
+#endif
         ) {
         t::betting::Template source(t::configuration(),t::template_limits());f::g::Geometry geometry;
         f::g::census(source,source.root(),{},geometry);f::validate_source(source,geometry);
@@ -93,7 +96,11 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
         if (proof) {
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
-            if(profile==4) {
+            if(profile==4
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+                || profile==5
+#endif
+            ) {
                 for(std::size_t seat=0;seat<2;++seat) {
                     for(std::size_t i=0;i<r::expanded_holdings[seat].size();++i) {
                         const auto weight=static_cast<double>(r::expanded_weights[seat][i])/8.;
@@ -110,7 +117,13 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         const auto hands=model.role_limits.holding_count;
         chance_limits.max_hands_per_side=hands;chance_limits.max_integer_bits=181;chance_limits.max_modeled_work=model.chance;
         chance_limits.max_storage_entries=t::chance_entries;chance_limits.max_integer_payload_bits=t::chance_payload;
-        p::PreparedPublicChance chance(ranges[0],ranges[1],p::Purpose::joint_tickets_v1,deck,chance_limits);
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        constexpr std::array<std::uint8_t,11> reduced_cards{0,1,16,17,24,32,33,35,37,43,48};
+        const auto chance_deck=inject_wrong_deck?p::DeckDefinition::reduced(reduced_cards):deck;
+#else
+        const auto& chance_deck=deck;
+#endif
+        p::PreparedPublicChance chance(ranges[0],ranges[1],p::Purpose::joint_tickets_v1,chance_deck,chance_limits);
         t::require(chance.normalizer_integer()==(proof?r::proof_normalizer(model.role_limits):normalizers[profile]),"checkpoint independent normalizer");
         r::h::Limits history_limits;history_limits.work=model.history;history_limits.nodes=1105;history_limits.entries=32*1105+1;
         history_limits.owned_bytes=t::history_bytes;history_limits.depth=15;
@@ -185,6 +198,9 @@ struct SeededSchedule {
         if(p==3)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11Domain{});
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
         if(p==4)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Proof11ExpandedDomain{});
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        if(p==5)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52ExpandedDomain{});
+#endif
 #endif
 #endif
         return seeded::stream::Stream(seed_bytes(seed),static_cast<unsigned>(p));

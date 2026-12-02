@@ -121,10 +121,20 @@ int main(int argc,char** argv) {
         const auto control=argc==4 && !timed?parse_control(argv[1]):QuotaControl::none;
 #endif
 #else
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        const bool wrong_deck=argc==4 && std::string_view(argv[1])=="--wrong-deck";
+        const auto control=argc==4 && !wrong_deck?parse_control(argv[1]):QuotaControl::none;
+#else
         const auto control=argc==4?parse_control(argv[1]):QuotaControl::none;
 #endif
+#endif
         const auto quota=quota_for(control);
-#ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        constexpr std::uint64_t expected_profile=5;
+        const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::full52_expanded);
+        constexpr const char* request_magic="OPLR9I12",*frame_magic="OPLR9E12",*footer_magic="OPLR9F12";
+        constexpr const char* domain_error="budget32 fixed full52 expanded version/profile/lifetime/start";
+#elif defined(OPENPOKER_ROLE_PROOF11_EXPANDED)
         constexpr std::uint64_t expected_profile=4;
         const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::eleven_expanded);
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
@@ -186,6 +196,14 @@ int main(int argc,char** argv) {
             !std::filesystem::is_symlink(dir.parent_path()) && !std::filesystem::exists(dir) &&
             !std::filesystem::is_symlink(dir) && std::filesystem::create_directory(dir),"budget32 fresh bounded scratch directory");
         auto backing=std::make_unique<r::e::cold::Owner>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits));
+#ifdef OPENPOKER_ROLE_FULL52_SAMPLED
+        if(wrong_deck) {
+            with_checkpoint_owners(model,profile,[](const auto&,auto&,auto&,auto&,auto&) {
+                throw std::runtime_error("full52 wrong-deck control unexpectedly admitted");
+            },std::move(backing),true);
+            throw std::runtime_error("full52 wrong-deck control unexpectedly returned");
+        }
+#endif
         SeededSchedule<count> schedule(profile,first,seed);
         with_checkpoint_owners(model,profile,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
 #ifdef OPENPOKER_ROLE_COLD_STAGE_TEST_CONTROLS
