@@ -25,7 +25,7 @@ def forecast():
     study = candidate_forecast(EPOCHS)
     need(not study['resource_ceiling_misses'] and not study['current_numeric_width_misses'],
          'exact T56 forecast passes unchanged ceilings')
-    for key, per_epoch in {'lease': 128, 'stage': 1024, 'commit': 2048, 'backing': 1280, 'role': 1280}.items():
+    for key, per_epoch in {'lease': 128, 'stage': 1024, 'commit': 2048, 'backing': 1280, 'role': 1536}.items():
         base['component_costs'][key] += per_epoch * DELTA
     base['cold']['work'] += 1280 * DELTA
     values = study['reservation']
@@ -48,7 +48,7 @@ def header_for(r=t32.ROWS, s=t32.SLOTS, e=t32.ENCOUNTERS, q=t32.QUANTIZED):
     header[7] += DELTA * (464 + 32) + 64 * (min(129*EPOCHS, e) - 129*OLD_EPOCHS)
     delta_history = (48*327 + 80*41 + 16 + 8*367 + 8*204) * DELTA
     delta_chance = (12288 + 64*3 + 256*2) * DELTA
-    delta_component = 5760 * DELTA
+    delta_component = 6016 * DELTA
     delta_parent = (header[14] + 43*2048 + 204*16) * DELTA
     header[10] += delta_history
     header[11] += delta_chance

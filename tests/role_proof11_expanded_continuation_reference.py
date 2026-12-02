@@ -63,7 +63,7 @@ def candidate_forecast(epochs):
     costs = deepcopy(baseline['component_costs'])
     cold = deepcopy(baseline['cold'])
     for key, per_epoch in {'lease': 128, 'stage': 1024, 'commit': 2048,
-                           'backing': 1280, 'role': 1280}.items():
+                           'backing': 1280, 'role': 1536}.items():
         costs[key] += per_epoch * delta
     cold['work'] += 1280 * delta
     component = sum(costs.values())
