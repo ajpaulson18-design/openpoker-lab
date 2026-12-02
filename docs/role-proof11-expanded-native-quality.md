@@ -24,4 +24,6 @@ The three expanded-trained average policies improve on the three inherited-polic
 
 The first saved replay refused because the native controller captured the narrow source inventory. The original packet and refusal receipts remain preserved. The corrected training controller captures the expanded arithmetic closure and both fresh matrices reproduce the original exact training and scalar bytes.
 
+Both corrected saved replays passed with byte-identical 141,421-byte reports. Each authenticated 56 native exits and 108 scalar exits and independently recomputed all nine contributions to the first expanded-trained average-policy certificate.
+
 [Complete corrected evidence](../benchmarks/results/role-proof11-expanded-native-quality-v2/manifest.json). [Original source-incomplete evidence](../benchmarks/results/role-proof11-expanded-native-quality-v1/manifest.json). Saved replay uses `python -B -m scripts.replay_role_proof11_expanded_native_quality` or the optimized equivalent. The fresh workflow builds the named target and runs both training and certificate controllers.
