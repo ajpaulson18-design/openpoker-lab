@@ -23,3 +23,5 @@ The exact full traces contain 2,268 average-only visits, including 1,768 without
 Backing and publication is also the largest median interval for the sampled average-only visits with a prior record, at 2.0–2.45 microseconds across seeds. The medians describe selected intervals on this host. The backing interval combines several operations, and an isolated paired change is needed to measure savings from the encoder.
 
 The [original packet](../benchmarks/results/role-proof11-t56-stage-diagnostic-v1/manifest.json) includes source-bound builds and actual process receipts. Run `python -B -m scripts.replay_role_proof11_t56_stage_profile` and repeat with `-O`. For fresh runs, build the `timed` and `profile` variants with `scripts.build_role_proof11_t56_stage_profile` and pass both executable paths and a fresh sibling output directory to `scripts.run_role_proof11_t56_stage_profile`.
+
+Both [saved replays](../benchmarks/results/role-proof11-t56-stage-diagnostic-replay-v1/normal.stdout) passed with byte-identical reports. Each authenticates 117 original native exits and independently reconstructs the clock observations, per-class timings and observer gates.
