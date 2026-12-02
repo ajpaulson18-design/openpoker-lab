@@ -8,6 +8,14 @@ VERSION='role-full52-sampled-native'
 PACKET=ROOT/'benchmarks/results'/(VERSION+'-v1')
 PIN=(1615,'e8cc029a6ed2d67ee603a3631b0916c715adc922a6b52916fd61e99b0e76380e')
 ORIGIN='e653738e1e01c2dbf0890f660265e5dd5b2e7de0'
+# These two new source files had mixed LF/CRLF in the original worktree.
+# Require their exact original raw/blob pairs AND canonical newline equality.
+MIXED={
+    'scripts/run_role_full52_sampled.py':('48a0d684f12da07d77989ec1122465616041169d2872ff77979cca00a429fafe',
+        '57c5f633dec0932ea1fad6c3c6b63ce13dfd7df5'),
+    'tests/role_full52_native_wire_reference.py':('fb0a8ff01a5a18fba24ff239a70f2c9b9a3269fe7d682e2deb8808f0d059bd84',
+        'c5f9fc80cde4fe46e020691070aaedd2b11c4dca'),
+}
 
 
 def replay():
@@ -51,7 +59,8 @@ def replay():
                 blobs[blob]=objects.body(ORIGIN,name)
             need(blob and identity['committed_blobs'][name]==blob and digest(raw)==mark and
                  (helper.source_bytes_match(raw,blobs[blob],name,blob)
-                  or historical.HISTORICAL_CHECKOUTS.get(name)==(mark,blob)),
+                  or historical.HISTORICAL_CHECKOUTS.get(name)==(mark,blob)
+                  or (MIXED.get(name)==(mark,blob) and raw.replace(b'\r\n',b'\n')==blobs[blob])),
                  'full52 exact committed source '+name)
             result[name]=raw
         return result

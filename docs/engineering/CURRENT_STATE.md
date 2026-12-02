@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Full-deck sampled native T32 witness
+
+The [full52 native study](../role-full52-sampled-native.md) connects the
+persistent exact four-street trainer to the real 52-card chance owner
+over seven compatible weighted private pairs and 239,722,560 physical
+worlds, without building a world table. Two 20-call matrices independently
+verify all 96 distinct sampled transitions, exact sparse rows and compact
+backing bytes, four quota failures and thirteen domain controls. All
+original quotas remain unchanged. The new profile is bounded to three
+holdings per seat, 32 transitions and the fixed public menu. Full-deck
+whole-game quality, broader ranges and longer learning remain open.
+
 ### Expanded T56 native shared physical reads
 
 The [native shared-read study](../role-proof11-t56-native-shared-reads.md)
