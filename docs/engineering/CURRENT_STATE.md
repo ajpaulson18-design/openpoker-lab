@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Exact sparse-policy profile correction
+
+The [sparse profile study](../role-sparse-profile-study.md) replaces literal
+ordered-world traversal with exact default fold/showdown coefficients and
+sparse corrections weighted by actual preceding reach. It reproduces all
+six certified expanded eleven-card profile values. The six full52 saved
+policies reduce to 7--41 aggregated rank queries each; the original method's
+full scalar projection would visit up to 264.9 billion world-occurrences.
+Full52 rank execution, legal best response and quality remain open.
+
 ### Full-deck sampled native T32 witness
 
 The [full52 native study](../role-full52-sampled-native.md) connects the

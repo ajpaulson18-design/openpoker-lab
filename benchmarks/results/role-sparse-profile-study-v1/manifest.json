@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 211058,
+      "expanded_bytes": 397119,
+      "file": "observations.zip",
+      "manifest_sha256": "ecfd276e0e89438a52d94e5f3d8220c485ecfc5e028fd321ba9c22114d5a902a",
+      "members": 355,
+      "sha256": "417947546753ffb6a624e5738d327355632d105f36356d2c9376385c745b05d4"
+    },
+    {
+      "bytes": 5358,
+      "expanded_bytes": 11492,
+      "file": "builds.zip",
+      "manifest_sha256": "0d7398ac48db5919d6d2d5a60abceadf32b2733fab825466f7c96b73df89face",
+      "members": 4,
+      "sha256": "45ebd5bbf24d3f567639dc79e594e92549854eab1b964aa89aa8d85564a30c29"
+    },
+    {
+      "bytes": 573124,
+      "expanded_bytes": 1627038,
+      "file": "objects.zip",
+      "manifest_sha256": "92ee9a3a762461760da50b984be7ba9eb2cdcd200bb2af08df336cf6472e0d4c",
+      "members": 170,
+      "sha256": "f52616b0a16577f41596922023426a10098fbe5950149a183df7952b660bafbd"
+    }
+  ],
+  "exact_shared_objects": 169,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "27b742c3ee6ae88d414d26587f7c1bb85b00036d3451dc7feb95b1f337573d80",
+  "scope": "Six exact saved eleven-card profile comparisons with synthetic ordered-world controls; six actual full52 policy rank query plans, old reference resource rejection, no full52 ranks, no best response.",
+  "stored_expanded_bytes": 2035649,
+  "version": "role-sparse-profile-study-package-v1"
+}
