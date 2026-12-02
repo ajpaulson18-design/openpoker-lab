@@ -397,3 +397,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-proof11-t56-walk-diagnostic-v1/** -text
 /benchmarks/results/role-proof11-t56-walk-diagnostic-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-t56-stage-diagnostic-v1/** -text
+/benchmarks/results/role-proof11-t56-stage-diagnostic-replay-v1/** -text whitespace=cr-at-eol

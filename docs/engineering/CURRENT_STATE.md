@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 Stage row measurements
+
+The [sampled Stage profile](../role-proof11-t56-stage-diagnostic.md)
+reproduces the exact bytes in all 117 native calls and passes the three
+observer gates. Average-only updates account for 2,268 of 3,651 Stage
+visits. For sampled average-only visits without a prior record, median
+backing and publication costs 1.5–2.2 microseconds and the numerical
+update costs 0.4–0.5. This isolates the measured interval to examine in
+paired encoder experiments.
+
 ### Expanded T56 native walk attribution
 
 The [T56 phase profile](../role-proof11-t56-walk-diagnostic.md) preserves
