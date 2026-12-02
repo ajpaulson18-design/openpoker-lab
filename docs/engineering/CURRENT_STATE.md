@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Full-deck exact sparse-profile rank census
+
+The [rank-pattern study](../role-full52-rank-profile-study.md) resolves all
+74 conditional rank queries across the six saved full52 profiles. Two
+92-call native validation matrices match every win/tie/loss count, and
+the candidate contracts exact integer coefficients into six full-deck
+profile values. It uses 491,106 rank/flush score calls across the union,
+compared with 24,078,342 literal rank calls. No elapsed-time speedup or
+full-range claim follows. Legal best response and exploitability remain open.
+
 ### Exact sparse-policy profile correction
 
 The [sparse profile study](../role-sparse-profile-study.md) replaces literal

@@ -39,3 +39,5 @@ This is an exact finite query decomposition for profile values and removes the o
 The [source-frozen evidence](../benchmarks/results/role-sparse-profile-study-v1/manifest.json) retains the paired matching reports and independent control outputs. Replay with `python -B -m scripts.replay_role_sparse_profile_study` and `-O`.
 
 Both original [saved replays](../benchmarks/results/role-sparse-profile-study-replay-v1/manifest.json) completed with byte-identical mathematical reports.
+
+The subsequent [full-deck rank-pattern study](role-full52-rank-profile-study.md) resolves these saved-profile queries exactly. The earlier prospective report remains unchanged.

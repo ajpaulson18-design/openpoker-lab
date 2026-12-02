@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 576787,
+      "expanded_bytes": 947726,
+      "file": "observations.zip",
+      "manifest_sha256": "585742fb6a2ce5fefa485b34564864211099a4ba625d13d16ea615503f89d2fd",
+      "members": 1294,
+      "sha256": "00fae9b94b19fd4ff5fc1757d7e26ab8bcac62640f89f0bd415d531d0a706c92"
+    },
+    {
+      "bytes": 16063,
+      "expanded_bytes": 32249,
+      "file": "builds.zip",
+      "manifest_sha256": "3c3f5748039257aa1b478f2c33378c07d2e5e0320d5adfd89a094ce0ee8e4caa",
+      "members": 19,
+      "sha256": "2c0b3217307a94c0644c5babf9183e7d6de807e22242952091566b14e1a86f30"
+    },
+    {
+      "bytes": 1135264,
+      "expanded_bytes": 2299333,
+      "file": "objects.zip",
+      "manifest_sha256": "40bdb5a7b2e0b435d9e389de95c98c0fb104ad365c1f07587213b7c443d316aa",
+      "members": 260,
+      "sha256": "1617053c43c02c0b507af8790e7e2fddb2fdb5b54e5d051767ed35853860b0d5"
+    }
+  ],
+  "exact_shared_objects": 259,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "e5d27674a0c9ef41de9c11c3ad9f7cddd31051f8d47c724740c06c99ad6cfe75",
+  "scope": "Full52 exact saved sparse profile values with independently matched conditional rank-pattern counts, all 184 original native exits, source closure and bounded refusal controls; no legal best response or exploitability certificate.",
+  "stored_expanded_bytes": 3279308,
+  "version": "role-full52-rank-profile-study-package-v1"
+}
