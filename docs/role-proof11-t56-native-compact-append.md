@@ -19,8 +19,10 @@ The measured native files are 61.6% smaller in aggregate. Bytes transferred by t
 
 The predeclared speed gate requires a pooled paired ratio at most 0.95, at least two seeds at or below 0.95 and every seed at or below 1.05. The pooled paired ratio was 0.96818, with 21 of 36 pairs faster. The candidate misses the speed gate and stays opt-in. Final export was timed separately. The measured outcome covers these traces on the Windows host. The experiment verifies physical storage and leaves the archived saved-policy quality result as the evidence for this fixture.
 
-The independent physical ledger counts lookup hits and final export reads separately. Their combined observed count warrants testing a shared admission bound under a proof that covers first insertions, failed leases and scheduled export. The current run used the existing conservative read reservation.
+The independent physical ledger counts lookup hits and final export reads separately. The [subsequent prospective proof](role-proof11-t56-shared-reads-reference.md) establishes the shared bound and required native publication guard. This run uses the existing conservative read reservation.
 
 The [evidence packet](../benchmarks/results/role-proof11-t56-native-compact-append-v1/manifest.json) retains all 103 original native exits, the independently checked physical files and the original strict build failures. Verify it with `python -B -m scripts.replay_role_proof11_t56_native_compact_append` and repeat with `-O`. Fresh reproduction builds the `fixed`, `compact` and `controls` variants in `scripts.build_role_proof11_t56_compact_append`, then passes the three executables and a fresh sibling output directory to `scripts.run_role_proof11_t56_compact_append`.
 
 Both [saved replays](../benchmarks/results/role-proof11-t56-native-compact-append-replay-v1/normal.stdout) passed with byte-identical reports. Each authenticates 103 original process exits and the two first strict build failures, reconstructing the physical output, refusal tails and timing gate from saved evidence.
+
+A fresh [legacy two-bank regression](../benchmarks/results/role-proof11-t56-native-compact-append-replay-v1/legacy-regression/result.json) passes all eight native calls and reproduces 96 independently verified legacy storage transitions.

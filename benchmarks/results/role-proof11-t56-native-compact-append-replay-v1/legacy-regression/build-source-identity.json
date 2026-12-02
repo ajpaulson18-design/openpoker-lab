@@ -1,0 +1,21 @@
+{
+  "head": "672f64ea4226ccd365f0e398c8ac35ea4e433670",
+  "raw_sha256": {
+    "tests/native/virtual_role_proof9_cold_rows_probe.cpp": "4dce428c1e10248cf8aa3cb76e4b7535540baac70ec20ceeb05d40b69c5debb5",
+    "native/virtual_role_cold_rows.hpp": "13ee013f724dc653ddcacda7f2d76b83eaea7669c96b1170067aae220f136598",
+    "scripts/build_role_proof9_cold_rows.py": "0405383811af7cdbd6af2ad28f10a49956b5b1652ae8c79fcf5ae6b8986bc4b2",
+    "scripts/build_native_exact_four_street.py": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "third_party/boost-multiprecision-1.92.0/headers.zip": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831"
+  },
+  "committed_blobs": {
+    "tests/native/virtual_role_proof9_cold_rows_probe.cpp": "7254b7ad7c0f2a49f4909830f498c4e1c1f5bbec",
+    "native/virtual_role_cold_rows.hpp": "c5237e23d663d3a0bc12d1364f545f4553de13e5",
+    "scripts/build_role_proof9_cold_rows.py": "36f0027def061ab95aac7c84f288a42a087baefe",
+    "scripts/build_native_exact_four_street.py": "64950294d936c6213645f72dbdc79f7aac62fb1e",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "3d5235e2ed3c7860c010bce1c2d67ecef6fe35a2",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+    "third_party/boost-multiprecision-1.92.0/headers.zip": "88658ae7a90ac6f0de8b680579d4122112c114ce"
+  }
+}

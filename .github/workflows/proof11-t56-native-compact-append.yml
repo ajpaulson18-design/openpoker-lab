@@ -25,6 +25,13 @@ jobs:
           python -B -m scripts.replay_role_proof11_t56_native_compact_append > "$RUNNER_TEMP/t56-append-saved-normal.json"
           python -B -O -m scripts.replay_role_proof11_t56_native_compact_append > "$RUNNER_TEMP/t56-append-saved-optimized.json"
           cmp "$RUNNER_TEMP/t56-append-saved-normal.json" "$RUNNER_TEMP/t56-append-saved-optimized.json"
+      - name: Reproduce the prospective shared physical-read proof
+        shell: bash
+        run: |
+          python -B -m scripts.forecast_role_proof11_t56_shared_reads > "$RUNNER_TEMP/t56-append-shared-normal.json"
+          python -B -O -m scripts.forecast_role_proof11_t56_shared_reads > "$RUNNER_TEMP/t56-append-shared-optimized.json"
+          cmp "$RUNNER_TEMP/t56-append-shared-normal.json" "$RUNNER_TEMP/t56-append-shared-optimized.json"
+          python -B -c "import json,sys; from pathlib import Path; read=lambda p: json.loads(Path(p).read_bytes()); sys.exit(int(read(sys.argv[1]) != read(sys.argv[2])))" "$RUNNER_TEMP/t56-append-shared-normal.json" benchmarks/results/role-proof11-t56-shared-reads-reference-v1/normal.stdout
       - name: Reproduce physical, state and fault parity with fresh native builds
         shell: bash
         run: |

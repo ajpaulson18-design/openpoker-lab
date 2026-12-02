@@ -3,6 +3,15 @@
 ## Unified solver foundation in development
 
 
+### Expanded T56 prospective shared physical reads
+
+The [shared-read proof](../role-proof11-t56-shared-reads-reference.md)
+verifies 9,906 symbolic publication steps and all 168 exact T56
+transitions. With the fresh Store and one terminal export, total hit
+and export reads fit the existing 1,600 lookup allowance. A native
+publication guard is required. The proposed reservation releases
+8,396,800 modeled work units, with native admission pending.
+
 ### Expanded T56 native compact append
 
 The [native compact backing](../role-proof11-t56-native-compact-append.md)
