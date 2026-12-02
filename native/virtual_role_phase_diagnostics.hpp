@@ -8,7 +8,10 @@
 #include <stdexcept>
 
 namespace openpoker::virtual_role_phase_diagnostics {
-#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32
+#if defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T56)
+inline constexpr std::size_t epochs=56, marks_per_epoch=10;
+inline constexpr std::uint64_t work=131072, entries=1024, payload_bits=65536, output_bytes=12288;
+#elif defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32)
 inline constexpr std::size_t epochs=32, marks_per_epoch=10;
 inline constexpr std::uint64_t work=65536, entries=512, payload_bits=32768, output_bytes=8192;
 #else
@@ -56,7 +59,9 @@ public:
         }
     }
 };
-#ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32
+#if defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T56)
+static_assert(sizeof(Recorder)<=6144,"role T56 phase fixed diagnostic reservation");
+#elif defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32)
 static_assert(sizeof(Recorder)<=4096,"role T32 phase fixed diagnostic reservation");
 #else
 static_assert(sizeof(Recorder)<=2048,"role phase fixed diagnostic reservation");

@@ -143,7 +143,7 @@ int main(int argc,char** argv) {
         static_assert(sizeof(role_phase::Recorder)+sizeof(cold_phase::Recorder)<=8192);
         t::require(quota.row_visits<=r::e::role_budget_rows &&
             64*(7*quota.row_visits+count)+role_phase::work<=diagnostic_work &&
-            role_phase::output_bytes<=8192,"budget32 diagnostic fixed geometry");
+            role_phase::output_bytes<=12288,"budget32 diagnostic fixed geometry");
 #else
         constexpr std::uint64_t diagnostic_work=1024,diagnostic_entries=32,diagnostic_bits=2048;
 #endif
