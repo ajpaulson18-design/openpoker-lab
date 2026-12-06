@@ -44,3 +44,5 @@ No native quotient is admitted. No new native code or resource cap change occurs
 Replay with `python -B -m scripts.replay_role_full52_suit_orbit_study` and repeat under `-O`.
 
 Both [saved-only replays](../benchmarks/results/role-full52-suit-orbit-study-replay-v1/manifest.json) passed with byte-identical reports, reconstructing the exact prospective geometry and tied-policy trajectories from committed sources.
+
+The separate [native suit-orbit training witness](role-full52-suit-orbit-native.md) now implements and independently validates the proposed tied-policy adapter while preserving the original physical chance contract.

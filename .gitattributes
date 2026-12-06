@@ -431,3 +431,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-full52-suit-orbit-study-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-suit-orbit-study-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-full52-suit-orbit-native-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-full52-suit-orbit-native-replay-v1/** -text whitespace=cr-at-eol
