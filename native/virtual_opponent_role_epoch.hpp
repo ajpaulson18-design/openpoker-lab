@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_FULL52_SUIT_ORBIT) && !defined(OPENPOKER_ROLE_FULL52_UNIFORM)
+#error "full52 suit orbit requires the full52 uniform proof carrier"
+#endif
 #if defined(OPENPOKER_ROLE_FULL52_UNIFORM) && (!defined(OPENPOKER_ROLE_FULL52_SAMPLED) || !defined(OPENPOKER_ROLE_PROOF11_EXPANDED) || !defined(OPENPOKER_ROLE_PROOF11_SAMPLED) || !defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND) || !defined(OPENPOKER_ROLE_COLD_SHARED_READS) || defined(OPENPOKER_ROLE_PROOF11_T56))
 #error "full52 uniform requires sampled expanded compact shared T32"
 #endif
@@ -31,6 +34,9 @@ enum class PhysicalProofDomain { nine, eleven
     , full52_expanded
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
     , full52_uniform
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+    , full52_suit_orbit
+#endif
 #endif
 #endif
 #endif
@@ -69,6 +75,9 @@ inline std::uint64_t proof_profile([[maybe_unused]] const Limits& l) noexcept {
     if(l.proof_domain==PhysicalProofDomain::full52_expanded)return 5;
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
     if(l.proof_domain==PhysicalProofDomain::full52_uniform)return 6;
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+    if(l.proof_domain==PhysicalProofDomain::full52_suit_orbit)return 7;
+#endif
 #endif
 #endif
 #endif
@@ -76,10 +85,10 @@ inline std::uint64_t proof_profile([[maybe_unused]] const Limits& l) noexcept {
     return 2;
 }
 inline std::size_t proof_holdings(const Limits& l) noexcept {
-    return proof_profile(l)==6 ? 1326 : proof_profile(l) >= 4 ? 3 : 2;
+    return proof_profile(l)>=6 ? 1326 : proof_profile(l) >= 4 ? 3 : 2;
 }
 inline std::uint64_t proof_normalizer(const Limits& l) noexcept {
-    return proof_profile(l)==6 ? 1624350 : proof_profile(l) >= 4 ? 82 : 29;
+    return proof_profile(l)>=6 ? 1624350 : proof_profile(l) >= 4 ? 82 : 29;
 }
 #ifdef OPENPOKER_ROLE_PROOF11_EXPANDED
 inline constexpr std::array<std::array<p::Hand,3>,2> expanded_holdings{
@@ -133,7 +142,7 @@ inline Forecast forecast(Limits l) {
     const bool typed=five||quota;
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     require(l.proof_domain==PhysicalProofDomain::nine ||
-        ((proof_profile(l)==3 || proof_profile(l)==4 || proof_profile(l)==5 || proof_profile(l)==6) && quota && l.proof9_quality),
+        ((proof_profile(l)==3 || proof_profile(l)==4 || proof_profile(l)==5 || proof_profile(l)==6 || proof_profile(l)==7) && quota && l.proof9_quality),
         "role named eleven-card proof requires bounded sampled contract");
 #endif
     auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
@@ -186,7 +195,7 @@ inline Forecast forecast(Limits l) {
     s.policy_reads_per_row=1;s.max_reads=s.max_epochs*l.rows;s.catalog_max_public_blocks=l.catalog_blocks;
     s.catalog_max_holding_count=l.holding_count;
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
-    s.named_full52_uniform=proof_profile(l)==6;
+    s.named_full52_uniform=proof_profile(l)>=6;
 #endif
     s.max_work=l.work;s.max_entries=l.entries;s.max_payload_bits=l.payload_bits;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
@@ -209,7 +218,17 @@ inline Forecast forecast(Limits l) {
     if(quota)f.own_work=512+s.max_epochs*(256+512+256+256+256)+
         l.total_encounters*observe_work(l.rows)+l.total_rows*(4096+128);
 #endif
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+    if(proof_profile(l)==7) {
+        // Eight carriers per physical world, plus a bounded cache lookup per visit.
+        f.own_work+=s.max_epochs*8*4096+encounter_bound(l,s.max_epochs)*64;
+        f.extra_history_work+=l.total_rows*288;
+    }
+#endif
     f.cache_entries=256+64*l.rows;
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+    if(proof_profile(l)==7)f.cache_entries+=64;
+#endif
     f.cache_payload_bits=64*f.cache_entries+2*(4*630+4*365+425);
     f.work=f.storage.work+f.own_work+f.extra_history_work;
     f.entries=f.storage.entries+f.cache_entries;f.payload_bits=f.storage.payload_bits+f.cache_payload_bits;
@@ -283,7 +302,7 @@ private:
         }
 #endif
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
-        if (proof_profile(l)==6)for(std::size_t seat=0;seat<2;++seat)
+        if (proof_profile(l)>=6)for(std::size_t seat=0;seat<2;++seat)
             require(chance.matches_full52_uniform_ticket_range(seat),
                     "role full52 uniform exact ordered weighted range identity");
 #endif
@@ -333,6 +352,39 @@ public:
         const std::uint64_t generation_;
         e::Store::EpochLease lease_;
         std::map<Key,Cached> cache_;
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+        struct Carrier { std::size_t actor=0,visible=0,holding=0; std::uint64_t board_bits=0; };
+        static_assert(sizeof(Carrier)*8+sizeof(std::size_t)<=512, "orbit carrier cache byte bound");
+        std::array<Carrier,8> carriers_{};
+        std::size_t carrier_count_=0;
+        std::pair<std::size_t,std::uint64_t> orbit(std::size_t actor,std::size_t holding,std::size_t visible,
+                                                   const std::array<std::uint8_t,5>& board) {
+            owner_.charge(64);
+            for(std::size_t i=0;i<carrier_count_;++i)
+                if(carriers_[i].actor==actor && carriers_[i].visible==visible)
+                    return {carriers_[i].holding,carriers_[i].board_bits};
+            require(carrier_count_<8,"role orbit carrier bound");owner_.charge(4096);
+            std::size_t remainder=holding;unsigned first=0;
+            while(first<51 && remainder>=51-first){remainder-=51-first;++first;}
+            require(first<51 && remainder<51-first,"role orbit holding index");
+            const std::array<std::uint8_t,2> hand{static_cast<std::uint8_t>(first),
+                static_cast<std::uint8_t>(first+1+remainder)};
+            std::array<std::uint8_t,4> sigma{0,1,2,3};
+            std::array<std::uint8_t,7> best{};best.fill(255);
+            do {
+                auto image=[&](std::uint8_t card){return static_cast<std::uint8_t>(4*(card/4)+sigma[card%4]);};
+                std::array<std::uint8_t,7> x{};x[0]=image(hand[0]);x[1]=image(hand[1]);
+                if(x[1]<x[0])std::swap(x[0],x[1]);
+                for(std::size_t i=0;i<visible;++i)x[2+i]=image(board[i]);
+                if(visible)std::sort(x.begin()+2,x.begin()+5);
+                if(x<best)best=x;
+            } while(std::next_permutation(sigma.begin(),sigma.end()));
+            const auto a=best[0],b=best[1];
+            const std::size_t canonical=static_cast<std::size_t>(a)*(103-a)/2+(b-a-1);
+            std::uint64_t bits=0;for(std::size_t i=0;i<visible;++i)bits|=std::uint64_t(best[2+i])<<(6*i);
+            carriers_[carrier_count_++]={actor,visible,canonical,bits};return {canonical,bits};
+        }
+#endif
         std::array<std::size_t,2> target_counts_{};
         std::size_t target_=0,encounters_=0,slots_=0,staged_=0;
         bool sealed_=false,closed_=false,enumerated_=false;
@@ -367,7 +419,15 @@ public:
                 const auto visible=owner_.history_.visible_size(cursor);const auto board=owner_.history_.visible_board(cursor);
                 require(info.actor==actor && info.actions>=2 && info.actions<=4 && visible<=5 &&
                     std::equal(board.begin(),board.begin()+visible,certificate_.board().begin()),"role epoch certified visible information");
-                const Key key{actor,holding,info.ordinal};auto found=cache_.find(key);
+                auto storage_holding=holding;auto storage_cursor=cursor;auto storage_ordinal=info.ordinal;
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+                if(proof_profile(owner_.limits_)==7) {
+                    const auto [canonical,bits]=orbit(actor,holding,visible,board);
+                    storage_holding=canonical;
+                    storage_ordinal=(info.ordinal & ~((std::uint64_t{1}<<30)-1)) | bits;
+                }
+#endif
+                const Key key{actor,storage_holding,storage_ordinal};auto found=cache_.find(key);
                 if(found==cache_.end()) {
                     require(cache_.size()<owner_.limits_.rows && info.actions<=owner_.limits_.slots-slots_,"role epoch cache row/slot bound");
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
@@ -377,8 +437,11 @@ public:
                             "role lifetime observed slot quota");
                     }
 #endif
-                    const auto view=lease_.frozen_policy(cursor,actor,holding);
-                    require(view.row.actor==actor && view.row.holding_index==holding && view.row.history_ordinal==info.ordinal &&
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+                    if(proof_profile(owner_.limits_)==7)storage_cursor=owner_.history_.decision_cursor(storage_ordinal);
+#endif
+                    const auto view=lease_.frozen_policy(storage_cursor,actor,storage_holding);
+                    require(view.row.actor==actor && view.row.holding_index==storage_holding && view.row.history_ordinal==storage_ordinal &&
                         view.units.size()==info.actions,"role epoch borrowed full row identity");
                     found=cache_.emplace(key,Cached{view,info.source,0,false}).first;
                     slots_+=info.actions;++owner_.receipt_.frozen_reads;
@@ -395,7 +458,15 @@ public:
         void finish_target(std::size_t target) {
             try {
                 check();require(!sealed_ && target==target_ && target<2 && target_counts_[target],"role epoch target completion order");
-                const Key root{0,certificate_.holding_indices()[0],0};const auto found=cache_.find(root);
+                auto root_holding=certificate_.holding_indices()[0];
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+                if(proof_profile(owner_.limits_)==7) {
+                    bool found_carrier=false;for(std::size_t i=0;i<carrier_count_;++i)
+                        if(carriers_[i].actor==0 && carriers_[i].visible==0){root_holding=carriers_[i].holding;found_carrier=true;break;}
+                    require(found_carrier,"role orbit certified root carrier");
+                }
+#endif
+                const Key root{0,root_holding,0};const auto found=cache_.find(root);
                 require(found!=cache_.end() && (found->second.roles&(1U<<target)),"role epoch target did not visit certified root");
                 owner_.charge(256);++target_;
             }catch(...){owner_.failed_=true;throw;}

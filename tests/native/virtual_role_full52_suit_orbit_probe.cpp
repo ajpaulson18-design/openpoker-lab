@@ -1,0 +1,2 @@
+#define OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+#include "virtual_role_full52_uniform_probe.cpp"

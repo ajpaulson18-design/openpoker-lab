@@ -218,7 +218,7 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
     model.parent=1044096+epochs*model.raw.work()+512+128*quota.row_visits+64*quota.slot_visits+
         seeded::work_bound(epochs)+typed_receipt_work+512+256+budget32_receipt_work;
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
-    if(role::proof_profile(l)==6) model.parent+=512+128*2652;
+    if(role::proof_profile(l)>=6) model.parent+=512+128*2652;
 #endif
     constexpr auto request_bytes=forecast::input_cap;
     model.entries=model.entries-former_catalog.max_metadata_entries-former_role.entries-forecast::input_cap-model.output+

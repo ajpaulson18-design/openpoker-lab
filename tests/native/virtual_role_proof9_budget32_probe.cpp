@@ -134,7 +134,12 @@ int main(int argc,char** argv) {
 #endif
 #endif
         const auto quota=quota_for(control);
-#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+        constexpr std::uint64_t expected_profile=7;
+        const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::full52_suit_orbit);
+        constexpr const char* request_magic="OPLR9I14",*frame_magic="OPLR9E14",*footer_magic="OPLR9F14";
+        constexpr const char* domain_error="budget32 fixed full52 uniform suit orbit version/profile/lifetime/start";
+#elif defined(OPENPOKER_ROLE_FULL52_UNIFORM)
         constexpr std::uint64_t expected_profile=6;
         const auto model=resume::admit_budget32(quota,r::PhysicalProofDomain::full52_uniform);
         constexpr const char* request_magic="OPLR9I13",*frame_magic="OPLR9E13",*footer_magic="OPLR9F13";

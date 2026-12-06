@@ -99,7 +99,7 @@ void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callb
         std::array<std::vector<t::chance::WeightedHand>,2> ranges;
         if (proof) {
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
-            if(profile==6) {
+            if(profile==6 || profile==7) {
                 for(auto& side:ranges) {side.reserve(1326);for(unsigned a=0;a<52;++a)for(unsigned b=a+1;b<52;++b)
                     side.push_back({{static_cast<std::uint8_t>(a),static_cast<std::uint8_t>(b)},std::bit_cast<std::uint64_t>(1.)});}
                 if(inject_wrong_range)std::swap(ranges[0][0],ranges[0][1]);
@@ -211,7 +211,7 @@ struct SeededSchedule {
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         if(p==5)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52ExpandedDomain{});
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
-        if(p==6)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52UniformDomain{});
+        if(p==6 || p==7)return seeded::stream::Stream(seed_bytes(seed),seeded::stream::Full52UniformDomain{});
 #endif
 #endif
 #endif
