@@ -1,6 +1,13 @@
 #pragma once
 // Exact fixed-row cold backing for the sampled proof9 role directory.
 // This is a storage owner, not a training or quality admission.
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+#if !defined(OPENPOKER_ROLE_COLD_APPEND_LOG) || !defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND)
+#error "durable batch requires compact append"
+#endif
+#include "role_ticket_stream.hpp"
+#include <span>
+#endif
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -127,7 +134,13 @@ inline void validate_record(const Record& r,const Shape& s,std::uint64_t epoch,s
     const phase::Measure timer(phase::Phase::validate);
 #endif
     validate_shape(s,holding_count);
-    require(shape_of(r)==s && epoch>0 && epoch<=max_epochs,"cold row exact immutable descriptor and lifetime");
+    require(shape_of(r)==s && epoch>0 && epoch<=
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+        63
+#else
+        max_epochs
+#endif
+        ,"cold row exact immutable descriptor and lifetime");
     std::uint64_t avg=0,policy=0;bool retained=false;
     for(std::size_t i=0;i<s.actions;++i) {
         const auto at=descriptor_bytes+i*action_bytes;
@@ -155,16 +168,32 @@ class BufferedFile final {
     std::array<char,4096> buffer_{};
     std::unique_ptr<std::FILE,CloseFile> file_;
 public:
-    BufferedFile(const std::filesystem::path& path,bool write,bool update=false) {
+    BufferedFile(const std::filesystem::path& path,bool write,bool update=false
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                 ,bool existing_update=false
+#endif
+                 ) {
         require(!std::filesystem::is_symlink(path),"cold row file is symlink");
         if(write) require(!std::filesystem::exists(path),"cold row file must be fresh");
         else require(std::filesystem::is_regular_file(path),"cold row input must be regular");
         std::FILE* opened=nullptr;
 #ifdef _WIN32
-        require(_wfopen_s(&opened,path.c_str(),write?(update?L"w+b":L"wb"):L"rb")==0 && opened,
+        require(_wfopen_s(&opened,path.c_str(),write?(update?L"w+b":L"wb"):
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                (existing_update?L"r+b":L"rb")
+#else
+                L"rb"
+#endif
+                )==0 && opened,
             "cold row file open");
 #else
-        opened=std::fopen(path.c_str(),write?(update?"w+b":"wb"):"rb");
+        opened=std::fopen(path.c_str(),write?(update?"w+b":"wb"):
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                (existing_update?"r+b":"rb")
+#else
+                "rb"
+#endif
+                );
         require(opened!=nullptr,"cold row file open");
 #endif
         file_.reset(opened);
@@ -231,14 +260,22 @@ inline Forecast forecast(const Limits& l) {
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
     require(!l.named_full52_uniform || (l.holding_count==1326 && l.cumulative_stages && l.epochs==32 &&
         l.compact_append && l.shared_reads && l.append_records && l.lookups_per_stage==1 &&
-        l.export_mask==(std::uint64_t{1}<<31)),"cold full52 uniform named contract");
+        (l.export_mask==(std::uint64_t{1}<<31)
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+        || l.export_mask==0
+#endif
+        )),"cold full52 uniform named contract");
 #endif
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
     require(!l.compact_append || l.append_records,"cold compact backing requires append ownership");
 #endif
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
     require(!l.shared_reads || (l.compact_append && l.append_records &&
-        l.lookups_per_stage==1 && l.export_mask==(std::uint64_t{1}<<(l.epochs-1))),
+        l.lookups_per_stage==1 && (l.export_mask==(std::uint64_t{1}<<(l.epochs-1))
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+        || l.export_mask==0
+#endif
+        )),
         "cold shared reads require compact backing and one terminal export");
 #endif
     auto stage_total=l.epochs*l.stage_rows;
@@ -291,6 +328,44 @@ struct AppendReceipt {
     }
 };
 #endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+// Caller must hold an exclusive generation lock and provide the digest from a
+// separately trusted generation pointer. This primitive is not crash publication.
+struct BatchEntry { Shape shape{}; std::uint64_t offset=0,size=0; bool present=false; };
+static_assert(sizeof(BatchEntry)<=64,"cold batch modeled snapshot entry");
+struct BatchReceipt {
+    std::uint64_t reopen_hash_bytes=0,reopen_hash_entries=0,snapshot_hash_bytes=0,snapshot_hash_entries=0;
+    std::uint64_t restored_entries=0,validated_live_records=0;
+};
+struct BatchSnapshot {
+    std::uint64_t absolute_end=0,extent=0,live_bytes=0,visible=0;
+    std::vector<BatchEntry> entries;
+};
+using BatchDigest=std::array<std::uint64_t,8>;
+struct BatchPlan {
+    std::uint64_t absolute_start=0,epochs=0,visit_limit=0;
+    // Zero requests the complete per-batch product; any explicit smaller
+    // bound is independent of persistent descriptor capacity.
+};
+class BatchHasher final {
+    using W=role_ticket_stream::Word;
+    role_ticket_stream::Words state_=role_ticket_stream::detail::iv;
+    std::array<unsigned char,128> block_{};std::size_t used_=0;W total_=0;
+    void compress(bool last) {
+        role_ticket_stream::Block b{};
+        for(std::size_t i=0;i<used_;++i)b[i/8]|=W(block_[i])<<(8*(i%8));
+        total_+=used_;role_ticket_stream::detail::compress(state_,b,total_,last);
+        block_.fill(0);used_=0;
+    }
+public:
+    BatchHasher(){state_[0]^=0x01010040;}
+    void add(std::span<const unsigned char> bytes) {
+        for(auto b:bytes) {if(used_==128)compress(false);block_[used_++]=b;}
+    }
+    void word(W n){std::array<unsigned char,8> b{};for(unsigned i=0;i<8;++i)b[i]=static_cast<unsigned char>(n>>(8*i));add(b);}
+    BatchDigest finish(){compress(true);return state_;}
+};
+#endif
 class Owner final {
     struct Meta {
         std::uint64_t source=0,actions=0,slot=0;
@@ -309,6 +384,88 @@ class Owner final {
     using Directory=std::map<Key,Meta>;
     Limits limits_;
     Forecast reservation_;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+    bool batch_mode_=false;
+    BatchPlan batch_{};
+    BatchReceipt batch_receipt_{};
+    std::uint64_t prior_extent_=0,prior_visible_=0;
+    [[nodiscard]] std::uint64_t absolute_commits() const noexcept {return batch_mode_?batch_.absolute_start+receipt_.commits:receipt_.commits;}
+    static Forecast batch_forecast(const Limits& l,const BatchPlan& b,std::uint64_t prior,
+                                   std::uint64_t indexed,std::uint64_t live,bool fresh=false) {
+        require(l.append_records && l.compact_append && b.epochs>0 && b.epochs<=32 &&
+            b.epochs<=l.epochs && l.epochs<=max_epochs &&
+            b.absolute_start<=63 && b.epochs<=63-b.absolute_start &&
+            (!fresh || (!b.absolute_start && !prior && !indexed && !live)),
+            "cold batch bounded absolute lifetime");
+        require(l.directory_rows>0 && l.directory_rows<=max_directory_rows &&
+            l.stage_rows>0 && l.stage_rows<=max_stage_rows && l.stage_rows<=l.directory_rows &&
+            indexed<=l.directory_rows && live<=indexed &&
+            (l.lookups_per_stage==1 || l.lookups_per_stage==2) &&
+            (!l.export_mask || l.export_mask==(std::uint64_t{1}<<(b.epochs-1))),
+            "cold batch independent directory and terminal export limits");
+        require(l.holding_count==2
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+            || (l.holding_count==1326 && l.named_full52_uniform && l.lookups_per_stage==1 && l.shared_reads)
+#endif
+            ,"cold batch exact named holding contract");
+#ifdef OPENPOKER_ROLE_FULL52_UNIFORM
+        require(!l.named_full52_uniform || l.holding_count==1326,"cold batch uniform identity");
+#endif
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+        require(!l.shared_reads || l.lookups_per_stage==1,"cold batch shared read lease");
+#endif
+        const auto product=b.epochs*l.stage_rows;
+        const auto visits=b.visit_limit?b.visit_limit:product;
+        require(visits>0 && visits<=product,"cold batch explicit cumulative visit limit");
+#ifdef OPENPOKER_ROLE_COLD_BUDGET32
+        require(!l.cumulative_stages || l.cumulative_stages==visits,"cold batch ambiguous cumulative visits");
+#endif
+        const auto index_upper=std::min(l.directory_rows,indexed+visits);
+        const auto live_upper=std::min(index_upper,live+visits);
+        Forecast f;
+        f.metadata_bytes=160*l.directory_rows+16*l.stage_rows+4096+64*(indexed+index_upper);
+        f.numeric_bytes+=8192;
+        require(prior<=8*1024*1024 && visits*record_bytes<=8*1024*1024-prior,
+            "cold batch total backing cap");
+        f.file_bytes=prior+visits*record_bytes;
+        f.lookup_calls=l.lookups_per_stage*visits;f.write_records=visits;
+        f.export_calls=l.export_mask?1:0;f.export_rows=f.export_calls*live_upper;
+        f.read_records=f.lookup_calls+f.export_rows;
+#ifdef OPENPOKER_ROLE_COLD_SHARED_READS
+        // H + R_end <= R_prior + L; prior live rows provide export credits.
+        if(l.shared_reads)f.read_records=f.lookup_calls+f.export_calls*live;
+#endif
+        const auto m=map_work(l.directory_rows);
+        f.work=512+1280*b.epochs+f.lookup_calls*(m+128)+visits*(m+1024+128)+
+            (f.read_records+f.write_records)*record_work+f.export_calls*(256+128*index_upper);
+        // Reopen has a known input extent and descriptor/live census. The next
+        // candidate is bounded by independent cumulative staged visits. Meter
+        // both hashes, map construction, live decoding and snapshot enumeration.
+        if(!fresh)f.work+=16*prior+indexed*(512+m+128)+1024+live*record_work;
+        f.work+=16*f.file_bytes+640*index_upper+1024;
+        require(f.work<=work_cap && f.metadata_bytes<=2*1024*1024 && f.numeric_bytes<=64*1024,
+            "cold batch complete independent bounded reservation");
+        return f;
+    }
+    BatchDigest digest_snapshot(const BatchSnapshot& snap) {
+        BatchHasher h;const std::array<unsigned char,16> domain{'O','P','L','-','C','O','L','D','-','B','A','T','C','H','0','1'};h.add(domain);
+        h.word(snap.absolute_end);h.word(snap.extent);h.word(snap.live_bytes);h.word(snap.visible);h.word(snap.entries.size());
+        for(const auto& e:snap.entries){h.word(e.shape.actor);h.word(e.shape.holding);h.word(e.shape.ordinal);h.word(e.shape.source);
+            h.word(e.shape.actions);h.word(e.offset);h.word(e.size);h.word(e.present?1:0);}
+        require(std::filesystem::file_size(path_)==snap.extent && std::fseek(file_.get(),0,SEEK_SET)==0,"cold batch exact input extent");
+        std::array<unsigned char,4096> buffer{};std::uint64_t left=snap.extent;
+        while(left){const auto n=static_cast<std::size_t>(std::min<std::uint64_t>(left,buffer.size()));
+            require(std::fread(buffer.data(),1,n,file_.get())==n,"cold batch prefix short read");h.add(std::span(buffer).first(n));left-=n;}
+        return h.finish();
+    }
+    void charge_digest(const BatchSnapshot& snap,bool reopen) {
+        charge(16*snap.extent+512*snap.entries.size()+1024);
+        if(reopen){batch_receipt_.reopen_hash_bytes+=snap.extent;batch_receipt_.reopen_hash_entries+=snap.entries.size();}
+        else {batch_receipt_.snapshot_hash_bytes+=snap.extent;batch_receipt_.snapshot_hash_entries+=snap.entries.size();}
+    }
+#else
+    [[nodiscard]] std::uint64_t absolute_commits() const noexcept {return receipt_.commits;}
+#endif
     Receipt receipt_{};
     std::filesystem::path path_;
     BufferedFile file_;
@@ -385,7 +542,7 @@ class Owner final {
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
         if(limits_.compact_append)compact::unpack(r,bytes);
 #endif
-        validate_record(r,s,receipt_.commits,limits_.holding_count);
+        validate_record(r,s,absolute_commits(),limits_.holding_count);
         return r;
     }
     void write(const Meta& m,const Record& r) {
@@ -447,8 +604,68 @@ public:
         limits_(limits),reservation_(forecast(limits)),path_(path),file_(path,true,true) {
         pending_.reserve(static_cast<std::size_t>(limits.stage_rows));charge(512);
     }
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+    // Reopen only an exact trusted generation; no truncation or fallback.
+    Owner(const std::filesystem::path& path,Limits limits,BatchPlan plan,const BatchSnapshot& snap,const BatchDigest& trusted)
+        :limits_(limits),reservation_(batch_forecast(limits,plan,snap.extent,snap.entries.size(),snap.visible)),batch_mode_(true),batch_(plan),
+         prior_extent_(snap.extent),prior_visible_(snap.visible),path_(path),file_(path,false,true,true) {
+        require(snap.absolute_end==plan.absolute_start && snap.entries.size()<=limits.directory_rows &&
+            snap.visible<=snap.entries.size() && snap.live_bytes<=snap.extent,"cold batch snapshot bounds/start");
+        pending_.reserve(static_cast<std::size_t>(limits.stage_rows));charge(512);charge_digest(snap,true);
+        require(digest_snapshot(snap)==trusted,"cold batch trusted digest mismatch");
+        std::optional<Key> previous;std::uint64_t live=0,visible=0;
+        for(const auto& entry:snap.entries) {
+            charge(map_work(limits_.directory_rows)+128);++batch_receipt_.restored_entries;
+            validate_shape(entry.shape,limits.holding_count);const auto k=key(entry.shape);
+            require(!previous || *previous<k,"cold batch sorted unique descriptors");previous=k;
+            Meta m{entry.shape.source,entry.shape.actions,static_cast<std::uint64_t>(directory_.size())};
+            m.present=entry.present;m.current_offset=entry.offset;m.current_size=static_cast<std::uint16_t>(entry.size);
+            if(entry.present) {
+                require(entry.size>=compact::minimum && entry.size<=compact::maximum && entry.offset<=snap.extent &&
+                    entry.size<=snap.extent-entry.offset,"cold batch record offset/size");
+                require(visible<snap.visible,"cold batch live validation quota");
+                charge(record_work);++batch_receipt_.validated_live_records;
+                Record raw{};require(std::fseek(file_.get(),static_cast<long>(entry.offset),SEEK_SET)==0 &&
+                    std::fread(raw.data(),1,static_cast<std::size_t>(entry.size),file_.get())==entry.size,"cold batch live record read");
+                compact::unpack(raw,static_cast<std::size_t>(entry.size));
+                validate_record(raw,entry.shape,plan.absolute_start,limits.holding_count);
+                live+=entry.size;++visible;
+            } else require(!entry.offset && !entry.size,"cold batch absent descriptor offset");
+            require(directory_.emplace(k,m).second,"cold batch duplicate descriptor");
+        }
+        require(live==snap.live_bytes && visible==snap.visible,"cold batch exact live census");
+        receipt_.directory=directory_.size();receipt_.peak_directory=receipt_.directory;
+        receipt_.visible=visible;receipt_.file_extent=snap.extent;
+        append_.committed_extent=snap.extent;append_.live_bytes=live;
+    }
+    // Snapshot is a candidate. Caller publishes its digest and generation only
+    // under its external lock/atomic protocol after this owner is closed.
+    std::pair<BatchSnapshot,BatchDigest> close_batch() {
+        try {
+            healthy();require(batch_mode_ && !active_ && !visiting_ && pending_.empty() && receipt_.commits>0 &&
+                receipt_.commits==batch_.epochs && receipt_.exports==reservation_.export_calls,"cold batch close phase");
+            require(std::fflush(file_.get())==0 && receipt_.file_extent==append_.committed_extent,
+                "cold batch close committed extent");
+            BatchSnapshot snap{absolute_commits(),append_.committed_extent,append_.live_bytes,receipt_.visible,{}};
+            charge(128*directory_.size());snap.entries.reserve(directory_.size());
+            for(const auto& [k,m]:directory_)snap.entries.push_back({{k.actor,k.holding,k.ordinal,m.source,m.actions},
+                m.present?m.current_offset:0,m.present?static_cast<std::uint64_t>(m.current_size):std::uint64_t{0},m.present});
+            charge_digest(snap,false);const auto digest=digest_snapshot(snap);file_.close();closed_=true;
+            return {std::move(snap),digest};
+        }catch(...){failed_=true;throw;}
+    }
+    // Fresh batch has the same bounded receipt and snapshot accounting.
+    Owner(const std::filesystem::path& path,Limits limits,BatchPlan plan)
+        :limits_(limits),reservation_(batch_forecast(limits,plan,0,0,0,true)),batch_mode_(true),batch_(plan),path_(path),file_(path,true,true) {
+        require(plan.absolute_start==0,"cold fresh batch absolute start");
+        pending_.reserve(static_cast<std::size_t>(limits.stage_rows));charge(512);
+    }
+#endif
     Owner(const Owner&)=delete;Owner& operator=(const Owner&)=delete;
     [[nodiscard]] const Receipt& receipt() const noexcept{return receipt_;}
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+    [[nodiscard]] const BatchReceipt& batch_receipt() const noexcept{return batch_receipt_;}
+#endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     [[nodiscard]] const AppendReceipt& append_receipt() const {
         require(limits_.append_records,"cold append receipt requires append owner");return append_;
@@ -458,8 +675,16 @@ public:
     [[nodiscard]] const Limits& admitted_limits() const noexcept{return limits_;}
     [[nodiscard]] bool failed() const noexcept{return failed_;}
     void begin(std::uint64_t epoch) {
-        try {healthy();require(!active_&&!visiting_&&pending_.empty()&&epoch==receipt_.commits+1&&epoch<=limits_.epochs,
-                "cold row epoch begin order");
+        try {healthy();require(!active_&&!visiting_&&pending_.empty()&&epoch==absolute_commits()+1&&epoch<=
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                (batch_mode_?batch_.absolute_start+batch_.epochs:limits_.epochs)
+#else
+                limits_.epochs
+#endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                &&(!batch_mode_ || receipt_.commits<batch_.epochs)
+#endif
+                ,"cold row epoch begin order");
             charge(256);epoch_lookups_=0;active_=true;
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
             if(limits_.append_records) {
@@ -489,7 +714,7 @@ public:
         try {healthy();require(active_&&!visiting_&&pending_.size()<limits_.stage_rows&&receipt_.staged<reservation_.write_records,
                 "cold row staging cap or phase");
             validate_shape(s,limits_.holding_count);charge(map_work(limits_.directory_rows)+1024);
-            if(next)validate_record(*next,s,receipt_.commits+1,limits_.holding_count);
+            if(next)validate_record(*next,s,absolute_commits()+1,limits_.holding_count);
             auto it=directory_.find(key(s));
             if(it==directory_.end()) {
                 require(directory_.size()<limits_.directory_rows,"cold row directory cap before allocation");
@@ -513,8 +738,11 @@ public:
         }catch(...){failed_=true;throw;}
     }
     void commit(std::optional<std::uint64_t> expected_visible=std::nullopt) {
-        try {healthy();require(active_&&!visiting_&&!pending_.empty()&&receipt_.commits<limits_.epochs,
-                "cold row commit outside active epoch");
+        try {healthy();require(active_&&!visiting_&&!pending_.empty()&&receipt_.commits<limits_.epochs
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                &&(!batch_mode_ || receipt_.commits<batch_.epochs)
+#endif
+                ,"cold row commit outside active epoch");
             charge(1024+128*pending_.size());
             auto projected=receipt_.visible;
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
@@ -551,13 +779,21 @@ public:
             require(!expected_visible || *expected_visible==projected,"cold row projected publication census");
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
             if(limits_.shared_reads)require(receipt_.hits<=receipt_.lookups &&
-                projected<=receipt_.lookups-receipt_.hits,
+                projected<=receipt_.lookups-receipt_.hits
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                    +(batch_mode_?prior_visible_:0)
+#endif
+                ,
                 "cold shared read publication exceeds lookup credits");
 #endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
 #ifdef OPENPOKER_ROLE_COLD_COMPACT_APPEND
             if(limits_.compact_append)require(next_extent==receipt_.file_extent &&
-                receipt_.file_extent==receipt_.write_bytes && projected_bytes<=receipt_.file_extent &&
+                receipt_.file_extent==receipt_.write_bytes
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                    +(batch_mode_?prior_extent_:0)
+#endif
+                    && projected_bytes<=receipt_.file_extent &&
                 projected*compact::minimum<=projected_bytes && projected_bytes<=projected*compact::maximum,
                 "cold compact projected byte census");
             else
@@ -625,17 +861,29 @@ public:
 #endif
     void finish() {
         try {healthy();require(!active_&&!visiting_&&pending_.empty()&&receipt_.commits==limits_.epochs&&
-                receipt_.exports==reservation_.export_calls,"cold row incomplete owner close");
+                receipt_.exports==reservation_.export_calls
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                && !batch_mode_
+#endif
+                ,"cold row incomplete owner close");
             file_.close();closed_=true;
         }catch(...){failed_=true;throw;}
     }
     template<class Callback> void visit_committed(Callback&& callback) {
-        try {healthy();require(!active_&&!visiting_&&receipt_.commits>0&&receipt_.commits!=last_export_&&
-                (limits_.export_mask&(std::uint64_t{1}<<(receipt_.commits-1)))&&receipt_.exports<reservation_.export_calls,
+        try {healthy();require(!active_&&!visiting_&&absolute_commits()>0&&absolute_commits()!=last_export_&&
+                (limits_.export_mask&(std::uint64_t{1}<<(
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                    batch_mode_?receipt_.commits-1:
+#endif
+                    absolute_commits()-1)))&&receipt_.exports<reservation_.export_calls,
                 "cold row export outside explicit schedule");
 #ifdef OPENPOKER_ROLE_COLD_SHARED_READS
             if(limits_.shared_reads)require(receipt_.reads==receipt_.hits &&
-                receipt_.hits<=receipt_.lookups && receipt_.visible<=receipt_.lookups-receipt_.hits &&
+                receipt_.hits<=receipt_.lookups && receipt_.visible<=receipt_.lookups-receipt_.hits
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
+                    +(batch_mode_?prior_visible_:0)
+#endif
+                    &&
                 receipt_.reads<=reservation_.read_records &&
                 receipt_.visible<=reservation_.read_records-receipt_.reads,
                 "cold shared terminal read reservation");
@@ -649,7 +897,7 @@ public:
                 callback(record);++receipt_.export_rows;++count;
             }
             require(count==receipt_.visible,"cold row complete ordered export census");
-            ++receipt_.exports;last_export_=receipt_.commits;visiting_=false;
+            ++receipt_.exports;last_export_=absolute_commits();visiting_=false;
         }catch(...){failed_=true;visiting_=false;throw;}
     }
 };
