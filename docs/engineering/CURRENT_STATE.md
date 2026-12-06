@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Prospective exact durable full52 continuation
+
+The [independent durable batch model](../role-full52-durable-batch-study.md)
+preserves native T32 raw world, state, policy and compact backing evidence.
+Across all three seeds, 16+16 and 8+8+16 match uninterrupted T32 and
+32+16 matches uninterrupted T48, within separately bounded batch visits
+and persistent occupancy. Forty-five adverse-control executions preserve
+the prior generation and deterministic recovery. Current reference scans
+the complete backing and index; native reopen and atomic publication,
+disk-page scalability, lifetime arithmetic and quality remain separate.
+
 ### Native exact full52 suit-orbit policy representation
 
 The [native suit-orbit witness](../role-full52-suit-orbit-native.md)
