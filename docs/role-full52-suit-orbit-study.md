@@ -42,3 +42,5 @@ No native quotient is admitted. No new native code or resource cap change occurs
 [Source-frozen original study](../benchmarks/results/role-full52-suit-orbit-study-v1/manifest.json). The saved replay independently reconstructs the paired exact geometry and tied-policy traces from the committed mathematical sources and immutable original full-range packet.
 
 Replay with `python -B -m scripts.replay_role_full52_suit_orbit_study` and repeat under `-O`.
+
+Both [saved-only replays](../benchmarks/results/role-full52-suit-orbit-study-replay-v1/manifest.json) passed with byte-identical reports, reconstructing the exact prospective geometry and tied-policy trajectories from committed sources.
