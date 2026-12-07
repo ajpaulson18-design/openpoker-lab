@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Native cold storage continuation
+
+The [cold owner](../role-cold-durable-batch-native.md) admits independent
+persistent descriptor capacity and per-batch visits, reopens exact validated
+records and reserves prior live-row export credits. Its two synthetic
+native matrices and 22-call earlier orbit regression passed independently.
+Separate processes now authenticate [canonical checkpoint candidates](../role-cold-durable-process-native.md)
+and preserve exact backing through a synthetic 32+16 continuation.
+The next integration gate is the complete four-street trainer with local
+work and absolute numeric/ticket epochs, followed by durable publication.
+
 ### Prospective exact durable full52 continuation
 
 The [independent durable batch model](../role-full52-durable-batch-study.md)

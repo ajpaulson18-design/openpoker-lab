@@ -15,3 +15,5 @@ Using the three observed T32 prefix sizes and directory censuses, a prospective 
 [Original native component and regression evidence](../benchmarks/results/role-cold-durable-batch-native-v1/manifest.json)
 
 Both [saved-only replays](../benchmarks/results/role-cold-durable-batch-native-replay-v1/manifest.json) authenticated all 24 original native processes and reproduced the same independent report.
+
+The cross-platform revision [1721c36](https://github.com/ajpaulson18-design/openpoker-lab/commit/1721c368298ed40ccdc87b2fd4d4fd046bcbfb50) completed 69 successful workflow runs. The [cold owner matrix](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/47759925517) and the [corrected suit-orbit trainer](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/47759926117) passed on Ubuntu and Windows.
