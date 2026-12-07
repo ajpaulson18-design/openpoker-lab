@@ -7,3 +7,5 @@ Two independent native matrices ran separate executable invocations for each ope
 Each matrix also verifies a read-only check and five external refusals involving an incorrect trusted digest, an authenticated noncanonical boolean, an authenticated wrong identity, an unexplained backing suffix and a corrupt backing prefix. All original predecessor images survive the refusals. The native candidate writer assumes an exclusive caller-owned generation lock. Atomic pointer publication, crash recovery and stable-storage synchronization require an additional integrated protocol. The full-deck trainer continuation remains a separate gate.
 
 [Original two-mode native process evidence](../benchmarks/results/role-cold-durable-process-native-v1/manifest.json)
+
+Both [saved-only replays](../benchmarks/results/role-cold-durable-process-native-replay-v1/manifest.json) authenticated all 16 original native exits and produced byte-identical independent reports.
