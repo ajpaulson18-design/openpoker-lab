@@ -369,16 +369,25 @@ public:
             require(first<51 && remainder<51-first,"role orbit holding index");
             const std::array<std::uint8_t,2> hand{static_cast<std::uint8_t>(first),
                 static_cast<std::uint8_t>(first+1+remainder)};
-            std::array<std::uint8_t,4> sigma{0,1,2,3};
+            require(visible==0 || (visible>=3 && visible<=board.size()),"role orbit visible board extent");
+            static constexpr auto permutations=[] {
+                std::array<std::array<unsigned,4>,24> result{};
+                std::size_t index=0;
+                for(unsigned a=0;a<4;++a)
+                    for(unsigned b=0;b<4;++b) if(b!=a)
+                        for(unsigned c=0;c<4;++c) if(c!=a && c!=b)
+                            result[index++]={a,b,c,6-a-b-c};
+                return result;
+            }();
             std::array<std::uint8_t,7> best{};best.fill(255);
-            do {
+            for(const auto& sigma:permutations) {
                 auto image=[&](std::uint8_t card){return static_cast<std::uint8_t>(4*(card/4)+sigma[card%4]);};
                 std::array<std::uint8_t,7> x{};x[0]=image(hand[0]);x[1]=image(hand[1]);
                 if(x[1]<x[0])std::swap(x[0],x[1]);
                 for(std::size_t i=0;i<visible;++i)x[2+i]=image(board[i]);
                 if(visible)std::sort(x.begin()+2,x.begin()+5);
                 if(x<best)best=x;
-            } while(std::next_permutation(sigma.begin(),sigma.end()));
+            }
             const auto a=best[0],b=best[1];
             const std::size_t canonical=static_cast<std::size_t>(a)*(103-a)/2+(b-a-1);
             std::uint64_t bits=0;for(std::size_t i=0;i<visible;++i)bits|=std::uint64_t(best[2+i])<<(6*i);

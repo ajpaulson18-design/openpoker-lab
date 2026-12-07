@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 310459,
+      "expanded_bytes": 526304,
+      "file": "observations.zip",
+      "manifest_sha256": "a1d76fc0ca4afe8fea8ea17ba66bbdd995ca0c2b9ddd2ca80c0fb6491d72a9f8",
+      "members": 598,
+      "sha256": "9a8588ad9964dcc67978e874aa732591163ab6350efbd175656b3be0509b63b2"
+    },
+    {
+      "bytes": 76198,
+      "expanded_bytes": 137435,
+      "file": "builds.zip",
+      "manifest_sha256": "f10985add144b68b366e8c956040a3e49be3cb3b29cf2dc07678b44d74446743",
+      "members": 100,
+      "sha256": "05534fb7b8e6e625c9435473426f98419db1a90de4f09d84a95c3416fdb0db43"
+    },
+    {
+      "bytes": 1510038,
+      "expanded_bytes": 5021235,
+      "file": "objects.zip",
+      "manifest_sha256": "2be58125d3c35e067539603f61eb69679b4297744257ba595a0d6d665a666752",
+      "members": 251,
+      "sha256": "3fc49d47cce411abff73fadc21f27ba8b1d15e7ecfe5d767f51fb0278cd5e185"
+    }
+  ],
+  "exact_shared_objects": 250,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "0decc53329ef1f2e8071d911b626005ec07beb287249e49c22f48e217c4b470b",
+  "scope": "Two independently checked synthetic native cold batch owner exits, separate visit and persistent index admission, absolute epoch 58 compact storage chain and 15 internal refusal checks, plus 22 actual byte-exact prior full52 orbit training regression exits. No production training continuation, process-crash or power-loss durability, or quality claim.",
+  "stored_expanded_bytes": 5684974,
+  "version": "role-cold-durable-batch-native-package-v1"
+}

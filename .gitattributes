@@ -437,3 +437,7 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-full52-durable-batch-study-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-durable-batch-study-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-cold-durable-batch-native-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-cold-durable-batch-native-replay-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-full52-suit-orbit-linux-compiler-refusal-v1/** -text -whitespace
