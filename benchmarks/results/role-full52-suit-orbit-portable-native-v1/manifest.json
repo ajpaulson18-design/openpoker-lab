@@ -1,0 +1,1868 @@
+{
+  "status": "compiler-portable Windows strict build and 22 actual native calls passed",
+  "archive_sha256": "f8d302939859854fa5b552800a1b13131e8eac5bb88e396cc5add6d672691b81",
+  "report_sha256": "d6f21075d9c1786cffb7552b69431f8fc81d1af0682e3d75cf12aaa889b26158",
+  "prior_exact_raw_artifacts": 60,
+  "members": {
+    "full52-suit-orbit-portable-build1/build.log": {
+      "bytes": 42,
+      "sha256": "e1c8c9a82d197573cdf6e2603e47f350182242b2b4e4bcb0b0199744a238cf0c"
+    },
+    "full52-suit-orbit-portable-build1/compiler-version.log": {
+      "bytes": 192,
+      "sha256": "7ab3c29b079e023c33e4f786d2aa6642bf4615ec683304477750f1c010ce0868"
+    },
+    "full52-suit-orbit-portable-build1/native-exact-build-manifest.json": {
+      "bytes": 21338,
+      "sha256": "f21bca4db78e245b58c78f07b94d40753c9aff8f9fa5fb1912b0fe626a31294f"
+    },
+    "full52-suit-orbit-portable-build1/source/native/dyadic_policy.hpp": {
+      "bytes": 25956,
+      "sha256": "6d550e5520468c81c3dcb2a1cb7f61e0e7302958b88c26ff6affe6c4844a01d6"
+    },
+    "full52-suit-orbit-portable-build1/source/native/dyadic_policy_division.hpp": {
+      "bytes": 5821,
+      "sha256": "94ecadef05d3edf254cf0187cf46e4806e45697eb0b5fccaafce7a062f1c8944"
+    },
+    "full52-suit-orbit-portable-build1/source/native/exact_binary64.hpp": {
+      "bytes": 16100,
+      "sha256": "7da20a8fbf229c37367f347d79495298cd69bb54f3982c755dd7c263138be061"
+    },
+    "full52-suit-orbit-portable-build1/source/native/exact_selected_kernel.hpp": {
+      "bytes": 53291,
+      "sha256": "a1fc642205ad4e4b2bafaa7e83b876627016340c3ba0d40c5bd333af4c92e16a"
+    },
+    "full52-suit-orbit-portable-build1/source/native/factored_dyadic.hpp": {
+      "bytes": 11193,
+      "sha256": "bdf93c7755146fe89a964da8250c11462cbebcacdfed33b0167c15b0b8608716"
+    },
+    "full52-suit-orbit-portable-build1/source/native/factored_execution.hpp": {
+      "bytes": 2917,
+      "sha256": "77b8ad8c69787f1ae4098b6acdef02ef23b41672084e2e9a75de1545171270b4"
+    },
+    "full52-suit-orbit-portable-build1/source/native/full_deck_public_chance.hpp": {
+      "bytes": 32217,
+      "sha256": "a11727920fdd6a668ff8454fb9cbbd4cb70d26c510d2af07ca6381334a43eb0a"
+    },
+    "full52-suit-orbit-portable-build1/source/native/packed_signed_update.hpp": {
+      "bytes": 7035,
+      "sha256": "effa94b42ddca59c3d5a6962d63d37a12c6510bdee447ab1f712ec8ff833d435"
+    },
+    "full52-suit-orbit-portable-build1/source/native/prepared_public_chance.hpp": {
+      "bytes": 79596,
+      "sha256": "0e030ad7070a04710df8f5c434a21e997ecc3e126f76721acdd02924340f0d63"
+    },
+    "full52-suit-orbit-portable-build1/source/native/role_ticket_stream.hpp": {
+      "bytes": 8216,
+      "sha256": "3fb2636a621d3830678cef7269e376ab5a00c0cc5086f1eb4594d15385a3e116"
+    },
+    "full52-suit-orbit-portable-build1/source/native/training_phase_profile.hpp": {
+      "bytes": 2803,
+      "sha256": "b57fd7ed3ef7eb9bb711816b456abf53d603cb6d84ccf72594412bf279f3c022"
+    },
+    "full52-suit-orbit-portable-build1/source/native/training_phase_trace.hpp": {
+      "bytes": 1358,
+      "sha256": "ec33454507a44d7cafd4f5da13eaffbc79da4cbd8e9f2ff190c16059031b52ee"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_betting_template.hpp": {
+      "bytes": 31792,
+      "sha256": "4cf507700d2ed3046bed8dbe41c9f4aef196ebc38f22828babb438d91728a0d0"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_dyadic_history.hpp": {
+      "bytes": 24574,
+      "sha256": "68594098939e1e046e357aec904b0d96bd05951a739039aa7176da2dedb7b208"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_dyadic_paged_image.hpp": {
+      "bytes": 24670,
+      "sha256": "f529accce76961ab7cff3b4d5aac0f2f7dec12dafd6d2fc3298d672796f2547f"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_dyadic_state.hpp": {
+      "bytes": 122253,
+      "sha256": "9e619fc8c03a641b00aa52e70f31cec86fd9fa0449fabc4bc4bdfdb29f8395fa"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_dyadic_training.hpp": {
+      "bytes": 125758,
+      "sha256": "39676e1c08628b73c0b1e61005d1c1f8c8cc15a11dfeeaeebd412e02dd3a3b2d"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_frozen_grid_raw.hpp": {
+      "bytes": 13458,
+      "sha256": "34e7e3e888b09806206ec6105f5230e238b97ec13dbbd8a84ed32eb26303afbd"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_frozen_grid_update_forecast.hpp": {
+      "bytes": 7939,
+      "sha256": "dc3af3ed12fa6b115e18d9dcac9315e86478445424f573d6cf123dbe08e32f43"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_frozen_policy_snapshot.hpp": {
+      "bytes": 7141,
+      "sha256": "6ede944dee2a0c667705fd3bff123a6f9eb0685ab4c9b011efd376ac748da7a6"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_frozen_proposal.hpp": {
+      "bytes": 2857,
+      "sha256": "86e5c5a22edd82f163ba3346a1de845f8859ab50e8de6401331f95470d8d05c0"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_information_identity.hpp": {
+      "bytes": 1397,
+      "sha256": "9501bffb23b8628a225cdf9d3935bc3bb7fbcddeadd9f5ea934dc97466831bcc"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_opponent_role_epoch.hpp": {
+      "bytes": 33143,
+      "sha256": "3b68e3bfe5f4c54307bbf599ea14e77273b91d01e835732c569ad68753237b32"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_opponent_role_walk.hpp": {
+      "bytes": 13677,
+      "sha256": "4dd21f176102b2f049aa2305bc1f666d115899a691d037b0c0cd2fc8d23a5067"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_opponent_role_walk_forecast.hpp": {
+      "bytes": 5383,
+      "sha256": "6f84c058c4736164a8842bbe8bbc9ec96a529e3668d0873ab117be06b93d19ae"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_role_checkpoint_image.hpp": {
+      "bytes": 12081,
+      "sha256": "8ca40ac3a99f8cea9f859e28e9755ce9f24cabcae08434bc20db98c499e0c649"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_role_checkpoint_resume.hpp": {
+      "bytes": 14857,
+      "sha256": "02fbef92cdfa1ad46cc3d6a979ad3dcc5aeefd5aa6e7807d69a5f642f485cabd"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_role_cold_compact_frame.hpp": {
+      "bytes": 4124,
+      "sha256": "2aa5629984b4cddfe9a2ba6ef259b9c8a209fcc7e0fdf30b9fadda1a59e9bc40"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_role_cold_rows.hpp": {
+      "bytes": 45625,
+      "sha256": "4b3af37741e679125fe6675bd7967b7025fa9d080b43a9298dbbda2292342ea5"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_role_seeded_tickets.hpp": {
+      "bytes": 2822,
+      "sha256": "b30ccdfcc3c8adeaeafbc0790055cd3389dfb8ffd64203e2c54006babfe13977"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_sparse_strategy_epoch.hpp": {
+      "bytes": 88417,
+      "sha256": "ebe8360256225b37daf0344617ab6a5acaeacff52d354a4346626ee02c342e2f"
+    },
+    "full52-suit-orbit-portable-build1/source/native/virtual_strategy_catalog.hpp": {
+      "bytes": 21386,
+      "sha256": "c809793c2d1d0efa70ef35f53892175c35f1aeb73cc67060c19805edbc5dc08f"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_compact_role_storage.py": {
+      "bytes": 3519,
+      "sha256": "2c230e9688d344f8f370a58c052a2501aff3b3f22e0a82c4147bebe078d6eac8"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_frozen_role_walk.py": {
+      "bytes": 3524,
+      "sha256": "39c9a2ababfef75e20faaf4473963440b1f83e60fe5b0475ea6aae0b032139f3"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_native_exact_four_street.py": {
+      "bytes": 38737,
+      "sha256": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_checkpoint_continuous.py": {
+      "bytes": 2312,
+      "sha256": "ea2515f7eb0b02bc194a60b56966683822f79a803c9185106d7cbf45f6dde2fe"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_checkpoint_resume.py": {
+      "bytes": 2827,
+      "sha256": "d0a14b353cce35772d7834f4f8680287a9138ec4150885aca0dcb9b4a6056677"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_final_checkpoint.py": {
+      "bytes": 2940,
+      "sha256": "978b0182a175c8d0ba8ac4041e92ad4d9c5aa9dda46006d020c47b7a37457730"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_five_worlds.py": {
+      "bytes": 2274,
+      "sha256": "9b4f195f8194985a311419acd5d39cc16b39ecafda69d51c0f97ea7bf2779846"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_full52_sampled.py": {
+      "bytes": 2203,
+      "sha256": "785d4dc3f820cdeb9c716f4e9b39aa6ffafe9a2bfc91fc136ba8a3022d6f2083"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_full52_suit_orbit.py": {
+      "bytes": 2140,
+      "sha256": "3f8471c2ce98a64809d087abeaf48c91a526afa0298ab1d8686cf92082848801"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_full52_uniform.py": {
+      "bytes": 2132,
+      "sha256": "d4feb1ad8156484d9131b47473c62052205637ff2982a94fd8bf29705ea8e871"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof11_budget32.py": {
+      "bytes": 2126,
+      "sha256": "74679fddf01e4726b5dc817dc17aa878361b6b1c925e0f2bea3fa69a0ed97df4"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof11_expanded.py": {
+      "bytes": 2131,
+      "sha256": "b17e308a040cd4076f29769fb148b021b1fe6bdc35559c5cfc43132be6296923"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_budget32.py": {
+      "bytes": 2146,
+      "sha256": "59bf90f10d002647d213f69c7e1ac700595917bec25a47b72b9addad06cb7bc4"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_cold_training.py": {
+      "bytes": 2302,
+      "sha256": "4a61c9c8765b9d0cf6f1e34e0cd2413897b6d8740698e18adcc532a5f8d4d32a"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_direct_stage.py": {
+      "bytes": 2249,
+      "sha256": "44b2b364ef3dad54aee307a4677edfadff365e63cdc87a5b9e1d9559bb599665"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_five_worlds.py": {
+      "bytes": 2241,
+      "sha256": "dde66124a777a8073898caa65782b07e1f1b11c781170a003f8cf08bbbe5e887"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_leased_catalog.py": {
+      "bytes": 2252,
+      "sha256": "54f9e72b7f601d06d2239a44e9982dede6c99838095ef16670d88f6bd209eec6"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_proof9_scheduled.py": {
+      "bytes": 2242,
+      "sha256": "24442d425308f9c43cc6265c059cefd49a4110c11c5d7313db418405dfdda646"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/build_role_seeded_checkpoint.py": {
+      "bytes": 2640,
+      "sha256": "359d27122f82812bac1a7cc690f6ea2aad566ac972c695660a33d7155b823152"
+    },
+    "full52-suit-orbit-portable-build1/source/scripts/run_opponent_action_study.py": {
+      "bytes": 5600,
+      "sha256": "4fcdd318d247d47db0814b8a9d8b2e690f3b83cd9ef7c87725fb05de80e2d694"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_opponent_role_compact_probe.cpp": {
+      "bytes": 209,
+      "sha256": "74a2d88eea96e84356fc47285db56784b4eeef11fd066d99d4e08e54c794f10d"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_opponent_role_walk_probe.cpp": {
+      "bytes": 16572,
+      "sha256": "46074a6713713fc8e2501da3dac7591cce235b5874acbbf039555ed80db2f16e"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_checkpoint_continuous_probe.cpp": {
+      "bytes": 2443,
+      "sha256": "1c35ad63bb66d2397d2e47e864281b9b961e38d035efe44d107f3467b99da7a7"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_checkpoint_resume_probe.cpp": {
+      "bytes": 7911,
+      "sha256": "bcc100d66a846a2359b02224520b40e5b25617c200c895bb275b433e632c4125"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_final_checkpoint_probe.cpp": {
+      "bytes": 18534,
+      "sha256": "a4be53b619484983e9e83fb4535bdb639d5c7b22786132151c5722dcb6286010"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_five_worlds_probe.cpp": {
+      "bytes": 24526,
+      "sha256": "09a3456debc9a7cfed48f2d40362c2aed1fa36b33c49b0806eb12b7b8cdc8b5f"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_full52_sampled_probe.cpp": {
+      "bytes": 365,
+      "sha256": "8e16d62212c69987545b1779ac4c355f10202d5503a224c03b6854a1d4cc75a8"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_full52_suit_orbit_probe.cpp": {
+      "bytes": 92,
+      "sha256": "c2b48e6ee920e1bd31d0f420ac1d1e1002cff3044051f37a774d7d1467ab1d94"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_full52_uniform_probe.cpp": {
+      "bytes": 396,
+      "sha256": "8de9c4992f404d6a541090ae8dfa0840644fced2485ee04efe439ad2f229691b"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof11_budget32_probe.cpp": {
+      "bytes": 89,
+      "sha256": "95085982b584a52165b2d0ea292730b8580bd3f21688b966c852c1d53abe958e"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof11_expanded_probe.cpp": {
+      "bytes": 129,
+      "sha256": "925baeb4f18a2d887c11d512afc2b5efd7015386877040c08f8c5c90d8343eb5"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_budget32_probe.cpp": {
+      "bytes": 21186,
+      "sha256": "7e815f1fa8243a4db5623582ae02173bc20f2ebdf39a7d6fae37e059d6bfb5d7"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_cold_training_probe.cpp": {
+      "bytes": 6952,
+      "sha256": "9ba81104dc85d91c6e00db41339fa3d9ef8a3a18de2e4c30e8041a089d69da30"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_direct_stage_probe.cpp": {
+      "bytes": 99,
+      "sha256": "e43050cc9b3853d70c44d79646213e860eb11f6ff84a84fee29344fa2857bf9c"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_five_worlds_probe.cpp": {
+      "bytes": 84,
+      "sha256": "b7a05c912fe43ed777a4cdbb0277a4ef704597a19bd2fd64f65d555e61e54818"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_leased_catalog_probe.cpp": {
+      "bytes": 169,
+      "sha256": "b0bdea53937f3faa135cbd1e51334ba2b173ce994985eca942071287468593e9"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_proof9_scheduled_probe.cpp": {
+      "bytes": 124,
+      "sha256": "af9928efdd70dff3acda42233b587c54a572a19f2f6cadae3bad740775e04013"
+    },
+    "full52-suit-orbit-portable-build1/source/tests/native/virtual_role_seeded_checkpoint_probe.cpp": {
+      "bytes": 81,
+      "sha256": "5a95c1097c9f9ebf4dd9a0cd1e8db9aa3ae645a7fe77a2093fed63db3433af5a"
+    },
+    "full52-suit-orbit-portable-build1/source/third_party/boost-multiprecision-1.92.0/headers.zip": {
+      "bytes": 506842,
+      "sha256": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831"
+    },
+    "full52-suit-orbit-portable-build1/source/third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": {
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "full52-suit-orbit-portable-build1/source/third_party/boost-multiprecision-1.92.0/manifest.json": {
+      "bytes": 23489,
+      "sha256": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555"
+    },
+    "full52-suit-orbit-portable-build1/source-identity.json": {
+      "bytes": 15420,
+      "sha256": "898275ac3056dd53194617e0e03f280829eb41de488d92df720be3274b841704"
+    },
+    "full52-suit-orbit-portable-build1.stdout": {
+      "bytes": 21511,
+      "sha256": "600ddfb2882142d7927b8a8c3a09d32b1c97dd0fa3d2b8bd000c1912d5b8d97b"
+    },
+    "full52-suit-orbit-portable-build1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-build1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch/process.json": {
+      "bytes": 612,
+      "sha256": "5549556a7af3babe0874e48e0d0b1da8ca8f65043a451bba4cbf37858aac1b5b"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch/stderr.bin": {
+      "bytes": 42,
+      "sha256": "35f7399e3af59f17927ab9883d9605a19ef612eb00f49a23c5a9512ed5ec29fc"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch-invocation.json": {
+      "bytes": 971,
+      "sha256": "a1c7e1f9dd5a3544f624ddf9a182f461e30df935938d3a2ac82fa2310e354f47"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch-request.bin": {
+      "bytes": 72,
+      "sha256": "d81a688fa7c1aa1d446b825eed1fd3825589a24c22069a7023090848472e33ee"
+    },
+    "full52-suit-orbit-portable-normal1/existing-scratch-storage/sentinel.bin": {
+      "bytes": 26,
+      "sha256": "5003ab82bf4b386e2346488105450719497a5153c1028c944763d2437b5dc4f6"
+    },
+    "full52-suit-orbit-portable-normal1/native-build.json": {
+      "bytes": 21338,
+      "sha256": "f21bca4db78e245b58c78f07b94d40753c9aff8f9fa5fb1912b0fe626a31294f"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10/process.json": {
+      "bytes": 611,
+      "sha256": "8525f2cd1502f57d6217dd6848a8f4d49a025d816c5ebfa972638a54ab8d55a6"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10-invocation.json": {
+      "bytes": 961,
+      "sha256": "9c3b4d435304b4a419b7a427754bdfa0ef088fbeeb111329243ef75215ba0997"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-10-request.bin": {
+      "bytes": 72,
+      "sha256": "b9652049bec394ebaf076db674aaa98fc5279a2dffabf429958d0858059eab93"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11/process.json": {
+      "bytes": 612,
+      "sha256": "0f8e3574872a7f06b3447e5401da021a92387f07dc5857eda3c7c1a311c0ba7d"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11-invocation.json": {
+      "bytes": 961,
+      "sha256": "6df62043ccb1e2d40bf24c2f03b454c28bc4cb5ce474a5419ea4424126cd6c11"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-11-request.bin": {
+      "bytes": 72,
+      "sha256": "1275ab3604d49af0d7b5196d2e1fa76b3f7195661b492b41a32273a32ff18c64"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12/process.json": {
+      "bytes": 611,
+      "sha256": "dc4526ff100b15649803262c55ce3ee7e4b6d2b02ffc94fb121ba4cbb613d861"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12-invocation.json": {
+      "bytes": 961,
+      "sha256": "b914c640d0f0cfec290396739670f633183584e84771cee99d0564d19cb621d2"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-12-request.bin": {
+      "bytes": 72,
+      "sha256": "16e9a904a8e333660440fb945a372ea4b0c28fdbd142ad2f3844dacf17fa620b"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13/process.json": {
+      "bytes": 612,
+      "sha256": "4ad2b9cdabb7ac840f5baa921d7dc3021623168a098290d45a2931056366fdd6"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13-invocation.json": {
+      "bytes": 961,
+      "sha256": "8e98fc144c52e9f6c1e033012d52b310a8ba7a3f76224b61f36eb8bc7818b1fa"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-13-request.bin": {
+      "bytes": 72,
+      "sha256": "b70b3cec7569bdbf488993dfe3717fcf87305448aba5bba226a5a178cdb62ba6"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7/process.json": {
+      "bytes": 611,
+      "sha256": "933c0616eb46510c953285af08120fb0c2f982e2374ac599ec63711077401c65"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7-invocation.json": {
+      "bytes": 959,
+      "sha256": "c636091e4996c48f33fc21e9daabc452a17efcf50cffe576c623f5ae1d981408"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-7-request.bin": {
+      "bytes": 72,
+      "sha256": "3f6236bb880ba2dc51093bebed2700852f4ef3d6457e969c3593c05d7174c996"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8/process.json": {
+      "bytes": 612,
+      "sha256": "e15c2950369d033632a620300281bece98afb510325ea3856620112d9c1de297"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8-invocation.json": {
+      "bytes": 959,
+      "sha256": "e3cdbca12d61b24b0cd3491050932eddb82287de70872c15e8c45bcacd897457"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-8-request.bin": {
+      "bytes": 72,
+      "sha256": "3dfb0357a58eba888929811730259fac34330e8b06512b3650770ec9f50a3f24"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9/process.json": {
+      "bytes": 612,
+      "sha256": "b5420a04f4814769f1295116ca90aef2850b89c2101a33229ac18e38d29ee824"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9/stderr.bin": {
+      "bytes": 26,
+      "sha256": "7db49a8d13d860adb754f2345d66226e8cf706e71814ca6b8a360051dd93f3fd"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9-invocation.json": {
+      "bytes": 959,
+      "sha256": "85222b2bf8c65816ead5b4d015b49ac79383c12dd42440605749ffc16f23a58e"
+    },
+    "full52-suit-orbit-portable-normal1/old-wire-9-request.bin": {
+      "bytes": 72,
+      "sha256": "596fbabd23d0fa3c1867c010ed0219bd78146a72bf4a68d4d9b9ecfb66b2b248"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters/process.json": {
+      "bytes": 613,
+      "sha256": "c596d1fb5964fe18472b897859eff440e4ff14b4dcfeaa78fcad745aa5e17c5e"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters/stderr.bin": {
+      "bytes": 108,
+      "sha256": "1c63d933c25d9f18c90ab72a448b5346e9a1556e0879959759b4408b21a4641b"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters-invocation.json": {
+      "bytes": 997,
+      "sha256": "ac084ad99ff66431070480e0f296987975f0511e1753a239eb117ae49a0e2766"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters-request.bin": {
+      "bytes": 72,
+      "sha256": "66c81426f38c5e23b90a0850d8e6c858c84e6984d21687eb5ae8c87c5063f8e9"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters-storage/rows.bin": {
+      "bytes": 17775,
+      "sha256": "da389c6e27b6707cdd18bbbae6b6600c61fd65b10ab3ae62b497e889131cb958"
+    },
+    "full52-suit-orbit-portable-normal1/quota-encounters-storage/wire.bin": {
+      "bytes": 50960,
+      "sha256": "1e2dfa8c35fce2ae5b0c31a17686470e687393c51d342e475a61b37b0f9e49ea"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized/process.json": {
+      "bytes": 614,
+      "sha256": "61cc1e0dad2f6c39c7a21bdd27ff831c6614dfc0d8e7ecc53e622df9b74f6f0d"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized/stderr.bin": {
+      "bytes": 101,
+      "sha256": "7cc80e04d780ad1c0734aeac62a3b9cf2982fdc7460e4a9007293e7259a72cc3"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized-invocation.json": {
+      "bytes": 994,
+      "sha256": "55103d8317f58011ff92cd5e25b5e588a2a11b13121098e90c4ea0a45f7c4987"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized-request.bin": {
+      "bytes": 72,
+      "sha256": "66c81426f38c5e23b90a0850d8e6c858c84e6984d21687eb5ae8c87c5063f8e9"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized-storage/rows.bin": {
+      "bytes": 289,
+      "sha256": "4accb4033e7fc230f52439dcccfacf12c04efc9cac04f688988c95b93373156a"
+    },
+    "full52-suit-orbit-portable-normal1/quota-quantized-storage/wire.bin": {
+      "bytes": 200,
+      "sha256": "cabb5e74480b3c512019aebdcd899dbf0242b5cdfcfcf34fe20883fcf0933e4c"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows/process.json": {
+      "bytes": 614,
+      "sha256": "8e21e0101157403bc3e4ba5cb48ec5c83f598cc5bde76648903dadd0c2f84f1b"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows/stderr.bin": {
+      "bytes": 100,
+      "sha256": "491d175fec405e35102d91e214fdd9c99085076c2d113ec80f396f2e9c108ec8"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows-invocation.json": {
+      "bytes": 979,
+      "sha256": "fba0d2603bb85684ba8943e0ab0fb011e61550b2fdaefff590b0e89a6d22b88f"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows-request.bin": {
+      "bytes": 72,
+      "sha256": "66c81426f38c5e23b90a0850d8e6c858c84e6984d21687eb5ae8c87c5063f8e9"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows-storage/rows.bin": {
+      "bytes": 20389,
+      "sha256": "2f04f3e9de7d4c511ba6ca9cf176f35001596a8d7b2313875661452c1c951b81"
+    },
+    "full52-suit-orbit-portable-normal1/quota-rows-storage/wire.bin": {
+      "bytes": 57392,
+      "sha256": "23c8a7620ac59c723b7776610360dc51c46f24065981cafa7a82b9de0c1b741e"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots/process.json": {
+      "bytes": 613,
+      "sha256": "be02e974b23a04c377253b6e5a46bbdb5bbcd2b20a72bf1a72110388e93e8210"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots/stderr.bin": {
+      "bytes": 110,
+      "sha256": "30d7545cf572285568828a7b3c51b4ab3be990cb2b769d1017fcde34ff112eb7"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots-invocation.json": {
+      "bytes": 982,
+      "sha256": "9d7b5b66ba9cbf61f103adb4361c095b6c3f8be2159ed1ff4cc0a9f248d7eb3f"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots-request.bin": {
+      "bytes": 72,
+      "sha256": "66c81426f38c5e23b90a0850d8e6c858c84e6984d21687eb5ae8c87c5063f8e9"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots-storage/rows.bin": {
+      "bytes": 20389,
+      "sha256": "2f04f3e9de7d4c511ba6ca9cf176f35001596a8d7b2313875661452c1c951b81"
+    },
+    "full52-suit-orbit-portable-normal1/quota-slots-storage/wire.bin": {
+      "bytes": 57392,
+      "sha256": "d3b8c7abe635362b29cddd2b72237f56cb6a25de292e08602ea75f1e3b15085a"
+    },
+    "full52-suit-orbit-portable-normal1/result.json": {
+      "bytes": 90587,
+      "sha256": "d6f21075d9c1786cffb7552b69431f8fc81d1af0682e3d75cf12aaa889b26158"
+    },
+    "full52-suit-orbit-portable-normal1/seed0/process.json": {
+      "bytes": 618,
+      "sha256": "eb765f69c4acf428a4a6da1d2bff3a5edcf4dda76ffeb58a154cd82b15694543"
+    },
+    "full52-suit-orbit-portable-normal1/seed0/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed0/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed0/stdout.bin": {
+      "bytes": 397592,
+      "sha256": "aaa42b2f9ed9c53b89d034f83194b3e20497ef13f06a035662920c32b7a268c1"
+    },
+    "full52-suit-orbit-portable-normal1/seed0-invocation.json": {
+      "bytes": 949,
+      "sha256": "388e1143a4635ef4fdd453eb81b41b27ce946ff4968e88784afe423e764ddc0e"
+    },
+    "full52-suit-orbit-portable-normal1/seed0-request.bin": {
+      "bytes": 72,
+      "sha256": "d81a688fa7c1aa1d446b825eed1fd3825589a24c22069a7023090848472e33ee"
+    },
+    "full52-suit-orbit-portable-normal1/seed0-storage/rows.bin": {
+      "bytes": 84649,
+      "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+    },
+    "full52-suit-orbit-portable-normal1/seed0-storage/wire.bin": {
+      "bytes": 397592,
+      "sha256": "aaa42b2f9ed9c53b89d034f83194b3e20497ef13f06a035662920c32b7a268c1"
+    },
+    "full52-suit-orbit-portable-normal1/seed1/process.json": {
+      "bytes": 618,
+      "sha256": "2c67993407be947d711ee4437913f658fa81810ca4aef475e34d3975168e7272"
+    },
+    "full52-suit-orbit-portable-normal1/seed1/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed1/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed1/stdout.bin": {
+      "bytes": 409792,
+      "sha256": "d29a9e50fb289e1645ee6709c55ecb2bf07ead09cea777f1a06e9d3afd07d167"
+    },
+    "full52-suit-orbit-portable-normal1/seed1-invocation.json": {
+      "bytes": 949,
+      "sha256": "9947e63265758807a0ca1eb1d92118ce8747e87d8bd53e54ede8f6eb2855c149"
+    },
+    "full52-suit-orbit-portable-normal1/seed1-request.bin": {
+      "bytes": 72,
+      "sha256": "66c81426f38c5e23b90a0850d8e6c858c84e6984d21687eb5ae8c87c5063f8e9"
+    },
+    "full52-suit-orbit-portable-normal1/seed1-storage/rows.bin": {
+      "bytes": 88170,
+      "sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422"
+    },
+    "full52-suit-orbit-portable-normal1/seed1-storage/wire.bin": {
+      "bytes": 409792,
+      "sha256": "d29a9e50fb289e1645ee6709c55ecb2bf07ead09cea777f1a06e9d3afd07d167"
+    },
+    "full52-suit-orbit-portable-normal1/seed2/process.json": {
+      "bytes": 618,
+      "sha256": "a9da136286a328e548676cd0c8fa09f86e2ebb92e431d31ab01ae8a78dbd4e3f"
+    },
+    "full52-suit-orbit-portable-normal1/seed2/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed2/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/seed2/stdout.bin": {
+      "bytes": 504160,
+      "sha256": "7ca04eedf9429ef975d4b9087a5bce2da0bd401b05e77770835e0062d82005d3"
+    },
+    "full52-suit-orbit-portable-normal1/seed2-invocation.json": {
+      "bytes": 949,
+      "sha256": "1bb8ac5a93b9f1af418cc6700584fa8417adab4c9449b9234715a3b6753a5e2e"
+    },
+    "full52-suit-orbit-portable-normal1/seed2-request.bin": {
+      "bytes": 72,
+      "sha256": "7a013d2148bd9528b11d1a0ba108f226013841f0d6d122880816c28e3e8e844b"
+    },
+    "full52-suit-orbit-portable-normal1/seed2-storage/rows.bin": {
+      "bytes": 107009,
+      "sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e"
+    },
+    "full52-suit-orbit-portable-normal1/seed2-storage/wire.bin": {
+      "bytes": 504160,
+      "sha256": "7ca04eedf9429ef975d4b9087a5bce2da0bd401b05e77770835e0062d82005d3"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/dyadic_policy.hpp": {
+      "bytes": 25956,
+      "sha256": "6d550e5520468c81c3dcb2a1cb7f61e0e7302958b88c26ff6affe6c4844a01d6"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/dyadic_policy_division.hpp": {
+      "bytes": 5821,
+      "sha256": "94ecadef05d3edf254cf0187cf46e4806e45697eb0b5fccaafce7a062f1c8944"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/exact_binary64.hpp": {
+      "bytes": 16100,
+      "sha256": "7da20a8fbf229c37367f347d79495298cd69bb54f3982c755dd7c263138be061"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/exact_selected_kernel.hpp": {
+      "bytes": 53291,
+      "sha256": "a1fc642205ad4e4b2bafaa7e83b876627016340c3ba0d40c5bd333af4c92e16a"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/factored_dyadic.hpp": {
+      "bytes": 11193,
+      "sha256": "bdf93c7755146fe89a964da8250c11462cbebcacdfed33b0167c15b0b8608716"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/factored_execution.hpp": {
+      "bytes": 2917,
+      "sha256": "77b8ad8c69787f1ae4098b6acdef02ef23b41672084e2e9a75de1545171270b4"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/full_deck_public_chance.hpp": {
+      "bytes": 32217,
+      "sha256": "a11727920fdd6a668ff8454fb9cbbd4cb70d26c510d2af07ca6381334a43eb0a"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/packed_signed_update.hpp": {
+      "bytes": 7035,
+      "sha256": "effa94b42ddca59c3d5a6962d63d37a12c6510bdee447ab1f712ec8ff833d435"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/prepared_public_chance.hpp": {
+      "bytes": 79596,
+      "sha256": "0e030ad7070a04710df8f5c434a21e997ecc3e126f76721acdd02924340f0d63"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/role_ticket_stream.hpp": {
+      "bytes": 8216,
+      "sha256": "3fb2636a621d3830678cef7269e376ab5a00c0cc5086f1eb4594d15385a3e116"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/training_phase_profile.hpp": {
+      "bytes": 2803,
+      "sha256": "b57fd7ed3ef7eb9bb711816b456abf53d603cb6d84ccf72594412bf279f3c022"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/training_phase_trace.hpp": {
+      "bytes": 1358,
+      "sha256": "ec33454507a44d7cafd4f5da13eaffbc79da4cbd8e9f2ff190c16059031b52ee"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_betting_template.hpp": {
+      "bytes": 31792,
+      "sha256": "4cf507700d2ed3046bed8dbe41c9f4aef196ebc38f22828babb438d91728a0d0"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_dyadic_history.hpp": {
+      "bytes": 24574,
+      "sha256": "68594098939e1e046e357aec904b0d96bd05951a739039aa7176da2dedb7b208"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_dyadic_paged_image.hpp": {
+      "bytes": 24670,
+      "sha256": "f529accce76961ab7cff3b4d5aac0f2f7dec12dafd6d2fc3298d672796f2547f"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_dyadic_state.hpp": {
+      "bytes": 122253,
+      "sha256": "9e619fc8c03a641b00aa52e70f31cec86fd9fa0449fabc4bc4bdfdb29f8395fa"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_dyadic_training.hpp": {
+      "bytes": 125758,
+      "sha256": "39676e1c08628b73c0b1e61005d1c1f8c8cc15a11dfeeaeebd412e02dd3a3b2d"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_frozen_grid_raw.hpp": {
+      "bytes": 13458,
+      "sha256": "34e7e3e888b09806206ec6105f5230e238b97ec13dbbd8a84ed32eb26303afbd"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_frozen_grid_update_forecast.hpp": {
+      "bytes": 7939,
+      "sha256": "dc3af3ed12fa6b115e18d9dcac9315e86478445424f573d6cf123dbe08e32f43"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_frozen_policy_snapshot.hpp": {
+      "bytes": 7141,
+      "sha256": "6ede944dee2a0c667705fd3bff123a6f9eb0685ab4c9b011efd376ac748da7a6"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_frozen_proposal.hpp": {
+      "bytes": 2857,
+      "sha256": "86e5c5a22edd82f163ba3346a1de845f8859ab50e8de6401331f95470d8d05c0"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_information_identity.hpp": {
+      "bytes": 1397,
+      "sha256": "9501bffb23b8628a225cdf9d3935bc3bb7fbcddeadd9f5ea934dc97466831bcc"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_opponent_role_epoch.hpp": {
+      "bytes": 33143,
+      "sha256": "3b68e3bfe5f4c54307bbf599ea14e77273b91d01e835732c569ad68753237b32"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_opponent_role_walk.hpp": {
+      "bytes": 13677,
+      "sha256": "4dd21f176102b2f049aa2305bc1f666d115899a691d037b0c0cd2fc8d23a5067"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_opponent_role_walk_forecast.hpp": {
+      "bytes": 5383,
+      "sha256": "6f84c058c4736164a8842bbe8bbc9ec96a529e3668d0873ab117be06b93d19ae"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_role_checkpoint_image.hpp": {
+      "bytes": 12081,
+      "sha256": "8ca40ac3a99f8cea9f859e28e9755ce9f24cabcae08434bc20db98c499e0c649"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_role_checkpoint_resume.hpp": {
+      "bytes": 14857,
+      "sha256": "02fbef92cdfa1ad46cc3d6a979ad3dcc5aeefd5aa6e7807d69a5f642f485cabd"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_role_cold_compact_frame.hpp": {
+      "bytes": 4124,
+      "sha256": "2aa5629984b4cddfe9a2ba6ef259b9c8a209fcc7e0fdf30b9fadda1a59e9bc40"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_role_cold_rows.hpp": {
+      "bytes": 45625,
+      "sha256": "4b3af37741e679125fe6675bd7967b7025fa9d080b43a9298dbbda2292342ea5"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_role_seeded_tickets.hpp": {
+      "bytes": 2822,
+      "sha256": "b30ccdfcc3c8adeaeafbc0790055cd3389dfb8ffd64203e2c54006babfe13977"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_sparse_strategy_epoch.hpp": {
+      "bytes": 88417,
+      "sha256": "ebe8360256225b37daf0344617ab6a5acaeacff52d354a4346626ee02c342e2f"
+    },
+    "full52-suit-orbit-portable-normal1/source/native/virtual_strategy_catalog.hpp": {
+      "bytes": 21386,
+      "sha256": "c809793c2d1d0efa70ef35f53892175c35f1aeb73cc67060c19805edbc5dc08f"
+    },
+    "full52-suit-orbit-portable-normal1/source/pokerlab/__init__.py": {
+      "bytes": 79,
+      "sha256": "d75ed4a4c5712db5e8bc37f6e9ea50dd417307da3ad62de3391b3519d577184c"
+    },
+    "full52-suit-orbit-portable-normal1/source/pokerlab/cards.py": {
+      "bytes": 5216,
+      "sha256": "0cd1f1ad4e1048eaceabfa86c31d6d6d17151b07bfa33edabf6def256aaae074"
+    },
+    "full52-suit-orbit-portable-normal1/source/pokerlab/full_deck_prefix_mass.py": {
+      "bytes": 9265,
+      "sha256": "5a97b42073692b61db0132bbce0add610b07d27569cf8ce1a4981b9ac3595dee"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_compact_role_storage.py": {
+      "bytes": 3519,
+      "sha256": "2c230e9688d344f8f370a58c052a2501aff3b3f22e0a82c4147bebe078d6eac8"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_frozen_role_walk.py": {
+      "bytes": 3524,
+      "sha256": "39c9a2ababfef75e20faaf4473963440b1f83e60fe5b0475ea6aae0b032139f3"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_native_exact_four_street.py": {
+      "bytes": 38737,
+      "sha256": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_checkpoint_continuous.py": {
+      "bytes": 2312,
+      "sha256": "ea2515f7eb0b02bc194a60b56966683822f79a803c9185106d7cbf45f6dde2fe"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_checkpoint_resume.py": {
+      "bytes": 2827,
+      "sha256": "d0a14b353cce35772d7834f4f8680287a9138ec4150885aca0dcb9b4a6056677"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_family_storage.py": {
+      "bytes": 2301,
+      "sha256": "ea39500c44b36b150d7ec3663ed4824482108d8bafa20849e7acc070183ef3dd"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_final_checkpoint.py": {
+      "bytes": 2940,
+      "sha256": "978b0182a175c8d0ba8ac4041e92ad4d9c5aa9dda46006d020c47b7a37457730"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_five_worlds.py": {
+      "bytes": 2274,
+      "sha256": "9b4f195f8194985a311419acd5d39cc16b39ecafda69d51c0f97ea7bf2779846"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_full52_sampled.py": {
+      "bytes": 2203,
+      "sha256": "785d4dc3f820cdeb9c716f4e9b39aa6ffafe9a2bfc91fc136ba8a3022d6f2083"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_full52_suit_orbit.py": {
+      "bytes": 2140,
+      "sha256": "3f8471c2ce98a64809d087abeaf48c91a526afa0298ab1d8686cf92082848801"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_full52_uniform.py": {
+      "bytes": 2132,
+      "sha256": "d4feb1ad8156484d9131b47473c62052205637ff2982a94fd8bf29705ea8e871"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof11_budget32.py": {
+      "bytes": 2126,
+      "sha256": "74679fddf01e4726b5dc817dc17aa878361b6b1c925e0f2bea3fa69a0ed97df4"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof11_expanded.py": {
+      "bytes": 2131,
+      "sha256": "b17e308a040cd4076f29769fb148b021b1fe6bdc35559c5cfc43132be6296923"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof11_t56.py": {
+      "bytes": 2116,
+      "sha256": "2c0e15751cb694b7d59c90ff2339e2aa2ca62d476361c6b1c7f5ac04ce4ecdca"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof11_t56_stage_study.py": {
+      "bytes": 2487,
+      "sha256": "368d5ae1608d183e0879f638f930d6b1beef3997f6078dd1dda126e04a8ed957"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_budget32.py": {
+      "bytes": 2146,
+      "sha256": "59bf90f10d002647d213f69c7e1ac700595917bec25a47b72b9addad06cb7bc4"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_cold_training.py": {
+      "bytes": 2302,
+      "sha256": "4a61c9c8765b9d0cf6f1e34e0cd2413897b6d8740698e18adcc532a5f8d4d32a"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_direct_stage.py": {
+      "bytes": 2249,
+      "sha256": "44b2b364ef3dad54aee307a4677edfadff365e63cdc87a5b9e1d9559bb599665"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_five_worlds.py": {
+      "bytes": 2241,
+      "sha256": "dde66124a777a8073898caa65782b07e1f1b11c781170a003f8cf08bbbe5e887"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_leased_catalog.py": {
+      "bytes": 2252,
+      "sha256": "54f9e72b7f601d06d2239a44e9982dede6c99838095ef16670d88f6bd209eec6"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_proof9_scheduled.py": {
+      "bytes": 2242,
+      "sha256": "24442d425308f9c43cc6265c059cefd49a4110c11c5d7313db418405dfdda646"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/build_role_seeded_checkpoint.py": {
+      "bytes": 2640,
+      "sha256": "359d27122f82812bac1a7cc690f6ea2aad566ac972c695660a33d7155b823152"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/evaluate_role_proof11_t56_quality_part.py": {
+      "bytes": 1634,
+      "sha256": "f4e32e9b50d8d4425a2df70a35a3e26416e65614c8204296138028ef9c1d87d0"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/forecast_role_proof11_t56_compact_append.py": {
+      "bytes": 6837,
+      "sha256": "8840fb3933eed3062276cf88a1503a29d42134aaf4c66b4c949c9bb6d42772e3"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/forecast_role_proof9_row_residency.py": {
+      "bytes": 13035,
+      "sha256": "403bb3e3e183709d911f05ced2668fe5826460a8cc1122c5b5e8c372cb7529fa"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/forecast_role_sparse_families.py": {
+      "bytes": 7240,
+      "sha256": "0ff91e48a7d7f24b68fb04cac8d36d5e4bea9d271cd0b8963beb04dc347353be"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/joint_evidence_archive.py": {
+      "bytes": 4860,
+      "sha256": "0f533922d923510219b98fa0d2669e5585058e899c4498cb13b8fbbd7bfaeef8"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/matrix_free_certificate_budget.py": {
+      "bytes": 5349,
+      "sha256": "1454f4394c51050968277d17c3bc0df311b6716421043ed20b295d6d8459c80b"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/matrix_free_four_street_rules.py": {
+      "bytes": 36054,
+      "sha256": "2c3abd889b9b6f8909f8d91b2608ff8549cb1dffa125a5e3ad24aa1fe3c97479"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/preflop_validation.py": {
+      "bytes": 24943,
+      "sha256": "ab7c3b4f52c730918a6a199ed7170a174025e1c922266c4483c26cdeddee5878"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/private_support_geometry.py": {
+      "bytes": 7358,
+      "sha256": "2b10bb200e333ab415214b9cbb45f0305439b8b6e3724723b6cdbda734761685"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_compact_role_storage.py": {
+      "bytes": 16509,
+      "sha256": "e2ae8ebdd46668730438006ce8d8e066605f981b7a226455be1afcf20a90d9dd"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_joint_cycles_packet.py": {
+      "bytes": 14114,
+      "sha256": "52b6c72e6e8e98f3e95eea5bb3183353c2e7cebb1731927abf89e06d614b74a7"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_joint_two_epoch.py": {
+      "bytes": 7229,
+      "sha256": "3f365c8ca9d4d7f79a82c22e5c0ea8259adc6f58a73293e44ff0f21036cab07b"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_joint_two_epoch_packet.py": {
+      "bytes": 29289,
+      "sha256": "4ce95b59e39a7d0d66f82781c9ce604d6b6b14c0362ad9033b3179f4e46fbdd7"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_lazy_joint_packet.py": {
+      "bytes": 20606,
+      "sha256": "45a9c9e903d6547094c26843653c37cc05a0ea4c8ec4ab5b77b5c1cbaf5a6a39"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_native_frozen_policy_state.py": {
+      "bytes": 11178,
+      "sha256": "e6d326857ee1cf8bba3b0118ea2067e6fbc2016a046a5c19b6718c6fec544990"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_native_grid_raw.py": {
+      "bytes": 10833,
+      "sha256": "7074bb37083baf3d417784516e44015b9e0ff1c71a4375d1fabe09a12d13e3e6"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_opponent_role_walk.py": {
+      "bytes": 14150,
+      "sha256": "2613b5bf8bf229ad2c4fbc14584b5e004d7a4ab3e243860693808fa348f6fce4"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_checkpoint_continuous.py": {
+      "bytes": 11036,
+      "sha256": "44dd3991accb86457e2f670bbe5ffdb00235c467ff85e6e247b9a1281efd9fd6"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_checkpoint_image.py": {
+      "bytes": 9952,
+      "sha256": "67d84a3ce3f9f95e7a0d8d5a923ebc17f7202da8bad942018c828b95641cb702"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_checkpoint_resume.py": {
+      "bytes": 10344,
+      "sha256": "655cc9937ecc354276fd82ca9af09239c64fc8b67262d0ddb8978edb625f71b3"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_checkpoint_split.py": {
+      "bytes": 6287,
+      "sha256": "c66bd5f036f89b2e8c38844142f200da333706edcd92776155392b6953617b9a"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_family_storage.py": {
+      "bytes": 9775,
+      "sha256": "a01e7b442a2514abcc645f0e220fd4ea7453bdcc4e7dfde3e0c1166ac5f2f48c"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_final_checkpoint.py": {
+      "bytes": 10940,
+      "sha256": "3ef8413b6ec31850198f4a37d784a822e06d5f2d2bdb38f128b19bedaeff4659"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_five_worlds.py": {
+      "bytes": 18473,
+      "sha256": "5076393aaaf0dbf24a3cdf808dab3ead25c1a23b159628c031822980ccf7c9a5"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_full52_sampled_native.py": {
+      "bytes": 7360,
+      "sha256": "7ece409ca98995c13fda6fd4a6e388ecfebf749b9eb984bbd047da8c204ea6ac"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_full52_suit_orbit_study.py": {
+      "bytes": 5298,
+      "sha256": "5f17cda3eb306c62df67f9247f1c06aac9c0c5b8b77ef14abc962d17c0a37ba1"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_full52_uniform_native.py": {
+      "bytes": 9392,
+      "sha256": "857d99cf0509b2f1b911e2bd9afbebc599d015b85e7ae4f79cf4ec39cc92de9a"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_policy_storage.py": {
+      "bytes": 11369,
+      "sha256": "a04ed90b20a31414a19456670ebdfda7e620b2065e0d8804715e53e8bd315448"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof11_expanded_native_quality.py": {
+      "bytes": 18173,
+      "sha256": "76df5bf52ca6cf4fa489ec1d607d3300c6f05fc539dbffe0550593af63846492"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof11_native_quality.py": {
+      "bytes": 15636,
+      "sha256": "66b7e97550c71477382f5d5e1f61e876a4384d64b2e8a17f779e643f51fb3cf1"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof11_sampled_reference.py": {
+      "bytes": 4964,
+      "sha256": "1c0fa29cd0860d822c6e871dfa779277edac30bd69577a6ac6b8149b3cc35af6"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof11_t56_native_quality.py": {
+      "bytes": 16368,
+      "sha256": "95d52a2c416cb5f38e64758342c5da1867736f805268fd21249fa2b680491a9c"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_budget32_forecast.py": {
+      "bytes": 2984,
+      "sha256": "6e5961264de2e759532d3451a8ac7376c5c43c5e45f4e58d0e124b238fd41db0"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_budget32_native.py": {
+      "bytes": 11317,
+      "sha256": "9eadf45831bb94d4f45bf0c84908c5b15bbdca75d1c6c33af5c1281a429cf17f"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_cold_training.py": {
+      "bytes": 10690,
+      "sha256": "e8f0bf6ad03817d438768fc1731e866461b8cfe85b7a5dddc4169dc430cb06fd"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_direct_stage.py": {
+      "bytes": 17041,
+      "sha256": "e6a0900af008a2de3dd60318cbdebb6957b1d32f8264de2125026e69b3d61112"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_five_worlds.py": {
+      "bytes": 11807,
+      "sha256": "586972c7bb15bdd77bc2110c47773bee0d71e0e9119330b687fa12c020a43fbe"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_leased_catalog.py": {
+      "bytes": 15119,
+      "sha256": "5ea1f72e67d4a2dbf1f1fa19f8eefb33b1846f0ddace6ddb66147b95a39b7a0d"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_quality.py": {
+      "bytes": 11258,
+      "sha256": "20005b21ff96afd5f022096b2359a1fa04cd573de51bbd0884e8755bd83df096"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_row_residency.py": {
+      "bytes": 5382,
+      "sha256": "80f7d6b12a993bb5807c4e930ddeaa36b87f54fc105968f79118e6b37c92b58e"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_proof9_scheduled.py": {
+      "bytes": 12176,
+      "sha256": "951f7e04bd9f0b245618cd20f07908e4256e6e9b0f06df2d7cca6fd1d67d5b68"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_role_seeded_checkpoint.py": {
+      "bytes": 12328,
+      "sha256": "c2a1b698ad83e0a366ebf45936711d808a58d495000b2bb17f21b883fe6cda97"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/replay_single_pass_packet.py": {
+      "bytes": 21002,
+      "sha256": "dbc0e67722101389fef9191284c69f95fb7d7d09af7cb92b81206660b68d1172"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/role_ticket_stream.py": {
+      "bytes": 3306,
+      "sha256": "5fd2ae6aed340e9aa7bb0f1307bbac7394e9e1f4d5b3c0e3a93317f64182fdf0"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_frozen_role_walk_matrix.py": {
+      "bytes": 1969,
+      "sha256": "cb7094e019a814651368dd27a80f972f6b5902bdba8f278475f430e986dc84c6"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_frozen_role_walk_study.py": {
+      "bytes": 7823,
+      "sha256": "05d4d144aeccc05561106de49fa07f99ab529613052812c9b5a415e8c66a9993"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_opponent_action_study.py": {
+      "bytes": 5600,
+      "sha256": "4fcdd318d247d47db0814b8a9d8b2e690f3b83cd9ef7c87725fb05de80e2d694"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_checkpoint_continuous_matrix.py": {
+      "bytes": 6774,
+      "sha256": "91d002d4f03abbd853683a3306373039d74e2862f0af753b66aaa6580eecfb6f"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_checkpoint_resume_matrix.py": {
+      "bytes": 9380,
+      "sha256": "01a8ec864f71325c80cbc8c2f9a305179c727142745d6ad806772d0e8d4b1a2f"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_checkpoint_split_study.py": {
+      "bytes": 6981,
+      "sha256": "5295d8d8ffa645f9d8c78e8c9c7087ef7e74fd0ac95ed4a94cd5400946434ded"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_family_storage_matrix.py": {
+      "bytes": 6426,
+      "sha256": "a72ecd2c30bf90b9b2c04f15987938d7c665fbac4d957afef5096cc66cf26124"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_fifth_reference.py": {
+      "bytes": 4418,
+      "sha256": "263fef131f6d4bc0c281c273ac1e497e368aded080c2f7fee42839a6881993c0"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_five_worlds_matrix.py": {
+      "bytes": 6270,
+      "sha256": "8944f538d715987062f7720fbb2e1e16591ce81f7bb0811063e98fc8a081afdc"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_full52_suit_orbit.py": {
+      "bytes": 3885,
+      "sha256": "83d32297d4e363b6b7bb3f40c74b98c8243713a9987d128b3585df994a8d7873"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_policy_storage_matrix.py": {
+      "bytes": 6048,
+      "sha256": "6319cf2153e7490b0b9e508b7658d21be2694cf71dde497b23fa30e133429ada"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_budget32_matrix.py": {
+      "bytes": 7297,
+      "sha256": "53cd927d2cd7aae963d0a9000af84a957bcabd44be3b9d68ad57482c2b2bfef9"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_expanded_matrix.py": {
+      "bytes": 6950,
+      "sha256": "eb069f999a3238c8e62f57e1089b743a5163ee053d26efedaeaeece6db835b7c"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_expanded_quality.py": {
+      "bytes": 8264,
+      "sha256": "36d3bd8a8e5a121664a2101b0b07c768c586ffc05d041d97c914785ce107f723"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_factored_quality.py": {
+      "bytes": 9395,
+      "sha256": "32fd85691686b166f219c608a0f271f4b4d3cacf99e2e3521d8fca2c8af10c19"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_quality_matrix.py": {
+      "bytes": 6083,
+      "sha256": "096ee849a4d5ea8669d95f70fd68e691843a529708c004d18daf9202745a740d"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_sampled_reference.py": {
+      "bytes": 3377,
+      "sha256": "3bd4af688edb7e17583666b057b9326bb297714d6a3486b78f7b2f0694fb0558"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_t56_matrix.py": {
+      "bytes": 7050,
+      "sha256": "1c54834afecb0d43b10b515270c52fd3e9d972adcb8be632547d8d418a22ceed"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_t56_quality.py": {
+      "bytes": 3001,
+      "sha256": "ccdfb996901bdedef713be80aac9f27a213c9d24ad682e47596cd08a95943f81"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof11_t56_stage_study.py": {
+      "bytes": 7351,
+      "sha256": "63aa8292178ba4f113b583f5afb3a625ccd408ac4d14df2f3b1a25ba520c2909"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_budget32_matrix.py": {
+      "bytes": 6919,
+      "sha256": "fa62b4bc965a2ef18c1254c9efd7d2802ec39f4a55d216ba7883ab815b7cef75"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_cold_training_matrix.py": {
+      "bytes": 7053,
+      "sha256": "fbe8f747024585b9439eeaec85925b5e34fff132c7569bad9b05d831a8bb80af"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_direct_stage_matrix.py": {
+      "bytes": 6949,
+      "sha256": "067e4a463e039b4f305f44b6124889f55a6c3e776ceb1329193ff03fc5133406"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_direct_stage_timing.py": {
+      "bytes": 8020,
+      "sha256": "e26120daf9bb7599c601919e59c0b2fc476759d6c618b94bf3b4307a73b4c9f2"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_leased_catalog_matrix.py": {
+      "bytes": 6886,
+      "sha256": "192ebe1d12a8cf998e4859998a6da60947a6ce685d25c0ab352cad1188d2e02a"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_leased_catalog_timing.py": {
+      "bytes": 7900,
+      "sha256": "0c788abb5e65034259f17fb1eb51db41f6b6c95fdb758d8d012a58367256c111"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_proof9_scheduled_matrix.py": {
+      "bytes": 8920,
+      "sha256": "7acc839992e86c077f78e611983c7621035a5359d2d8a28cdf348d7f16b9df4d"
+    },
+    "full52-suit-orbit-portable-normal1/source/scripts/run_role_seeded_checkpoint_matrix.py": {
+      "bytes": 7723,
+      "sha256": "bf391967ac9b37b56d33c8be849018c78faeb86ba0f2dd550511a575b7382fa1"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/compact_role_storage_reference.py": {
+      "bytes": 8734,
+      "sha256": "e6e6e9a086d359193e8272a222caabf65db5e2262c4b71488e95584a6ef38a9f"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/full_deck_public_chance_reference.py": {
+      "bytes": 4769,
+      "sha256": "9996dd562c04a6cc2446a47811e86d8f02a67423c0f94ef94e8af6c927e9bd69"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_opponent_role_compact_probe.cpp": {
+      "bytes": 209,
+      "sha256": "74a2d88eea96e84356fc47285db56784b4eeef11fd066d99d4e08e54c794f10d"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_opponent_role_walk_probe.cpp": {
+      "bytes": 16572,
+      "sha256": "46074a6713713fc8e2501da3dac7591cce235b5874acbbf039555ed80db2f16e"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_checkpoint_continuous_probe.cpp": {
+      "bytes": 2443,
+      "sha256": "1c35ad63bb66d2397d2e47e864281b9b961e38d035efe44d107f3467b99da7a7"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_checkpoint_resume_probe.cpp": {
+      "bytes": 7911,
+      "sha256": "bcc100d66a846a2359b02224520b40e5b25617c200c895bb275b433e632c4125"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_final_checkpoint_probe.cpp": {
+      "bytes": 18534,
+      "sha256": "a4be53b619484983e9e83fb4535bdb639d5c7b22786132151c5722dcb6286010"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_five_worlds_probe.cpp": {
+      "bytes": 24526,
+      "sha256": "09a3456debc9a7cfed48f2d40362c2aed1fa36b33c49b0806eb12b7b8cdc8b5f"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_full52_sampled_probe.cpp": {
+      "bytes": 365,
+      "sha256": "8e16d62212c69987545b1779ac4c355f10202d5503a224c03b6854a1d4cc75a8"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_full52_suit_orbit_probe.cpp": {
+      "bytes": 92,
+      "sha256": "c2b48e6ee920e1bd31d0f420ac1d1e1002cff3044051f37a774d7d1467ab1d94"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_full52_uniform_probe.cpp": {
+      "bytes": 396,
+      "sha256": "8de9c4992f404d6a541090ae8dfa0840644fced2485ee04efe439ad2f229691b"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof11_budget32_probe.cpp": {
+      "bytes": 89,
+      "sha256": "95085982b584a52165b2d0ea292730b8580bd3f21688b966c852c1d53abe958e"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof11_expanded_probe.cpp": {
+      "bytes": 129,
+      "sha256": "925baeb4f18a2d887c11d512afc2b5efd7015386877040c08f8c5c90d8343eb5"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_budget32_probe.cpp": {
+      "bytes": 21186,
+      "sha256": "7e815f1fa8243a4db5623582ae02173bc20f2ebdf39a7d6fae37e059d6bfb5d7"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_cold_training_probe.cpp": {
+      "bytes": 6952,
+      "sha256": "9ba81104dc85d91c6e00db41339fa3d9ef8a3a18de2e4c30e8041a089d69da30"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_direct_stage_probe.cpp": {
+      "bytes": 99,
+      "sha256": "e43050cc9b3853d70c44d79646213e860eb11f6ff84a84fee29344fa2857bf9c"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_five_worlds_probe.cpp": {
+      "bytes": 84,
+      "sha256": "b7a05c912fe43ed777a4cdbb0277a4ef704597a19bd2fd64f65d555e61e54818"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_leased_catalog_probe.cpp": {
+      "bytes": 169,
+      "sha256": "b0bdea53937f3faa135cbd1e51334ba2b173ce994985eca942071287468593e9"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_proof9_scheduled_probe.cpp": {
+      "bytes": 124,
+      "sha256": "af9928efdd70dff3acda42233b587c54a572a19f2f6cadae3bad740775e04013"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/native/virtual_role_seeded_checkpoint_probe.cpp": {
+      "bytes": 81,
+      "sha256": "5a95c1097c9f9ebf4dd9a0cd1e8db9aa3ae645a7fe77a2093fed63db3433af5a"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/opponent_role_epoch_reference.py": {
+      "bytes": 9519,
+      "sha256": "22c6c01e6077c2877f70813ee48a6a36a7a628e2d9a1efdbec2f4c35ab9d59b6"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_checkpoint_continuous_reference.py": {
+      "bytes": 9306,
+      "sha256": "7e2afa75077d28daaaef6a9c1259ef077aff8e49b51034efb20e2ae241460732"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_checkpoint_image_reference.py": {
+      "bytes": 8917,
+      "sha256": "c233729c633338574df4e9b8f320f6aa43dd871f8dd747055d8ee7f0652ba062"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_checkpoint_resume_reference.py": {
+      "bytes": 10869,
+      "sha256": "143d8c930dc21217f5e5c1327c0108f3c0a19c8b622e92c313debd66d5a4461d"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_checkpoint_split_reference.py": {
+      "bytes": 13344,
+      "sha256": "613f0783fbdad30334dbd59845c34ce754a3ec441dd5aaf318d5282489b5f9cd"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_family_storage_reference.py": {
+      "bytes": 4690,
+      "sha256": "5b52b21202c866a838f3bd5d262012c7118419c056f2fc24e969349d7fc1d951"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_fifth_world_reference.py": {
+      "bytes": 10482,
+      "sha256": "117a7de4e7b87a32804fa9d5326d4359714a71c26db3fc31c9591a165d18c762"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_final_checkpoint_reference.py": {
+      "bytes": 4623,
+      "sha256": "93fc1da90d0d1dc29a91f669d042ea96b15c60966b9005ab28a052ad31729965"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_five_worlds_wire_reference.py": {
+      "bytes": 8557,
+      "sha256": "76c0d72d480ba45316d2287a4f413e65408c4fd7eb39e805c17ee2c6d011cc67"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_native_wire_reference.py": {
+      "bytes": 9082,
+      "sha256": "fb0a8ff01a5a18fba24ff239a70f2c9b9a3269fe7d682e2deb8808f0d059bd84"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_orbit_native_wire_reference.py": {
+      "bytes": 16550,
+      "sha256": "4ffae2a6eb4df10f0f165e1eeb5e6d8f386de81383354b8ee0b1a3b397259ba1"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_sampled_reference.py": {
+      "bytes": 11843,
+      "sha256": "44dfcbc9a792e422882d7ed6425b9a47c0fa3a9389d1f03cfdbaaa0e7d273ca6"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_suit_orbit_geometry_reference.py": {
+      "bytes": 12487,
+      "sha256": "5658628a7ff3c56496d34a7ec31225cf1a487b82e6eff9601a1870f0efa1836b"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_suit_orbit_sampled_reference.py": {
+      "bytes": 20760,
+      "sha256": "2e9e6581ed0cf13a5a6b2e27c61abd4a83c6da50726c616de77abf41b3986d0e"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_uniform_forecast_reference.py": {
+      "bytes": 3141,
+      "sha256": "e1e443caf31cf57ec8b873643b4dea7ce0d1dc3af22b5fdc6f06e51b9a1d8d92"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_uniform_native_wire_reference.py": {
+      "bytes": 11385,
+      "sha256": "793f7f5b5de546327c15315ee84fa5b19433cf87e2e3f7de511effe3fb470fb9"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_full52_uniform_sampled_reference.py": {
+      "bytes": 14441,
+      "sha256": "e83c70e172d724eff0e1e13a332077f8241cec4999a21b9d3766800b02631a24"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_policy_storage_reference.py": {
+      "bytes": 5094,
+      "sha256": "0dc85356a0d714b0f659fe28e3fd326d7e14088c3808d192d447a2c1f4690948"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_private_support_geometry_reference.py": {
+      "bytes": 7679,
+      "sha256": "7d6e663f536ab4643a7d9ff557f54b6d98599a72f576c5847dc8d2fbd0f602a8"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_budget32_profile_reference.py": {
+      "bytes": 7676,
+      "sha256": "240144a649d240882c91640cac2aa3dac4551e432a9f23aa77d371520a211823"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_budget32_wire_reference.py": {
+      "bytes": 11131,
+      "sha256": "bd490cd83fb37a03fb94c0ea5d87e86619ae215d5f2c79711d2399aea4eae341"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_expanded_continuation_reference.py": {
+      "bytes": 11279,
+      "sha256": "c3c7065a12d24a2486a6cb30e9a00b29257bdc79e5ae23f138716bd5aa61d17e"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_expanded_sampled_reference.py": {
+      "bytes": 10657,
+      "sha256": "ea01864adc6a2707f610a82eeacea5c08a78e44189e39af49bced3cf2b4fce01"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_expanded_wire_reference.py": {
+      "bytes": 11875,
+      "sha256": "f26a8383fc87c9395ceee218d4dfa265796b0dee7fd41080d3a8c64c498a00fb"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_factored_literal_crosscheck.py": {
+      "bytes": 5621,
+      "sha256": "1dd9d9a0d7fd2c641281ecbba3a5cb505379a914659b9c09d275cf34128c9ab9"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_factored_quality_reference.py": {
+      "bytes": 13623,
+      "sha256": "b3aa8116ccc021015cecd86f946ea3e4d39be65243633efe25bb2302fabfd5a4"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_quality_phase_reference.py": {
+      "bytes": 8440,
+      "sha256": "489ebd0d51a068a02ff527e3b9a226a56bf5d741af6980a53e5913db136d7f04"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_sampled_reference.py": {
+      "bytes": 13871,
+      "sha256": "cea57763d79cf4e67e55939d6beefbdd70daddcf7afdbe6a15e76c0ac57d41af"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_stage_study_reference.py": {
+      "bytes": 3170,
+      "sha256": "6969e3c1e0509c5947ae4eebfd583af24da13d0858e50f0f4673eb421b755c61"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_t56_native_compact_append_reference.py": {
+      "bytes": 10163,
+      "sha256": "56c1449f427b4ae2ea8b298d3e8f418ec0282b327fdfdba66fa394cbd506bd22"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof11_t56_wire_reference.py": {
+      "bytes": 5396,
+      "sha256": "0fc49824105629cd7cad3272604059e6e41dff2615c9be5f0e11b9057547767f"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_budget32_reference.py": {
+      "bytes": 8137,
+      "sha256": "15b9a8ac8c42d45b13d13a81ae3a26f6a621d5e20f7abb817e0bbdbbddd1f7b3"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_budget32_wire_reference.py": {
+      "bytes": 17014,
+      "sha256": "d4ca473c0825d1fba8d6c24b85f67a98cb0086cc1ea128b24f7d9fe12c5dc02d"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_cold_append_reference.py": {
+      "bytes": 8192,
+      "sha256": "85b4220d15088b41371bdf89a136b4cad578cf04b1c03afb0a87de3c7484e1b2"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_cold_kernel_reference.py": {
+      "bytes": 8631,
+      "sha256": "40c1e9dba6fe15c00660ae63efe3c879d7e09488d7b9243964401d889a30e05b"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_cold_rows_reference.py": {
+      "bytes": 11475,
+      "sha256": "cc8125994ca05ee35928c6a6e91311b8222d6027866ead9a867bed520bbc21e5"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_cold_training_reference.py": {
+      "bytes": 8112,
+      "sha256": "0d5ead9c7ca76dca596556383ab3a428b731a8d1e5c9e1428b1277bdae1b0653"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_direct_stage_reference.py": {
+      "bytes": 963,
+      "sha256": "7bd8be4eb2ed66e4c7a15b1b051af059c3479aae38a167033e745c2229986bf8"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_five_worlds_wire_reference.py": {
+      "bytes": 8741,
+      "sha256": "ecc53a9e80aa2f34082964cdf26c5940835111f27b5a73fa9d296d3fedb0d012"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_leased_catalog_reference.py": {
+      "bytes": 2809,
+      "sha256": "d024afde9238999964f2c8b1f1b57cb34b43ebd4d670b1879d717631d16f22f0"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_proof9_quality_reference.py": {
+      "bytes": 14538,
+      "sha256": "5385728d25a725165bfc7263a6a71d0cbcab8d75d8508658ee5ad0f89089e9c8"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/role_seeded_checkpoint_reference.py": {
+      "bytes": 10455,
+      "sha256": "c7afb46908315449af38d079730ba7a3b00dbb4f8a2b19895b0d425950822344"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/test_native_dyadic_policy.py": {
+      "bytes": 9495,
+      "sha256": "ce41e937752ba553fedc6cda6df0b2a34f3f59138bd6fa4c2022cc24bb7b3e36"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/test_native_exact_reach.py": {
+      "bytes": 14687,
+      "sha256": "b0a614ea17e805decc614df02b1d959cea95866359efe435d132747539a51cce"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/test_native_full_deck_public_chance.py": {
+      "bytes": 19080,
+      "sha256": "b7c8ae631eb2f80cd3a31804f62aef78b4d934e81e498c6f51ddc7f2d17a0398"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_betting_template_reference.py": {
+      "bytes": 24563,
+      "sha256": "cd35c59018caa68ea3cf905783dab5bdb93ab5ea71a0eb703cc24c3ee8612119"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_dyadic_sweep_capture.py": {
+      "bytes": 5481,
+      "sha256": "3adce45c669949abfc2e3e2e89e916bb0721a9e5ab42bec3e8dd2217c28d5fc6"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_dyadic_training_reference.py": {
+      "bytes": 13230,
+      "sha256": "665600d922ad2e265923e47b2b0679bf990bf18875c7eedeec1df3e2ee969011"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_grid_envelope_reference.py": {
+      "bytes": 6039,
+      "sha256": "2475a82aeb76ec8c532a86b016a6b650ce4a98081966ae7e66182a6395bcf694"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_grid_preflight_reference.py": {
+      "bytes": 12571,
+      "sha256": "bbb7c7804072ade64947938b5f53fc6a67e19f242f9c4d610ce89bd426a893ef"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_policy_input_reference.py": {
+      "bytes": 7953,
+      "sha256": "0af2f1bbd07cb3302c48ef07f6a606bd802c0a0f402abaf85dfdc9aa3381dae5"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_run_control.py": {
+      "bytes": 17832,
+      "sha256": "1feb011eeea1ef18fd02242b33d3d948ff7230707763ce73229d0c4e6f963039"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_sample_reference.py": {
+      "bytes": 32741,
+      "sha256": "952ead82999a584b1a2e6d688198d90b5467232429363bc3a94c2f2a772a8613"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_update_reference.py": {
+      "bytes": 32551,
+      "sha256": "be068bb064fbb4b3467eb40403da038ef3c956b35ba0ce99120ab1eb5bad3add"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_frozen_value_reference.py": {
+      "bytes": 22710,
+      "sha256": "d0eb6c9e82d89b64ddb2473b6e0638cfe6248da139eef99e94f3b5d1661c4288"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_grid_update_reference.py": {
+      "bytes": 15294,
+      "sha256": "918f0533f95658204b9b93fbed39ed3e2f8a759747b0ec4be28bfc02488fed24"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_cycle_reference.py": {
+      "bytes": 4487,
+      "sha256": "37b57f62020d7b4f8d524723f7929dd771ed8332aebb38ba0575d3d1ab6a8d30"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_numeric_projection.py": {
+      "bytes": 1385,
+      "sha256": "3380d1d3a3fc1497adfc63684680778937c774725b9031816f19791668e1b6a1"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_sample_reference.py": {
+      "bytes": 23336,
+      "sha256": "271906f11d8acc2c72bc7e2cb4e5836cb60b9ea237e8e15f7457d99119c6c936"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_two_epoch_forecast_reference.py": {
+      "bytes": 4689,
+      "sha256": "aad9a70580e13cf76eba569aff8d464fbb4eed66693ad27e71a0c4a8339699e1"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_two_epoch_reference.py": {
+      "bytes": 4823,
+      "sha256": "efba0b07825acd717a25eac3efeb5c8f01ff65f99de6435ee390497d4670dce0"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_joint_witness_cases.py": {
+      "bytes": 1779,
+      "sha256": "11b3917eb1fe156bb6b2dabfbb04c41ce732a1e705586cafabce628e698f443b"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_lazy_catalog_reference.py": {
+      "bytes": 5095,
+      "sha256": "e3ffdbc5923c5c5713a1267f343557b10b1159225084ec3e98ad07ed304862af"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_lazy_joint_forecast_reference.py": {
+      "bytes": 2254,
+      "sha256": "45647b8f57f367a4c47805d44274df537bee239ef708f151a0549755e133c2de"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_lazy_joint_witnesses.py": {
+      "bytes": 1616,
+      "sha256": "e30a140139ade0f4bb85f70fc686f91c4a7a259b6230fe45152c140634d02a3c"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_native_grid_raw_reference.py": {
+      "bytes": 5689,
+      "sha256": "2447f25a2e848419cee9e585eb902df681e84e31b89dfe7f0204676799dd30b7"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_native_joint_two_epoch_reference.py": {
+      "bytes": 9501,
+      "sha256": "f2f314bb75decc548101c93bef28c27a991587bf709918b8791d5018c0c100cd"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_native_lazy_joint_reference.py": {
+      "bytes": 6752,
+      "sha256": "1c9c7a1063abb477073c43c58c307e5f44ef1e4f3aa55e23cb07f51b01536231"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_native_single_pass_reference.py": {
+      "bytes": 9101,
+      "sha256": "e7cc22dc5b91e791e5c1b50f7602ab70cf4c5e6d6381ab767e5ce050582ac58f"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_native_weighted_joint_reference.py": {
+      "bytes": 9072,
+      "sha256": "6527d0efa7fe72856bd9337e57000819d0d67a4f77f11784cfb2786fed927777"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_role_walk_reference.py": {
+      "bytes": 14680,
+      "sha256": "97190c5faf44bd1f14b7a21b6e21ffe225dd3f611a336c3aa94ab876921c2e79"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_role_walk_wire_reference.py": {
+      "bytes": 17236,
+      "sha256": "ab02883346b1c987e134337a0938ebb3cd008ca78f550d6647007d6d093d043c"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_single_pass_forecast_reference.py": {
+      "bytes": 1654,
+      "sha256": "30bc370d6b0ccf3571ec620189fed173b2c91c180c0dff541b956ade87c10c20"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_sparse_epoch_reference.py": {
+      "bytes": 9328,
+      "sha256": "1e52f5d5cf23389ffe1c196f3c504c4f026e17dcb86e20990e493eee28663239"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_strategy_catalog_reference.py": {
+      "bytes": 9556,
+      "sha256": "4cd355825b4bb5fc972ac72f37bbdfe143188828bc4df779b955b0dbd0cbb64a"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_target_board_reference.py": {
+      "bytes": 21321,
+      "sha256": "aa31b50d3f7c1c25eb0f1ab22bb2e35512cdda4cf74a1436056f63afb01bd6c4"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_weighted_joint_forecast_reference.py": {
+      "bytes": 1852,
+      "sha256": "9dcf3aa6dc8e55675105ba3d62d473e2a092354238c29dc9e80675d3d58cf752"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_weighted_joint_raw_reference.py": {
+      "bytes": 14778,
+      "sha256": "8e7aec27e0258c8a1db4da570f781221c9e301ea8b9b5590af0195a26e14df29"
+    },
+    "full52-suit-orbit-portable-normal1/source/tests/virtual_weighted_joint_reference.py": {
+      "bytes": 15339,
+      "sha256": "155a44e062ea272045c9f7cbc717aac56c0d912b1adeba30100f713d918f3ed7"
+    },
+    "full52-suit-orbit-portable-normal1/source/third_party/boost-multiprecision-1.92.0/headers.zip": {
+      "bytes": 506842,
+      "sha256": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831"
+    },
+    "full52-suit-orbit-portable-normal1/source/third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": {
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "full52-suit-orbit-portable-normal1/source/third_party/boost-multiprecision-1.92.0/manifest.json": {
+      "bytes": 23489,
+      "sha256": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555"
+    },
+    "full52-suit-orbit-portable-normal1/source-identity.json": {
+      "bytes": 48910,
+      "sha256": "723631b6a137ecae739faa1b017c4b78b3bec2c5d1615e97fa69a52048ee1794"
+    },
+    "full52-suit-orbit-portable-normal1/trailing/process.json": {
+      "bytes": 612,
+      "sha256": "ea1b8c69c63cf781307044f256c134a7358c67e2af16d8fc461459e6d5073dde"
+    },
+    "full52-suit-orbit-portable-normal1/trailing/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/trailing/stderr.bin": {
+      "bytes": 27,
+      "sha256": "7ed3b1626259910ebe8959879af29535d4cef54bc9bfd2261963377ea1d04dc2"
+    },
+    "full52-suit-orbit-portable-normal1/trailing/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/trailing-invocation.json": {
+      "bytes": 955,
+      "sha256": "673d174346decc2f1726ddeb16bfe03f781e3327429f5279daa7423ac45d432d"
+    },
+    "full52-suit-orbit-portable-normal1/trailing-request.bin": {
+      "bytes": 73,
+      "sha256": "0b4eb4cff13baf002b1a60c89e7476624d83c1648f2de1a0395fcd739aca9d4d"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed/process.json": {
+      "bytes": 612,
+      "sha256": "0430bbf1848ed6f26906397d64b8e162d62ece1ce97071758951371f11e82928"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed/stderr.bin": {
+      "bytes": 27,
+      "sha256": "a4fd1fe02ffac07d801b1566fbdc2a0e609542b74cbb3b75b2b8b7acb75632c2"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed-invocation.json": {
+      "bytes": 963,
+      "sha256": "2f899dfebfe64c72e43ade3459f313b5b297ad17281ffd3ffaabe5838b199b05"
+    },
+    "full52-suit-orbit-portable-normal1/unknown-seed-request.bin": {
+      "bytes": 72,
+      "sha256": "23e62c41ca556a651cdbd839f2de679b765f2bea066c2271ceade3616f16c98e"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count/process.json": {
+      "bytes": 612,
+      "sha256": "f8e4e53b14418cf8441bafcc85a2371d6115817d684b48f55e1bdc95c3951514"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count/stderr.bin": {
+      "bytes": 73,
+      "sha256": "dc5db076e6afdb41aa673642b4e0ea465a400e64d884169c20871bf0adb01220"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count-invocation.json": {
+      "bytes": 961,
+      "sha256": "2d788311cdbef8bbcc7f0b5ef157d2cfbe5073b13c079a8be15fb346a89f1965"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-count-request.bin": {
+      "bytes": 72,
+      "sha256": "42b4e41697a923c561d868949c33455e81e12d868dc23ce9bc7e9076fc0bf7c1"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile/process.json": {
+      "bytes": 611,
+      "sha256": "0a1fb622d685f339d164a4c56f3bcedf77d3f143714e9cb2366165e1a3c1ee7b"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile/stderr.bin": {
+      "bytes": 73,
+      "sha256": "dc5db076e6afdb41aa673642b4e0ea465a400e64d884169c20871bf0adb01220"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile-invocation.json": {
+      "bytes": 965,
+      "sha256": "ab36b1ace9c478200687b35b3a7d2c52fa0cd5df85e267086fe9f599563d22e1"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-profile-request.bin": {
+      "bytes": 72,
+      "sha256": "25f9722d19381ff076708eeffa0c947ab38653890052a396e3b33cf3c3778930"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range/process.json": {
+      "bytes": 612,
+      "sha256": "37f97125f52204e24e2ee5030ad3e889ec6fe0a00a3d9e6964fe8d14e7593b1f"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range/stderr.bin": {
+      "bytes": 59,
+      "sha256": "a6b0526459e60071c7717b63af27cf65b3dfd93f8f54e9a1099f1d056d625c5f"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range-invocation.json": {
+      "bytes": 982,
+      "sha256": "aa8fb65f879c7b7729e5c4d64001dbacd8f9e324567e4d34096adedad03244c5"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range-request.bin": {
+      "bytes": 72,
+      "sha256": "d81a688fa7c1aa1d446b825eed1fd3825589a24c22069a7023090848472e33ee"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-range-storage/rows.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start/process.json": {
+      "bytes": 612,
+      "sha256": "ec643285193d86cc0cd1893dda3a7c42502d89e12d8406a04a53884f381c968a"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start/stderr.bin": {
+      "bytes": 73,
+      "sha256": "dc5db076e6afdb41aa673642b4e0ea465a400e64d884169c20871bf0adb01220"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start-invocation.json": {
+      "bytes": 961,
+      "sha256": "011d9c728f049db7e90faefdea869df1be1fe07a651973e061403c5f2a9045d3"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-start-request.bin": {
+      "bytes": 72,
+      "sha256": "dfd681974e0bbe071d4fe4631ade5b074bd50556e9b17c0969e6545db14b9073"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version/process.json": {
+      "bytes": 612,
+      "sha256": "946b9e3d64f1749c39daa44468f2dee90a62294a8f1cc373083f9ed89d99bc10"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version/request.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version/stderr.bin": {
+      "bytes": 73,
+      "sha256": "dc5db076e6afdb41aa673642b4e0ea465a400e64d884169c20871bf0adb01220"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version/stdout.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version-invocation.json": {
+      "bytes": 965,
+      "sha256": "66aa94c336022ad2eb221dc6b902311500e09247da93a50031280850cf5c86c4"
+    },
+    "full52-suit-orbit-portable-normal1/wrong-version-request.bin": {
+      "bytes": 72,
+      "sha256": "f80c71d7dc20ccacd054c9bb46baabdb66b1775b50d16d1c673193a787f8116a"
+    },
+    "full52-suit-orbit-portable-normal1.stdout": {
+      "bytes": 280,
+      "sha256": "53176817e9fc59a0e38fc29cb6e6f30eb7b7280541df97600351189ff5f86824"
+    },
+    "full52-suit-orbit-portable-normal1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full52-suit-orbit-portable-normal1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

@@ -39,3 +39,7 @@ Measured early orbit traces retain approximately 25–31 rows per transition. Ex
 Both [saved-only replays](../benchmarks/results/role-full52-suit-orbit-native-replay-v1/manifest.json) passed with byte-identical reports, authenticating 65 original native exits and 58 exact regression artifacts without running native training. The first checkout-format refusal and subsequent recovery from mixed local newlines are retained separately; no archived native evidence changed.
 
 The [independent prospective durable continuation study](role-full52-durable-batch-study.md) reproduces the exact native T32 parent and extends the bounded literal reference through absolute transition 48 with split/reopen equivalence and refusal/recovery controls. Native durable continuation is still a separate integration gate.
+
+The first Ubuntu GCC 15 build reported an inlined string-operation overflow diagnostic in the four-byte suit permutation iterator. The implementation now uses a compile-time table of all 24 permutations. The original compiler outcome and source identity are preserved. [Compiler refusal evidence](../benchmarks/results/role-full52-suit-orbit-linux-compiler-refusal-v1/manifest.json)
+
+The corrected Windows build and 22-process matrix passed all independent checks and reproduced 60 original raw artifacts byte for byte. [Original corrected native receipts](../benchmarks/results/role-full52-suit-orbit-portable-native-v1/manifest.json)

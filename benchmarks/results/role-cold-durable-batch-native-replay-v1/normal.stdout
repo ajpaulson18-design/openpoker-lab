@@ -1,0 +1,135 @@
+{
+  "status": "saved-exact-cold-durable-batch-native-replay-pass",
+  "original_component_native_exits": 2,
+  "original_orbit_regression_native_exits": 22,
+  "earlier_exact_raw_artifacts": 60,
+  "native_calls_during_replay": 0,
+  "study": {
+    "source_head": "e28c041f10b340a3a589e8eb0b40b6d295f57884",
+    "source_files": 88,
+    "native_calls": 1,
+    "status": "verified-native-synthetic-cold-durable-batch-primitive",
+    "receipts": {
+      "INDEPENDENT_FORECAST": [
+        20928,
+        260192,
+        296,
+        1
+      ],
+      "BATCH_RECEIPT": [
+        136608,
+        79184,
+        2,
+        2,
+        4
+      ],
+      "BATCH_HASH_RECEIPT": [
+        1617,
+        2,
+        1715,
+        2,
+        2,
+        2
+      ],
+      "FINAL_CHAIN_HASH": "cd563a1e781eba8cc8a63307050324b465e941413ba030fb5919e19f0aaaae15ef1bbbcb85b80e211c5db96cc2710b8ec48a1068ad3fb0274693a4ef2fa5444e",
+      "BLAKE2B_ABC": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923",
+      "BATCH_CONTROLS_PASS": 58
+    },
+    "independent_forecast": {
+      "work": 20928,
+      "metadata_bytes": 260192,
+      "file_bytes": 296,
+      "lookup_calls": 1,
+      "read_records": 1,
+      "write_records": 1,
+      "export_rows": 0,
+      "export_calls": 0
+    },
+    "terminal_forecast": {
+      "work": 136608,
+      "metadata_bytes": 260576,
+      "file_bytes": 2505,
+      "lookup_calls": 3,
+      "read_records": 5,
+      "write_records": 3,
+      "export_rows": 5,
+      "export_calls": 1
+    },
+    "modeled_refusals": [
+      "directory-capacity",
+      "visit-quota",
+      "wrong-offset-stale-digest",
+      "wrong-offset-recomputed-digest",
+      "duplicate-stale-digest",
+      "duplicate-recomputed-digest",
+      "wrong-start",
+      "corrupt-prefix",
+      "truncated-original",
+      "nonzero-fresh-start",
+      "short-append-stage",
+      "partial-append-reopen",
+      "unknown-suffix",
+      "truncated-next",
+      "absolute-lifetime"
+    ],
+    "probe_internal_refusals_completed": true,
+    "raw_artifacts": {
+      "chain": {
+        "bytes": 2891,
+        "sha256": "cc13314d5f7c28beb72edb4711ae3c543da81c42aeaa09fdbc4fc6aeab233bdd"
+      },
+      "damaged": {
+        "bytes": 49,
+        "sha256": "f90508c7524b7144b65d9f175e83acbae7f9093e33e6304dc4e549b08f413f9f"
+      },
+      "independent": {
+        "bytes": 49,
+        "sha256": "a5daf3b30286645a9a2d1a84c400dc15a6ccec335d9b7391c60ec6945e09b5e6"
+      },
+      "partial": {
+        "bytes": 56,
+        "sha256": "5dbbf713c28f2e99090fe1fae09cc1246ee68d6b912bfb1229d34e7d8dbdf337"
+      },
+      "rows": {
+        "bytes": 98,
+        "sha256": "5decf85ca33eb7c4656f8e41e47c7192f99001713b5bfcc2deba6d6ebd842df6"
+      },
+      "truncated": {
+        "bytes": 97,
+        "sha256": "335ae08671328c97d4a5f28e5399cb76bfde67e40f01f7d24b06c3a062ddf42e"
+      },
+      "truncated-original": {
+        "bytes": 48,
+        "sha256": "bb2887feb0aad7dc4a4c0cb7cd133febbc662fdb001cf3c191d01fda5d7e475c"
+      }
+    },
+    "stdout_sha256": "e428d4ac4c4a21578f5acc2c2360643c0c2fe81d533763e7d44a90c3e91ab1f3",
+    "final_chain_entries": [
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2842,
+        49,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        49,
+        1
+      ]
+    ],
+    "absolute_epochs": 58,
+    "physical_frame_bytes": 49,
+    "native_production_admitted": false,
+    "os_crash_durability_verified": false,
+    "quality_evaluated": false
+  }
+}
