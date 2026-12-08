@@ -25,3 +25,5 @@ The predeclared complete-chain observation overhead gate requires a median timed
 Terminal full-policy export is the largest median native phase of the resumed call. The fresh call spends most observed time in the walk. Before pursuing a more complex index, the next concrete optimization is a named intermediate successor that publishes the same cold state without terminal numeric export on every batch. Exact policy export remains a separate lifecycle stage. The cold-open interval includes full-prefix hashing, metadata reconstruction and live-record decoding; more granular attribution can determine whether sequential authentication and validation reduces repeated I/O. The low observed numerical row recurrence and lifetime arithmetic and index bounds remain separate algorithmic and storage constraints.
 
 [Original 48-process evidence](../benchmarks/results/role-full52-durable-phase-study-v1/manifest.json)
+
+Both [saved-only replays](../benchmarks/results/role-full52-durable-phase-study-replay-v1/manifest.json) authenticated the 48 original native calls and reproduced the complete exact observation report and passing predeclared gate.

@@ -1,0 +1,32 @@
+{
+  "status": "paired saved exact phase study replays passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 63505,
+      "sha256": "7f3d80ff958116f3d4d8171c87f6e453e79e8bbc46a29596ca79215c721554bb"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 63505,
+      "sha256": "7f3d80ff958116f3d4d8171c87f6e453e79e8bbc46a29596ca79215c721554bb"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "7f3d80ff958116f3d4d8171c87f6e453e79e8bbc46a29596ca79215c721554bb",
+  "original_native_exits_per_replay": 48,
+  "native_calls_during_replay": 0
+}
