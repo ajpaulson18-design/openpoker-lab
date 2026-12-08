@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Native full52 four-street continuation
+
+The [native split-batch witness](../role-full52-durable-training-native.md)
+continues exact full52 uniform suit-orbit training across independent
+32+16 native processes. Both matrices match the literal 48-transition
+trajectory, append frames, canonical manifests, persistent rows and final
+policy for all three seeds, and retain seven exact external refusals.
+The earlier physical/orbit and checkpoint-process contracts pass their
+fresh regressions. Persistent occupancy and local visit/work limits are
+separate. Atomic publication and crash recovery, scalable disk indexing,
+sustained sample efficiency and whole-game quality remain open.
+
 ### Native cold storage continuation
 
 The [cold owner](../role-cold-durable-batch-native.md) admits independent
