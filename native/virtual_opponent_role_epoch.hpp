@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && (!defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH) || !defined(OPENPOKER_ROLE_FULL52_SUIT_ORBIT) || !defined(OPENPOKER_ROLE_COLD_BUDGET32))
+#error "durable role training requires bounded full52 suit orbit and cold batch"
+#endif
 #if defined(OPENPOKER_ROLE_FULL52_SUIT_ORBIT) && !defined(OPENPOKER_ROLE_FULL52_UNIFORM)
 #error "full52 suit orbit requires the full52 uniform proof carrier"
 #endif
@@ -61,6 +64,9 @@ struct Limits {
 #endif
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     std::size_t total_rows=0,total_slots=0,total_encounters=0,total_quantized=0;
+#endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    e::DurableBatchLimits durable{};
 #endif
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     PhysicalProofDomain proof_domain=PhysicalProofDomain::nine;
@@ -133,6 +139,9 @@ inline void require(bool condition,const char* message) {
     if(!condition)throw std::runtime_error(message);
 }
 inline std::uint64_t observe_work(std::size_t rows) {return 512+64*std::bit_width(rows+1);}
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+inline constexpr std::uint64_t durable_key_work=4608,durable_key_history_work=2048;
+#endif
 inline Forecast forecast(Limits l) {
     const bool resume=l.persistent==PersistentCarrier::compact_resume;
     const bool continuous=l.persistent==PersistentCarrier::compact_continuous;
@@ -140,6 +149,13 @@ inline Forecast forecast(Limits l) {
     const bool five=continuous && l.continuous_epochs==e::role_five_epochs;
     const bool quota=budgeted(l);
     const bool typed=five||quota;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    const bool durable=l.durable.enabled;
+    if(durable)require(quota && proof_profile(l)==7 &&
+        ((l.durable.absolute_start==0 && l.continuous_epochs==32 && !l.durable.terminal_export) ||
+         (l.durable.absolute_start==32 && l.continuous_epochs==16 && l.durable.terminal_export)),
+        "role durable exact first/continuation batch contract");
+#endif
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
     require(l.proof_domain==PhysicalProofDomain::nine ||
         ((proof_profile(l)==3 || proof_profile(l)==4 || proof_profile(l)==5 || proof_profile(l)==6 || proof_profile(l)==7) && quota && l.proof9_quality),
@@ -147,7 +163,11 @@ inline Forecast forecast(Limits l) {
 #endif
     auto catalog_ceiling=extended?(five?e::role_five_epochs:e::role_continuous_epochs)*e::role_resume_stage_rows:408;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
-    require(quota ? (continuous && l.continuous_epochs==e::role_budget_epochs && l.proof9_quality &&
+    require(quota ? (continuous && (l.continuous_epochs==e::role_budget_epochs
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        || durable
+#endif
+        ) && l.proof9_quality &&
         l.proof9_scheduled && l.proof9_leased_catalog && l.proof9_direct_stage && l.proof9_cold_backing &&
         l.omit_zero_families && l.omit_uniform_policies &&
         l.total_rows>=l.rows && l.total_rows<=e::role_budget_rows &&
@@ -176,6 +196,9 @@ inline Forecast forecast(Limits l) {
         "role epoch reduce-only limits");
     Forecast f;auto& s=f.storage_limits;
     s.max_epochs=continuous?l.continuous_epochs:e::epoch_limit;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    s.durable=l.durable;
+#endif
     s.omit_zero_families=l.omit_zero_families;
     s.omit_uniform_policies=l.omit_uniform_policies;
     if (l.proof9_scheduled) {
@@ -223,6 +246,12 @@ inline Forecast forecast(Limits l) {
         // Eight carriers per physical world, plus a bounded cache lookup per visit.
         f.own_work+=s.max_epochs*8*4096+encounter_bound(l,s.max_epochs)*64;
         f.extra_history_work+=l.total_rows*288;
+    }
+#endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable) {
+        f.own_work+=durable_key_work*l.durable.prior_indexed;
+        f.extra_history_work+=durable_key_history_work*l.durable.prior_indexed;
     }
 #endif
     f.cache_entries=256+64*l.rows;
@@ -312,6 +341,68 @@ private:
     void charge(std::uint64_t amount) {
         require(amount<=forecast_.own_work-receipt_.own_work,"role epoch own work exhausted");receipt_.own_work+=amount;
     }
+#ifdef OPENPOKER_ROLE_FULL52_SUIT_ORBIT
+    static std::array<std::uint8_t,2> holding_cards(std::size_t holding) {
+        std::size_t remainder=holding;
+        unsigned first=0;
+        while(first<51 && remainder>=51-first){remainder-=51-first;++first;}
+        require(first<51 && remainder<51-first,"role orbit holding index");
+        return {static_cast<std::uint8_t>(first),static_cast<std::uint8_t>(first+1+remainder)};
+    }
+    static std::pair<std::size_t,std::uint64_t> canonical_carrier(const std::array<std::uint8_t,2>& hand,
+            std::size_t visible,const std::array<std::uint8_t,5>& board) {
+        require(visible==0 || (visible>=3 && visible<=board.size()),"role orbit visible board extent");
+        static constexpr auto permutations=[] {
+            std::array<std::array<unsigned,4>,24> result{};
+            std::size_t index=0;
+            for(unsigned a=0;a<4;++a)
+                for(unsigned b=0;b<4;++b) if(b!=a)
+                    for(unsigned c=0;c<4;++c) if(c!=a && c!=b)
+                        result[index++]={a,b,c,6-a-b-c};
+            return result;
+        }();
+        std::array<std::uint8_t,7> best{};best.fill(255);
+        for(const auto& sigma:permutations) {
+            auto image=[&](std::uint8_t card){return static_cast<std::uint8_t>(4*(card/4)+sigma[card%4]);};
+            std::array<std::uint8_t,7> x{};x[0]=image(hand[0]);x[1]=image(hand[1]);
+            if(x[1]<x[0])std::swap(x[0],x[1]);
+            for(std::size_t i=0;i<visible;++i)x[2+i]=image(board[i]);
+            if(visible)std::sort(x.begin()+2,x.begin()+5);
+            if(x<best)best=x;
+        }
+        const auto a=best[0],b=best[1];
+        const std::size_t canonical=static_cast<std::size_t>(a)*(103-a)/2+(b-a-1);
+        std::uint64_t bits=0;for(std::size_t i=0;i<visible;++i)bits|=std::uint64_t(best[2+i])<<(6*i);
+        return {canonical,bits};
+    }
+#endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    // The cold owner verified the digest and exact compact record extents.
+    // Rebind every authenticated descriptor to this fresh whole-game History
+    // without allocating prior Catalog rows or loading a numerical hot policy.
+    void validate_restored_shapes() {
+        std::size_t count=0;
+        storage_.visit_cold_restored_shapes([&](const e::cold::Shape& shape) {
+            require(count<limits_.durable.prior_indexed,"role durable restored directory extent");
+            charge(durable_key_work);
+            const auto cursor=history_.replay_decision_cursor(shape.ordinal);
+            const auto info=history_.decision_key(cursor);
+            require(info.ordinal==shape.ordinal && info.actor==shape.actor &&
+                info.source==shape.source && info.actions==shape.actions,
+                "role durable restored history identity");
+            const auto hole=holding_cards(shape.holding);
+            const auto visible=history_.visible_size(cursor);
+            const auto board=history_.visible_board(cursor);
+            require(std::none_of(board.begin(),board.begin()+visible,[&](auto card){return card==hole[0] || card==hole[1];}),
+                "role durable restored holding blocks a visible card");
+            const auto [canonical,bits]=canonical_carrier(hole,visible,board);
+            require(canonical==shape.holding && bits==(shape.ordinal&((std::uint64_t{1}<<30)-1)),
+                "role durable restored key not canonical joint holding and board representative");
+            ++count;
+        });
+        require(count==limits_.durable.prior_indexed,"role durable complete restored directory");
+    }
+#endif
     static e::ArithmeticContract arithmetic(PersistentCarrier carrier) {
         switch (carrier) {
         case PersistentCarrier::canonical: return e::ArithmeticContract::weighted_joint_single_pass;
@@ -333,7 +424,12 @@ public:
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
              ,std::move(backing)
 #endif
-         ) {charge(512);}
+         ) {
+        charge(512);
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if(limits_.durable.enabled)validate_restored_shapes();
+#endif
+    }
     Store(const Store&)=delete;Store& operator=(const Store&)=delete;
     [[nodiscard]] bool failed() const {return failed_ || storage_.failed() || chance_.failed();}
     [[nodiscard]] const Receipt& receipt() const {return receipt_;}
@@ -364,33 +460,7 @@ public:
                 if(carriers_[i].actor==actor && carriers_[i].visible==visible)
                     return {carriers_[i].holding,carriers_[i].board_bits};
             require(carrier_count_<8,"role orbit carrier bound");owner_.charge(4096);
-            std::size_t remainder=holding;unsigned first=0;
-            while(first<51 && remainder>=51-first){remainder-=51-first;++first;}
-            require(first<51 && remainder<51-first,"role orbit holding index");
-            const std::array<std::uint8_t,2> hand{static_cast<std::uint8_t>(first),
-                static_cast<std::uint8_t>(first+1+remainder)};
-            require(visible==0 || (visible>=3 && visible<=board.size()),"role orbit visible board extent");
-            static constexpr auto permutations=[] {
-                std::array<std::array<unsigned,4>,24> result{};
-                std::size_t index=0;
-                for(unsigned a=0;a<4;++a)
-                    for(unsigned b=0;b<4;++b) if(b!=a)
-                        for(unsigned c=0;c<4;++c) if(c!=a && c!=b)
-                            result[index++]={a,b,c,6-a-b-c};
-                return result;
-            }();
-            std::array<std::uint8_t,7> best{};best.fill(255);
-            for(const auto& sigma:permutations) {
-                auto image=[&](std::uint8_t card){return static_cast<std::uint8_t>(4*(card/4)+sigma[card%4]);};
-                std::array<std::uint8_t,7> x{};x[0]=image(hand[0]);x[1]=image(hand[1]);
-                if(x[1]<x[0])std::swap(x[0],x[1]);
-                for(std::size_t i=0;i<visible;++i)x[2+i]=image(board[i]);
-                if(visible)std::sort(x.begin()+2,x.begin()+5);
-                if(x<best)best=x;
-            }
-            const auto a=best[0],b=best[1];
-            const std::size_t canonical=static_cast<std::size_t>(a)*(103-a)/2+(b-a-1);
-            std::uint64_t bits=0;for(std::size_t i=0;i<visible;++i)bits|=std::uint64_t(best[2+i])<<(6*i);
+            const auto [canonical,bits]=canonical_carrier(holding_cards(holding),visible,board);
             carriers_[carrier_count_++]={actor,visible,canonical,bits};return {canonical,bits};
         }
 #endif
@@ -585,6 +655,16 @@ public:
         }catch(...){failed_=true;visiting_=false;throw;}
     }
     void finish_cold(){healthy();storage_.finish_cold();}
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    [[nodiscard]] const e::cold::BatchReceipt& cold_batch_receipt() const{return storage_.cold_batch_receipt();}
+    std::pair<e::cold::BatchSnapshot,e::cold::BatchDigest> close_cold_batch() {
+        try {
+            healthy();
+            require(limits_.durable.enabled && !active_ && !visiting_,"role durable batch close contract");
+            return storage_.close_cold_batch();
+        }catch(...){failed_=true;throw;}
+    }
+#endif
 #endif
     template<bool ObserveFamilies=false,class Callback> void visit_committed(Callback&& callback) {
         try {

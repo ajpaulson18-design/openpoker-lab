@@ -1,6 +1,9 @@
 #pragma once
 // Exact fixed-row cold backing for the sampled proof9 role directory.
 // This is a storage owner, not a training or quality admission.
+#if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && !defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH)
+#error "durable training requires cold durable batch ownership"
+#endif
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
 #if !defined(OPENPOKER_ROLE_COLD_APPEND_LOG) || !defined(OPENPOKER_ROLE_COLD_COMPACT_APPEND)
 #error "durable batch requires compact append"
@@ -234,6 +237,9 @@ struct Limits {
 struct Forecast {
     std::uint64_t work=0,metadata_bytes=0,numeric_bytes=numeric_buffer_bytes,file_bytes=0,
         lookup_calls=0,read_records=0,write_records=0,export_rows=0,export_calls=0;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    bool operator==(const Forecast&) const=default;
+#endif
 };
 inline std::uint64_t map_work(std::uint64_t rows) {return 128+32*std::bit_width(rows+1);}
 inline constexpr std::uint64_t record_work=16*record_bytes+512;
@@ -336,7 +342,57 @@ static_assert(sizeof(BatchEntry)<=64,"cold batch modeled snapshot entry");
 struct BatchReceipt {
     std::uint64_t reopen_hash_bytes=0,reopen_hash_entries=0,snapshot_hash_bytes=0,snapshot_hash_entries=0;
     std::uint64_t restored_entries=0,validated_live_records=0;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    std::uint64_t restored_census_work=0,restored_shape_visits=0;
+#endif
 };
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+// Logical Store-family census reconstructed without allocating a numerical row map.
+struct ReopenCensus {
+    std::size_t rows=0,slots=0,payload_bits=0,regret_cells=0,average_cells=0,policy_cells=0;
+};
+inline constexpr std::uint64_t reopen_census_row_work=2048,reopen_shape_work=128;
+inline std::size_t signed_regret_bits(const Record& record,std::size_t at) {
+    std::array<std::uint64_t,6> limbs{};
+    for(std::size_t i=0;i<limbs.size();++i)limbs[i]=word(record,at+8*i);
+    if(limbs.back()>>63) {
+        std::uint64_t carry=1;
+        for(auto& limb:limbs) {
+            limb=~limb;const auto before=limb;limb+=carry;
+            carry=static_cast<std::uint64_t>(carry&&limb<before);
+        }
+    }
+    for(std::size_t i=limbs.size();i>0;--i)
+        if(limbs[i-1])return 64*(i-1)+std::bit_width(limbs[i-1]);
+    return 0;
+}
+inline void accumulate_reopen_census(ReopenCensus& census,const Record& record,const Shape& shape) {
+    const auto actions=static_cast<std::size_t>(shape.actions);
+    std::size_t payload=2048+64*actions;
+    bool regretted=false,averaged=false,nonuniform=false,positive=false;
+    std::array<std::uint64_t,4> units{};std::array<bool,4> positive_regret{};
+    std::uint64_t average_mass=0;
+    const auto base=grid/actions,remainder=grid%actions;
+    for(std::size_t i=0;i<actions;++i) {
+        const auto at=descriptor_bytes+i*action_bytes;
+        const auto regret_bits=signed_regret_bits(record,at);
+        const auto avg=word(record,at+48);units[i]=word(record,at+56);
+        positive_regret[i]=regret_bits!=0 && !(word(record,at+40)>>63);
+        positive=positive||positive_regret[i];
+        payload+=regret_bits+std::bit_width(avg);average_mass+=avg;
+        regretted=regretted||regret_bits!=0;averaged=averaged||avg!=0;
+        nonuniform=nonuniform||units[i]!=base+static_cast<std::uint64_t>(i<remainder);
+    }
+    require(average_mass%grid==0 && (positive || !nonuniform),
+        "durable training restored average mass or neutral policy");
+    if(positive)for(std::size_t i=0;i<actions;++i)
+        require(positive_regret[i] || units[i]==0,"durable training restored policy support");
+    ++census.rows;census.slots+=actions;census.payload_bits+=payload;
+    if(regretted)census.regret_cells+=actions;
+    if(averaged)census.average_cells+=actions;
+    if(nonuniform)census.policy_cells+=actions;
+}
+#endif
 struct BatchSnapshot {
     std::uint64_t absolute_end=0,extent=0,live_bytes=0,visible=0;
     std::vector<BatchEntry> entries;
@@ -344,6 +400,7 @@ struct BatchSnapshot {
 using BatchDigest=std::array<std::uint64_t,8>;
 struct BatchPlan {
     std::uint64_t absolute_start=0,epochs=0,visit_limit=0;
+    bool operator==(const BatchPlan&) const=default;
     // Zero requests the complete per-batch product; any explicit smaller
     // bound is independent of persistent descriptor capacity.
 };
@@ -389,6 +446,10 @@ class Owner final {
     BatchPlan batch_{};
     BatchReceipt batch_receipt_{};
     std::uint64_t prior_extent_=0,prior_visible_=0;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    ReopenCensus restored_census_{};
+    bool restored_shapes_visited_=false;
+#endif
     [[nodiscard]] std::uint64_t absolute_commits() const noexcept {return batch_mode_?batch_.absolute_start+receipt_.commits:receipt_.commits;}
     static Forecast batch_forecast(const Limits& l,const BatchPlan& b,std::uint64_t prior,
                                    std::uint64_t indexed,std::uint64_t live,bool fresh=false) {
@@ -442,6 +503,9 @@ class Owner final {
         // candidate is bounded by independent cumulative staged visits. Meter
         // both hashes, map construction, live decoding and snapshot enumeration.
         if(!fresh)f.work+=16*prior+indexed*(512+m+128)+1024+live*record_work;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if(!fresh)f.work+=live*reopen_census_row_work+indexed*reopen_shape_work;
+#endif
         f.work+=16*f.file_bytes+640*index_upper+1024;
         require(f.work<=work_cap && f.metadata_bytes<=2*1024*1024 && f.numeric_bytes<=64*1024,
             "cold batch complete independent bounded reservation");
@@ -629,6 +693,10 @@ public:
                     std::fread(raw.data(),1,static_cast<std::size_t>(entry.size),file_.get())==entry.size,"cold batch live record read");
                 compact::unpack(raw,static_cast<std::size_t>(entry.size));
                 validate_record(raw,entry.shape,plan.absolute_start,limits.holding_count);
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+                charge(reopen_census_row_work);batch_receipt_.restored_census_work+=reopen_census_row_work;
+                accumulate_reopen_census(restored_census_,raw,entry.shape);
+#endif
                 live+=entry.size;++visible;
             } else require(!entry.offset && !entry.size,"cold batch absent descriptor offset");
             require(directory_.emplace(k,m).second,"cold batch duplicate descriptor");
@@ -665,6 +733,31 @@ public:
     [[nodiscard]] const Receipt& receipt() const noexcept{return receipt_;}
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_BATCH
     [[nodiscard]] const BatchReceipt& batch_receipt() const noexcept{return batch_receipt_;}
+    [[nodiscard]] bool batch_mode() const noexcept{return batch_mode_;}
+    [[nodiscard]] const BatchPlan& admitted_batch_plan() const noexcept{return batch_;}
+    static Forecast forecast_batch(const Limits& limits,const BatchPlan& plan,std::uint64_t prior_extent,
+                                   std::uint64_t prior_indexed,std::uint64_t prior_live,bool fresh) {
+        return batch_forecast(limits,plan,prior_extent,prior_indexed,prior_live,fresh);
+    }
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    [[nodiscard]] const ReopenCensus& restored_census() const noexcept{return restored_census_;}
+    [[nodiscard]] bool restored_shapes_visited() const noexcept{return restored_shapes_visited_;}
+    template<class Callback> void visit_restored_shapes(Callback&& callback) {
+        try {
+            healthy();require(batch_mode_ && !restored_shapes_visited_ && !active_ && !visiting_ &&
+                pending_.empty() && receipt_.commits==0,"durable training restored descriptor visit phase");
+            visiting_=true;
+            for(const auto& [k,m]:directory_) {
+                charge(reopen_shape_work);
+                const Shape shape{k.actor,k.holding,k.ordinal,m.source,m.actions};
+                callback(shape);++batch_receipt_.restored_shape_visits;
+            }
+            require(batch_receipt_.restored_shape_visits==receipt_.directory,
+                "durable training complete restored descriptor census");
+            restored_shapes_visited_=true;visiting_=false;
+        }catch(...){visiting_=false;failed_=true;throw;}
+    }
+#endif
 #endif
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     [[nodiscard]] const AppendReceipt& append_receipt() const {

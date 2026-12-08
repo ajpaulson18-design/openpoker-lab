@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && (!defined(OPENPOKER_ROLE_COLD_STORE_BACKING) || !defined(OPENPOKER_ROLE_COLD_BUDGET32) || !defined(OPENPOKER_ROLE_FULL52_UNIFORM) || !defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH) || !defined(OPENPOKER_ROLE_COLD_SHARED_READS))
+#error "durable training requires the named full52 bounded cold carrier"
+#endif
 // Sparse fixed-Q52 vanilla strategy rows for two sequential PROOF9 epochs.
 // This is a component contract, not a trainer or admission for other games.
 #include "dyadic_policy.hpp"
@@ -81,6 +84,18 @@ public:
     [[nodiscard]] ErrorKind kind() const noexcept { return kind_; }
 };
 
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+// Transition/visit limits remain local. The durable backing retains an
+// independently admitted persistent census at the absolute ticket address.
+struct DurableBatchLimits {
+    bool enabled=false;
+    std::size_t absolute_start=0,persistent_rows=0,persistent_slots=0;
+    std::size_t prior_indexed=0,prior_live=0,prior_slots=0;
+    std::uint64_t prior_extent=0;
+    bool terminal_export=false;
+    bool operator==(const DurableBatchLimits&) const=default;
+};
+#endif
 struct Limits {
     std::size_t max_rows_touched = 1'060;       // cumulative across the admitted transitions
     std::size_t max_slots_touched = legacy_slot_ceiling;
@@ -116,6 +131,9 @@ struct Limits {
 #ifdef OPENPOKER_ROLE_FULL52_UNIFORM
     bool named_full52_uniform=false;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    DurableBatchLimits durable{};
+#endif
 };
 inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
@@ -124,9 +142,32 @@ inline bool budgeted([[maybe_unused]] const Limits& l) noexcept {
     return false;
 #endif
 }
+inline bool durable_batch([[maybe_unused]] const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    return l.durable.enabled;
+#else
+    return false;
+#endif
+}
+inline std::size_t persistent_row_limit(const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable_batch(l))return l.durable.persistent_rows;
+#endif
+    return l.max_rows_touched;
+}
+inline std::size_t persistent_slot_limit(const Limits& l) noexcept {
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable_batch(l))return l.durable.persistent_slots;
+#endif
+    return l.max_slots_touched;
+}
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 inline cold::Limits cold_limits(const Limits& l) {
-    return {l.max_epochs,l.max_rows_touched,l.max_stage_rows,std::uint64_t{1}<<(l.max_epochs-1),1
+    auto export_mask=std::uint64_t{1}<<(l.max_epochs-1);
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable_batch(l) && !l.durable.terminal_export)export_mask=0;
+#endif
+    return {l.max_epochs,persistent_row_limit(l),l.max_stage_rows,export_mask,1
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
         ,true
 #endif
@@ -153,6 +194,11 @@ inline cold::Limits cold_limits(const Limits& l) {
 #endif
     };
 }
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+inline cold::BatchPlan cold_plan(const Limits& l) {
+    return {l.durable.absolute_start,l.max_epochs,l.max_rows_touched};
+}
+#endif
 inline constexpr std::size_t cold_cache_node_bytes=512;
 inline constexpr std::uint64_t cold_policy_work=128,cold_codec_work=4096;
 struct ColdMetrics {
@@ -291,10 +337,28 @@ inline Forecast forecast(const Limits& limits) {
         throw Error(ErrorKind::invalid_limits,"full52 uniform named cold dimensions");
 #endif
     const bool scheduled=limits.final_only_export;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable_batch(limits)) {
+        const auto& d=limits.durable;
+        if(!quota || !limits.named_full52_uniform || !limits.cold_backing || !scheduled ||
+            !limits.max_epochs || limits.max_epochs>32 || d.absolute_start>63 ||
+            limits.max_epochs>63-d.absolute_start ||
+            !d.persistent_rows || d.persistent_rows>role_budget_rows ||
+            !d.persistent_slots || d.persistent_slots>role_budget_slots ||
+            d.prior_indexed>d.persistent_rows || d.prior_live>d.prior_indexed ||
+            d.prior_slots>d.persistent_slots || d.prior_slots<2*d.prior_live ||
+            d.prior_slots>4*d.prior_live || d.prior_extent>8*1024*1024 ||
+            d.prior_extent<d.prior_live*cold::compact::minimum ||
+            limits.max_stage_rows>d.persistent_rows || limits.max_stage_slots>d.persistent_slots ||
+            (!d.absolute_start && (d.prior_indexed || d.prior_live || d.prior_slots || d.prior_extent)))
+            throw Error(ErrorKind::invalid_limits,"invalid durable cold batch absolute or persistent limits");
+    } else if(limits.durable!=DurableBatchLimits{})
+        throw Error(ErrorKind::invalid_limits,"disabled durable batch carries predecessor state");
+#endif
     std::size_t row_ceiling=1060,slot_ceiling=five?role_five_epochs*role_resume_stage_slots:legacy_slot_ceiling;
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
     if(quota) {
-        if(limits.max_epochs!=role_budget_epochs || !limits.cold_backing || !scheduled ||
+        if((limits.max_epochs!=role_budget_epochs && !durable_batch(limits)) || !limits.cold_backing || !scheduled ||
             !limits.direct_role_stage || !limits.resolve_view_leased || !limits.omit_uniform_policies ||
             !cold_dimensions || limits.max_restored_rows || limits.max_restored_slots ||
             limits.max_reads!=limits.max_rows_touched || limits.max_stage_rows>limits.max_rows_touched ||
@@ -374,6 +438,15 @@ inline Forecast forecast(const Limits& limits) {
         f.commit_work=t*2048+n*(256+map_work+32*action_limit+256+typed_commit_row_work);
         f.enumeration_work=n*(256+row_map_work(limits.max_stage_rows));
         f.export_work=128+256*n+k*(copy_cost(649)+copy_cost(382)+8);
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if(durable_batch(limits)) {
+            const auto& d=limits.durable;
+            const auto export_rows=std::min(d.persistent_rows,d.prior_live+n);
+            const auto export_slots=std::min(d.persistent_slots,d.prior_slots+k);
+            f.export_work=d.terminal_export?128+256*export_rows+
+                export_slots*(copy_cost(649)+copy_cost(382)+8):0;
+        }
+#endif
         f.max_quantized_rows=limits.budget_quantized_rows;
     }
 #endif
@@ -413,11 +486,19 @@ inline Forecast forecast(const Limits& limits) {
         role_restore_history_row_work * limits.max_restored_rows;
     f.component_work = f.own_work + f.quantizer_work;
     f.work = f.own_work + f.quantizer_work + f.catalog_read_work + f.history_read_work;
-    f.entries = 256 + 48 * limits.max_rows_touched + 16 * limits.max_slots_touched + 2'048;
-    f.payload_bits = 2 * (quota?limits.max_slots_touched:std::min(limits.max_slots_touched,legacy_slot_ceiling)) * (649 + 382 + 64) +
-        2 * limits.max_rows_touched * 2'048 + 64 * 64'000;
+    const auto logical_rows=persistent_row_limit(limits),logical_slots=persistent_slot_limit(limits);
+    f.entries = 256 + 48 * logical_rows + 16 * logical_slots + 2'048;
+    f.payload_bits = 2 * (quota?logical_slots:std::min(logical_slots,legacy_slot_ceiling)) * (649 + 382 + 64) +
+        2 * logical_rows * 2'048 + 64 * 64'000;
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     if(limits.cold_backing) {
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if(durable_batch(limits)) {
+            const auto& d=limits.durable;
+            f.backing=cold::Owner::forecast_batch(cold_limits(limits),cold_plan(limits),d.prior_extent,
+                d.prior_indexed,d.prior_live,d.absolute_start==0);
+        }else
+#endif
         f.backing=cold::forecast(cold_limits(limits));
         f.codec_work=limits.max_reads*cold_policy_work+
             2*(quota?limits.max_rows_touched:limits.max_stage_rows*limits.max_epochs)*cold_codec_work;
@@ -692,11 +773,17 @@ private:
     [[nodiscard]] std::size_t regret_width() const noexcept {return budgeted(limits_)?375:compact_role()?371+four_epoch_role():649;}
     [[nodiscard]] std::size_t average_width() const noexcept {return budgeted(limits_)?58:compact_role()?54+four_epoch_role():382;}
     [[nodiscard]] TypedCells typed_peak_limit() const noexcept {
-        if(budgeted(limits_))return {limits_.max_slots_touched,limits_.max_slots_touched,limits_.max_slots_touched};
+        if(budgeted(limits_)) {
+            const auto slots=persistent_slot_limit(limits_);
+            return {slots,slots,slots};
+        }
         return role_five_resident;
     }
     [[nodiscard]] TypedCells typed_committed_limit() const noexcept {
-        if(budgeted(limits_))return {limits_.max_slots_touched,limits_.max_slots_touched,limits_.max_slots_touched};
+        if(budgeted(limits_)) {
+            const auto slots=persistent_slot_limit(limits_);
+            return {slots,slots,slots};
+        }
         return role_five_committed;
     }
     static std::span<const Integer> family_values(const MenuArray<Integer>& family, std::size_t actions) {
@@ -1091,8 +1178,38 @@ public:
             (arithmetic_!=ArithmeticContract::weighted_joint_role_continuous ||
              declared_hand_counts!=std::array{limits_.catalog_max_holding_count,limits_.catalog_max_holding_count} ||
              cold_->admitted_limits()!=cold_limits(limits_) ||
-             cold_->failed() || cold_->receipt().work!=512 || cold_->receipt().directory || cold_->receipt().commits)))
+             cold_->failed() || cold_->receipt().commits ||
+             (!durable_batch(limits_) && (cold_->receipt().work!=512 || cold_->receipt().directory)))))
             throw Error(ErrorKind::invalid_limits,"cold backing owner admission mismatch");
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if(cold_ && cold_->batch_mode()!=durable_batch(limits_))
+            throw Error(ErrorKind::invalid_limits,"cold backing batch owner mode mismatch");
+        if(durable_batch(limits_)) {
+            const auto& d=limits_.durable;
+            const auto& b=cold_->receipt();
+            const auto& a=cold_->append_receipt();
+            const auto& q=cold_->batch_receipt();
+            const auto& census=cold_->restored_census();
+            const auto initial_work=512+(d.absolute_start?16*d.prior_extent+
+                d.prior_indexed*(512+cold::map_work(d.persistent_rows)+128)+1024+
+                d.prior_live*(cold::record_work+cold::reopen_census_row_work):0);
+            const TypedCells cells{census.regret_cells,census.average_cells,census.policy_cells};
+            if(cold_->admitted_batch_plan()!=cold_plan(limits_) || cold_->reservation()!=forecast_.backing ||
+                b.work!=initial_work || b.directory!=d.prior_indexed || b.visible!=d.prior_live ||
+                b.file_extent!=d.prior_extent || a.committed_extent!=d.prior_extent ||
+                b.reads || b.lookups || b.staged || b.writes || b.exports || b.export_rows ||
+                q.reopen_hash_bytes!=d.prior_extent || q.reopen_hash_entries!=d.prior_indexed ||
+                q.restored_entries!=d.prior_indexed || q.validated_live_records!=d.prior_live ||
+                q.restored_census_work!=d.prior_live*cold::reopen_census_row_work ||
+                q.restored_shape_visits || cold_->restored_shapes_visited() ||
+                census.rows!=d.prior_live || census.slots!=d.prior_slots ||
+                census.payload_bits>forecast_.payload_bits || !cells.fits(typed_committed_limit()))
+                throw Error(ErrorKind::invalid_limits,"cold durable admitted predecessor census mismatch");
+            current_slots_=census.slots;current_payload_bits_=census.payload_bits;
+            receipt_.committed_cells=cells;receipt_.requested_peak_cells.include_peak(cells);
+            refresh_receipt();
+        }
+#endif
 #endif
         charge(forecast_.constructor_work);
     }
@@ -1179,13 +1296,40 @@ public:
         return cold_->append_receipt();
     }
 #endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    [[nodiscard]] const cold::BatchReceipt& cold_batch_receipt() const {
+        if(!cold_ || !durable_batch(limits_))throw Error(ErrorKind::invalid_limits,"no durable cold owner");
+        return cold_->batch_receipt();
+    }
+    template<class Callback> void visit_cold_restored_shapes(Callback&& callback) {
+        healthy();
+        if(!cold_ || !durable_batch(limits_) || active_ || visitor_active_ || pending_ready_ ||
+            generation_ || committed_epochs_)
+            reject(ErrorKind::active_lease,"durable cold descriptor visit requires fresh local owner");
+        visitor_active_=true;
+        try {cold_->visit_restored_shapes(std::forward<Callback>(callback));visitor_active_=false;}
+        catch(...){visitor_active_=false;poisoned_=true;throw;}
+    }
+    [[nodiscard]] std::pair<cold::BatchSnapshot,cold::BatchDigest> close_cold_batch() {
+        healthy();
+        if(!cold_ || !durable_batch(limits_) || active_ || visitor_active_ || pending_ready_ ||
+            committed_epochs_!=limits_.max_epochs ||
+            receipt_.export_calls!=static_cast<std::size_t>(limits_.durable.terminal_export))
+            reject(ErrorKind::active_lease,"durable cold close requires complete local batch and export schedule");
+        try {return cold_->close_batch();}catch(...){poisoned_=true;throw;}
+    }
+#endif
     template<class Callback> void visit_committed_cold(Callback&& callback) {
         healthy();
         if(!cold_ || active_ || visitor_active_ || pending_ready_ ||
-           committed_epochs_!=limits_.max_epochs || last_exported_epoch_>=committed_epochs_)
+           committed_epochs_!=limits_.max_epochs || last_exported_epoch_>=committed_epochs_
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+           || (durable_batch(limits_) && !limits_.durable.terminal_export)
+#endif
+           )
             reject(ErrorKind::active_lease,"cold committed export outside final schedule");
         const auto rows=current_count(),slots=current_slots_;
-        if(rows>limits_.max_rows_touched || slots>limits_.max_slots_touched || !current_.empty() || !pending_.empty())
+        if(rows>persistent_row_limit(limits_) || slots>persistent_slot_limit(limits_) || !current_.empty() || !pending_.empty())
             reject(ErrorKind::resource_limit,"cold export census or numerical residency");
         charge(128+rows*256+slots*(copy_cost(649)+copy_cost(382)+8));
         visitor_active_=true;
@@ -1201,7 +1345,7 @@ public:
         }catch(...){visitor_active_=false;poisoned_=true;throw;}
     }
     void finish_cold() {
-        healthy();if(!cold_ || last_exported_epoch_!=limits_.max_epochs)
+        healthy();if(!cold_ || durable_batch(limits_) || last_exported_epoch_!=limits_.max_epochs)
             reject(ErrorKind::active_lease,"cold backing close before final export");
         try{cold_->finish();}catch(...){poisoned_=true;throw;}
     }
@@ -1226,6 +1370,13 @@ public:
             try {
                 cold_projection_={current_count(),current_slots_,current_payload_bits_,receipt_.committed_cells};
                 cold_pending_rows_=0;cold_epoch_hits_=cold_->receipt().hits;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+                if(durable_batch(limits_)) {
+                    if(limits_.durable.prior_indexed && !cold_->restored_shapes_visited())
+                        reject(ErrorKind::invalid_limits,"durable predecessor descriptors not validated");
+                    cold_->begin(limits_.durable.absolute_start+committed_epochs_+1);
+                }else
+#endif
                 cold_->begin(committed_epochs_+1);
             }catch(...){poisoned_=true;throw;}
         }
@@ -1554,7 +1705,7 @@ inline void Store::commit_impl() {
         const auto transient_payload = current_payload_bits_ + pending_payload_bits_ +
             2'048 * staged_count();
         receipt_.peak_payload_bits = std::max(receipt_.peak_payload_bits, transient_payload);
-        if (projected_rows > limits_.max_rows_touched || projected_slots > limits_.max_slots_touched ||
+        if (projected_rows > persistent_row_limit(limits_) || projected_slots > persistent_slot_limit(limits_) ||
             (typed && !projected_cells.fits(typed_committed_limit())) ||
             projected_rows + pending_count() + staged_count() > forecast_.entries ||
             projected_payload > limits_.max_payload_bits || transient_payload > limits_.max_payload_bits ||

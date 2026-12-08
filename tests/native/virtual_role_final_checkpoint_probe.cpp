@@ -187,6 +187,9 @@ struct SeededSchedule {
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
         || Epochs==r::e::role_budget_epochs
 #endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        || Epochs==16
+#endif
     );
     static constexpr std::uint64_t wire_extension=176;
     static_assert(checkpoint_wire_upper+wire_extension<=f::output_upper);
@@ -242,6 +245,10 @@ struct SeededSchedule {
         const auto actual=seeded::setup_work+blocks*seeded::compression_work+total_tickets*seeded::ticket_work;
         t::require(blocks<=1+43*Epochs && total_tickets<=204*Epochs && actual<=seeded::work_bound(Epochs),
             "seeded complete source ledger");
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        if constexpr(Epochs==16)out.magic("OPLRSR16");
+        else
+#endif
 #ifdef OPENPOKER_ROLE_COLD_BUDGET32
         if constexpr(Epochs==r::e::role_budget_epochs)out.magic("OPLRSR04");
         else

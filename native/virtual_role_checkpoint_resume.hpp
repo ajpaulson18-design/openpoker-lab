@@ -3,6 +3,9 @@
 #include "virtual_opponent_role_walk_forecast.hpp"
 #include "virtual_role_checkpoint_image.hpp"
 #include "virtual_role_seeded_tickets.hpp"
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+#include "virtual_role_durable_snapshot.hpp"
+#endif
 
 namespace openpoker::virtual_opponent_role_epoch {
 inline void Store::restore_checkpoint(std::span<const unsigned char> image) {
@@ -178,9 +181,30 @@ static_assert(budget32_output_upper()==856096 && budget32_output_upper()<=publis
 #else
 static_assert(budget32_output_upper()==published_budget32_wire_ceiling);
 #endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+inline constexpr std::size_t durable_manifest_bytes(std::size_t indexed) {
+    return virtual_role_durable_snapshot::fixed_bytes+64*indexed;
+}
+inline constexpr std::uint64_t durable_manifest_phase_work(std::size_t indexed) {
+    return 4096+64*durable_manifest_bytes(indexed);
+}
+inline constexpr std::uint64_t durable_metadata_work=4096;
+inline constexpr std::size_t durable_output_upper(std::size_t epochs,const state::DurableBatchLimits& plan,Budget32 quota) {
+    const auto index_upper=std::min(plan.persistent_rows,plan.prior_indexed+quota.row_visits);
+    const auto rows_upper=std::min(index_upper,plan.prior_live+quota.row_visits);
+    const auto slots_upper=std::min(plan.persistent_slots,plan.prior_slots+quota.slot_visits);
+    return 200+4096+epochs*(432+32)+48*quota.row_visits+72*quota.slot_visits+
+        64*tickets_per_world*epochs+(plan.terminal_export?
+            checkpoint::header_bytes+checkpoint::row_bytes*rows_upper+checkpoint::slot_bytes*slots_upper:0)+
+        296+104+(8+epochs*4*8+16)+272+40+budget32_receipt_bytes+24;
+}
+#endif
 inline forecast::Forecast admit_budget32(Budget32 quota={}
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
         ,role::PhysicalProofDomain domain=role::PhysicalProofDomain::nine
+#endif
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+        ,std::size_t local_epochs=state::role_budget_epochs,const state::DurableBatchLimits& durable={}
 #endif
         ) {
     auto model=forecast::domain(role::PersistentCarrier::compact,true);
@@ -189,6 +213,9 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
     auto& l=model.role_limits;
     l.persistent=role::PersistentCarrier::compact_continuous;
     l.omit_zero_families=true;l.omit_uniform_policies=true;l.continuous_epochs=state::role_budget_epochs;
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    l.continuous_epochs=local_epochs;l.durable=durable;
+#endif
     l.proof9_quality=true;l.proof9_scheduled=true;l.proof9_leased_catalog=true;
     l.proof9_direct_stage=true;l.proof9_cold_backing=true;
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED
@@ -207,7 +234,7 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
     catalog.max_work=role::c::Catalog::work_forecast(catalog);
     catalog.max_metadata_entries=role::c::Catalog::metadata_word_forecast(catalog);
     catalog.max_metadata_payload_bits=64*catalog.max_metadata_entries;
-    constexpr auto epochs=state::role_budget_epochs;
+    const auto epochs=l.continuous_epochs;
     model.history=model.history-former_role.storage.history_read_work+model.role.storage.history_read_work+
         (epochs-2)*forecast::history_per_world+model.role.extra_history_work-former_role.extra_history_work;
     using Prepared=training::prepared::PreparedPublicChance;
@@ -226,6 +253,26 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
     model.payload=model.payload-former_catalog.max_metadata_payload_bits-former_role.payload_bits-64*forecast::input_cap-8*model.output+
         catalog.max_metadata_payload_bits+model.role.payload_bits+64*request_bytes+8*budget32_spool_bytes;
     model.output=budget32_output_upper(quota);
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+    if(durable.enabled) {
+        const auto index_upper=std::min(durable.persistent_rows,durable.prior_indexed+quota.row_visits);
+        const auto rows_upper=std::min(index_upper,durable.prior_live+quota.row_visits);
+        const auto slots_upper=std::min(durable.persistent_slots,durable.prior_slots+quota.slot_visits);
+        const auto old_bytes=durable.absolute_start?durable_manifest_bytes(durable.prior_indexed):0;
+        const auto new_bytes=durable_manifest_bytes(index_upper);
+        // Bounded raw manifest buffers (both images may coexist), while the
+        // cold owner's metadata reserve already includes both directories.
+        const auto manifest_buffers=4096+old_bytes+new_bytes;
+        model.entries+=manifest_buffers;
+        model.payload+=64*manifest_buffers;
+        // Two separately bounded outer-manifest phases: input/authentication
+        // and candidate serialization/hash/write. Old bytes are absent for genesis.
+        model.parent+=durable_manifest_phase_work(index_upper)+
+            (old_bytes?durable_manifest_phase_work(durable.prior_indexed):0)+durable_metadata_work;
+        if(durable.terminal_export)model.parent+=128*rows_upper+64*slots_upper;
+        model.output=durable_output_upper(epochs,durable,quota);
+    }
+#endif
     // Charge the established complete wire ledger and a second complete pass
     // for the bounded scratch spool, not memory proportional to output bytes.
     model.work=training::template_cap+catalog.max_work+model.history+model.chance+model.component+
@@ -238,6 +285,26 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
         "bounded cold role composed preflight exceeds unchanged caps");
     return model;
 }
+#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+inline forecast::Forecast admit_durable_batch(std::size_t local_epochs,const state::DurableBatchLimits& plan,Budget32 quota) {
+    const bool fresh=plan.absolute_start==0;
+    const auto allowed=fresh?Budget32{1100,3000,1250,450}:Budget32{400,1100,450,180};
+    training::require(plan.enabled && plan.persistent_rows==state::role_budget_rows &&
+        plan.persistent_slots==state::role_budget_slots &&
+        ((fresh && local_epochs==32 && !plan.terminal_export && !plan.prior_indexed &&
+          !plan.prior_live && !plan.prior_slots && !plan.prior_extent) ||
+         (!fresh && plan.absolute_start==32 && local_epochs==16 && plan.terminal_export &&
+          plan.prior_indexed>0 && plan.prior_indexed<=1100 && plan.prior_live>0 &&
+          plan.prior_live<=plan.prior_indexed && plan.prior_slots>=2*plan.prior_live &&
+          plan.prior_slots<=4*plan.prior_live && plan.prior_slots<=3000 &&
+          plan.prior_extent>=state::cold::compact::minimum*plan.prior_live &&
+          plan.prior_extent<=1100*state::cold::record_bytes)) &&
+        quota.row_visits<=allowed.row_visits && quota.slot_visits<=allowed.slot_visits &&
+        quota.encounters<=allowed.encounters && quota.quantized<=allowed.quantized,
+        "full52 durable batch lifetime, predecessor, export and cumulative quota contract");
+    return admit_budget32(quota,role::PhysicalProofDomain::full52_suit_orbit,local_epochs,plan);
+}
+#endif
 #endif
 
 } // namespace openpoker::virtual_role_checkpoint_resume
