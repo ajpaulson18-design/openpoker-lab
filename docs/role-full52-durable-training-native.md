@@ -36,3 +36,5 @@ The integrated checkpoint lifecycle establishes exact bounded native numerical c
 [Original source-frozen two-mode training and regression evidence](../benchmarks/results/role-full52-durable-training-native-v1/manifest.json)
 
 Both [saved-only replays](../benchmarks/results/role-full52-durable-training-native-replay-v1/manifest.json) authenticated 56 original native exits and the original pre-execution launcher refusal, reproducing identical mathematical reports and the complete earlier 118-artifact regression.
+
+The subsequent [direct native phase observation](role-full52-durable-phase-study.md) confirms terminal export is the largest median phase on the T16 continuation and measures cold reopen separately from the training walk.

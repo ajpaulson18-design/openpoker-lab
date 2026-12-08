@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 413475,
+      "expanded_bytes": 631099,
+      "file": "observations.zip",
+      "manifest_sha256": "58fe1bd14777d4f3880772e421662de347e784abc3f740bc1201fb5bd3348d83",
+      "members": 925,
+      "sha256": "0d8968ee511d5fc09bc340571a93cfdbfc043815fd050fef4e45175993ddbf87"
+    },
+    {
+      "bytes": 128450,
+      "expanded_bytes": 229000,
+      "file": "builds.zip",
+      "manifest_sha256": "3c2f953c9a080d8889c408f6fa6fd1e9cff13f78723e811e7bde6f5f738fa138",
+      "members": 172,
+      "sha256": "941cbba7bc37635c9ad3961c1aee2a699baabd542fcbadb5c15ffb84c1af4f18"
+    },
+    {
+      "bytes": 1669056,
+      "expanded_bytes": 6200929,
+      "file": "objects.zip",
+      "manifest_sha256": "b86bebbe424afc8c4550e9c52e2581a73271a8e1a7cc9bd89efa8d7ff0ef3983",
+      "members": 264,
+      "sha256": "a7a3d76dd394655a6ba7fd5524b5909ced2065f2c394411fe58636bbeab46e79"
+    }
+  ],
+  "exact_shared_objects": 263,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "2f111e23fd298c9632598556d0e6f41b6721aef775455395328f8523c43f8f94",
+  "scope": "Four fixed alternating blocks over three seeds, 48 actual native processes, byte-exact prior outputs and backing, exact disjoint native phase receipts and predeclared measurement overhead gate. Timing observations are fixture-local and make no solver acceleration or quality claim.",
+  "stored_expanded_bytes": 7061028,
+  "version": "role-full52-durable-phase-study-package-v1"
+}

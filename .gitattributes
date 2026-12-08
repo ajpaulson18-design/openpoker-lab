@@ -451,3 +451,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-full52-durable-training-native-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-durable-training-native-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-full52-durable-phase-study-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-full52-durable-phase-study-replay-v1/** -text whitespace=cr-at-eol
