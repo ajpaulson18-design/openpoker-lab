@@ -1,0 +1,33 @@
+{
+  "status": "paired saved exact native full52 durable training replays passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 38114,
+      "sha256": "92244c76c36789e33ec8cbc4de02d29e6c056e090993e22ddaf13ab40de1ea06"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 38114,
+      "sha256": "92244c76c36789e33ec8cbc4de02d29e6c056e090993e22ddaf13ab40de1ea06"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "92244c76c36789e33ec8cbc4de02d29e6c056e090993e22ddaf13ab40de1ea06",
+  "original_native_exits_per_replay": 56,
+  "earlier_exact_raw_artifacts": 118,
+  "native_calls_during_replay": 0
+}

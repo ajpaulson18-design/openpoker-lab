@@ -14,11 +14,64 @@
 #define OPENPOKER_ROLE_COLD_TRAINING_ENTRY openpoker_preserved_durable_cold_main
 #include "virtual_role_proof9_cold_training_probe.cpp"
 #include "../../native/virtual_role_durable_snapshot.hpp"
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+#include <chrono>
+#endif
 
 namespace {
 namespace durable=openpoker::virtual_role_durable_snapshot;
 using Plan=r::e::DurableBatchLimits;
 using Cold=r::e::cold::Owner;
+
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+// Exactly one active phase at a time. Nanosecond timestamps are measured
+// from one origin; adjacent differences telescope to the inclusive total.
+class DurablePhaseTiming {
+public:
+    enum class Phase : std::size_t {
+        request, cold_open, setup, walk, terminal_export_receipt,
+        cold_close, candidate, remaining_publication, count
+    };
+
+    void mark(Phase next) {
+        account(timestamp());
+        active_=next;
+    }
+
+    void finish() {
+        const auto total=timestamp();
+        account(total);
+        t::require(total>0,"durable timing positive inclusive duration");
+        std::int64_t sum=0;
+        for(const auto value:elapsed_) {
+            t::require(value>=0 && value<=total-sum,"durable timing disjoint phase bounds");
+            sum+=value;
+        }
+        t::require(sum==total,"durable timing complete phase partition");
+        std::cerr<<"DURABLE_TIMING_V1"<<std::dec;
+        for(const auto value:elapsed_)std::cerr<<' '<<value;
+        std::cerr<<' '<<total<<'\n';
+    }
+
+private:
+    using Clock=std::chrono::steady_clock;
+
+    std::int64_t timestamp() const {
+        return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start_).count();
+    }
+
+    void account(std::int64_t now) {
+        t::require(now>=last_,"durable steady-clock monotonic timestamp");
+        elapsed_[static_cast<std::size_t>(active_)]+=now-last_;
+        last_=now;
+    }
+
+    const Clock::time_point start_=Clock::now();
+    std::int64_t last_=0;
+    Phase active_=Phase::request;
+    std::array<std::int64_t,static_cast<std::size_t>(Phase::count)> elapsed_{};
+};
+#endif
 
 std::array<unsigned char,32> identity_digest(std::string_view label) {
     r::e::cold::BatchHasher hash;
@@ -87,7 +140,11 @@ template<std::size_t Count>
 void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable::Identity& identity,
         const std::array<std::uint64_t,4>& seed,const durable::Digest& trusted,
         const resume::Budget32& quota,const f::Forecast& model,std::unique_ptr<Cold> backing,
-        std::uint64_t manifest_input_work) {
+        std::uint64_t manifest_input_work
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        ,DurablePhaseTiming& timing
+#endif
+        ) {
     const auto first=plan.absolute_start;
     const auto ending=first+Count;
     SeededSchedule<Count> schedule(7,first,seed);
@@ -100,7 +157,13 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
             plan.prior_live,plan.prior_slots,plan.prior_extent});
         words(out,trusted);
         std::uint64_t parent=1044096+512+128*2652+manifest_input_work;
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::walk);
+#endif
         write_seeded_worlds(out,source,history,owner,model,schedule,parent,static_cast<unsigned>(first+1));
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::terminal_export_receipt);
+#endif
         write_durable_state(out,owner,catalog,history,chance,plan,Count,parent);
         const auto& s=owner.storage_receipt();const auto& x=owner.receipt();
         out.magic("OPLR32S1");
@@ -108,12 +171,21 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
         for(auto cells:{logical_limit,logical_limit,s.committed_cells,s.requested_peak_cells})
             words(out,std::array<std::uint64_t,3>{cells.regrets,cells.averages,cells.policies});
         parent+=resume::typed_receipt_work+schedule.receipt(out);
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::cold_close);
+#endif
         auto [candidate,cold_digest]=owner.close_cold_batch();
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::candidate);
+#endif
         const durable::Manifest manifest{identity,std::move(candidate),cold_digest};
         const auto& snapshot=manifest.snapshot;
         const auto raw=durable::encode(manifest);
         const auto digest=durable::digest(raw);
         parent+=resume::durable_manifest_phase_work(snapshot.entries.size());
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::remaining_publication);
+#endif
         const auto& b=owner.cold_receipt();const auto& a=owner.append_receipt();const auto& m=owner.cold_metrics();
         const auto& c=model.role.storage.backing;const auto& fcast=model.role.storage;
         const auto& br=owner.cold_batch_receipt();
@@ -145,12 +217,24 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
             out.size()+24<=model.output,
             "durable trainer complete composed local and persistent ledgers");
         // Output remains private until the complete candidate and all caps pass.
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::candidate);
+#endif
         write_generation(dir/(first?"manifest48.bin":"manifest32.bin"),raw);
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::remaining_publication);
+#endif
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F15");
     },std::move(backing));
 }
 }
 int main(int argc,char** argv) try {
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+    DurablePhaseTiming timing;
+    // Include the existing request and all owner-local cleanup before emitting
+    // timing. The untimed translation unit retains its original scope.
+    {
+#endif
     t::require(argc==3,"durable trainer bounded request and generation directory required");
     Input input{std::filesystem::path(argv[1])};
     input.magic("OPLR9I15");
@@ -179,8 +263,18 @@ int main(int argc,char** argv) try {
             "durable trainer fresh generation and zero predecessor digest");
         const auto model=resume::admit_durable_batch(count,plan,quota);
         t::require(std::filesystem::create_directory(dir),"durable trainer fresh directory");
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::cold_open);
+#endif
         auto backing=std::make_unique<Cold>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits),r::e::cold_plan(model.role.storage_limits));
-        train_batch<32>(dir,plan,identity,seed,trusted,quota,model,std::move(backing),0);
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::setup);
+#endif
+        train_batch<32>(dir,plan,identity,seed,trusted,quota,model,std::move(backing),0
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+            ,timing
+#endif
+            );
     } else {
         quota.row_visits=400;quota.slot_visits=1100;quota.encounters=450;quota.quantized=180;
         t::require(std::filesystem::is_directory(dir) && !std::filesystem::is_symlink(dir) &&
@@ -193,9 +287,23 @@ int main(int argc,char** argv) try {
         plan.prior_indexed=snap.entries.size();plan.prior_live=snap.visible;plan.prior_extent=snap.extent;
         for(const auto& entry:snap.entries)if(entry.present)plan.prior_slots+=entry.shape.actions;
         const auto model=resume::admit_durable_batch(count,plan,quota);
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::cold_open);
+#endif
         auto backing=std::make_unique<Cold>(dir/"rows.bin",r::e::cold_limits(model.role.storage_limits),
             r::e::cold_plan(model.role.storage_limits),snap,manifest.cold_digest);
-        train_batch<16>(dir,plan,identity,seed,trusted,quota,model,std::move(backing),resume::durable_manifest_phase_work(snap.entries.size()));
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+        timing.mark(DurablePhaseTiming::Phase::setup);
+#endif
+        train_batch<16>(dir,plan,identity,seed,trusted,quota,model,std::move(backing),resume::durable_manifest_phase_work(snap.entries.size())
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+            ,timing
+#endif
+            );
     }
+#ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
+    }
+    timing.finish();
+#endif
     return 0;
 } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 2;}

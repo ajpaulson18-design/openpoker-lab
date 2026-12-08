@@ -1,0 +1,1192 @@
+{
+  "status": "saved-exact-full52-durable-training-native-replay-pass",
+  "original_durable_training_native_exits": 26,
+  "original_successful_training_exits": 12,
+  "original_expected_training_refusal_exits": 14,
+  "original_orbit_regression_native_exits": 22,
+  "original_cold_process_regression_native_exits": 8,
+  "earlier_orbit_exact_raw_artifacts": 60,
+  "earlier_cold_process_exact_raw_artifacts": 58,
+  "earlier_exact_raw_artifacts": 118,
+  "original_failed_pre_native_launcher_exits": 1,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-native-full52-uniform-orbit-durable-T32+16",
+    "source_head": "6c21e47fb304a6d0b4060ee2bb52ead5b733a2eb",
+    "source_files": 238,
+    "native_calls": 13,
+    "training": [
+      {
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "pinned_t32": {
+          "native_report_sha256": "ccce3e0f65cbe96ac260150e1a3d7590e184dd06a3be45a39a6b6d5d751f228b",
+          "raw_sequence_sha256": "c517dfce974ef310148e793c4c7434ce206e2ae3de5eb57828225026b670e69f",
+          "native_compact_append_sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b",
+          "native_checkpoint_sha256": "6461612216c95dfbeac62b42cb43afbe349e5f9f89eb14aaf77d234db8ead962",
+          "native_policy_sha256": "00499543cc13061d11808c24561e8f2f6fbbb7b1eb461c56d0ac341d2ec47a4d",
+          "exact_native_and_prospective": true
+        },
+        "fresh": {
+          "start": 0,
+          "end": 32,
+          "quota": [
+            1100,
+            3000,
+            1250,
+            450
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              0,
+              32,
+              203644592,
+              703380,
+              66523300,
+              554024,
+              4096,
+              2344928,
+              5974880,
+              46714880,
+              49814384,
+              38001216,
+              900886,
+              0,
+              203,
+              546,
+              1100,
+              3000
+            ],
+            "cold": {
+              "work": 19965696,
+              "metadata_bytes": 333744,
+              "file_bytes": 325600,
+              "lookup_calls": 1100,
+              "read_records": 1100,
+              "write_records": 1100,
+              "export_rows": 0,
+              "export_calls": 0,
+              "numeric_bytes": 23360,
+              "codec_work": 9152000,
+              "backing_bytes": 469232
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 4096,
+              "read": 1513600,
+              "stage": 4529968,
+              "commit": 1438336,
+              "enumeration": 704000,
+              "export": 0,
+              "quantizer": 5400000,
+              "codec": 9152000,
+              "backing": 19965696,
+              "role": 7104640
+            },
+            "catalog_access": 2120,
+            "catalog_entries": 183484,
+            "seed_work": 2925568,
+            "role_combined": 52839984
+          },
+          "actual_visits": [
+            800,
+            2038,
+            875,
+            320
+          ],
+          "indexed": 796,
+          "live": 789,
+          "live_slots": 2013,
+          "physical_sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b",
+          "wire_sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee",
+          "manifest_digest": "fc106bce60b9f089ae0e50ee5953edef3fc50c440726682315e7840f92666eec747019c487d22f2efb091acccca63a86ba765deb80e1434204278a9078bddb68",
+          "cold_digest": "bc33dfc3709a4897a39b37597ee7dbbade7aa4561d2dbfccfb55339a3e12ea757b28520f9a943fdf42eb48410101842826e25778ccc9f1ff8deeba354737c508",
+          "checkpoint_sha256": null,
+          "policy_sha256": null,
+          "raw_sequence_sha256": "c517dfce974ef310148e793c4c7434ce206e2ae3de5eb57828225026b670e69f",
+          "component_work": 22079956,
+          "parent_work": 7959547,
+          "history_work": 5059552,
+          "cold_receipt": [
+            7880976,
+            32,
+            800,
+            800,
+            4,
+            796,
+            4,
+            556,
+            793,
+            84649,
+            32,
+            796,
+            789,
+            83,
+            84649,
+            0,
+            0,
+            796
+          ],
+          "batch_receipt": [
+            0,
+            0,
+            84649,
+            796,
+            0,
+            0,
+            0,
+            0,
+            32,
+            84649,
+            84093,
+            789,
+            796,
+            51176
+          ],
+          "typed_cells": [
+            836,
+            1405,
+            836
+          ],
+          "peak_cells": [
+            840,
+            1409,
+            840
+          ],
+          "output_bytes": 237400
+        },
+        "resumed": {
+          "start": 32,
+          "end": 48,
+          "quota": [
+            400,
+            1100,
+            450,
+            180
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              32,
+              48,
+              174156548,
+              730736,
+              68274084,
+              490440,
+              4096,
+              829728,
+              6786528,
+              45115392,
+              36726692,
+              25938592,
+              900886,
+              0,
+              203,
+              546,
+              400,
+              1100
+            ],
+            "cold": {
+              "work": 21530016,
+              "metadata_bytes": 390832,
+              "file_bytes": 203049,
+              "lookup_calls": 400,
+              "read_records": 1189,
+              "write_records": 400,
+              "export_rows": 1189,
+              "export_calls": 1,
+              "numeric_bytes": 23360,
+              "codec_work": 3328000,
+              "backing_bytes": 526320
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 2048,
+              "read": 499200,
+              "stage": 1604984,
+              "commit": 506368,
+              "enumeration": 256000,
+              "export": 441484,
+              "quantizer": 2160000,
+              "codec": 3328000,
+              "backing": 21530016,
+              "role": 6396544
+            },
+            "catalog_access": 2056,
+            "catalog_entries": 146384,
+            "seed_work": 1464320,
+            "role_combined": 39431300
+          },
+          "actual_visits": [
+            330,
+            859,
+            373,
+            137
+          ],
+          "indexed": 1106,
+          "live": 1099,
+          "live_slots": 2821,
+          "physical_sha256": "386d769d481a3627b8d1000ec51886d2d3e8a9ec6e6dcf023f6b67f540321a1d",
+          "wire_sha256": "43992259ecfd29116d8ad7e87bc632515104706f2cd3cef0c6189cb538050e49",
+          "manifest_digest": "b7e6d7b98465be01421c0574dcf30d082601db7c265a4af2b371e2e5d7f3b09bf57956a105fdfce30426613f2a7f7a437adf0eab94638eb25b019d8123627a7d",
+          "cold_digest": "6548f443c498dca7531b7344c0f89a1764ae2ec1fa8dcb5fc3b13af0eb4437cd8a6e4b89655c7d15f348fc738fad89a6fb6c0fe29337bb793f5d045e4c7295e2",
+          "checkpoint_sha256": "7bdef10d38ab279c077c87a44d0aa76364f7fdf90a32738caf62760df5264800",
+          "policy_sha256": "4f667d0a5cee93e15fa64bdf666c6ab2906277620c41768f6964b0d7db3718e2",
+          "raw_sequence_sha256": "da7d8fd75c7e445b718a11937210d4d9a89990a4ccd6276557438f01e2679b79",
+          "component_work": 29267834,
+          "parent_work": 10978271,
+          "history_work": 5388976,
+          "cold_receipt": [
+            19264192,
+            16,
+            330,
+            330,
+            20,
+            310,
+            1119,
+            120919,
+            330,
+            36826,
+            16,
+            1106,
+            1099,
+            48,
+            121475,
+            1,
+            1099,
+            1106
+          ],
+          "batch_receipt": [
+            84649,
+            796,
+            121475,
+            1106,
+            796,
+            789,
+            1615872,
+            796,
+            48,
+            121475,
+            118595,
+            1099,
+            1106,
+            71016
+          ],
+          "typed_cells": [
+            1187,
+            1982,
+            1187
+          ],
+          "peak_cells": [
+            1187,
+            1982,
+            1187
+          ],
+          "output_bytes": 326608
+        },
+        "first_artifacts": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "last_artifacts": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "manifest48.bin": {
+            "bytes": 71016,
+            "sha256": "fdb6257c93d54273029c199a6fa7187810bbc8eb3b0a5933a41727609058a9c5"
+          },
+          "rows.bin": {
+            "bytes": 121475,
+            "sha256": "386d769d481a3627b8d1000ec51886d2d3e8a9ec6e6dcf023f6b67f540321a1d"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          },
+          "wire48.bin": {
+            "bytes": 326608,
+            "sha256": "43992259ecfd29116d8ad7e87bc632515104706f2cd3cef0c6189cb538050e49"
+          }
+        }
+      },
+      {
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "pinned_t32": {
+          "native_report_sha256": "ccce3e0f65cbe96ac260150e1a3d7590e184dd06a3be45a39a6b6d5d751f228b",
+          "raw_sequence_sha256": "79c5b0fd28290bd797d21d445b57ce892aa054c4ca4a8c28bc6b24453bafe007",
+          "native_compact_append_sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422",
+          "native_checkpoint_sha256": "e177e7818b520a0c8dbb50210b61801b89b28991aea6222e0c50dcbdb7d7cb24",
+          "native_policy_sha256": "166d961f42b077cf9471ebae1511497883dcd16710fa9884475b4419b9e722f6",
+          "exact_native_and_prospective": true
+        },
+        "fresh": {
+          "start": 0,
+          "end": 32,
+          "quota": [
+            1100,
+            3000,
+            1250,
+            450
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              0,
+              32,
+              203644592,
+              703380,
+              66523300,
+              554024,
+              4096,
+              2344928,
+              5974880,
+              46714880,
+              49814384,
+              38001216,
+              900886,
+              0,
+              203,
+              546,
+              1100,
+              3000
+            ],
+            "cold": {
+              "work": 19965696,
+              "metadata_bytes": 333744,
+              "file_bytes": 325600,
+              "lookup_calls": 1100,
+              "read_records": 1100,
+              "write_records": 1100,
+              "export_rows": 0,
+              "export_calls": 0,
+              "numeric_bytes": 23360,
+              "codec_work": 9152000,
+              "backing_bytes": 469232
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 4096,
+              "read": 1513600,
+              "stage": 4529968,
+              "commit": 1438336,
+              "enumeration": 704000,
+              "export": 0,
+              "quantizer": 5400000,
+              "codec": 9152000,
+              "backing": 19965696,
+              "role": 7104640
+            },
+            "catalog_access": 2120,
+            "catalog_entries": 183484,
+            "seed_work": 2925568,
+            "role_combined": 52839984
+          },
+          "actual_visits": [
+            814,
+            2130,
+            898,
+            325
+          ],
+          "indexed": 794,
+          "live": 790,
+          "live_slots": 2068,
+          "physical_sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422",
+          "wire_sha256": "d403ecacae8fbcb063e33021e1c456972aa723bd1984ba1610bc067647845a3e",
+          "manifest_digest": "b2de6f0119a3be3cfc7228a9db65c693466ad78e4f35606a01ea888895c000a43cf6a98278b4096c951ffd5c2c73e1754639d9d816b2262ef865fab61c64ad18",
+          "cold_digest": "98b326b2ea896e5fcc49c2153d8d8309614572d516a8dc443050854bcd360dd91ae2ffd2320078ef5c63b0f831bb0f7a901d68965fa0f0b06e2cdbc6881e1a93",
+          "checkpoint_sha256": null,
+          "policy_sha256": null,
+          "raw_sequence_sha256": "79c5b0fd28290bd797d21d445b57ce892aa054c4ca4a8c28bc6b24453bafe007",
+          "component_work": 22697060,
+          "parent_work": 8042093,
+          "history_work": 5072240,
+          "cold_receipt": [
+            8140576,
+            32,
+            814,
+            814,
+            20,
+            794,
+            20,
+            2604,
+            810,
+            88170,
+            32,
+            794,
+            790,
+            66,
+            88170,
+            0,
+            0,
+            794
+          ],
+          "batch_receipt": [
+            0,
+            0,
+            88170,
+            794,
+            0,
+            0,
+            0,
+            0,
+            32,
+            88170,
+            85566,
+            790,
+            794,
+            51048
+          ],
+          "typed_cells": [
+            854,
+            1459,
+            854
+          ],
+          "peak_cells": [
+            854,
+            1459,
+            854
+          ],
+          "output_bytes": 246040
+        },
+        "resumed": {
+          "start": 32,
+          "end": 48,
+          "quota": [
+            400,
+            1100,
+            450,
+            180
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              32,
+              48,
+              174368280,
+              730448,
+              68255652,
+              494000,
+              4096,
+              829728,
+              6782432,
+              45115392,
+              36841336,
+              25925856,
+              900886,
+              0,
+              203,
+              546,
+              400,
+              1100
+            ],
+            "cold": {
+              "work": 21651200,
+              "metadata_bytes": 390576,
+              "file_bytes": 206570,
+              "lookup_calls": 400,
+              "read_records": 1190,
+              "write_records": 400,
+              "export_rows": 1190,
+              "export_calls": 1,
+              "numeric_bytes": 23360,
+              "codec_work": 3328000,
+              "backing_bytes": 526064
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 2048,
+              "read": 499200,
+              "stage": 1604984,
+              "commit": 506368,
+              "enumeration": 256000,
+              "export": 444160,
+              "quantizer": 2160000,
+              "codec": 3328000,
+              "backing": 21651200,
+              "role": 6387328
+            },
+            "catalog_access": 2056,
+            "catalog_entries": 146384,
+            "seed_work": 1464320,
+            "role_combined": 39541848
+          },
+          "actual_visits": [
+            317,
+            830,
+            356,
+            130
+          ],
+          "indexed": 1102,
+          "live": 1095,
+          "live_slots": 2867,
+          "physical_sha256": "b8d500f01bdb28fb59193bb2a130eef1d77cdeb10da2abfd1903c37c748207cb",
+          "wire_sha256": "0862acf0dd762cad0db6c4e30e6eef388d88f943ff60fe8cea66ea5eaa837489",
+          "manifest_digest": "a100770b612852a60a49a37f8f00540641b7467a36817b46b35487af2569dd31f110725698837f7dbb14803e6331bed0888e4ee4409be4c30708613260fcf226",
+          "cold_digest": "7116a19055809eab921aced371cb036d19e68ddf4a2e62169604ccf6fbdd1b1835879cc2a227187b552f2a498ad36dcb95903213af0c84653a227d234374d7c9",
+          "checkpoint_sha256": "66e79a1431f612ebda5296d2f5051be2dd11edd7d505e88519657cc5db072edb",
+          "policy_sha256": "26668740ad605c07ee52131e1f5ee2d5feeb039cde6169374198c203e50286c4",
+          "raw_sequence_sha256": "49fda1e9783c866a7133d41b68fd49b268af11fda02f9dd1ac53612e5c10ef4e",
+          "component_work": 28912444,
+          "parent_work": 10913523,
+          "history_work": 5381720,
+          "cold_receipt": [
+            19153248,
+            16,
+            317,
+            317,
+            9,
+            308,
+            1104,
+            120296,
+            314,
+            34730,
+            16,
+            1102,
+            1095,
+            55,
+            122900,
+            1,
+            1095,
+            1102
+          ],
+          "batch_receipt": [
+            88170,
+            794,
+            122900,
+            1102,
+            794,
+            790,
+            1617920,
+            794,
+            48,
+            122900,
+            118751,
+            1095,
+            1102,
+            70760
+          ],
+          "typed_cells": [
+            1185,
+            2032,
+            1185
+          ],
+          "peak_cells": [
+            1194,
+            2043,
+            1194
+          ],
+          "output_bytes": 325848
+        },
+        "first_artifacts": {
+          "manifest32.bin": {
+            "bytes": 51048,
+            "sha256": "009dbee0dab66bc4cda72cc4679bbb31b6685ca430a362b702b64f64f2ab039a"
+          },
+          "rows.bin": {
+            "bytes": 88170,
+            "sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422"
+          },
+          "wire32.bin": {
+            "bytes": 246040,
+            "sha256": "d403ecacae8fbcb063e33021e1c456972aa723bd1984ba1610bc067647845a3e"
+          }
+        },
+        "last_artifacts": {
+          "manifest32.bin": {
+            "bytes": 51048,
+            "sha256": "009dbee0dab66bc4cda72cc4679bbb31b6685ca430a362b702b64f64f2ab039a"
+          },
+          "manifest48.bin": {
+            "bytes": 70760,
+            "sha256": "549c92364e229bc3a9f1baed53763d3a3e364bbb39ab6ffe02cefb3b65d09e16"
+          },
+          "rows.bin": {
+            "bytes": 122900,
+            "sha256": "b8d500f01bdb28fb59193bb2a130eef1d77cdeb10da2abfd1903c37c748207cb"
+          },
+          "wire32.bin": {
+            "bytes": 246040,
+            "sha256": "d403ecacae8fbcb063e33021e1c456972aa723bd1984ba1610bc067647845a3e"
+          },
+          "wire48.bin": {
+            "bytes": 325848,
+            "sha256": "0862acf0dd762cad0db6c4e30e6eef388d88f943ff60fe8cea66ea5eaa837489"
+          }
+        }
+      },
+      {
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "pinned_t32": {
+          "native_report_sha256": "ccce3e0f65cbe96ac260150e1a3d7590e184dd06a3be45a39a6b6d5d751f228b",
+          "raw_sequence_sha256": "b26257b485ae7d2bb944d6070360a3a94631cd80576d2b69077ebbc84c05b878",
+          "native_compact_append_sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e",
+          "native_checkpoint_sha256": "6ac8d58a140857f015c6c77b8b548798058fb7247e068b3db5cd0d2c77fc8f54",
+          "native_policy_sha256": "494b9ff5507b3f95c33615973f753261fa20679444baaa2df3820259041dc78b",
+          "exact_native_and_prospective": true
+        },
+        "fresh": {
+          "start": 0,
+          "end": 32,
+          "quota": [
+            1100,
+            3000,
+            1250,
+            450
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              0,
+              32,
+              203644592,
+              703380,
+              66523300,
+              554024,
+              4096,
+              2344928,
+              5974880,
+              46714880,
+              49814384,
+              38001216,
+              900886,
+              0,
+              203,
+              546,
+              1100,
+              3000
+            ],
+            "cold": {
+              "work": 19965696,
+              "metadata_bytes": 333744,
+              "file_bytes": 325600,
+              "lookup_calls": 1100,
+              "read_records": 1100,
+              "write_records": 1100,
+              "export_rows": 0,
+              "export_calls": 0,
+              "numeric_bytes": 23360,
+              "codec_work": 9152000,
+              "backing_bytes": 469232
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 4096,
+              "read": 1513600,
+              "stage": 4529968,
+              "commit": 1438336,
+              "enumeration": 704000,
+              "export": 0,
+              "quantizer": 5400000,
+              "codec": 9152000,
+              "backing": 19965696,
+              "role": 7104640
+            },
+            "catalog_access": 2120,
+            "catalog_entries": 183484,
+            "seed_work": 2925568,
+            "role_combined": 52839984
+          },
+          "actual_visits": [
+            1010,
+            2620,
+            1111,
+            393
+          ],
+          "indexed": 1001,
+          "live": 992,
+          "live_slots": 2578,
+          "physical_sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e",
+          "wire_sha256": "9945f1b22cfec32b49dbab3bd7c2054977db246c2fdd302c6b899b0915e219e5",
+          "manifest_digest": "731ecd2babd56fa10d32f47ff41185541a666f92e55f23dabf7d02f7f42b1359d7573f4f7e18694c007313f725ed451faf6399419439c3a9313a36ef120b59ff",
+          "cold_digest": "93cde9c3751e56c1cd1b19a926a45a8777979f5546cef5b1f76b89c91e448a958f25d10a039dadc285aad3acda242202444e5830016338876e0028237f522c94",
+          "checkpoint_sha256": null,
+          "policy_sha256": null,
+          "raw_sequence_sha256": "b26257b485ae7d2bb944d6070360a3a94631cd80576d2b69077ebbc84c05b878",
+          "component_work": 27763848,
+          "parent_work": 9547884,
+          "history_work": 5206928,
+          "cold_receipt": [
+            9958160,
+            32,
+            1010,
+            1010,
+            9,
+            1001,
+            9,
+            1313,
+            1001,
+            107009,
+            32,
+            1001,
+            992,
+            90,
+            107009,
+            0,
+            0,
+            1001
+          ],
+          "batch_receipt": [
+            0,
+            0,
+            107009,
+            1001,
+            0,
+            0,
+            0,
+            0,
+            32,
+            107009,
+            105696,
+            992,
+            1001,
+            64296
+          ],
+          "typed_cells": [
+            1040,
+            1840,
+            1040
+          ],
+          "peak_cells": [
+            1040,
+            1840,
+            1040
+          ],
+          "output_bytes": 299688
+        },
+        "resumed": {
+          "start": 32,
+          "end": 48,
+          "quota": [
+            400,
+            1100,
+            450,
+            180
+          ],
+          "model": {
+            "header": [
+              1,
+              7,
+              32,
+              48,
+              182431552,
+              760256,
+              70163364,
+              534720,
+              4096,
+              829728,
+              7206368,
+              45115392,
+              41423392,
+              27680096,
+              900886,
+              0,
+              203,
+              546,
+              400,
+              1100
+            ],
+            "cold": {
+              "work": 25205248,
+              "metadata_bytes": 417072,
+              "file_bytes": 225409,
+              "lookup_calls": 400,
+              "read_records": 1392,
+              "write_records": 400,
+              "export_rows": 1392,
+              "export_calls": 1,
+              "numeric_bytes": 23360,
+              "codec_work": 3328000,
+              "backing_bytes": 552560
+            },
+            "component_costs": {
+              "constructor": 2048,
+              "lease": 2048,
+              "read": 499200,
+              "stage": 1604984,
+              "commit": 506368,
+              "enumeration": 256000,
+              "export": 518312,
+              "quantizer": 2160000,
+              "codec": 3328000,
+              "backing": 25205248,
+              "role": 7341184
+            },
+            "catalog_access": 2056,
+            "catalog_entries": 146384,
+            "seed_work": 1464320,
+            "role_combined": 44547840
+          },
+          "actual_visits": [
+            293,
+            755,
+            324,
+            117
+          ],
+          "indexed": 1274,
+          "live": 1265,
+          "live_slots": 3277,
+          "physical_sha256": "b208402d364ab2299d2bcab647c6de49b54955557cffff4ef25684f3157e4d05",
+          "wire_sha256": "bb0534a6225eb5e5c693e02c6af624bea0e9ea86ebc32f8f659c82bfeaaf7e00",
+          "manifest_digest": "5174fb2d3b208ec64e48e6b829420337a1c0e32a70e3d257f44fe1a6732b3fa2b5b10efac47f075a1f73f169f46d3f4fd128e45b081b5c393c12b72a2963234e",
+          "cold_digest": "8b9747b28a4763072ba183f5fb44cce9d0e57c753685cf8cecc36cb12d2f6cd611925574a167ad567864c8df77d9d486efd07ed5d2663df39e8e57dd7dd3ca84",
+          "checkpoint_sha256": "bf6968cf95f2f6dd16be65c73ef5641f7b699a94d12782b1b1736eb6e6b0349f",
+          "policy_sha256": "778d7eafff41163d31ad16ba275c8096042ae3162a02d06e84c45c6198ec235b",
+          "raw_sequence_sha256": "216f4053355c84fb87811761cb38fb0693047eef8402efe0cbe275e53d1a8afb",
+          "component_work": 32785038,
+          "parent_work": 12410223,
+          "history_work": 5550696,
+          "cold_receipt": [
+            22359568,
+            16,
+            293,
+            293,
+            20,
+            273,
+            1285,
+            137509,
+            293,
+            31813,
+            16,
+            1274,
+            1265,
+            33,
+            138822,
+            1,
+            1265,
+            1274
+          ],
+          "batch_receipt": [
+            107009,
+            1001,
+            138822,
+            1274,
+            1001,
+            992,
+            2031616,
+            1001,
+            48,
+            138822,
+            134513,
+            1265,
+            1274,
+            81768
+          ],
+          "typed_cells": [
+            1323,
+            2335,
+            1323
+          ],
+          "peak_cells": [
+            1328,
+            2339,
+            1328
+          ],
+          "output_bytes": 351312
+        },
+        "first_artifacts": {
+          "manifest32.bin": {
+            "bytes": 64296,
+            "sha256": "5b8aa035234dc2e406a82b6229042038d21d75426235b3af96202f20f899dc4d"
+          },
+          "rows.bin": {
+            "bytes": 107009,
+            "sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e"
+          },
+          "wire32.bin": {
+            "bytes": 299688,
+            "sha256": "9945f1b22cfec32b49dbab3bd7c2054977db246c2fdd302c6b899b0915e219e5"
+          }
+        },
+        "last_artifacts": {
+          "manifest32.bin": {
+            "bytes": 64296,
+            "sha256": "5b8aa035234dc2e406a82b6229042038d21d75426235b3af96202f20f899dc4d"
+          },
+          "manifest48.bin": {
+            "bytes": 81768,
+            "sha256": "4436f5ed47c7bf8bde935860020e7b78998375c03f4638222db3ba51064bcb9e"
+          },
+          "rows.bin": {
+            "bytes": 138822,
+            "sha256": "b208402d364ab2299d2bcab647c6de49b54955557cffff4ef25684f3157e4d05"
+          },
+          "wire32.bin": {
+            "bytes": 299688,
+            "sha256": "9945f1b22cfec32b49dbab3bd7c2054977db246c2fdd302c6b899b0915e219e5"
+          },
+          "wire48.bin": {
+            "bytes": 351312,
+            "sha256": "bb0534a6225eb5e5c693e02c6af624bea0e9ea86ebc32f8f659c82bfeaaf7e00"
+          }
+        }
+      }
+    ],
+    "refusals": [
+      {
+        "name": "wrong-digest",
+        "exit": 2,
+        "diagnostic": "durable manifest trusted digest or extent",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "wrong-seed",
+        "exit": 2,
+        "diagnostic": "durable manifest game profile seed identity",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "authentic-malformed",
+        "exit": 2,
+        "diagnostic": "durable snapshot boolean canonical form",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "428c6326cc34003acecf9888e63671a0d3a779064d557114d6f82bcb21678864"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "428c6326cc34003acecf9888e63671a0d3a779064d557114d6f82bcb21678864"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "unknown-suffix",
+        "exit": 2,
+        "diagnostic": "cold batch exact input extent",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84650,
+            "sha256": "3dc937641a70aae547626ad65ba1113a64807289148a1c0bc63b870edbf9e841"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84650,
+            "sha256": "3dc937641a70aae547626ad65ba1113a64807289148a1c0bc63b870edbf9e841"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "corrupt-backing",
+        "exit": 2,
+        "diagnostic": "cold batch trusted digest mismatch",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "f989a363832c502c8cf1078912d5ab8ebe9fce5f06da7bd5ad149c1849b4a07c"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "f989a363832c502c8cf1078912d5ab8ebe9fce5f06da7bd5ad149c1849b4a07c"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "stale-generation",
+        "exit": 2,
+        "diagnostic": "durable manifest trusted digest or extent",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "rows.bin": {
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          }
+        }
+      },
+      {
+        "name": "existing-candidate",
+        "exit": 2,
+        "diagnostic": "durable trainer existing prior and fresh candidate",
+        "before": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "manifest48.bin": {
+            "bytes": 71016,
+            "sha256": "fdb6257c93d54273029c199a6fa7187810bbc8eb3b0a5933a41727609058a9c5"
+          },
+          "rows.bin": {
+            "bytes": 121475,
+            "sha256": "386d769d481a3627b8d1000ec51886d2d3e8a9ec6e6dcf023f6b67f540321a1d"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          },
+          "wire48.bin": {
+            "bytes": 326608,
+            "sha256": "43992259ecfd29116d8ad7e87bc632515104706f2cd3cef0c6189cb538050e49"
+          }
+        },
+        "after": {
+          "manifest32.bin": {
+            "bytes": 51176,
+            "sha256": "dde34804f25b8f39c24be083cee0edaa53abef934d8053a4fdae9ea1c165382a"
+          },
+          "manifest48.bin": {
+            "bytes": 71016,
+            "sha256": "fdb6257c93d54273029c199a6fa7187810bbc8eb3b0a5933a41727609058a9c5"
+          },
+          "rows.bin": {
+            "bytes": 121475,
+            "sha256": "386d769d481a3627b8d1000ec51886d2d3e8a9ec6e6dcf023f6b67f540321a1d"
+          },
+          "wire32.bin": {
+            "bytes": 237400,
+            "sha256": "164eeb0aead012c7d0bf114accc8a67d6163be59fafd4d0da9717a8f2cbf81ee"
+          },
+          "wire48.bin": {
+            "bytes": 326608,
+            "sha256": "43992259ecfd29116d8ad7e87bc632515104706f2cd3cef0c6189cb538050e49"
+          }
+        }
+      }
+    ],
+    "scope": "bounded full52 uniform suit-orbit T32+16 independent exact trajectory; no atomic generation publication or equilibrium-quality claim"
+  }
+}

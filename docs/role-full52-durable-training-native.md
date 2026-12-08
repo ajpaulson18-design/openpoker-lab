@@ -34,3 +34,5 @@ Reopen authenticates 84,649 to 107,009 prior backing bytes and validates 789 to 
 The integrated checkpoint lifecycle establishes exact bounded native numerical continuation. Exclusive writer ownership, atomic durable generation publication and crash recovery remain integration requirements. Practical sustained training additionally requires improved sample efficiency, scalable authenticated disk indexing and lifetime arithmetic, resource measurements and an independently verified useful full-visible-information quality bound. The 48 sampled transitions supply no convergence certificate.
 
 [Original source-frozen two-mode training and regression evidence](../benchmarks/results/role-full52-durable-training-native-v1/manifest.json)
+
+Both [saved-only replays](../benchmarks/results/role-full52-durable-training-native-replay-v1/manifest.json) authenticated 56 original native exits and the original pre-execution launcher refusal, reproducing identical mathematical reports and the complete earlier 118-artifact regression.
