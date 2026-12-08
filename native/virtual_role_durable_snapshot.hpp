@@ -68,7 +68,8 @@ inline Manifest decode(std::span<const unsigned char> bytes,const Digest& expect
     const auto inner=r.take(8);cold::require(std::equal(inner.begin(),inner.end(),inner_magic.begin()) && r.word()==1,"durable snapshot version");
     auto& s=m.snapshot;s.absolute_end=r.word();s.extent=r.word();s.live_bytes=r.word();s.visible=r.word();const auto n=r.word();
     cold::require(s.absolute_end==expected_epoch && n<=max_entries && bytes.size()==fixed_bytes+64*n,"durable manifest epoch or exact extent");
-    for(auto& w:m.cold_digest)w=r.word();s.entries.reserve(static_cast<std::size_t>(n));
+    for(auto& w:m.cold_digest)w=r.word();
+    s.entries.reserve(static_cast<std::size_t>(n));
     for(std::uint64_t i=0;i<n;++i){cold::BatchEntry e;e.shape={r.word(),r.word(),r.word(),r.word(),r.word()};e.offset=r.word();e.size=r.word();
         const auto present=r.word();cold::require(present<=1,"durable snapshot boolean canonical form");e.present=present!=0;s.entries.push_back(e);}
     cold::require(r.end(),"durable snapshot trailing bytes");validate(s);return m;

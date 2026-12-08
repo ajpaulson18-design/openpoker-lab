@@ -16,7 +16,9 @@ static c::Record record(std::uint64_t epoch){c::Record r{};c::put(r,0,a.actor);c
 static std::string hex(const d::Digest& digest){static constexpr char chars[]="0123456789abcdef";std::string s;for(auto w:digest)for(unsigned i=0;i<8;++i){auto b=(w>>(8*i))&255;s+=chars[b>>4];s+=chars[b&15];}return s;}
 static d::Digest from_hex(std::string_view v){c::require(v.size()==128,"trusted digest hexadecimal extent");d::Digest out{};
     auto nibble=[](char x)->unsigned {if(x>='0'&&x<='9')return x-'0';if(x>='a'&&x<='f')return x-'a'+10;throw std::runtime_error("trusted digest lowercase hexadecimal");};
-    for(std::size_t i=0;i<64;++i)out[i/8]|=std::uint64_t((nibble(v[2*i])<<4)|nibble(v[2*i+1]))<<(8*(i%8));return out;}
+    for(std::size_t i=0;i<64;++i)out[i/8]|=std::uint64_t((nibble(v[2*i])<<4)|nibble(v[2*i+1]))<<(8*(i%8));
+    return out;
+}
 static void write_fresh(const std::filesystem::path& path,std::span<const unsigned char> bytes){
     c::require(!std::filesystem::exists(path)&&!std::filesystem::is_symlink(path),"candidate manifest must be fresh");
     std::ofstream out(path,std::ios::binary|std::ios::out);c::require(bool(out),"candidate manifest open");

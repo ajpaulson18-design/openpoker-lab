@@ -1,0 +1,20 @@
+{
+  "target": "role-cold-durable-process",
+  "returncode": 1,
+  "command": [
+    "/usr/bin/x86_64-linux-gnu-g++-15",
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-DBOOST_MP_STANDALONE",
+    "-I/home/runner/work/_temp/cold-durable-process-build/boost-include",
+    "/home/runner/work/openpoker-lab/openpoker-lab/tests/native/virtual_role_cold_durable_process_probe.cpp",
+    "-o",
+    "/home/runner/work/_temp/cold-durable-process-build/native-role-cold-durable-process"
+  ]
+}

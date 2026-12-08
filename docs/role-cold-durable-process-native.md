@@ -9,3 +9,5 @@ Each matrix also verifies a read-only check and five external refusals involving
 [Original two-mode native process evidence](../benchmarks/results/role-cold-durable-process-native-v1/manifest.json)
 
 Both [saved-only replays](../benchmarks/results/role-cold-durable-process-native-replay-v1/manifest.json) authenticated all 16 original native exits and produced byte-identical independent reports.
+
+The first Ubuntu compile rejected two adjacent loop/statement lines under GCC 15 misleading-indentation diagnostics. The corrected source separates those statements without changing their operations. [Original compiler evidence](../benchmarks/results/role-cold-durable-process-linux-compiler-refusal-v1/manifest.json)

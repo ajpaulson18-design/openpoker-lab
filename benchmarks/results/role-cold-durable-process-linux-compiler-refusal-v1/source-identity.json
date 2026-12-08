@@ -1,0 +1,27 @@
+{
+  "head": "d0546d7634ceaf7b8d0c16db0fa9d06dc23c76dd",
+  "raw_sha256": {
+    "tests/native/virtual_role_cold_durable_process_probe.cpp": "45c9ae7abf1686b2592a14136aec9448357969379f24b1971bdf85802626550c",
+    "native/virtual_role_durable_snapshot.hpp": "fdd920c117d9ded987e5742b9aa69b097fe4fd868be996518bcd42f626a246ff",
+    "native/virtual_role_cold_rows.hpp": "4b3af37741e679125fe6675bd7967b7025fa9d080b43a9298dbbda2292342ea5",
+    "native/virtual_role_cold_compact_frame.hpp": "2aa5629984b4cddfe9a2ba6ef259b9c8a209fcc7e0fdf30b9fadda1a59e9bc40",
+    "native/role_ticket_stream.hpp": "29a213221ef6a57eabf6092917b961015781611cdd482ed7d4c54f5e985c5074",
+    "scripts/build_role_cold_durable_process.py": "edaca50514046a7c52cee923e91d27f5994bca76d4d56bb69d460330070c16e3",
+    "scripts/build_native_exact_four_street.py": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "third_party/boost-multiprecision-1.92.0/headers.zip": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831"
+  },
+  "committed_blobs": {
+    "tests/native/virtual_role_cold_durable_process_probe.cpp": "0385f5e64b949698e4ab3e62ffa8ea34f8fe5d01",
+    "native/virtual_role_durable_snapshot.hpp": "5414fea725341c380345cddf41c140de15e91e4d",
+    "native/virtual_role_cold_rows.hpp": "a5fdc2e7566db8887921634c6edfa6e507d96db8",
+    "native/virtual_role_cold_compact_frame.hpp": "775fecdabe1e66802957aee6ea839d7b1f6bf4b5",
+    "native/role_ticket_stream.hpp": "134339c03a497c5fa35bbdb671c0b5df6c774f86",
+    "scripts/build_role_cold_durable_process.py": "912303ffaa0b3f81bdc679c54262acfaea44560d",
+    "scripts/build_native_exact_four_street.py": "64950294d936c6213645f72dbdc79f7aac62fb1e",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "3d5235e2ed3c7860c010bce1c2d67ecef6fe35a2",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "36b7cd93cdfbac762f5be4c6ce276df2ea6305c2",
+    "third_party/boost-multiprecision-1.92.0/headers.zip": "88658ae7a90ac6f0de8b680579d4122112c114ce"
+  }
+}
