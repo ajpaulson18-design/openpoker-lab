@@ -466,3 +466,6 @@ benchmarks/results/opponent-role-walk-v1/** -text
 
 /benchmarks/results/role-full52-coverage-ceiling-study-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-coverage-ceiling-study-replay-v1/** -text whitespace=cr-at-eol
+
+/benchmarks/results/role-proof11-shared-policy-study-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-proof11-shared-policy-study-replay-v1/** -text whitespace=cr-at-eol

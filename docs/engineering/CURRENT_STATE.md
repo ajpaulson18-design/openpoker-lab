@@ -3,6 +3,20 @@
 ## Unified solver foundation in development
 
 
+### Restricted visible-information sharing quality misses
+
+The [matched eleven-card shared-policy study](../role-proof11-shared-policy-study.md)
+retains actual identical 32-world chance streams, independently reproduces
+all three native physical baseline policies and compares board-blind and
+nested visible rank-category histories. Both restricted representations
+substantially increase later-street row reuse, but every average-policy
+exploitability is worse than its matched physical baseline under the full
+legal visible-information response. No variant is promoted to native
+production, and the original exact solver is unchanged. All exact raw
+updates, policies, counterexamples, and paired quality outcomes remain
+archived. Structured learning remains necessary, but compression is not
+a sufficient quality criterion.
+
 ### Exact full52 chance coverage ceilings
 
 The [coverage ceiling study](../role-full52-coverage-ceiling-study.md)

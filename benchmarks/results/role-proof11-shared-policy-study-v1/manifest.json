@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 179478,
+      "expanded_bytes": 265418,
+      "file": "observations.zip",
+      "manifest_sha256": "17ed44df34f9d0816c3ff55fb269559af074dbb6ec3c2d18a20157b653846c8e",
+      "members": 336,
+      "sha256": "1bf3711f2887f8f65c0f588c94f313eb305dc67716170620de1a6448cdcf3f89"
+    },
+    {
+      "bytes": 5923,
+      "expanded_bytes": 13071,
+      "file": "builds.zip",
+      "manifest_sha256": "88f1b0095270857475293352b1636dcbe4ef1f4c57833ececf686639bd53dbe3",
+      "members": 4,
+      "sha256": "a833e2157f7a551d13d0537317dead4ab77552748f747fd460834e260a4309ff"
+    },
+    {
+      "bytes": 1152003,
+      "expanded_bytes": 8521209,
+      "file": "objects.zip",
+      "manifest_sha256": "8319c519daef2bdeb7b7daa3e24a92407e7ab476f0310e9d2a87c49f6943ca63",
+      "members": 157,
+      "sha256": "52fe07b026580df3ce7511417ae3ae292d26b6c236ac0d2ff1b7ea257df3fb0c"
+    }
+  ],
+  "exact_shared_objects": 156,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "983f834f1d06a46edb868b35a8c0c6a7a2232b8d55ca9f244d5732bb534b8119",
+  "scope": "Prospective proof11 matched 32-world physical, board-blind and rank-history policy sharing on three seeds; exact full visible best responses and independent literal average scalar controls. Complete raw sampled updates and policies, original paired source-frozen reports stored as exact content-addressed chunks, exploratory logs, no native admission or unrestricted game claim.",
+  "stored_expanded_bytes": 8799698,
+  "version": "role-proof11-shared-policy-study-package-v1"
+}
