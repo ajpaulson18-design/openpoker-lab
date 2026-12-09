@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION) && !defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING)
+#error "durable intermediate continuation requires durable training"
+#endif
 #if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && (!defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH) || !defined(OPENPOKER_ROLE_FULL52_SUIT_ORBIT) || !defined(OPENPOKER_ROLE_COLD_BUDGET32))
 #error "durable role training requires bounded full52 suit orbit and cold batch"
 #endif
@@ -141,6 +144,16 @@ inline void require(bool condition,const char* message) {
 inline std::uint64_t observe_work(std::size_t rows) {return 512+64*std::bit_width(rows+1);}
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
 inline constexpr std::uint64_t durable_key_work=4608,durable_key_history_work=2048;
+// Keep the prior fresh/terminal protocol closed; only the explicit
+// intermediate variant admits the nonexporting successor.
+inline constexpr bool durable_training_schedule(std::size_t start,std::size_t epochs,bool terminal_export) noexcept {
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+    return start==32 && epochs==16 && !terminal_export;
+#else
+    return (start==0 && epochs==32 && !terminal_export) ||
+        (start==32 && epochs==16 && terminal_export);
+#endif
+}
 #endif
 inline Forecast forecast(Limits l) {
     const bool resume=l.persistent==PersistentCarrier::compact_resume;
@@ -152,8 +165,7 @@ inline Forecast forecast(Limits l) {
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
     const bool durable=l.durable.enabled;
     if(durable)require(quota && proof_profile(l)==7 &&
-        ((l.durable.absolute_start==0 && l.continuous_epochs==32 && !l.durable.terminal_export) ||
-         (l.durable.absolute_start==32 && l.continuous_epochs==16 && l.durable.terminal_export)),
+        durable_training_schedule(l.durable.absolute_start,l.continuous_epochs,l.durable.terminal_export),
         "role durable exact first/continuation batch contract");
 #endif
 #ifdef OPENPOKER_ROLE_PROOF11_SAMPLED

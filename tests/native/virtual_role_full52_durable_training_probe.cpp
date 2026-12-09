@@ -150,7 +150,12 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
     SeededSchedule<Count> schedule(7,first,seed);
     with_checkpoint_owners(model,7,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
         Output out(model.output,dir/(first?"wire48.bin":"wire32.bin"));
-        out.magic("OPLR9E15");write_model(out,model,7,first,f::input_cap);words(out,seed);
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+        out.magic("OPLR9E16");
+#else
+        out.magic("OPLR9E15");
+#endif
+        write_model(out,model,7,first,f::input_cap);words(out,seed);
         out.magic("OPLRDP01");
         words(out,std::array<std::uint64_t,13>{Count,first,plan.terminal_export,quota.row_visits,quota.slot_visits,
             quota.encounters,quota.quantized,plan.persistent_rows,plan.persistent_slots,plan.prior_indexed,
@@ -224,7 +229,11 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::remaining_publication);
 #endif
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+        publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F16");
+#else
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F15");
+#endif
     },std::move(backing));
 }
 }
@@ -237,10 +246,19 @@ int main(int argc,char** argv) try {
 #endif
     t::require(argc==3,"durable trainer bounded request and generation directory required");
     Input input{std::filesystem::path(argv[1])};
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+    input.magic("OPLR9I16");
+#else
     input.magic("OPLR9I15");
+#endif
     const auto version=input.word(),profile=input.word(),count=input.word(),first=input.word();
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+    t::require(version==1 && profile==7 && count==16 && first==32,
+        "durable intermediate exact version profile and absolute batch schedule");
+#else
     t::require(version==1 && profile==7 && ((count==32 && first==0)||(count==16 && first==32)),
         "durable trainer exact version profile and absolute batch schedule");
+#endif
     std::array<std::uint64_t,4> seed{},ascending{};
     for(auto& word:seed)word=input.word();
     durable::Digest trusted{};
@@ -255,8 +273,13 @@ int main(int argc,char** argv) try {
     t::require(dir.native().size()<=1024 && std::filesystem::is_directory(dir.parent_path()) &&
         !std::filesystem::is_symlink(dir.parent_path()),"durable trainer bounded parent");
     Plan plan{};plan.enabled=true;plan.absolute_start=first;plan.persistent_rows=1600;plan.persistent_slots=4200;
+#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+    plan.terminal_export=false;
+#else
     plan.terminal_export=first!=0;
+#endif
     resume::Budget32 quota;
+#ifndef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
     if(!first) {
         quota.row_visits=1100;quota.slot_visits=3000;quota.encounters=1250;quota.quantized=450;
         t::require(trusted==durable::Digest{} && !std::filesystem::exists(dir) && !std::filesystem::is_symlink(dir),
@@ -275,7 +298,9 @@ int main(int argc,char** argv) try {
             ,timing
 #endif
             );
-    } else {
+    } else
+#endif
+    {
         quota.row_visits=400;quota.slot_visits=1100;quota.encounters=450;quota.quantized=180;
         t::require(std::filesystem::is_directory(dir) && !std::filesystem::is_symlink(dir) &&
             !std::filesystem::exists(dir/"manifest48.bin") && !std::filesystem::is_symlink(dir/"manifest48.bin") &&

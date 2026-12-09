@@ -291,10 +291,9 @@ inline forecast::Forecast admit_durable_batch(std::size_t local_epochs,const sta
     const auto allowed=fresh?Budget32{1100,3000,1250,450}:Budget32{400,1100,450,180};
     training::require(plan.enabled && plan.persistent_rows==state::role_budget_rows &&
         plan.persistent_slots==state::role_budget_slots &&
-        ((fresh && local_epochs==32 && !plan.terminal_export && !plan.prior_indexed &&
-          !plan.prior_live && !plan.prior_slots && !plan.prior_extent) ||
-         (!fresh && plan.absolute_start==32 && local_epochs==16 && plan.terminal_export &&
-          plan.prior_indexed>0 && plan.prior_indexed<=1100 && plan.prior_live>0 &&
+        role::durable_training_schedule(plan.absolute_start,local_epochs,plan.terminal_export) &&
+        ((fresh && !plan.prior_indexed && !plan.prior_live && !plan.prior_slots && !plan.prior_extent) ||
+         (!fresh && plan.prior_indexed>0 && plan.prior_indexed<=1100 && plan.prior_live>0 &&
           plan.prior_live<=plan.prior_indexed && plan.prior_slots>=2*plan.prior_live &&
           plan.prior_slots<=4*plan.prior_live && plan.prior_slots<=3000 &&
           plan.prior_extent>=state::cold::compact::minimum*plan.prior_live &&
