@@ -3,6 +3,19 @@
 ## Unified solver foundation in development
 
 
+### Exact immutable authenticated page-index reference
+
+The [paged index study](../role-full52-authenticated-page-index-study.md)
+reconstructs every exact T32+16 descriptor and compact append frame in a
+bounded page cache model. Trusted roots authenticate accessed immutable
+pages and records, with full independent offline audits and explicit
+off-path corruption limits. Batched COW cuts new page writes by about
+86–88% against per-row COW; total current-fixture page-read bytes exceed
+the old full scan, and the negative filter does not reduce page bytes.
+Exact generation frames, pages, backing bytes and 940 staged query keys
+are retained for native reader integration. No OS durability, production
+memory, native speed or capacity claim is made.
+
 ### Bounded control-variate changed training, quality gate miss
 
 The [matched proof11 corrected training study](../role-proof11-control-variate-training-study.md)

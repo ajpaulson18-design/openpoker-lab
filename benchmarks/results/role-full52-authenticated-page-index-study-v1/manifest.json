@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 863039,
+      "expanded_bytes": 1332200,
+      "file": "observations.zip",
+      "manifest_sha256": "490b7f68c268e566d5abe2cf48a1d9ec5ae742348cd575282db9b7ae2b959fd9",
+      "members": 1302,
+      "sha256": "2c46b3596704f352927043c02ddb90e467effe90d619ad6b704abafd2cce4533"
+    },
+    {
+      "bytes": 5765,
+      "expanded_bytes": 12480,
+      "file": "builds.zip",
+      "manifest_sha256": "75967235aa5e040b9a89da2e27e35847c6455d08b54dcc1a020e05f3a9a733e7",
+      "members": 4,
+      "sha256": "eb4b1823ce4aeff779f29db080a8392517b2e4ccee91191af29b20e7d7d4e52b"
+    },
+    {
+      "bytes": 1377541,
+      "expanded_bytes": 3844155,
+      "file": "objects.zip",
+      "manifest_sha256": "5625c96cb748bbd6a9b71240be15c7f2e20d1b17e840a8f9a876ca9ea1cde448",
+      "members": 641,
+      "sha256": "4cd80e976c2738f8933fe5e4c62e4e82455b0ad7b4e58ff61c1d320147d3f218"
+    }
+  ],
+  "exact_shared_objects": 640,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "381ebd8c61adab52f74bb934d15d436566e47a098f398164d332cac98e2e5d3a",
+  "scope": "Exact immutable authenticated full52 page-index reference over actual T32+16 generations; lazy page/record reads, batched versus per-row copy-on-write and generation-bound negative filter. Full offline audits, explicit offpath corruption limit, 17 generation frames and immutable pages per seed, actual native-handoff lookup plans and preserved original exploratory results. No native or filesystem durability admission.",
+  "stored_expanded_bytes": 5188835,
+  "version": "role-full52-authenticated-page-index-study-package-v1"
+}

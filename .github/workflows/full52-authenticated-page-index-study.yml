@@ -1,0 +1,27 @@
+name: Exact full52 authenticated immutable page index
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  authenticated-page-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay exact authenticated page index and complete handoff artifacts
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_authenticated_page_index_study > "$RUNNER_TEMP/authenticated-page-index-normal.json"
+          python -B -O -m scripts.replay_role_full52_authenticated_page_index_study > "$RUNNER_TEMP/authenticated-page-index-optimized.json"
+          cmp "$RUNNER_TEMP/authenticated-page-index-normal.json" "$RUNNER_TEMP/authenticated-page-index-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-authenticated-page-index-study
+          path: ${{ runner.temp }}/authenticated-page-index-*.json
+          if-no-files-found: warn
