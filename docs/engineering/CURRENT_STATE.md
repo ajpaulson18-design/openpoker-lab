@@ -3,6 +3,17 @@
 ## Unified solver foundation in development
 
 
+### Sequential authenticated cold reopen
+
+The [I17 one-pass reopen](../role-full52-durable-sequential-native.md)
+matches every retained numerical state, raw transition and candidate manifest
+from the intermediate I16 continuation and rejects six adverse inputs.
+Matched actual native measurements pass the targeted cold-open gate
+(median ratio 0.347, 12/12 faster) and instrumented inclusive gate
+(0.658, 10/12 faster), while untimed parent consistency misses
+(0.754, 8/12 faster). The read/seek reductions and additional bounded
+ordering memory/work are reported separately; no caps were raised.
+
 ### Full52 T48 proven average-policy target misses
 
 The [sparse coupled legal response certificate](../role-full52-coupled-response-study.md)
