@@ -3,6 +3,19 @@
 ## Unified solver foundation in development
 
 
+### Bounded conditional-action control-variate moments
+
+The [envelope-preserving control variate](../role-full52-bounded-control-variate-study.md)
+uses shared continuation predictions inside the estimator, without tying any
+policy information rows. Across 192 fixed full52 T48 policy/world/seat
+cases both root and raw-regret marginal variance gates pass (root ratios
+0.346/0.599, raw ratios 0.649/0.689 for current/average). Every possible
+corrected sample retains the original payoff envelope and D365 scale.
+432 literal distribution checks, separate forward means and an adverse
+feasible variance-increase counterexample remain archived. This is
+conditional action variance, not convergence or quality; a matched
+changed training trajectory and native admission remain separate gates.
+
 ### Exact I17 walk diagnostics, qualification miss
 
 The [sequential T16 walk observer](../role-full52-durable-walk-profile.md)

@@ -1,0 +1,27 @@
+name: Exact full52 bounded action control-variate moments
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  bounded-control-variate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay exact conditional moments and bounded control variates
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_bounded_control_variate_study > "$RUNNER_TEMP/bounded-control-variate-normal.json"
+          python -B -O -m scripts.replay_role_full52_bounded_control_variate_study > "$RUNNER_TEMP/bounded-control-variate-optimized.json"
+          cmp "$RUNNER_TEMP/bounded-control-variate-normal.json" "$RUNNER_TEMP/bounded-control-variate-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-bounded-control-variate-study
+          path: ${{ runner.temp }}/bounded-control-variate-*.json
+          if-no-files-found: warn

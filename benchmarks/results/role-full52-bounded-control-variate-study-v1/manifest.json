@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 793679,
+      "expanded_bytes": 2971538,
+      "file": "observations.zip",
+      "manifest_sha256": "999bf90bc6de39e95591a8c752b84f5e38bacfe5a3820afc3ef1899bd26fb43c",
+      "members": 386,
+      "sha256": "d729b97c6da6f078fcbfb63782a19f021af34e74ed11f14b12b2a748b42a5059"
+    },
+    {
+      "bytes": 5500,
+      "expanded_bytes": 11622,
+      "file": "builds.zip",
+      "manifest_sha256": "1fcfc91b986c45be07d7c8c025f49f44ce9982efac8257e26e17c8f946e1d54b",
+      "members": 4,
+      "sha256": "23c2feda7db93d9539f5ca41409eea196c803a6a45a6f0d75df3c6dcb3495b09"
+    },
+    {
+      "bytes": 648733,
+      "expanded_bytes": 1853485,
+      "file": "objects.zip",
+      "manifest_sha256": "1cdb5b5270d5f05e66a5f2b384f906696f4f7766ba4c3272554afb1e86cdeacf",
+      "members": 187,
+      "sha256": "b339950ad9848295c6d4f0d054b1313f8868c207df82d82448226942c64bcc91"
+    }
+  ],
+  "exact_shared_objects": 186,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "4985d52b00cbb29c14b3df9cdc4f383374a532b9508fc5e9b4523767608e7f39",
+  "scope": "Exact conditional opponent-action variance moments at 192 pinned full52 T48 frozen-policy/world/seat cases. Envelope-preserving dyadic zero-mean correction, unchanged D365 and payoff bound, exact forward means, 432 literal distribution controls, adverse feasible variance counterexample, no policy update or native admission.",
+  "stored_expanded_bytes": 4836645,
+  "version": "role-full52-bounded-control-variate-study-package-v1"
+}
