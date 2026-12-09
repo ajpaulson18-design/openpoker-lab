@@ -1,0 +1,37 @@
+{
+  "status": "verified-paired-saved-exact-replay",
+  "source_study": "role-full52-authenticated-page-index-study-v1",
+  "native_calls": 0,
+  "modes": [
+    "normal",
+    "optimized"
+  ],
+  "original_study_exits": 2,
+  "complete_exact_report_and_raw_page_artifacts_reproduced": true,
+  "files": {
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "normal.stdout": {
+      "bytes": 146501,
+      "sha256": "ec063f406bce5c6d3bd0a595ebab0bdddce80c42b609b00a0a11c3cd5265c1fa"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 146501,
+      "sha256": "ec063f406bce5c6d3bd0a595ebab0bdddce80c42b609b00a0a11c3cd5265c1fa"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
