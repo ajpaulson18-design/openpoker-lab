@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Exact full52 chance coverage ceilings
+
+The [coverage ceiling study](../role-full52-coverage-ceiling-study.md)
+derives the exact suit-orbit mass distribution with independent literal and
+Burnside geometry controls. Even perfect selection of distinct river carriers
+requires at least 2,107,106,820 sampled worlds per seat to expose 90% of
+their chance mass; independent uniform draws require 5,581,860,477 in
+expectation. Actual T48 retained union is only 1.175e-8–1.559e-8 of river
+chance mass. These are exposure constraints, not exploitability or convergence
+bounds. A structured visible-information policy class must be tested separately
+with full legal independent responses, not treated as an exact symmetry.
+
 ### Sequential authenticated cold reopen
 
 The [I17 one-pass reopen](../role-full52-durable-sequential-native.md)
