@@ -40,3 +40,5 @@ Both [saved-only replays](../benchmarks/results/role-full52-durable-training-nat
 The subsequent [direct native phase observation](role-full52-durable-phase-study.md) confirms terminal export is the largest median phase on the T16 continuation and measures cold reopen separately from the training walk.
 
 The published [55d1d9f revision](https://github.com/ajpaulson18-design/openpoker-lab/commit/55d1d9f6a6aa40e4f1ffe0d7c3cb4c8d7e9f53db) completed all 72 workflow runs successfully, including the [full-deck native continuation](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147119448), [phase measurement](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147118857) and [cold checkpoint process](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147119599).
+
+The subsequent [exact coupled legal response certificate](role-full52-coupled-response-study.md) proves that every T48 average policy misses the 0.1 BB finite-game quality target, while its current-policy bounds remain inconclusive.

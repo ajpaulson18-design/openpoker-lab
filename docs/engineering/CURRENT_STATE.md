@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Full52 T48 proven average-policy target misses
+
+The [sparse coupled legal response certificate](../role-full52-coupled-response-study.md)
+uses complete card-blind deterministic witnesses and exact sparse
+first-divergence payoff bounds against the full visible-information
+policies. All three actual native T48 average policies have exact
+exploitability lower bounds exceeding 1 BB and fail the 0.1 BB target.
+The current-policy certificate remains inconclusive. No full-deck
+world enumeration or rank queries are required.
+
 ### Intermediate continuation without repeated export
 
 The [intermediate I16 witness](../role-full52-durable-intermediate-native.md)
