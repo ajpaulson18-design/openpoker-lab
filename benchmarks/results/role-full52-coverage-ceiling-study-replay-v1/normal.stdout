@@ -1,0 +1,442 @@
+{
+  "status": "saved-exact-full52-coverage-ceiling-study-replay-pass",
+  "original_study_exits": 2,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "exact-full52-tabular-chance-coverage-ceilings",
+    "full52_joint_worlds_enumerated": 0,
+    "scope": "chance-carrier union before betting reach, one own visible carrier per world and seat/street",
+    "not_a_quality_certificate": true,
+    "iid_assumption_not_claimed_for_fixed_ticket_sequence": true,
+    "minimum_thresholds_not_resource_admissions": true,
+    "interval_scale": 1000000000000000000000000000000000000,
+    "geometry": {
+      "0": {
+        "physical_carriers_per_seat": 1326,
+        "orbit_size_histogram": {
+          "4": 78,
+          "6": 13,
+          "12": 78
+        },
+        "small_literal_physical_size_histogram": {
+          "4": 12,
+          "6": 18,
+          "12": 36
+        },
+        "fixed_budgets": [
+          {
+            "worlds_per_seat": 48,
+            "best_case_seen_mass": "96/221",
+            "iid_expected_seen_mass_enclosure": [
+              "995803671052765067697434569915317927/3400000000000000000000000000000000000",
+              "1244754588815956334621793212394147713/4250000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "999999999999999999999999999999999999/1000000000000000000000000000000000000",
+              "1"
+            ]
+          },
+          {
+            "worlds_per_seat": 100000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "999999999999999999999999999999999999/1000000000000000000000000000000000000",
+              "1"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "999999999999999999999999999999999999/1000000000000000000000000000000000000",
+              "1"
+            ]
+          }
+        ],
+        "illustrative_mass_thresholds": [
+          {
+            "chance_mass": "1/2",
+            "minimum_even_with_perfect_distinct_selection": 56,
+            "minimum_iid_expected": 99
+          },
+          {
+            "chance_mass": "9/10",
+            "minimum_even_with_perfect_distinct_selection": 136,
+            "minimum_iid_expected": 397
+          },
+          {
+            "chance_mass": "99/100",
+            "minimum_even_with_perfect_distinct_selection": 166,
+            "minimum_iid_expected": 1064
+          }
+        ]
+      },
+      "3": {
+        "physical_carriers_per_seat": 25989600,
+        "orbit_size_histogram": {
+          "4": 13884,
+          "12": 384644,
+          "24": 888264
+        },
+        "small_literal_physical_size_histogram": {
+          "4": 36,
+          "12": 1908,
+          "24": 5976
+        },
+        "fixed_budgets": [
+          {
+            "worlds_per_seat": 48,
+            "best_case_seen_mass": "12/270725",
+            "iid_expected_seen_mass_enclosure": [
+              "1678894159048021888807971519774745169/41650000000000000000000000000000000000000",
+              "1678894159048021888807971519778701919/41650000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000,
+            "best_case_seen_mass": "4817/5525",
+            "iid_expected_seen_mass_enclosure": [
+              "11671986271759859646847847746615549262917/20825000000000000000000000000000000000000",
+              "364749570992495613963995242082308221879/650781250000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 100000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "2974999998684368576413659812471503814631/2975000000000000000000000000000000000000",
+              "2974999998684368576413659812471503817873/2975000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "999999999999999999999999999999999999/1000000000000000000000000000000000000",
+              "1"
+            ]
+          }
+        ],
+        "illustrative_mass_thresholds": [
+          {
+            "chance_mass": "1/2",
+            "minimum_even_with_perfect_distinct_selection": 541450,
+            "minimum_iid_expected": 840044
+          },
+          {
+            "chance_mass": "9/10",
+            "minimum_even_with_perfect_distinct_selection": 1060956,
+            "minimum_iid_expected": 2959270
+          },
+          {
+            "chance_mass": "99/100",
+            "minimum_even_with_perfect_distinct_selection": 1255878,
+            "minimum_iid_expected": 6795490
+          }
+        ]
+      },
+      "4": {
+        "physical_carriers_per_seat": 1221511200,
+        "orbit_size_histogram": {
+          "4": 114114,
+          "12": 8398286,
+          "24": 46678138
+        },
+        "small_literal_physical_size_histogram": {
+          "4": 36,
+          "12": 5652,
+          "24": 49752
+        },
+        "fixed_budgets": [
+          {
+            "worlds_per_seat": 48,
+            "best_case_seen_mass": "12/12724075",
+            "iid_expected_seen_mass_enclosure": [
+              "3538841421309928089009909113615594043/3915100000000000000000000000000000000000000",
+              "3538841421309928089009909113987528543/3915100000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000,
+            "best_case_seen_mass": "10000/508963",
+            "iid_expected_seen_mass_enclosure": [
+              "36510907505434521878422921729835743681459/1957550000000000000000000000000000000000000",
+              "73021815010869043756845843467355135319271/3915100000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 100000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "469963839671763816129610617431559537613581/559300000000000000000000000000000000000000",
+              "1644873438851173356453637161072990093226421/1957550000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000000,
+            "best_case_seen_mass": "1",
+            "iid_expected_seen_mass_enclosure": [
+              "230295714972033060653405784350982684196179/230300000000000000000000000000000000000000",
+              "279644796751754430793421309569060809196957/279650000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "illustrative_mass_thresholds": [
+          {
+            "chance_mass": "1/2",
+            "minimum_even_with_perfect_distinct_selection": 25448150,
+            "minimum_iid_expected": 37108290
+          },
+          {
+            "chance_mass": "9/10",
+            "minimum_even_with_perfect_distinct_selection": 45806670,
+            "minimum_iid_expected": 126755859
+          },
+          {
+            "chance_mass": "99/100",
+            "minimum_even_with_perfect_distinct_selection": 54096536,
+            "minimum_iid_expected": 273669357
+          }
+        ]
+      },
+      "5": {
+        "physical_carriers_per_seat": 56189515200,
+        "orbit_size_histogram": {
+          "4": 832260,
+          "12": 172728140,
+          "24": 2254727020
+        },
+        "small_literal_physical_size_histogram": {
+          "12": 12960,
+          "24": 319680
+        },
+        "fixed_budgets": [
+          {
+            "worlds_per_seat": 48,
+            "best_case_seen_mass": "6/292653725",
+            "iid_expected_seen_mass_enclosure": [
+              "181201190836464389968555197852969341/9004730000000000000000000000000000000000000",
+              "181201190836464389968555198708418691/9004730000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000,
+            "best_case_seen_mass": "5000/11706149",
+            "iid_expected_seen_mass_enclosure": [
+              "82048398625800919529290438013545195191/195755000000000000000000000000000000000000",
+              "3774226336786842298347360166625244966363/9004730000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 100000000,
+            "best_case_seen_mass": "500000/11706149",
+            "iid_expected_seen_mass_enclosure": [
+              "15728860273328588159789464261554381433751/383180000000000000000000000000000000000000",
+              "105608061835206234787157831963878225486179/2572780000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "worlds_per_seat": 1000000000,
+            "best_case_seen_mass": "5000000/11706149",
+            "iid_expected_seen_mass_enclosure": [
+              "181086498794155699071608785979379714586151/529690000000000000000000000000000000000000",
+              "1231388191800258753686939749400859245487877/3601892000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "illustrative_mass_thresholds": [
+          {
+            "chance_mass": "1/2",
+            "minimum_even_with_perfect_distinct_selection": 1170614900,
+            "minimum_iid_expected": 1659372050
+          },
+          {
+            "chance_mass": "9/10",
+            "minimum_even_with_perfect_distinct_selection": 2107106820,
+            "minimum_iid_expected": 5581860477
+          },
+          {
+            "chance_mass": "99/100",
+            "minimum_even_with_perfect_distinct_selection": 2380907984,
+            "minimum_iid_expected": 11575789993
+          }
+        ]
+      }
+    },
+    "actual_t48_parent_report_sha256": "4e29273298917d78e25000029af94e69897b48d88d20863df1cd7cfd94a84b28",
+    "actual_t48_retained_carrier_union": [
+      {
+        "seed": 0,
+        "seat": 0,
+        "depth": 0,
+        "retained_carrier_orbits": 44,
+        "retained_carrier_chance_mass": "205/663"
+      },
+      {
+        "seed": 0,
+        "seat": 0,
+        "depth": 3,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "73/2165800"
+      },
+      {
+        "seed": 0,
+        "seat": 0,
+        "depth": 4,
+        "retained_carrier_orbits": 33,
+        "retained_carrier_chance_mass": "61/101792600"
+      },
+      {
+        "seed": 0,
+        "seat": 0,
+        "depth": 5,
+        "retained_carrier_orbits": 28,
+        "retained_carrier_chance_mass": "11/936491920"
+      },
+      {
+        "seed": 0,
+        "seat": 1,
+        "depth": 0,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "200/663"
+      },
+      {
+        "seed": 0,
+        "seat": 1,
+        "depth": 3,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "79/2165800"
+      },
+      {
+        "seed": 0,
+        "seat": 1,
+        "depth": 4,
+        "retained_carrier_orbits": 34,
+        "retained_carrier_chance_mass": "8/12724075"
+      },
+      {
+        "seed": 0,
+        "seat": 1,
+        "depth": 5,
+        "retained_carrier_orbits": 29,
+        "retained_carrier_chance_mass": "29/2341229800"
+      },
+      {
+        "seed": 1,
+        "seat": 0,
+        "depth": 0,
+        "retained_carrier_orbits": 40,
+        "retained_carrier_chance_mass": "202/663"
+      },
+      {
+        "seed": 1,
+        "seat": 0,
+        "depth": 3,
+        "retained_carrier_orbits": 43,
+        "retained_carrier_chance_mass": "79/2165800"
+      },
+      {
+        "seed": 1,
+        "seat": 0,
+        "depth": 4,
+        "retained_carrier_orbits": 37,
+        "retained_carrier_chance_mass": "1/1496950"
+      },
+      {
+        "seed": 1,
+        "seat": 0,
+        "depth": 5,
+        "retained_carrier_orbits": 29,
+        "retained_carrier_chance_mass": "1/83615350"
+      },
+      {
+        "seed": 1,
+        "seat": 1,
+        "depth": 0,
+        "retained_carrier_orbits": 43,
+        "retained_carrier_chance_mass": "16/51"
+      },
+      {
+        "seed": 1,
+        "seat": 1,
+        "depth": 3,
+        "retained_carrier_orbits": 43,
+        "retained_carrier_chance_mass": "41/1082900"
+      },
+      {
+        "seed": 1,
+        "seat": 1,
+        "depth": 4,
+        "retained_carrier_orbits": 38,
+        "retained_carrier_chance_mass": "37/50896300"
+      },
+      {
+        "seed": 1,
+        "seat": 1,
+        "depth": 5,
+        "retained_carrier_orbits": 30,
+        "retained_carrier_chance_mass": "3/234122980"
+      },
+      {
+        "seed": 2,
+        "seat": 0,
+        "depth": 0,
+        "retained_carrier_orbits": 40,
+        "retained_carrier_chance_mass": "205/663"
+      },
+      {
+        "seed": 2,
+        "seat": 0,
+        "depth": 3,
+        "retained_carrier_orbits": 44,
+        "retained_carrier_chance_mass": "83/2165800"
+      },
+      {
+        "seed": 2,
+        "seat": 0,
+        "depth": 4,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "41/50896300"
+      },
+      {
+        "seed": 2,
+        "seat": 0,
+        "depth": 5,
+        "retained_carrier_orbits": 37,
+        "retained_carrier_chance_mass": "73/4682459600"
+      },
+      {
+        "seed": 2,
+        "seat": 1,
+        "depth": 0,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "194/663"
+      },
+      {
+        "seed": 2,
+        "seat": 1,
+        "depth": 3,
+        "retained_carrier_orbits": 44,
+        "retained_carrier_chance_mass": "229/6497400"
+      },
+      {
+        "seed": 2,
+        "seat": 1,
+        "depth": 4,
+        "retained_carrier_orbits": 42,
+        "retained_carrier_chance_mass": "79/101792600"
+      },
+      {
+        "seed": 2,
+        "seat": 1,
+        "depth": 5,
+        "retained_carrier_orbits": 37,
+        "retained_carrier_chance_mass": "9/585307450"
+      }
+    ]
+  }
+}
