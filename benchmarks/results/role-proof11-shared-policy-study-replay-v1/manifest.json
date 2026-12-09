@@ -1,0 +1,35 @@
+{
+  "status": "paired saved source/trajectory/recorded scalar recombination audits passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 32351,
+      "sha256": "230b9da63cd3ee2effd4dbfa8b6687a29b910b0e2f5bb5873126048c500d1d18"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 32351,
+      "sha256": "230b9da63cd3ee2effd4dbfa8b6687a29b910b0e2f5bb5873126048c500d1d18"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "230b9da63cd3ee2effd4dbfa8b6687a29b910b0e2f5bb5873126048c500d1d18",
+  "original_study_exits_per_replay": 2,
+  "all_raw_training_updates_recomputed": true,
+  "recorded_quality_scalars_recombined": true,
+  "quality_scalars_freshly_recomputed": false,
+  "native_calls_during_replay": 0
+}
