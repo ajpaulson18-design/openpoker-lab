@@ -27,3 +27,5 @@ The rational values, complete deterministic action witnesses, all nonzero-reach 
 The average policies provably remain far from the fixed-menu finite-game target after 48 sampled transitions, even with exact full-deck chance and suit tying. Across this small experiment, low retained-row recurrence and absent average-policy coverage motivate direct work on sample efficiency and practical longer-lived training, with independent legal response evaluation. Continued storage improvements make larger evidence possible but cannot replace a quality certificate.
 
 [Original source-frozen bound study](../benchmarks/results/role-full52-coupled-response-study-v1/manifest.json)
+
+Both [saved-only replays](../benchmarks/results/role-full52-coupled-response-study-replay-v1/manifest.json) authenticate the original source-frozen studies and reproduce identical exact rational certificates, controls and quality-target outcomes.

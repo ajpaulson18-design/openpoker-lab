@@ -1,0 +1,32 @@
+{
+  "status": "paired saved exact full52 coupled response replays passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 167191,
+      "sha256": "f47f0a420cef0c66707d793a5ef1851536921c3ff2894ed1dd2fa686da24749a"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 167191,
+      "sha256": "f47f0a420cef0c66707d793a5ef1851536921c3ff2894ed1dd2fa686da24749a"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "f47f0a420cef0c66707d793a5ef1851536921c3ff2894ed1dd2fa686da24749a",
+  "original_study_exits_per_replay": 2,
+  "native_calls_during_replay": 0
+}
