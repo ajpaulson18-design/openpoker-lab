@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST) && (!defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN) || !defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING))
+#error "fresh average Stage requires the named sequential durable trainer"
+#endif
 #if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && (!defined(OPENPOKER_ROLE_COLD_STORE_BACKING) || !defined(OPENPOKER_ROLE_COLD_BUDGET32) || !defined(OPENPOKER_ROLE_FULL52_UNIFORM) || !defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH) || !defined(OPENPOKER_ROLE_COLD_SHARED_READS))
 #error "durable training requires the named full52 bounded cold carrier"
 #endif
@@ -275,6 +278,9 @@ struct Receipt {
     std::uint64_t restore_work = 0;
     TypedCells committed_cells;
     TypedCells requested_peak_cells;
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+    std::uint64_t fresh_average_rows=0,fresh_average_slots=0,fresh_average_payload=0;
+#endif
 };
 
 inline std::size_t magnitude_bits(const Integer& value) {
@@ -459,6 +465,9 @@ inline Forecast forecast(const Limits& limits) {
     // Legacy/separate worst case at 649-bit R, 701-bit scaled weights,
     // four positives: 11,200 wide-kernel units plus 320 setup/LSB scans.
     f.quantizer_work = f.max_quantized_rows * 12'000;
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+    if(durable_batch(limits))f.stage_work+=128*limits.max_rows_touched;
+#endif
     if (f.constructor_work > std::numeric_limits<std::uint64_t>::max() - f.lease_work ||
         f.constructor_work + f.lease_work > std::numeric_limits<std::uint64_t>::max() - f.read_work ||
         f.constructor_work + f.lease_work + f.read_work > std::numeric_limits<std::uint64_t>::max() - f.stage_work ||
@@ -1424,6 +1433,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             2 * row_map_work(limits_.max_rows_touched) + stage_slot_work() * actions +
             (omit ? omit_zero_families_work(actions) : 0) +
             (omit_uniform ? omit_uniform_policies_work(actions) : 0) + (typed ? typed_stage_work : 0));
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+        if(durable_batch(limits_))charge(128);
+#endif
         const auto seen = lease.observed_.find(id);
         if (seen == lease.observed_.end() || seen->second.reads != limits_.policy_reads_per_row ||
             seen->second.actions != raw_regrets.size())
@@ -1551,6 +1563,44 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
         const auto old_payload=old?old->payload_bits:0;
         const auto old_cells=old?old->cells():TypedCells{};
 #endif
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+        const bool fresh_average=durable_batch(limits_) && cold_ && direct && omit && omit_uniform &&
+            typed && !old && !regret_changed && raw_mass==grid;
+        if(fresh_average) {
+            // The direct raw checks above establish zero signed regret,
+            // absent prior value, and the exact default Q52 average vector.
+            // Typed growth/peak accounting was already performed. Construct
+            // the identical logical retained row without an Entry or six
+            // signed-zero encoding loops. The cold owner still validates and
+            // compacts the complete record before publication.
+            if(!std::ranges::equal(frozen,default_policy(actions)))
+                reject(ErrorKind::arithmetic,"fresh average Stage requires exact implicit policy");
+            const auto& shape=seen->second.shape;
+            cold::Record raw{};
+            cold::put(raw,0,shape.actor);cold::put(raw,8,shape.holding);cold::put(raw,16,shape.ordinal);
+            cold::put(raw,24,shape.source);cold::put(raw,32,shape.actions);
+            std::size_t payload=2048+64*actions;
+            std::uint64_t mass=0;
+            for(std::size_t i=0;i<actions;++i) {
+                const auto unit=frozen[i];
+                if(unit>grid-mass || static_cast<std::size_t>(std::bit_width(unit))>average_width())
+                    reject(ErrorKind::arithmetic,"fresh average Stage exact partition/width");
+                mass+=unit;
+                const auto at=cold::descriptor_bytes+i*cold::action_bytes;
+                cold::put(raw,at+48,unit);cold::put(raw,at+56,unit);
+                payload+=static_cast<std::size_t>(std::bit_width(unit));
+            }
+            if(mass!=grid)reject(ErrorKind::arithmetic,"fresh average Stage exact average mass");
+            const TypedCells counts{0,actions,0};
+            charge_codec(cold_codec_work);
+            cold_->stage(shape,raw);
+            ++cold_projection_.rows;cold_projection_.slots+=actions;
+            cold_projection_.payload+=payload;cold_projection_.cells=cold_projection_.cells+counts;
+            ++cold_pending_rows_;
+            pending_payload_bits_+=payload;pending_slots_+=actions;pending_cells_=pending_cells_+counts;
+            ++receipt_.fresh_average_rows;receipt_.fresh_average_slots+=actions;receipt_.fresh_average_payload+=payload;
+        } else {
+#endif
         Entry next=[&]() -> Entry {
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
             if(decoded)return std::move(*decoded);
@@ -1651,6 +1701,9 @@ inline void Store::stage_impl(EpochLease& lease, RowId id, std::span<const Integ
             // silently changing the legacy retained-row semantics.
             if(old)reject(ErrorKind::arithmetic,"previously retained cold row became empty");
             cold_->stage(seen->second.shape,std::nullopt);
+        }
+#endif
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
         }
 #endif
 #ifdef OPENPOKER_ROLE_COLD_STAGE_LEASE_MARK

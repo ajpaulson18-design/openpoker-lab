@@ -189,7 +189,9 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
     SeededSchedule<Count> schedule(7,first,seed);
     with_checkpoint_owners(model,7,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
         Output out(model.output,dir/(first?"wire48.bin":"wire32.bin"));
-#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+        out.magic("OPLR9E19");
+#elif defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN)
         out.magic("OPLR9E17");
 #elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
         out.magic("OPLR9E16");
@@ -261,6 +263,13 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
             br.sequential_live_bytes,br.sequential_sorted_entries,br.sequential_order_work});
         parent+=resume::sequential_receipt_work;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+        t::require(s.fresh_average_rows<=s.staged_rows && s.fresh_average_slots<=s.staged_slots &&
+            s.fresh_average_payload<=s.fresh_average_rows*4096,"fresh average exact bounded Stage receipt");
+        out.magic("OPLRFA01");
+        words(out,std::array<std::uint64_t,3>{s.fresh_average_rows,s.fresh_average_slots,s.fresh_average_payload});
+        parent+=resume::fresh_average_receipt_work;
+#endif
         parent+=resume::durable_metadata_work;
         t::require(!owner.failed() && x.commits==Count && s.commits==Count && b.commits==Count &&
             s.staged_rows<=quota.row_visits && s.staged_slots<=quota.slot_visits && x.encounters<=quota.encounters &&
@@ -286,7 +295,9 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::remaining_publication);
 #endif
-#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+        publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F19");
+#elif defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN)
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F17");
 #elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F16");
@@ -313,7 +324,9 @@ int main(int argc,char** argv) try {
     t::require(argc==3,"durable trainer bounded request and generation directory required");
 #endif
     Input input{std::filesystem::path(argv[1])};
-#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+#ifdef OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+    input.magic("OPLR9I19");
+#elif defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN)
     input.magic("OPLR9I17");
 #elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
     input.magic("OPLR9I16");
