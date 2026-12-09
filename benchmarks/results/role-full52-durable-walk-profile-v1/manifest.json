@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 682999,
+      "expanded_bytes": 1177127,
+      "file": "observations.zip",
+      "manifest_sha256": "e39f2f9fb47017e18b619954c756541ba13547516db917501f7f6e6033f8636e",
+      "members": 1505,
+      "sha256": "243a68ec82e7db1b90bd13bfe63a476506c00f0ea90282521938973a4557214d"
+    },
+    {
+      "bytes": 143273,
+      "expanded_bytes": 253130,
+      "file": "builds.zip",
+      "manifest_sha256": "b2232d739604abcffa2474faeacf9264c817ddcbd55e2b3a144f7d711e5a95db",
+      "members": 188,
+      "sha256": "1dc24566348d2b7afc6ac63dacd16021d3ce66e7501b78670a3b8b4e4f685f17"
+    },
+    {
+      "bytes": 1646237,
+      "expanded_bytes": 5545662,
+      "file": "objects.zip",
+      "manifest_sha256": "7ba03c4f7e5c96aac2be3d47616156ebe49cb788b4858c3f2102ab32c52c6171",
+      "members": 275,
+      "sha256": "4df0907cd9a25ba45a8d7aa778ef4361b030412df08a8b0ddc6e38f73418b8e7"
+    }
+  ],
+  "exact_shared_objects": 274,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "5284acabd072b583e4566bd8632c5a1756b06f105dde1aac0ca1f33941b70fbb",
+  "scope": "Actual 63-call counterbalanced I17 diagnostic schedule and three exact observer refusal controls. Outer and disjoint inner walk timers, predeclared observer overhead gates, full exact candidate state and raw streams, no quality claim. Includes original exploratory compile failure logs.",
+  "stored_expanded_bytes": 6975919,
+  "version": "role-full52-durable-walk-profile-package-v1"
+}

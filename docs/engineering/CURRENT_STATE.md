@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Exact I17 walk diagnostics, qualification miss
+
+The [sequential T16 walk observer](../role-full52-durable-walk-profile.md)
+reproduces 63 complete independent exact generations and three external
+refusals in its fixed counterbalanced schedule. The disabled/direct and
+active/direct qualification gates miss; all clock observations remain
+archived. Stage, raw serialization, traversal and commit are substantial
+provisional intervals, consistent with the earlier qualified expanded T56
+profiling. No current-path qualified ranking or optimization claim follows.
+
 ### Restricted visible-information sharing quality misses
 
 The [matched eleven-card shared-policy study](../role-proof11-shared-policy-study.md)

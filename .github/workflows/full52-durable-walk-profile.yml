@@ -1,0 +1,69 @@
+name: Full52 sequential walk phase diagnostic
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  full52-walk-profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay original exact walk phase evidence
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_durable_walk_profile > "$RUNNER_TEMP/walk-profile-saved-normal.json"
+          python -B -O -m scripts.replay_role_full52_durable_walk_profile > "$RUNNER_TEMP/walk-profile-saved-optimized.json"
+          cmp "$RUNNER_TEMP/walk-profile-saved-normal.json" "$RUNNER_TEMP/walk-profile-saved-optimized.json"
+      - name: Reproduce exact frozen walk diagnostic schedule
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for item in durable_sequential_timing durable_sequential_walk_profile; do
+            python -B -m scripts.build_role_full52_$item --output-dir "$RUNNER_TEMP/$item"
+          done
+          # Observer overhead is measured; a host-dependent timing miss is not a numerical CI failure.
+          python -B -m scripts.run_role_full52_durable_walk_profile "$RUNNER_TEMP/durable_sequential_timing/native-role-full52-durable-sequential-timing$suffix" "$RUNNER_TEMP/durable_sequential_walk_profile/native-role-full52-durable-sequential-walk-profile$suffix" ../walk-profile-current > "$RUNNER_TEMP/walk-profile-current.log"
+      - name: Retain original native artifacts, receipts and failures
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+          temp=Path(os.environ['RUNNER_TEMP'])
+          out=temp/'walk-profile-evidence'
+          out.mkdir(exist_ok=True)
+          for label in ('walk-profile-current',):
+              study=Path.cwd().parent/label
+              if study.is_dir():
+                  shutil.copytree(study,out/label)
+          for label in ('durable_sequential_timing','durable_sequential_walk_profile'):
+              build=temp/label
+              if build.is_dir():
+                  target=out/label
+                  target.mkdir()
+                  for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                      if (build/name).is_file():
+                          shutil.copyfile(build/name,target/name)
+                  if (build/'source').is_dir():
+                      shutil.copytree(build/'source',target/'source')
+          for pattern in ('walk-profile-*.json','walk-profile-*.log'):
+              for path in temp.glob(pattern):
+                  shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-walk-profile-${{ matrix.os }}
+          path: ${{ runner.temp }}/walk-profile-evidence
+          if-no-files-found: warn
