@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 990025,
+      "expanded_bytes": 1536040,
+      "file": "observations.zip",
+      "manifest_sha256": "dc1bd74c1c738a3383c5002210c5aee0b9c0935fc93a3d6cdb3f946d5edbe5eb",
+      "members": 2003,
+      "sha256": "29e7672f4140325d470fb9e40fbcd4d96a615845ca2d2c278ff24533dfbbd0ed"
+    },
+    {
+      "bytes": 274451,
+      "expanded_bytes": 481054,
+      "file": "builds.zip",
+      "manifest_sha256": "7e4c77a67a6941ff5a86a126f209f5d35dbd8c31f7a69ddf5248799f9892c491",
+      "members": 360,
+      "sha256": "4417ae65f22b698376bb06615e0e2c58b5c44fa42e5aa392317a65a86ec22869"
+    },
+    {
+      "bytes": 1708991,
+      "expanded_bytes": 6072562,
+      "file": "objects.zip",
+      "manifest_sha256": "b7127e59abc707e909b4d0506fc4ba89f905de4668cf60de2740d134ed377596",
+      "members": 286,
+      "sha256": "189df911b51fca0760310367141e3c61f51993ec40ac071e9e30a8216caf0c40"
+    }
+  ],
+  "exact_shared_objects": 285,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "401ed5ae0a652149bae59002ca61502eec757fe4d61d32635e86e308f4f248bf",
+  "scope": "Two nine-call exact absent-prior average-only Stage continuation/refusal matrices and 48 matched sequential/fresh-average observations on identical T32 predecessors. Complete exact raw state and compact record parity, independent eligibility census and additional conservative work reservation. All three matched performance gate outcomes retained.",
+  "stored_expanded_bytes": 8089656,
+  "version": "role-full52-durable-fresh-average-native-package-v1"
+}

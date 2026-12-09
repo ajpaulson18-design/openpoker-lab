@@ -3,6 +3,15 @@
 ## Unified solver foundation in development
 
 
+### Native fresh average-only Stage, speed gate misses
+
+The [I19 specialization](../role-full52-durable-fresh-average-native.md)
+directly constructs the exact cold record for 528 absent-prior average-only
+rows, after all raw/lease/quota checks and without changing numerical state.
+All paired exact matrices and 48 matched processes preserve backing and
+candidate parity. The walk, native total and untimed elapsed gates miss;
+the candidate remains opt-in and its operation counts are not speed gains.
+
 ### Bounded conditional-action control-variate moments
 
 The [envelope-preserving control variate](../role-full52-bounded-control-variate-study.md)
