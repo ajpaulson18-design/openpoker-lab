@@ -1,0 +1,31 @@
+{
+  "status": "original saved replay correctly failed closed at an overstrict wrapper source membership assumption",
+  "source_head": "c4a73c47469408adbdea3b4a677f6624473f31fe",
+  "members": {
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "normal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.stderr": {
+      "bytes": 971,
+      "sha256": "04f9e81e44ed0edcd21aaa78217febd7c03e76f80b102e08b6193fee946eb320"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "optimized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.stderr": {
+      "bytes": 971,
+      "sha256": "04f9e81e44ed0edcd21aaa78217febd7c03e76f80b102e08b6193fee946eb320"
+    }
+  },
+  "numerical_or_artifact_discrepancy_observed": false
+}

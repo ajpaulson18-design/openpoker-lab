@@ -96,10 +96,31 @@ def replay():
                  'fresh_average correctness matrices use exact matched build')
         identities[key]=native,digest(raw)
         native_sources[key]=built
+    # The sequential timed wrapper includes intermediate_timing rather than
+    # the sequential untimed translation unit. Authenticate the exact
+    # intersection and each explicitly named wrapper delta, not an incorrect
+    # subset relation between distinct entry points.
+    common_names=set.intersection(*(set(v) for v in native_sources.values()))
+    seq_untimed={'scripts/build_role_full52_durable_sequential.py',
+                 'tests/native/virtual_role_full52_durable_sequential_probe.cpp'}
+    seq_timed={'scripts/build_role_full52_durable_intermediate_timing.py',
+               'scripts/build_role_full52_durable_sequential_timing.py',
+               'tests/native/virtual_role_full52_durable_intermediate_timing_probe.cpp',
+               'tests/native/virtual_role_full52_durable_sequential_timing_probe.cpp'}
+    expected_wrappers={
+        'sequential-untimed':seq_untimed,
+        'sequential-timed':seq_timed,
+        'fresh_average-untimed':seq_untimed|{'scripts/build_role_full52_durable_fresh_average.py',
+            'tests/native/virtual_role_full52_durable_fresh_average_probe.cpp'},
+        'fresh_average-timed':seq_timed|{'scripts/build_role_full52_durable_fresh_average_timing.py',
+            'tests/native/virtual_role_full52_durable_fresh_average_timing_probe.cpp'},
+    }
     core=native_sources['sequential-untimed']
+    need(len(common_names)==78,'fresh_average exact common native source inventory')
     for key,built in native_sources.items():
-        need(set(core)<=set(built) and all(v==built[n] for n,v in core.items()),
-             'fresh_average same native trainer core '+key)
+        need(set(built)-common_names==expected_wrappers[key] and
+             all(core[n]==built[n] for n in common_names),
+             'fresh_average exact common source and named entry point delta '+key)
     common=identities['sequential-untimed'][0]
     for key,(native,_) in identities.items():
         for name in ('compiler','compiler_sha256','compiler_version','contract','dependency_archive_sha256',
