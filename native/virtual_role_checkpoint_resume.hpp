@@ -189,6 +189,10 @@ inline constexpr std::uint64_t durable_manifest_phase_work(std::size_t indexed) 
     return 4096+64*durable_manifest_bytes(indexed);
 }
 inline constexpr std::uint64_t durable_metadata_work=4096;
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+inline constexpr std::uint64_t sequential_receipt_work=256;
+inline constexpr std::size_t sequential_receipt_bytes=56;
+#endif
 inline constexpr std::size_t durable_output_upper(std::size_t epochs,const state::DurableBatchLimits& plan,Budget32 quota) {
     const auto index_upper=std::min(plan.persistent_rows,plan.prior_indexed+quota.row_visits);
     const auto rows_upper=std::min(index_upper,plan.prior_live+quota.row_visits);
@@ -196,7 +200,11 @@ inline constexpr std::size_t durable_output_upper(std::size_t epochs,const state
     return 200+4096+epochs*(432+32)+48*quota.row_visits+72*quota.slot_visits+
         64*tickets_per_world*epochs+(plan.terminal_export?
             checkpoint::header_bytes+checkpoint::row_bytes*rows_upper+checkpoint::slot_bytes*slots_upper:0)+
-        296+104+(8+epochs*4*8+16)+272+40+budget32_receipt_bytes+24;
+        296+104+(8+epochs*4*8+16)+272+40+budget32_receipt_bytes+24
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        +sequential_receipt_bytes
+#endif
+        ;
 }
 #endif
 inline forecast::Forecast admit_budget32(Budget32 quota={}
@@ -269,6 +277,9 @@ inline forecast::Forecast admit_budget32(Budget32 quota={}
         // and candidate serialization/hash/write. Old bytes are absent for genesis.
         model.parent+=durable_manifest_phase_work(index_upper)+
             (old_bytes?durable_manifest_phase_work(durable.prior_indexed):0)+durable_metadata_work;
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        model.parent+=sequential_receipt_work;
+#endif
         if(durable.terminal_export)model.parent+=128*rows_upper+64*slots_upper;
         model.output=durable_output_upper(epochs,durable,quota);
     }

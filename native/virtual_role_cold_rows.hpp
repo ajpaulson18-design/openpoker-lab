@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN) && (!defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) || !defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION))
+#error "sequential reopen requires the named intermediate durable trainer"
+#endif
 // Exact fixed-row cold backing for the sampled proof9 role directory.
 // This is a storage owner, not a training or quality admission.
 #if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && !defined(OPENPOKER_ROLE_COLD_DURABLE_BATCH)
@@ -345,6 +348,10 @@ struct BatchReceipt {
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
     std::uint64_t restored_census_work=0,restored_shape_visits=0;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+    std::uint64_t sequential_bytes=0,sequential_reads=0,sequential_seeks=0;
+    std::uint64_t sequential_live_bytes=0,sequential_sorted_entries=0,sequential_order_work=0;
+#endif
 };
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
 // Logical Store-family census reconstructed without allocating a numerical row map.
@@ -352,6 +359,12 @@ struct ReopenCensus {
     std::size_t rows=0,slots=0,payload_bits=0,regret_cells=0,average_cells=0,policy_cells=0;
 };
 inline constexpr std::uint64_t reopen_census_row_work=2048,reopen_shape_work=128;
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+// Three stable byte passes sort bounded (<8 MiB) live offsets, using
+// two pointer arrays and one 256-counter table. No numerical row map.
+inline constexpr std::uint64_t sequential_sort_work(std::uint64_t live) {return 8192+128*live;}
+inline constexpr std::uint64_t sequential_order_bytes(std::uint64_t live) {return 2176+16*live;}
+#endif
 inline std::size_t signed_regret_bits(const Record& record,std::size_t at) {
     std::array<std::uint64_t,6> limbs{};
     for(std::size_t i=0;i<limbs.size();++i)limbs[i]=word(record,at+8*i);
@@ -506,22 +519,106 @@ class Owner final {
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
         if(!fresh)f.work+=live*reopen_census_row_work+indexed*reopen_shape_work;
 #endif
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        if(!fresh) {
+            f.work+=sequential_sort_work(live);
+            f.metadata_bytes+=sequential_order_bytes(live);
+        }
+#endif
         f.work+=16*f.file_bytes+640*index_upper+1024;
         require(f.work<=work_cap && f.metadata_bytes<=2*1024*1024 && f.numeric_bytes<=64*1024,
             "cold batch complete independent bounded reservation");
         return f;
     }
-    BatchDigest digest_snapshot(const BatchSnapshot& snap) {
+    static BatchHasher snapshot_hasher(const BatchSnapshot& snap) {
         BatchHasher h;const std::array<unsigned char,16> domain{'O','P','L','-','C','O','L','D','-','B','A','T','C','H','0','1'};h.add(domain);
         h.word(snap.absolute_end);h.word(snap.extent);h.word(snap.live_bytes);h.word(snap.visible);h.word(snap.entries.size());
         for(const auto& e:snap.entries){h.word(e.shape.actor);h.word(e.shape.holding);h.word(e.shape.ordinal);h.word(e.shape.source);
             h.word(e.shape.actions);h.word(e.offset);h.word(e.size);h.word(e.present?1:0);}
+        return h;
+    }
+    BatchDigest digest_snapshot(const BatchSnapshot& snap) {
+        auto h=snapshot_hasher(snap);
         require(std::filesystem::file_size(path_)==snap.extent && std::fseek(file_.get(),0,SEEK_SET)==0,"cold batch exact input extent");
         std::array<unsigned char,4096> buffer{};std::uint64_t left=snap.extent;
         while(left){const auto n=static_cast<std::size_t>(std::min<std::uint64_t>(left,buffer.size()));
             require(std::fread(buffer.data(),1,n,file_.get())==n,"cold batch prefix short read");h.add(std::span(buffer).first(n));left-=n;}
         return h.finish();
     }
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+    void validate_sequential_snapshot(const BatchSnapshot& snap,const BatchDigest& trusted,
+                                      std::vector<const BatchEntry*>& ordered) {
+        static_assert(sizeof(const BatchEntry*)<=8 && sizeof(std::size_t)<=8);
+        require(ordered.size()==snap.visible,"cold sequential exact live offset census");
+        const auto sort_work=sequential_sort_work(snap.visible);
+        charge(sort_work);
+        batch_receipt_.sequential_order_work=sort_work;
+        batch_receipt_.sequential_sorted_entries=ordered.size();
+        std::vector<const BatchEntry*> scratch(ordered.size());
+        for(unsigned shift=0;shift<24;shift+=8) {
+            std::array<std::size_t,256> positions{};
+            for(const auto* entry:ordered) {
+                require(entry->offset < (std::uint64_t{1}<<23),"cold sequential bounded offset");
+                ++positions[(entry->offset>>shift)&255];
+            }
+            std::size_t at=0;
+            for(auto& count:positions) {
+                const auto previous=count;
+                count=at;
+                at+=previous;
+            }
+            require(at==ordered.size(),"cold sequential exact radix census");
+            for(const auto* entry:ordered)scratch[positions[(entry->offset>>shift)&255]++]=entry;
+            ordered.swap(scratch);
+        }
+        // Reject overlapping live extents before reading numerical data.
+        std::uint64_t previous_end=0;
+        for(const auto* entry:ordered) {
+            require(entry->offset>=previous_end && entry->offset<=snap.extent &&
+                entry->size<=snap.extent-entry->offset,"cold sequential overlapping live extent");
+            previous_end=entry->offset+entry->size;
+        }
+        auto hasher=snapshot_hasher(snap);
+        require(std::filesystem::file_size(path_)==snap.extent && std::fseek(file_.get(),0,SEEK_SET)==0,
+            "cold batch exact input extent");
+        ++batch_receipt_.sequential_seeks;
+        std::array<unsigned char,4096> gap_buffer{};
+        std::uint64_t cursor=0;
+        auto read_and_hash=[&](std::span<unsigned char> bytes) {
+            require(!bytes.empty() && bytes.size()<=snap.extent-cursor &&
+                std::fread(bytes.data(),1,bytes.size(),file_.get())==bytes.size(),
+                "cold batch prefix short read");
+            hasher.add(bytes);
+            cursor+=bytes.size();
+            batch_receipt_.sequential_bytes+=bytes.size();
+            ++batch_receipt_.sequential_reads;
+        };
+        auto advance=[&](std::uint64_t end) {
+            require(end>=cursor && end<=snap.extent,"cold sequential monotone prefix");
+            while(cursor<end) {
+                const auto n=static_cast<std::size_t>(std::min<std::uint64_t>(end-cursor,gap_buffer.size()));
+                read_and_hash(std::span(gap_buffer).first(n));
+            }
+        };
+        for(const auto* entry:ordered) {
+            advance(entry->offset);
+            Record raw{};
+            read_and_hash(std::span(raw).first(static_cast<std::size_t>(entry->size)));
+            batch_receipt_.sequential_live_bytes+=entry->size;
+            charge(record_work);
+            ++batch_receipt_.validated_live_records;
+            compact::unpack(raw,static_cast<std::size_t>(entry->size));
+            validate_record(raw,entry->shape,batch_.absolute_start,limits_.holding_count);
+            charge(reopen_census_row_work);
+            batch_receipt_.restored_census_work+=reopen_census_row_work;
+            accumulate_reopen_census(restored_census_,raw,entry->shape);
+        }
+        advance(snap.extent);
+        require(hasher.finish()==trusted,"cold batch trusted digest mismatch");
+        require(cursor==snap.extent && batch_receipt_.sequential_live_bytes==snap.live_bytes &&
+            batch_receipt_.validated_live_records==snap.visible,"cold sequential complete authenticated live prefix");
+    }
+#endif
     void charge_digest(const BatchSnapshot& snap,bool reopen) {
         charge(16*snap.extent+512*snap.entries.size()+1024);
         if(reopen){batch_receipt_.reopen_hash_bytes+=snap.extent;batch_receipt_.reopen_hash_entries+=snap.entries.size();}
@@ -676,7 +773,12 @@ public:
         require(snap.absolute_end==plan.absolute_start && snap.entries.size()<=limits.directory_rows &&
             snap.visible<=snap.entries.size() && snap.live_bytes<=snap.extent,"cold batch snapshot bounds/start");
         pending_.reserve(static_cast<std::size_t>(limits.stage_rows));charge(512);charge_digest(snap,true);
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        std::vector<const BatchEntry*> ordered;
+        ordered.reserve(static_cast<std::size_t>(snap.visible));
+#else
         require(digest_snapshot(snap)==trusted,"cold batch trusted digest mismatch");
+#endif
         std::optional<Key> previous;std::uint64_t live=0,visible=0;
         for(const auto& entry:snap.entries) {
             charge(map_work(limits_.directory_rows)+128);++batch_receipt_.restored_entries;
@@ -688,6 +790,9 @@ public:
                 require(entry.size>=compact::minimum && entry.size<=compact::maximum && entry.offset<=snap.extent &&
                     entry.size<=snap.extent-entry.offset,"cold batch record offset/size");
                 require(visible<snap.visible,"cold batch live validation quota");
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+                ordered.push_back(&entry);
+#else
                 charge(record_work);++batch_receipt_.validated_live_records;
                 Record raw{};require(std::fseek(file_.get(),static_cast<long>(entry.offset),SEEK_SET)==0 &&
                     std::fread(raw.data(),1,static_cast<std::size_t>(entry.size),file_.get())==entry.size,"cold batch live record read");
@@ -697,11 +802,15 @@ public:
                 charge(reopen_census_row_work);batch_receipt_.restored_census_work+=reopen_census_row_work;
                 accumulate_reopen_census(restored_census_,raw,entry.shape);
 #endif
+#endif
                 live+=entry.size;++visible;
             } else require(!entry.offset && !entry.size,"cold batch absent descriptor offset");
             require(directory_.emplace(k,m).second,"cold batch duplicate descriptor");
         }
         require(live==snap.live_bytes && visible==snap.visible,"cold batch exact live census");
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        validate_sequential_snapshot(snap,trusted,ordered);
+#endif
         receipt_.directory=directory_.size();receipt_.peak_directory=receipt_.directory;
         receipt_.visible=visible;receipt_.file_extent=snap.extent;
         append_.committed_extent=snap.extent;append_.live_bytes=live;

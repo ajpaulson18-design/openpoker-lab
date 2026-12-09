@@ -1192,7 +1192,11 @@ public:
             const auto& census=cold_->restored_census();
             const auto initial_work=512+(d.absolute_start?16*d.prior_extent+
                 d.prior_indexed*(512+cold::map_work(d.persistent_rows)+128)+1024+
-                d.prior_live*(cold::record_work+cold::reopen_census_row_work):0);
+                d.prior_live*(cold::record_work+cold::reopen_census_row_work):0)
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+                +(d.absolute_start?cold::sequential_sort_work(d.prior_live):0)
+#endif
+                ;
             const TypedCells cells{census.regret_cells,census.average_cells,census.policy_cells};
             if(cold_->admitted_batch_plan()!=cold_plan(limits_) || cold_->reservation()!=forecast_.backing ||
                 b.work!=initial_work || b.directory!=d.prior_indexed || b.visible!=d.prior_live ||
@@ -1201,6 +1205,11 @@ public:
                 q.reopen_hash_bytes!=d.prior_extent || q.reopen_hash_entries!=d.prior_indexed ||
                 q.restored_entries!=d.prior_indexed || q.validated_live_records!=d.prior_live ||
                 q.restored_census_work!=d.prior_live*cold::reopen_census_row_work ||
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+                q.sequential_bytes!=d.prior_extent || q.sequential_live_bytes!=a.live_bytes ||
+                q.sequential_seeks!=1 || q.sequential_sorted_entries!=d.prior_live ||
+                q.sequential_order_work!=cold::sequential_sort_work(d.prior_live) ||
+#endif
                 q.restored_shape_visits || cold_->restored_shapes_visited() ||
                 census.rows!=d.prior_live || census.slots!=d.prior_slots ||
                 census.payload_bits>forecast_.payload_bits || !cells.fits(typed_committed_limit()))

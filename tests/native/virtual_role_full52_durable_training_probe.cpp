@@ -150,7 +150,9 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
     SeededSchedule<Count> schedule(7,first,seed);
     with_checkpoint_owners(model,7,[&](const auto& source,auto& history,auto& catalog,auto& chance,auto& owner) {
         Output out(model.output,dir/(first?"wire48.bin":"wire32.bin"));
-#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        out.magic("OPLR9E17");
+#elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
         out.magic("OPLR9E16");
 #else
         out.magic("OPLR9E15");
@@ -204,6 +206,12 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
             br.restored_entries,br.validated_live_records,br.restored_census_work,br.restored_shape_visits,snapshot.absolute_end,snapshot.extent,snapshot.live_bytes,snapshot.visible,
             snapshot.entries.size(),raw.size()});
         words(out,digest);
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        out.magic("OPLRSS01");
+        words(out,std::array<std::uint64_t,6>{br.sequential_bytes,br.sequential_reads,br.sequential_seeks,
+            br.sequential_live_bytes,br.sequential_sorted_entries,br.sequential_order_work});
+        parent+=resume::sequential_receipt_work;
+#endif
         parent+=resume::durable_metadata_work;
         t::require(!owner.failed() && x.commits==Count && s.commits==Count && b.commits==Count &&
             s.staged_rows<=quota.row_visits && s.staged_slots<=quota.slot_visits && x.encounters<=quota.encounters &&
@@ -229,7 +237,9 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::remaining_publication);
 #endif
-#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+        publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F17");
+#elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F16");
 #else
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLR9F15");
@@ -246,7 +256,9 @@ int main(int argc,char** argv) try {
 #endif
     t::require(argc==3,"durable trainer bounded request and generation directory required");
     Input input{std::filesystem::path(argv[1])};
-#ifdef OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION
+#ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
+    input.magic("OPLR9I17");
+#elif defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION)
     input.magic("OPLR9I16");
 #else
     input.magic("OPLR9I15");
