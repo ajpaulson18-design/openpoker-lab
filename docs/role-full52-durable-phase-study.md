@@ -27,3 +27,5 @@ Terminal full-policy export is the largest median native phase of the resumed ca
 [Original 48-process evidence](../benchmarks/results/role-full52-durable-phase-study-v1/manifest.json)
 
 Both [saved-only replays](../benchmarks/results/role-full52-durable-phase-study-replay-v1/manifest.json) authenticated the 48 original native calls and reproduced the complete exact observation report and passing predeclared gate.
+
+The subsequent [intermediate continuation witness](role-full52-durable-intermediate-native.md) verifies unchanged live state without terminal output and preserves both its matched elapsed-time gate pass and native consistency miss.

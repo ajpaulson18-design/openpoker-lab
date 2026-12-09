@@ -3,6 +3,16 @@
 ## Unified solver foundation in development
 
 
+### Intermediate continuation without repeated export
+
+The [intermediate I16 witness](../role-full52-durable-intermediate-native.md)
+retains the byte-exact same cold state and 16-transition trajectory
+while deferring terminal numerical export. Two seven-call matrices
+and 48 matched observations reproduce every expected artifact.
+It eliminates 1,095–1,265 terminal reads/seeks and 224,560–260,384
+serialized bytes. The untimed parent elapsed gate passed, while
+the instrumented native faster-pair consistency gate missed.
+
 ### Native full52 four-street continuation
 
 The [native split-batch witness](../role-full52-durable-training-native.md)

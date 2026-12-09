@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 948440,
+      "expanded_bytes": 1451644,
+      "file": "observations.zip",
+      "manifest_sha256": "a2c2559cb8d199e6a8fe74cdf193f4b69670139cd67a2e3734eb6a03c1a99a5a",
+      "members": 1923,
+      "sha256": "bc1bbab6f6d9707ce4766a23e37ef45cbeef56fdb29ccb3054553c481c71fa60"
+    },
+    {
+      "bytes": 260618,
+      "expanded_bytes": 457490,
+      "file": "builds.zip",
+      "manifest_sha256": "eba1ffc4934c549d26fbf72039a5ac5f64fbcb80f472d6ecc5ed5111a02efd8a",
+      "members": 344,
+      "sha256": "3412e3adc2c085008ea884b716809b7cabcaf1079830079206dd9fc310f0da63"
+    },
+    {
+      "bytes": 1721163,
+      "expanded_bytes": 6608047,
+      "file": "objects.zip",
+      "manifest_sha256": "c3840b865f2ca4e0355a9461a684513eb668de6f7a910fc1902e9fb04ff7e921",
+      "members": 276,
+      "sha256": "b2c475a6d612b63d1f75b97639e0295f210353aef38cf9242d5b5e3ed6371831"
+    }
+  ],
+  "exact_shared_objects": 275,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "2a78bf8bc5c002e9fe2ccb584d0cc5f6677fb024456a02c5bf30bf13517f1c0d",
+  "scope": "Two seven-call exact intermediate continuation/refusal matrices and 48 matched terminal/intermediate continuation observations over independently authenticated T32 predecessors. Every raw transition and complete cold generation matches independently reconstructed evidence. Full policy export is deferred in I16; all existing caps unchanged. Preserve both measured speed gates and limits.",
+  "stored_expanded_bytes": 8517181,
+  "version": "role-full52-durable-intermediate-native-package-v1"
+}

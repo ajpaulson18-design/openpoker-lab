@@ -38,3 +38,5 @@ The integrated checkpoint lifecycle establishes exact bounded native numerical c
 Both [saved-only replays](../benchmarks/results/role-full52-durable-training-native-replay-v1/manifest.json) authenticated 56 original native exits and the original pre-execution launcher refusal, reproducing identical mathematical reports and the complete earlier 118-artifact regression.
 
 The subsequent [direct native phase observation](role-full52-durable-phase-study.md) confirms terminal export is the largest median phase on the T16 continuation and measures cold reopen separately from the training walk.
+
+The published [55d1d9f revision](https://github.com/ajpaulson18-design/openpoker-lab/commit/55d1d9f6a6aa40e4f1ffe0d7c3cb4c8d7e9f53db) completed all 72 workflow runs successfully, including the [full-deck native continuation](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147119448), [phase measurement](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147118857) and [cold checkpoint process](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48147119599).
