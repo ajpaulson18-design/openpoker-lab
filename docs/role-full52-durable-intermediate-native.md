@@ -21,3 +21,5 @@ The predeclared untimed parent elapsed gate required median intermediate/termina
 Deferring export is a justified lifecycle improvement for repeated batches, because the exact retained numerical generation is available to a separate quality/export operation. The admitted continuation remains a named T32+16 experiment. A production generation protocol needs exclusive writer ownership, authenticated atomic publication and recovery, and further measured work on bounded scalable disk indexing, reopen, lifetime arithmetic and sample efficiency.
 
 [Original paired correctness and timing evidence](../benchmarks/results/role-full52-durable-intermediate-native-v1/manifest.json)
+
+Both [saved-only replays](../benchmarks/results/role-full52-durable-intermediate-native-replay-v1/manifest.json) authenticated all 62 original process exits and reconstructed the exact paired mathematical reports, including both elapsed-time gate outcomes.
