@@ -3,6 +3,18 @@
 ## Unified solver foundation in development
 
 
+### Bounded control-variate changed training, quality gate miss
+
+The [matched proof11 corrected training study](../role-proof11-control-variate-training-study.md)
+changes only sampled value estimates, preserving all exact visible keys,
+chance streams, frozen choices within each walk, centered raw updates and
+D365 arithmetic. Independent integer Stage reconstruction matches every
+epoch. Full legal-response average quality improves in two seeds but
+worsens in the third; the median and per-seed gate both miss. The separate
+conditional variance proof stands, but the candidate is not promoted to
+native training. Exact quality and all trajectory/control evidence remain
+archived.
+
 ### Native fresh average-only Stage, speed gate misses
 
 The [I19 specialization](../role-full52-durable-fresh-average-native.md)
