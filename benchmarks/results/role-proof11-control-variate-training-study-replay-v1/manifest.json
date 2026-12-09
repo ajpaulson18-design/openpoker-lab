@@ -1,0 +1,36 @@
+{
+  "status": "paired exact corrected training source and trajectory audits passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 23499,
+      "sha256": "9a4a794c27347670896d4ec9219c11517cdf81b5a9110961ea3e704535fbf459"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 23499,
+      "sha256": "9a4a794c27347670896d4ec9219c11517cdf81b5a9110961ea3e704535fbf459"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "9a4a794c27347670896d4ec9219c11517cdf81b5a9110961ea3e704535fbf459",
+  "original_study_exits_per_replay": 2,
+  "all_raw_training_updates_recomputed": true,
+  "recorded_quality_scalars_recombined": true,
+  "quality_scalars_freshly_recomputed": false,
+  "average_quality_improvement_gate": false,
+  "native_calls_during_replay": 0
+}
