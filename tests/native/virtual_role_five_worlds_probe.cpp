@@ -333,7 +333,7 @@ int OPENPOKER_ROLE_FIVE_WORLD_ENTRY(int argc,char** argv) {
 #endif
 #ifdef OPENPOKER_ROLE_PHASE_DIAGNOSTICS
         namespace phase=openpoker::virtual_role_phase_diagnostics;
-#if defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32) || defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T56)
+#if defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T16) || defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T32) || defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T56)
         // Named sampled diagnostic targets compile this historical entry
         // without invoking it. The sampled entry owns the active recorder.
         static_assert(leased);

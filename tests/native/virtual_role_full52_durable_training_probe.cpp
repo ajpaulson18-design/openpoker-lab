@@ -14,6 +14,9 @@
 #define OPENPOKER_ROLE_COLD_TRAINING_ENTRY openpoker_preserved_durable_cold_main
 #include "virtual_role_proof9_cold_training_probe.cpp"
 #include "../../native/virtual_role_durable_snapshot.hpp"
+#if defined(OPENPOKER_ROLE_DURABLE_WALK_PROFILE) && (!defined(OPENPOKER_ROLE_DURABLE_PHASE_TIMING) || !defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN) || !defined(OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T16))
+#error "durable walk observer requires the named sequential T16 timing target"
+#endif
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
 #include <chrono>
 #endif
@@ -71,6 +74,39 @@ private:
     Phase active_=Phase::request;
     std::array<std::int64_t,static_cast<std::size_t>(Phase::count)> elapsed_{};
 };
+#endif
+
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+namespace phase=openpoker::virtual_role_phase_diagnostics;
+class DurableWalkProfile final {
+    phase::Recorder recorder_{};
+    phase::Clock::time_point origin_{};
+    std::uint64_t whole_ns_=0;
+    bool enabled_=false;
+public:
+    explicit DurableWalkProfile(bool enabled):enabled_(enabled) {}
+    void begin() {
+        if(enabled_) {
+            origin_=phase::Clock::now();
+            recorder_.start(origin_);
+        }
+    }
+    phase::Recorder* active() {return enabled_?&recorder_:nullptr;}
+    void finish() {
+        if(enabled_) {
+            const auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(phase::Clock::now()-origin_).count();
+            t::require(elapsed>0 && static_cast<std::uint64_t>(elapsed)<=phase::maximum_ns,"durable walk observer elapsed bound");
+            whole_ns_=static_cast<std::uint64_t>(elapsed);
+        }
+    }
+    void emit() const {if(enabled_)recorder_.emit(std::cerr,whole_ns_);}
+    static void admit(const f::Forecast& model) {
+        t::require(model.work<=t::work_cap-phase::work && model.entries<=t::entries_cap-phase::entries &&
+            model.payload<=t::payload_cap-phase::payload_bits && phase::output_bytes<=4096,
+            "durable walk observer separate bounded admission");
+    }
+};
+static_assert(sizeof(DurableWalkProfile)<=2048);
 #endif
 
 std::array<unsigned char,32> identity_digest(std::string_view label) {
@@ -144,6 +180,9 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         ,DurablePhaseTiming& timing
 #endif
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+        ,DurableWalkProfile& profile
+#endif
         ) {
     const auto first=plan.absolute_start;
     const auto ending=first+Count;
@@ -167,7 +206,17 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::walk);
 #endif
-        write_seeded_worlds(out,source,history,owner,model,schedule,parent,static_cast<unsigned>(first+1));
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+        static_assert(Count==phase::epochs);
+        profile.begin();
+        {
+            phase::Scope observer(profile.active());
+#endif
+            write_seeded_worlds(out,source,history,owner,model,schedule,parent,static_cast<unsigned>(first+1));
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+        }
+        profile.finish();
+#endif
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::terminal_export_receipt);
 #endif
@@ -250,11 +299,19 @@ void train_batch(const std::filesystem::path& dir,const Plan& plan,const durable
 int main(int argc,char** argv) try {
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
     DurablePhaseTiming timing;
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+    const bool profile_enabled=argc==4 && std::string_view(argv[3])=="--profile-phases";
+    DurableWalkProfile walk_observer(profile_enabled);
+#endif
     // Include the existing request and all owner-local cleanup before emitting
     // timing. The untimed translation unit retains its original scope.
     {
 #endif
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+    t::require(argc==3 || profile_enabled,"durable walk observer explicit request, directory and optional flag");
+#else
     t::require(argc==3,"durable trainer bounded request and generation directory required");
+#endif
     Input input{std::filesystem::path(argv[1])};
 #ifdef OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN
     input.magic("OPLR9I17");
@@ -324,6 +381,9 @@ int main(int argc,char** argv) try {
         plan.prior_indexed=snap.entries.size();plan.prior_live=snap.visible;plan.prior_extent=snap.extent;
         for(const auto& entry:snap.entries)if(entry.present)plan.prior_slots+=entry.shape.actions;
         const auto model=resume::admit_durable_batch(count,plan,quota);
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+        DurableWalkProfile::admit(model);
+#endif
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
         timing.mark(DurablePhaseTiming::Phase::cold_open);
 #endif
@@ -336,11 +396,17 @@ int main(int argc,char** argv) try {
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
             ,timing
 #endif
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+            ,walk_observer
+#endif
             );
     }
 #ifdef OPENPOKER_ROLE_DURABLE_PHASE_TIMING
     }
     timing.finish();
+#endif
+#ifdef OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+    walk_observer.emit();
 #endif
     return 0;
 } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 2;}

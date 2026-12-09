@@ -1,0 +1,4 @@
+#define OPENPOKER_ROLE_DURABLE_WALK_PROFILE
+#define OPENPOKER_ROLE_PHASE_DIAGNOSTICS
+#define OPENPOKER_ROLE_PHASE_DIAGNOSTICS_T16
+#include "virtual_role_full52_durable_sequential_timing_probe.cpp"
