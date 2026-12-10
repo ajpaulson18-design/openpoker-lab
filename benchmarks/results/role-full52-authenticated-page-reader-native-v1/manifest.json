@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 7188026,
+      "expanded_bytes": 8168380,
+      "file": "observations.zip",
+      "manifest_sha256": "de7459ca240f0ffe3dfa6b1b99bf1d38aa31dd049a2c2524b674dc2224c2d293",
+      "members": 11426,
+      "sha256": "c84dac037adbfde9cc65166b5f58d84884563c6239caa6789e0cd78b3771bc0b"
+    },
+    {
+      "bytes": 18908,
+      "expanded_bytes": 38318,
+      "file": "builds.zip",
+      "manifest_sha256": "fa14734ff92c0de38161e0718b82b00d94d2b758a21383384b281e5b040432dd",
+      "members": 21,
+      "sha256": "49a0760456ef124b540b177a02da28bd00403d29b55fba0666cec77a1ca08741"
+    },
+    {
+      "bytes": 1960673,
+      "expanded_bytes": 4720373,
+      "file": "objects.zip",
+      "manifest_sha256": "2547e4ca2986a30e9d5b11ce76fb275b37c7edc5be659d4edad43812cbbdeefe",
+      "members": 668,
+      "sha256": "4735af64367da64c5338a9e4f89df2db70d40ec228c1cdcdf20f30b92b86ad96"
+    }
+  ],
+  "exact_shared_objects": 667,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "b22fa104428c90d67d8f00b520f65924688fabfd6151c75331e1fb0718f5f3c0",
+  "scope": "Paired source-frozen strict native read-only authenticated page index matrices: 1880 actual historical Stage queries per mode, exact accessed records and generation/lookup receipts, ten refusal and two scope/absence controls, immutable prior and after directories. Read-only logical I/O, not a writer, training admission, full prefix audit, or power-loss certificate.",
+  "stored_expanded_bytes": 12927071,
+  "version": "role-full52-authenticated-page-reader-native-package-v1"
+}

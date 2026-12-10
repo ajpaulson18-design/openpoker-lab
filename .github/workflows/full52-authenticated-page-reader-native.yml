@@ -1,0 +1,63 @@
+name: Native read-only authenticated full52 page index
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  authenticated-page-reader:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Reconstruct saved actual native byte-exact results
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_authenticated_page_reader_native > "$RUNNER_TEMP/page-reader-saved-normal.json"
+          python -B -O -m scripts.replay_role_full52_authenticated_page_reader_native > "$RUNNER_TEMP/page-reader-saved-optimized.json"
+          cmp "$RUNNER_TEMP/page-reader-saved-normal.json" "$RUNNER_TEMP/page-reader-saved-optimized.json"
+      - name: Build and independently reproduce historical native reads and refusals
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_authenticated_page_reader --output-dir "$RUNNER_TEMP/page-reader"
+          python -B -m scripts.run_role_authenticated_page_reader "$RUNNER_TEMP/page-reader/native-role-authenticated-page-reader$suffix" ../page-reader-current-normal > "$RUNNER_TEMP/page-reader-current-normal.log"
+          python -B -O -m scripts.run_role_authenticated_page_reader "$RUNNER_TEMP/page-reader/native-role-authenticated-page-reader$suffix" ../page-reader-current-optimized > "$RUNNER_TEMP/page-reader-current-optimized.log"
+          cmp ../page-reader-current-normal/result.json ../page-reader-current-optimized/result.json
+      - name: Retain exact native artifacts and failure receipts
+        if: always()
+        shell: python
+        run: |
+          import os
+          import shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          out=temp/'page-reader-evidence'
+          out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              study=Path.cwd().parent/f'page-reader-current-{mode}'
+              if study.is_dir(): shutil.copytree(study,out/study.name)
+          build=temp/'page-reader'
+          if build.is_dir():
+              target=out/'build'
+              target.mkdir()
+              for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (build/name).is_file(): shutil.copyfile(build/name,target/name)
+              if (build/'source').is_dir(): shutil.copytree(build/'source',target/'source')
+          for pattern in ('page-reader-*.json','page-reader-*.log'):
+              for path in temp.glob(pattern): shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authenticated-page-reader-${{ matrix.os }}
+          path: ${{ runner.temp }}/page-reader-evidence
+          if-no-files-found: warn

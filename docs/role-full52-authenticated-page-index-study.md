@@ -41,3 +41,5 @@ The source-frozen study preserves both complete original exact reports and each 
 [Original exact studies and native handoff](../benchmarks/results/role-full52-authenticated-page-index-study-v1/manifest.json). Replay with `python -B -m scripts.replay_role_full52_authenticated_page_index_study` and the optimized equivalent.
 
 Both saved reconstruction commands exited successfully with identical 146,501-byte output (SHA-256 `ec063f406bce5c6d3bd0a595ebab0bddce80c42b609b00a0a11c3cd5265c1fa`) and empty stderr. [Saved replay receipts](../benchmarks/results/role-full52-authenticated-page-index-study-replay-v1/manifest.json).
+
+The [subsequent native read-only probe](role-full52-authenticated-page-reader-native.md) reproduces the exact historical query results under both lookup modes and distinguishes isolated read-only I/O savings from the lack of an update-inclusive reduction.
