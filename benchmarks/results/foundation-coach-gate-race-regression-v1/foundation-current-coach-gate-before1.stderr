@@ -1,0 +1,17 @@
+test_completed_current_coach_releases_gate_before_transport_finishes (tests.test_current_coach.CurrentCoachHTTPTests.test_completed_current_coach_releases_gate_before_transport_finishes) ... FAIL
+
+======================================================================
+FAIL: test_completed_current_coach_releases_gate_before_transport_finishes (tests.test_current_coach.CurrentCoachHTTPTests.test_completed_current_coach_releases_gate_before_transport_finishes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\pauls\Documents\Codex\2026-10-26\files-pasted-by-the-user-i\work\dyprofile-repo\tests\test_current_coach.py", line 130, in test_completed_current_coach_releases_gate_before_transport_finishes
+    second = self.post(self.current_path(), self.current_body(), external=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pauls\Documents\Codex\2026-10-26\files-pasted-by-the-user-i\work\dyprofile-repo\tests\test_current_coach.py", line 95, in post
+    self.assertEqual(status, 200, result)
+AssertionError: 429 != 200 : {'error': 'A coach request is already running. Try again shortly.', 'code': 'coach_busy'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.834s
+
+FAILED (failures=1)

@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import threading
 import unittest
+from unittest.mock import patch
 import uuid
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -219,6 +220,33 @@ class CoachRequestTests(unittest.TestCase):
                 self.assertTrue(result["retryable"])
                 self.assertNotIn("sensitive fake exception", json.dumps(result))
         self.assertEqual(self.selector.mode, "unexpected_error")
+
+    def test_completed_coach_computation_releases_gate_before_transport_finishes(self):
+        # The client can read the full Content-Length response before the
+        # previous handler returns from its transport write. Keep that handler
+        # paused after writing the first result to deterministically exercise
+        # the follow-up request, independent of thread scheduling speed.
+        handler = self.server.RequestHandlerClass
+        original = handler.respond
+        sent = threading.Event()
+        release = threading.Event()
+
+        def paused_response(request, value, status=200, content_type="application/json"):
+            original(request, value, status, content_type)
+            if request.path == self.coach_path() and status == 200 and not sent.is_set():
+                sent.set()
+                release.wait(5)
+
+        with patch.object(handler, "respond", paused_response):
+            try:
+                first = self.post_raw(self.coach_path(), self.body(), external=True)
+                self.assertEqual(first["status"], "ready")
+                self.assertTrue(sent.wait(2))
+                second = self.post_raw(self.coach_path(), self.body(), external=True)
+                self.assertEqual(second["status"], "ready")
+                self.assertEqual(len(self.selector.calls), 2)
+            finally:
+                release.set()
 
     def test_coach_gate_is_separate_from_gameplay_admission(self):
         self.selector.mode = "block"

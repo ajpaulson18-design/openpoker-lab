@@ -1,0 +1,52 @@
+{
+  "status": "two-deterministic-pre-fix-refusals-38-related-tests-pass-after-fix",
+  "scope": "Narrow unrelated full-CI gate correction; no solver changes or changed admission for simultaneously running coach computations. Both tests pause the response transport after sending the full response to prove the stale busy race independently of scheduling.",
+  "observed_ci_failure": {
+    "head": "01fde6fd73c044ee98c9384c75337efff7bde9ac",
+    "workflow_run": 48392146106,
+    "job": 148618636151,
+    "test": "test_invalid_provider_plans_refusal_and_network_errors_use_safe_fallback",
+    "http_status": 429,
+    "url": "https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48392146106/job/148618636151"
+  },
+  "pre_fix_server_head": "660c7bceae3820182be7e8660a98e57075fe05bb",
+  "test_command": "python -B -m unittest tests.test_coach_request tests.test_current_coach tests.test_coach_conversation tests.test_current_coach_conversation -v",
+  "files": {
+    "foundation-coach-gate-before1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "foundation-coach-gate-before1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "foundation-coach-gate-before1.stderr": {
+      "bytes": 2609,
+      "sha256": "85e249cbc02b763c1ad1732708f6094d5103a151335404d7d05b23b26dbe9225"
+    },
+    "foundation-current-coach-gate-before1.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "foundation-current-coach-gate-before1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "foundation-current-coach-gate-before1.stderr": {
+      "bytes": 1372,
+      "sha256": "659e3d8e75c4d2a73fc4a5d8d4790db41926659ed02c73e65be22f9bbfc7aaa0"
+    },
+    "foundation-coach-gate-after1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "foundation-coach-gate-after1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "foundation-coach-gate-after1.stderr": {
+      "bytes": 7560,
+      "sha256": "a1cf336e7f62526be36f2ce5246eb412b8018c1468fe13f49022e157b73f2092"
+    }
+  }
+}
