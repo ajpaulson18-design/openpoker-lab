@@ -1,0 +1,29 @@
+name: Exact full52 address-bound packed page log
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  addressed-page-log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify exact byte-preserving Git packet transport
+        run: python -B -m scripts.validate_paged_evidence_transport
+      - name: Independently replay exact addressed page log and complete generation/delta handoff artifacts
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_addressed_page_log_study > "$RUNNER_TEMP/addressed-page-log-normal.json"
+          python -B -O -m scripts.replay_role_full52_addressed_page_log_study > "$RUNNER_TEMP/addressed-page-log-optimized.json"
+          cmp "$RUNNER_TEMP/addressed-page-log-normal.json" "$RUNNER_TEMP/addressed-page-log-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-addressed-page-log-study
+          path: ${{ runner.temp }}/addressed-page-log-*.json
+          if-no-files-found: warn

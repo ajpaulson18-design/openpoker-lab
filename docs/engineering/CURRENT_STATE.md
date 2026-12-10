@@ -3,6 +3,28 @@
 ## Unified solver foundation in development
 
 
+### Packed-page log and exact evidence transport
+
+The [address-bound packed page-log model](../role-full52-addressed-page-log-study.md)
+keeps the same actual Stage keys, complete numeric state, 4 KiB page
+geometry and eight-page cache. Physical child references bind the
+address, digest, range and aggregate; each generation binds its original
+game/profile/seed, exact row/page extents, predecessor and appended delta
+digests. The matched historical combined trace preserves page counts and
+record reads but increases page traffic by a few percent. It removes the
+structural one-file-per-page requirement, not the total descriptor
+footprint. The exact full52 suit-orbit index alone would require roughly
+88–99 TB for one fully materialized snapshot even before the numeric
+backing and old generations; the 850,866-row eleven-card support is
+already around 109–122 MB. These are forecast wire bounds, not admission.
+
+The latest published V1 native paging results both passed their Linux
+workflow jobs. Their Windows saved replays failed closed at the original
+literal manifest pins. The [transport regression evidence](../../benchmarks/results/role-paged-evidence-transport-regression-v1/manifest.json)
+reproduces the precise auto-CRLF transformation of both committed
+manifest blobs and verifies that exact non-text Git attributes restore
+the original bytes and SHA-256 pins, without weakening authentication.
+
 ### Native paged row-state ownership primitives
 
 The [authenticated read-only native page index](../role-full52-authenticated-page-reader-native.md)

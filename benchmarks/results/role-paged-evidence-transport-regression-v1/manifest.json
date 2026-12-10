@@ -1,0 +1,62 @@
+{
+  "status": "proved-autocrlf-conversion-causes-pin-refusal-and-raw-attribute-restores-original-bytes",
+  "prior_head": "5a96ddf70f97aa9e99aa4095797112c53b7b005c",
+  "failed_windows_jobs": [
+    {
+      "workflow_run": 48582815007,
+      "job": 149280941998,
+      "name": "Native read-only authenticated full52 page index"
+    },
+    {
+      "workflow_run": 48582809745,
+      "job": 149280928972,
+      "name": "Native staged immutable full52 page construction"
+    }
+  ],
+  "failure": "ValueError: joint CPU literal packet pin: manifest.json",
+  "ubuntu_jobs_success": [
+    149280942608,
+    149280928290
+  ],
+  "underlying_original_packet_bytes_changed": false,
+  "before": {
+    "role-full52-authenticated-page-reader-native-v1": {
+      "blob_bytes": 1710,
+      "blob_sha256": "f5cff730dbf2660ed7013d41c2c2f6c0d9069487fd5b2e500bb00d3963cd70c6",
+      "autocrlf_checkout_bytes": 1750,
+      "autocrlf_checkout_sha256": "19e5f03ed746d2ad131df1569c7e2aa4910d66d0052e910a42365ec740b9da30",
+      "equals_original_blob": false,
+      "checkout_exact_CRLF_conversion": true,
+      "attributes": "benchmarks/results/role-full52-authenticated-page-reader-native-v1/manifest.json: text: unspecified"
+    },
+    "role-full52-authenticated-page-cow-native-v1": {
+      "blob_bytes": 1750,
+      "blob_sha256": "bb5d96e27c5c851aaae6c5f1102f635956e5df02a5e329d29432a3f202f80dae",
+      "autocrlf_checkout_bytes": 1790,
+      "autocrlf_checkout_sha256": "487d95c8a973b8b80029962015dda82908cdd7ad1c86b98d9e9406b1ecc0bab5",
+      "equals_original_blob": false,
+      "checkout_exact_CRLF_conversion": true,
+      "attributes": "benchmarks/results/role-full52-authenticated-page-cow-native-v1/manifest.json: text: unspecified"
+    }
+  },
+  "after": {
+    "role-full52-authenticated-page-reader-native-v1": {
+      "blob_bytes": 1710,
+      "blob_sha256": "f5cff730dbf2660ed7013d41c2c2f6c0d9069487fd5b2e500bb00d3963cd70c6",
+      "autocrlf_checkout_bytes": 1710,
+      "autocrlf_checkout_sha256": "f5cff730dbf2660ed7013d41c2c2f6c0d9069487fd5b2e500bb00d3963cd70c6",
+      "equals_original_blob": true,
+      "checkout_exact_CRLF_conversion": false,
+      "attributes": "benchmarks/results/role-full52-authenticated-page-reader-native-v1/manifest.json: text: unset"
+    },
+    "role-full52-authenticated-page-cow-native-v1": {
+      "blob_bytes": 1750,
+      "blob_sha256": "bb5d96e27c5c851aaae6c5f1102f635956e5df02a5e329d29432a3f202f80dae",
+      "autocrlf_checkout_bytes": 1750,
+      "autocrlf_checkout_sha256": "bb5d96e27c5c851aaae6c5f1102f635956e5df02a5e329d29432a3f202f80dae",
+      "equals_original_blob": true,
+      "checkout_exact_CRLF_conversion": false,
+      "attributes": "benchmarks/results/role-full52-authenticated-page-cow-native-v1/manifest.json: text: unset"
+    }
+  }
+}

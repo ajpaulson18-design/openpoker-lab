@@ -19,6 +19,8 @@ jobs:
           python-version: '3.13'
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
+      - name: Verify exact byte-preserving Git packet transport
+        run: python -B -m scripts.validate_paged_evidence_transport
       - name: Reconstruct saved actual native byte-exact results
         shell: bash
         run: |
