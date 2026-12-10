@@ -10,6 +10,7 @@ PACKETS=(
     'scripts.replay_role_full52_authenticated_page_reader_native',
     'scripts.replay_role_full52_authenticated_page_cow_native',
     'scripts.replay_role_full52_addressed_page_log_study',
+    'scripts.replay_role_full52_addressed_page_log_native',
 )
 
 

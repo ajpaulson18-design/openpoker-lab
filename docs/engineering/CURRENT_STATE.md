@@ -5,6 +5,18 @@
 
 ### Packed-page log and exact evidence transport
 
+The [native shared-cache addressed page log](../role-full52-addressed-page-log-native.md)
+reproduces the exact packed reference in both source-frozen modes: 940
+actual Stage lookups and 48 epoch updates per mode, all raw append and
+generation bytes, same prior numeric records, nineteen exact refusals,
+and the explicit off-path and dedup success controls. Stream-level
+receipts count two page and two row stream opens per main process,
+including actual prefix and suffix reads. This is a native staged
+storage primitive, not an integrated trainer or speed claim. The next
+gate is exclusive current-generation publication with real process
+crash/restart tests, followed by a versioned root-trusted admission
+path that retains the legacy full History/record census contract.
+
 The [address-bound packed page-log model](../role-full52-addressed-page-log-study.md)
 keeps the same actual Stage keys, complete numeric state, 4 KiB page
 geometry and eight-page cache. Physical child references bind the
