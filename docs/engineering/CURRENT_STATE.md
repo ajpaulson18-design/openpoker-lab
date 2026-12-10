@@ -3,6 +3,40 @@
 ## Unified solver foundation in development
 
 
+### Native paged row-state ownership primitives
+
+The [authenticated read-only native page index](../role-full52-authenticated-page-reader-native.md)
+reproduces 940 historical Stage queries in both lookup modes, per
+validation mode, with exact accessed compact records and bounded page/census
+receipts. The negative filter lowers isolated read-only page bytes by
+approximately 55–62%, but the previous combined lookup-and-upsert study
+did not reduce page bytes. The [native staged COW builder](../role-full52-authenticated-page-cow-native.md)
+independently audits 48 actual epoch transitions per mode and reproduces
+the exact successor pages, row append segments and root frames. Both actual
+native matrices agree and predecessor bytes are immutable. The native fixed
+cache owners are bounded, but the experimental one-file-per-page design
+cannot be extrapolated to realistic persistent size. The next storage gate
+is a packed immutable-prefix page log, address-and-hash-bound references,
+and a trusted generation binding both row and page extents, followed by
+exclusive publication/recovery and actual native trainer integration.
+None of these isolated primitives promotes full-game quality, lifetime,
+OS durability or compute throughput.
+
+### Foundation PR lineage check
+
+At native COW source revision `92f1e3551117d16918109c60ee8c885675bd62ce`,
+GitHub head ancestry confirms the current [draft foundation PR #337](https://github.com/ajpaulson18-design/openpoker-lab/pull/337)
+contains the heads of the original [training-profile PR #313](https://github.com/ajpaulson18-design/openpoker-lab/pull/313),
+and PRs #315, #318, #322, #324, #325, #326, #329, #330, #331 and #335.
+The [history compiler diagnostic PR #333](https://github.com/ajpaulson18-design/openpoker-lab/pull/333)
+is a sibling rather than an ancestor; its original failure/diagnostic
+evidence remains on that PR. The current branch already uses a concrete
+named recursive comparison with an array board contract and additional
+named traversal controls; the [native public History conformance run](https://github.com/ajpaulson18-design/openpoker-lab/actions/runs/48392146297)
+succeeded on the earlier page-study revision. This is lineage/evidence,
+not a merge of any outstanding PR into main.
+
+
 ### Exact immutable authenticated page-index reference
 
 The [paged index study](../role-full52-authenticated-page-index-study.md)

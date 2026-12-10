@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 4365052,
+      "expanded_bytes": 7357268,
+      "file": "observations.zip",
+      "manifest_sha256": "4e8a397a18772681fc5b23ca0d06982de27803c789e89288559d8a451d4f7ff1",
+      "members": 5989,
+      "sha256": "479073542cc69364c4076bcd990a5db6217e6fc8a15ee999efd134ddff162d69"
+    },
+    {
+      "bytes": 18992,
+      "expanded_bytes": 37846,
+      "file": "builds.zip",
+      "manifest_sha256": "4285d77ffb32562ae52afb46c78fceb74591bc8b73c98ade92efc6ba2520659d",
+      "members": 22,
+      "sha256": "1a718826cc06c81f45cde3bdf1df9cb9d2a4b0f1803d266cc2895a1417c566d9"
+    },
+    {
+      "bytes": 1935990,
+      "expanded_bytes": 4390653,
+      "file": "objects.zip",
+      "manifest_sha256": "fbc8bdee22b0aa5f9d54f4decb57abe9ec7a96fd58f1e255c09f7dba5c0c9659",
+      "members": 706,
+      "sha256": "0b0e1f203261edfa3b7ebddd1f59d72e5cc17399a11929cffc6dfcdfbc54bd36"
+    }
+  ],
+  "exact_shared_objects": 705,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "b601b46557964b133e153ceb1105290bbaa6801af41aa759e92f01a2892d7fe4",
+  "scope": "Two strict source-frozen native 17-process COW staging matrices, 48 actual historical T32-to-T48 epoch transitions per validation mode, exact immutable new page objects, row append segments and root-bound generation frames, per-epoch independent full numeric audits, scope/dedup controls and exact refusals. Not an exclusive writer, atomic publisher, crash recovery, packed addressed page log or native trainer.",
+  "stored_expanded_bytes": 11785767,
+  "version": "role-full52-authenticated-page-cow-native-package-v1"
+}
