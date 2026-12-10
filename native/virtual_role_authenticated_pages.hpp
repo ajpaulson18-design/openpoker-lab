@@ -285,6 +285,9 @@ class Reader final {
         Slot* selected=nullptr;
         for(auto& slot:cache_)if(!slot.used){selected=&slot;break;}
         if(!selected)selected=&*std::min_element(cache_.begin(),cache_.end(),[](const Slot& a,const Slot& b){return a.age<b.age;});
+        // A failed read or authentication must not leave an old trusted Ref
+        // associated with partially replaced raw cache bytes.
+        selected->used=false;
         selected->page.size=read_file(directory_/"pages"/(hex(ref.digest)+".bin"),selected->page.raw,header+1);
         validate_page(selected->page,ref);
         selected->used=true;selected->age=clock_;
