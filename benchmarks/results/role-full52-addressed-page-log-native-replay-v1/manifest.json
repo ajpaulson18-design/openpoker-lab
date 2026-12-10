@@ -1,0 +1,36 @@
+{
+  "status": "verified-paired-saved-exact-native-addressed-page-log-replay",
+  "source_study": "role-full52-addressed-page-log-native-v1",
+  "native_calls_during_replay": 0,
+  "original_native_exits": 48,
+  "modes": [
+    "normal",
+    "optimized"
+  ],
+  "files": {
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "normal.stdout": {
+      "bytes": 14980,
+      "sha256": "c7d2446eba9ab22f95a18228592d5ea6234cd7ffd24d9be6d30c62e0b6fa8609"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 14980,
+      "sha256": "c7d2446eba9ab22f95a18228592d5ea6234cd7ffd24d9be6d30c62e0b6fa8609"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

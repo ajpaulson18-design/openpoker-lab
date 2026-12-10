@@ -38,3 +38,5 @@ Reconstruct from the saved process evidence without invoking any original execut
     python -B -O -m scripts.replay_role_full52_addressed_page_log_native
 
 This probe uses a fresh isolated staging directory; stream flush is not an exclusive writer, an atomic current-generation pointer, an OS durability or power-loss guarantee. The next production gate must bind the current trusted game/arithmetic/History contract and exact prior generation, validate new shapes and aggregate admissions, publish under an actual exclusive writer lock, and exercise real process crash boundaries. The legacy trainer's full restored-shape and full-census admission remains intact. No native trained-policy quality, lifetime extension, broader game admission or timing claim is established by this staged COW/lookup witness.
+
+Both saved independent reconstructions exited zero with identical 14980-byte reports (SHA-256 `c7d2446eba9ab22f95a18228592d5ea6234cd7ffd24d9be6d30c62e0b6fa8609`) and empty stderr. [Original saved replay receipts](../benchmarks/results/role-full52-addressed-page-log-native-replay-v1/manifest.json).
