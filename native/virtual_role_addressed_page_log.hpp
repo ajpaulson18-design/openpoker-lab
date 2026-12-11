@@ -90,10 +90,11 @@ struct Page {
     Word max_row_end=0;
     [[nodiscard]] Bytes bytes() const {return std::span(raw).first(size);}
 };
-inline void validate_page(Page& page,const Ref& ref,Word row_extent) {
+namespace detail {
+inline void inspect_page(Page& page,const Ref& ref,Word row_extent,const Hash& hash) {
     ref.check();
     const auto raw=page.bytes();
-    require(raw.size()==ref.size() && p::magic(raw,"OPLMPI02") && p::hash(raw,page_domain)==ref.base.digest,
+    require(raw.size()==ref.size() && p::magic(raw,"OPLMPI02") && hash==ref.base.digest,
         "addressed page exact bytes at authenticated physical address");
     const auto kind=p::word(raw,8),count=p::word(raw,16);
     require(kind<=1 && count>0 && count<=(kind?p::branch_max:p::leaf_max) &&
@@ -131,6 +132,12 @@ inline void validate_page(Page& page,const Ref& ref,Word row_extent) {
         "addressed page exact canonical complete node");
     page.ref=ref;page.leaf=kind==0;page.count=static_cast<std::size_t>(count);page.max_row_end=row_max;
 }
+} // namespace detail
+
+inline void validate_page(Page& page,const Ref& ref,Word row_extent) {
+    detail::inspect_page(page,ref,row_extent,p::hash(page.bytes(),page_domain));
+}
+
 class DeltaHash final {
     p::cold::BatchHasher hasher_;
 public:
@@ -264,9 +271,9 @@ class Owner final {
         ref.base.digest=p::hash(page.bytes(),page_domain);
         ref.where=address(pages_->extent(),page.size);
         // Validate the candidate with the exact next physical address and
-        // row extent before appending. Already-authenticated previous raw
-        // bytes permit an exact local identity reuse, without a hash index.
-        validate_page(page,ref,row_extent);
+        // row extent before appending, reusing the digest from these same bytes.
+        // Already-authenticated previous bytes permit exact local identity reuse.
+        detail::inspect_page(page,ref,row_extent,ref.base.digest);
         if(old && old->size==page.size && std::equal(page.bytes().begin(),page.bytes().end(),old->raw.begin())) {
             require(old->ref.base==ref.base && old->ref.size()==page.size,
                 "addressed page exact local prior dedup identity");
