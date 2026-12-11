@@ -18,3 +18,5 @@ These page totals include repeated isolated process opens. A matched native trai
 
     python -B -m scripts.replay_role_full52_root_trusted_snapshot_native
     python -B -O -m scripts.replay_role_full52_root_trusted_snapshot_native
+
+The two saved reconstructions both exited zero with empty stderr and identical 12,745-byte reports (SHA-256 `ad2ca502761a059b79c4ab31b931dece33a9c9b4d907a71a308b33061b3ea2d2`). They authenticated 114 original strict native exits and executed no native programs during replay. [Saved replay receipts](../benchmarks/results/role-full52-root-trusted-snapshot-native-replay-v1/manifest.json).

@@ -1,0 +1,33 @@
+{
+  "status": "verified-paired-saved-native-root-trusted-snapshot-replay",
+  "source_study": "role-full52-root-trusted-snapshot-native-v1",
+  "source_head": "371332265f4975eccbd1db434f126e24d0df7161",
+  "native_calls_during_replay": 0,
+  "original_strict_native_exits": 114,
+  "files": {
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "normal.stdout": {
+      "bytes": 12745,
+      "sha256": "ad2ca502761a059b79c4ab31b931dece33a9c9b4d907a71a308b33061b3ea2d2"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 12745,
+      "sha256": "ad2ca502761a059b79c4ab31b931dece33a9c9b4d907a71a308b33061b3ea2d2"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
