@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from shutil import copytree
 from statistics import median
+from struct import unpack_from
 
 from scripts import build_native_exact_four_street as engine
 from scripts import run_role_full52_paged_training as paged
@@ -105,8 +106,10 @@ def overlay(sources, observer):
     return raw
 
 
-def build(destination, sources, observer):
+def build(destination, sources, observer, transform=None):
     transformed = overlay(sources, observer)
+    if transform is not None:
+        transformed = transform(transformed)
     source_dir = destination / 'source'
     paths = dict(transformed)
     paths.update({name: (ROOT / name).read_bytes() for name in BUILD_FILES})
@@ -157,6 +160,49 @@ def parse(raw, active):
     return {'walk_ns': elapsed, 'phase_ns': phases, 'marks_ns': marks}
 
 
+def run_trial(executable, source, expected, directory, active=False, allow_owner_growth=False):
+    directory.mkdir()
+    args = json.loads((source / 'trained-invocation.json').read_bytes())['argv']
+    frozen_prior = source / 'prior'
+    before = {p.name: sha(p.read_bytes()) for p in frozen_prior.iterdir()}
+    want = (source / 'trained/stdout.bin').read_bytes()
+    need(sha(want) == expected['native_wire_sha256'] and args[3] == expected['seed'],
+         'paged profile exact prior seed and independent transcript control')
+    prior, stage = directory / 'prior', directory / 'staged'
+    copytree(frozen_prior, prior)
+    argv = [executable, str(prior), str(stage), *args[3:]]
+    if active:
+        argv.append('--profile')
+    (directory / 'invocation.json').write_bytes(encode(argv))
+    child = directory / 'process'
+    status = run_bounded_child(argv, b'', child, stdout_limit=paged.OUTPUT_CAP,
+                               stderr_limit=8192, timeout=60)
+    need((status['status'], status['actual_exit_observed'], status['returncode'], status['failures']) ==
+         ('exited', True, 0, []), 'paged profile exact successful child ' + str(child))
+    raw = (child / 'stdout.bin').read_bytes()
+    owned_bytes = expected['backing_owner_bytes']
+    if allow_owner_growth:
+        _, reader = paged.walk_bytes(raw, 8)
+        reader.magic(b'OPLRPS01')
+        reader.words(8 + len(paged.PHYSICAL_FIELDS))
+        offset = reader.at
+        owned_bytes = unpack_from('<Q', raw, offset)[0]
+        need(0 < owned_bytes <= 80 << 10, 'paged profile unchanged owner byte ceiling')
+        raw = raw[:offset] + want[offset:offset+8] + raw[offset+8:]
+    need(raw == want and
+         all(sha((prior / n).read_bytes()) == marker for n, marker in before.items()),
+         'paged profile exact native transcript and immutable predecessor')
+    for name, receipt in (*expected['suffixes'].items(), ('generations', expected['generation_stream']),
+                          ('certificates', expected['certificate_stream'])):
+        measured = (stage / (name + '.delta')).read_bytes()
+        need((len(measured), sha(measured)) == (receipt['bytes'], receipt['sha256']),
+             'paged profile exact authenticated suffix ' + name)
+    outcome = parse((child / 'stderr.bin').read_bytes(), active)
+    outcome['process_seconds'] = status['duration_seconds']
+    outcome['backing_owner_bytes'] = owned_bytes
+    return outcome
+
+
 def study(exact, output):
     original = paged.sources()
     identity = paged.source_identity({**original, MODULE: (ROOT / MODULE).read_bytes()})
@@ -180,40 +226,11 @@ def study(exact, output):
             source = exact / f'seed{seed}'
             case = result / f'seed{seed}/block{block}'
             case.mkdir(parents=True)
-            args = json.loads((source / 'trained-invocation.json').read_bytes())['argv']
-            frozen_prior = source / 'prior'
-            before = {p.name: sha(p.read_bytes()) for p in frozen_prior.iterdir()}
-            want = (source / 'trained/stdout.bin').read_bytes()
-            need(sha(want) == row['native_wire_sha256'] and args[3] == row['seed'],
-                 'paged profile exact prior seed and independent transcript control')
             modes = ORDER[(block+seed) % len(ORDER)]
             outcomes = {}
             for mode in modes:
-                directory = case / mode
-                directory.mkdir()
-                prior = directory / 'prior'
-                copytree(frozen_prior, prior)
-                stage = directory / 'staged'
                 exe = builds['direct' if mode == 'direct' else 'observer']['executable']
-                argv = [exe, str(prior), str(stage), *args[3:]]
-                if mode == 'active':
-                    argv.append('--profile')
-                (directory / 'invocation.json').write_bytes(encode(argv))
-                child = directory / 'process'
-                status = run_bounded_child(argv, b'', child, stdout_limit=paged.OUTPUT_CAP,
-                                           stderr_limit=8192, timeout=60)
-                need((status['status'], status['actual_exit_observed'], status['returncode'], status['failures']) ==
-                     ('exited', True, 0, []), 'paged profile exact successful child ' + str(child))
-                need((child / 'stdout.bin').read_bytes() == want and
-                     all(sha((prior / n).read_bytes()) == mark for n, mark in before.items()),
-                     'paged profile exact native transcript and immutable predecessor')
-                for name, receipt in (*row['suffixes'].items(), ('generations', row['generation_stream']),
-                                      ('certificates', row['certificate_stream'])):
-                    measured = (stage / (name + '.delta')).read_bytes()
-                    need((len(measured), sha(measured)) == (receipt['bytes'], receipt['sha256']),
-                         'paged profile exact authenticated suffix ' + name)
-                outcomes[mode] = parse((child / 'stderr.bin').read_bytes(), mode == 'active')
-                outcomes[mode]['process_seconds'] = status['duration_seconds']
+                outcomes[mode] = run_trial(exe, source, row, case / mode, mode == 'active')
             observations.append({'seed': seed, 'block': block, 'order': modes, 'outcomes': outcomes})
     need(paged.sources() == original and paged.source_identity({**original, MODULE: (ROOT / MODULE).read_bytes()}) ==
          identity, 'paged profile fixed final sources')
