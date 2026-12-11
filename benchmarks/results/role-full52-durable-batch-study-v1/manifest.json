@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 216176,
+      "expanded_bytes": 419927,
+      "file": "observations.zip",
+      "manifest_sha256": "a2a56d0d54171714bfd10df3d33d5bbf41fb3f87fd9484106e3ffd7a61728fac",
+      "members": 365,
+      "sha256": "5793e0e59a4e6f47cb05c82ec6ba290b2c0f14bd9b84bbf582ec1096c697b3bd"
+    },
+    {
+      "bytes": 5417,
+      "expanded_bytes": 11454,
+      "file": "builds.zip",
+      "manifest_sha256": "c0fd06f49985411f68336e7012012afae0dd533fa0455d57b1b43dc2d0c6c3a5",
+      "members": 4,
+      "sha256": "408ad4b0edba8d2e5bc71ce6d6b215005df4f1e3cdff1b42643ca5c81750f4f6"
+    },
+    {
+      "bytes": 608929,
+      "expanded_bytes": 1735533,
+      "file": "objects.zip",
+      "manifest_sha256": "d2ec61a55158188a83b8f941e422f886bfd443f5ad986f3f5f7931f43e0a39ac",
+      "members": 178,
+      "sha256": "2b2b5f57fb18cec7afc53756ab243befdcd8a3d2e731e4d2f0c79728f92a4666"
+    }
+  ],
+  "exact_shared_objects": 177,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "e9a0e9f19181796038ad08500dd8359744574b25a36eaeece2be2678f4f42c1f",
+  "scope": "Independent prospective durable generation model across three split schedules and physical ticket identity, exact policy and append bytes, bounded per-batch work versus persistent quotas, refusal and recovery controls; no native persistence, disk-index performance, OS durability or quality claim.",
+  "stored_expanded_bytes": 2166914,
+  "version": "role-full52-durable-batch-study-package-v1"
+}

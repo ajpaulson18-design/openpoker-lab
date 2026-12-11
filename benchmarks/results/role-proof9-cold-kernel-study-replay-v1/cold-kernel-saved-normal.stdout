@@ -1,0 +1,222 @@
+{
+  "status": "saved-exact-cold-kernel-replay-pass",
+  "original_native_exits": 121,
+  "native_calls_during_replay": 0,
+  "source_head": "d36bb8296d4f91098c8d079b4072ced8bb4211f2",
+  "controls": {
+    "records": 421,
+    "accepted": 296,
+    "refused": 125,
+    "signed_values": 1684,
+    "encoded": 1523,
+    "width_refused": 161
+  },
+  "summary": {
+    "speed_gate": false,
+    "paired_median_ratio": 0.9449037620710619,
+    "faster_pairs": 20,
+    "observer_gate": {
+      "baseline": true,
+      "limb": false
+    },
+    "observer_pooled_median_ratio": {
+      "baseline": 1.0125360619501291,
+      "limb": 1.0148091554773484
+    },
+    "seeds": [
+      {
+        "seed_index": 0,
+        "pairs": 12,
+        "median_ratio": 0.8812620615502756,
+        "faster_pairs": 8,
+        "walk_medians_ns": {
+          "baseline": 4695350.0,
+          "limb": 4323900.0
+        },
+        "export_medians_ns": {
+          "baseline": 334750.0,
+          "limb": 358200.0
+        },
+        "observer_ratios": {
+          "baseline": 1.04665048512418,
+          "limb": 1.5639934453600852
+        },
+        "phase_median_ns": {
+          "baseline": {
+            "read_io": 174950.0,
+            "validate": 38900.0,
+            "write_io": 10000150.0,
+            "flush": 1093350.0,
+            "policy": 4750.0,
+            "decode": 58300.0,
+            "encode": 243700.0
+          },
+          "limb": {
+            "read_io": 177600.0,
+            "validate": 20400.0,
+            "write_io": 3961000.0,
+            "flush": 1178550.0,
+            "policy": 4450.0,
+            "decode": 31600.0,
+            "encode": 37400.0
+          }
+        },
+        "phase_share_median": {
+          "baseline": {
+            "read_io": 0.01657593349720221,
+            "validate": 0.0038348872356899267,
+            "write_io": 0.6956229885702787,
+            "flush": 0.0997339079365187,
+            "policy": 0.0004683548446303639,
+            "decode": 0.005432783084155319,
+            "encode": 0.023399152710360412
+          },
+          "limb": {
+            "read_io": 0.02609166093027152,
+            "validate": 0.0028207691826055677,
+            "write_io": 0.4110912026200766,
+            "flush": 0.20895251351233884,
+            "policy": 0.0005983055074888662,
+            "decode": 0.004696604379280281,
+            "encode": 0.005298911942017763
+          }
+        },
+        "profile_codec_ratio": 0.274103509781056
+      },
+      {
+        "seed_index": 1,
+        "pairs": 12,
+        "median_ratio": 1.0000871647044154,
+        "faster_pairs": 6,
+        "walk_medians_ns": {
+          "baseline": 10021100.0,
+          "limb": 9533400.0
+        },
+        "export_medians_ns": {
+          "baseline": 1344750.0,
+          "limb": 1319950.0
+        },
+        "observer_ratios": {
+          "baseline": 0.9456682940534351,
+          "limb": 0.9869164355814981
+        },
+        "phase_median_ns": {
+          "baseline": {
+            "read_io": 179750.0,
+            "validate": 70550.0,
+            "write_io": 3928950.0,
+            "flush": 805550.0,
+            "policy": 9600.0,
+            "decode": 70400.0,
+            "encode": 497950.0
+          },
+          "limb": {
+            "read_io": 233200.0,
+            "validate": 42300.0,
+            "write_io": 4190400.0,
+            "flush": 787650.0,
+            "policy": 9800.0,
+            "decode": 32000.0,
+            "encode": 82850.0
+          }
+        },
+        "phase_share_median": {
+          "baseline": {
+            "read_io": 0.020127025275175403,
+            "validate": 0.007956093501569807,
+            "write_io": 0.4550554159212352,
+            "flush": 0.0943113328142165,
+            "policy": 0.0010667888227969703,
+            "decode": 0.007956891535772906,
+            "encode": 0.057279114227783035
+          },
+          "limb": {
+            "read_io": 0.02694085414069007,
+            "validate": 0.005005990952893754,
+            "write_io": 0.4855329685847467,
+            "flush": 0.09385012086766233,
+            "policy": 0.0011433439764280736,
+            "decode": 0.0037513793035057284,
+            "encode": 0.009724047736991034
+          }
+        },
+        "profile_codec_ratio": 0.24507334845519776
+      },
+      {
+        "seed_index": 2,
+        "pairs": 12,
+        "median_ratio": 0.9744838429002851,
+        "faster_pairs": 6,
+        "walk_medians_ns": {
+          "baseline": 4502700.0,
+          "limb": 4485350.0
+        },
+        "export_medians_ns": {
+          "baseline": 456800.0,
+          "limb": 451650.0
+        },
+        "observer_ratios": {
+          "baseline": 1.0159748413147929,
+          "limb": 0.994613743291298
+        },
+        "phase_median_ns": {
+          "baseline": {
+            "read_io": 141350.0,
+            "validate": 32150.0,
+            "write_io": 1699150.0,
+            "flush": 766400.0,
+            "policy": 4300.0,
+            "decode": 53550.0,
+            "encode": 219550.0
+          },
+          "limb": {
+            "read_io": 142300.0,
+            "validate": 17900.0,
+            "write_io": 1819450.0,
+            "flush": 770850.0,
+            "policy": 3700.0,
+            "decode": 25700.0,
+            "encode": 32200.0
+          }
+        },
+        "phase_share_median": {
+          "baseline": {
+            "read_io": 0.03191567288556932,
+            "validate": 0.00744825470383252,
+            "write_io": 0.3903892299625462,
+            "flush": 0.18196240829046972,
+            "policy": 0.0009878886186995613,
+            "decode": 0.011597827340932104,
+            "encode": 0.051444045653346086
+          },
+          "limb": {
+            "read_io": 0.03408669460999264,
+            "validate": 0.004315830687690179,
+            "write_io": 0.4221782490149389,
+            "flush": 0.18352423551683356,
+            "policy": 0.0008727083943392415,
+            "decode": 0.006105380764388754,
+            "encode": 0.007990809449112731
+          }
+        },
+        "profile_codec_ratio": 0.25097886040870887
+      }
+    ],
+    "phase_attribution_qualified": false,
+    "gates": {
+      "speed_pooled_max": 0.95,
+      "speed_min_seeds": 2,
+      "speed_each_seed_max": 1.05,
+      "observer_pooled_max": 1.05,
+      "observer_each_seed_max": 1.1
+    },
+    "pairs": 36,
+    "measured_native_calls": 108,
+    "warmup_native_calls": 12,
+    "measured_interval": "steady_clock inclusive write_seeded_worlds; separate final export; phase clocks only inside walk"
+  },
+  "numerical_parity": true,
+  "reservation_changed": false,
+  "quality_gate": false,
+  "thirty_two_epoch_training_admitted": false
+}

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 977400,
+      "expanded_bytes": 1480436,
+      "file": "observations.zip",
+      "manifest_sha256": "66eaf9d3394db54e2731b3f7403301b961acb23dffda97645fc86ccc65d36f2e",
+      "members": 1992,
+      "sha256": "9985a3b9a0092a971cdf5070d7d8449e073e8bd9dafdeba7fa7420d7c8582b3e"
+    },
+    {
+      "bytes": 265508,
+      "expanded_bytes": 467447,
+      "file": "builds.zip",
+      "manifest_sha256": "16cf9833f526ef57c232dd4082be4e4495ff340b921da5d26ac33545c2bc9890",
+      "members": 352,
+      "sha256": "e757f83d8401d73d849797b8b56137f8cf621cc3eac75b3101a30917b4bf8bca"
+    },
+    {
+      "bytes": 1701181,
+      "expanded_bytes": 6051921,
+      "file": "objects.zip",
+      "manifest_sha256": "8b79a08885883f2970863983ebf993a0a51afa740e998d4eff216fec2abc4b11",
+      "members": 281,
+      "sha256": "c4eb9305c9c12104d874a684dfc0b3a31dcf95cf2302a3c11808148346d526a8"
+    }
+  ],
+  "exact_shared_objects": 280,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "3defa02df5186c5639840804edeaad85b28b411d6f43bcfbd2c1ba8ad8f12517",
+  "scope": "Two nine-call exact sequential continuation/refusal matrices and 48 matched intermediate/sequential continuation observations over independently authenticated T32 predecessors. Exact numerics and stored generations match the independent reference. One-pass validation reduces seeks and bytes at added bounded ordering memory/work. Preserve all three predeclared speed gates and limits.",
+  "stored_expanded_bytes": 7999804,
+  "version": "role-full52-durable-sequential-native-package-v1"
+}

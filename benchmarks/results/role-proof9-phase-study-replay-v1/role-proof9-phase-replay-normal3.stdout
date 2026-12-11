@@ -1,0 +1,221 @@
+{
+  "status": "native-proof9-role-phase-saved-replay-passed",
+  "source_head": "5acda979aac94b321ddf77734767ce9d0264c1a6",
+  "original_native_exits": 119,
+  "observed_profile_calls": 39,
+  "summary": {
+    "diagnostic_overhead_gate": false,
+    "pairwise_pooled_medians": {
+      "disabled_over_direct": 1.0396705549606908,
+      "enabled_over_disabled": 1.0042058842415997,
+      "enabled_over_direct": 1.0519906593718074
+    },
+    "predeclared_pooled_limits": {
+      "disabled_over_direct": 1.05,
+      "enabled_over_disabled": 1.05,
+      "enabled_over_direct": 1.1
+    },
+    "predeclared_per_seed_limits": {
+      "disabled_over_direct": 1.1,
+      "enabled_over_disabled": 1.1,
+      "enabled_over_direct": 1.15
+    },
+    "seeds": [
+      {
+        "seed_index": 0,
+        "triplets": 12,
+        "median_ratios": {
+          "disabled_over_direct": 1.1412620599188759,
+          "enabled_over_disabled": 0.9443625154220273,
+          "enabled_over_direct": 1.117459788319577
+        },
+        "observed_phases": {
+          "total_ns": 15804700,
+          "phase_ns": {
+            "chance_lease_setup": 458600,
+            "walk_construction": 596800,
+            "traversal": 4599000,
+            "seal": 9500,
+            "stage": 7077500,
+            "raw_serialization": 1359300,
+            "lease_finalize": 1040400,
+            "commit": 645800,
+            "return": 4800,
+            "outer_residual": 13000
+          },
+          "shares": {
+            "chance_lease_setup": 0.029016684910184946,
+            "walk_construction": 0.037760919220231955,
+            "traversal": 0.290989389232317,
+            "seal": 0.0006010870184185717,
+            "stage": 0.4478098287218359,
+            "raw_serialization": 0.08600606148803837,
+            "lease_finalize": 0.06582851936449284,
+            "commit": 0.04086126278891722,
+            "return": 0.0003037071250956994,
+            "outer_residual": 0.0008225401304675191
+          },
+          "median_per_call_ns": {
+            "chance_lease_setup": 38500.0,
+            "walk_construction": 44950.0,
+            "traversal": 346250.0,
+            "seal": 750.0,
+            "stage": 522100.0,
+            "raw_serialization": 107550.0,
+            "lease_finalize": 77350.0,
+            "commit": 50200.0,
+            "return": 400.0,
+            "outer_residual": 1100.0
+          },
+          "median_final_export_ns": 92950.0
+        }
+      },
+      {
+        "seed_index": 1,
+        "triplets": 12,
+        "median_ratios": {
+          "disabled_over_direct": 1.0325330435538245,
+          "enabled_over_disabled": 1.0278021731501688,
+          "enabled_over_direct": 1.0634148142604607
+        },
+        "observed_phases": {
+          "total_ns": 47356400,
+          "phase_ns": {
+            "chance_lease_setup": 388300,
+            "walk_construction": 534500,
+            "traversal": 15271600,
+            "seal": 8900,
+            "stage": 24036100,
+            "raw_serialization": 3901400,
+            "lease_finalize": 1236400,
+            "commit": 1959500,
+            "return": 6500,
+            "outer_residual": 13200
+          },
+          "shares": {
+            "chance_lease_setup": 0.008199525301754357,
+            "walk_construction": 0.011286753216038382,
+            "traversal": 0.3224822832816684,
+            "seal": 0.00018793658301729016,
+            "stage": 0.5075575846136953,
+            "raw_serialization": 0.08238379606557932,
+            "lease_finalize": 0.026108403510401973,
+            "commit": 0.04137772296880675,
+            "return": 0.00013725705501262765,
+            "outer_residual": 0.0002787374040256438
+          },
+          "median_per_call_ns": {
+            "chance_lease_setup": 30600.0,
+            "walk_construction": 42700.0,
+            "traversal": 1219150.0,
+            "seal": 750.0,
+            "stage": 1874300.0,
+            "raw_serialization": 294850.0,
+            "lease_finalize": 97800.0,
+            "commit": 151650.0,
+            "return": 600.0,
+            "outer_residual": 1050.0
+          },
+          "median_final_export_ns": 392900.0
+        }
+      },
+      {
+        "seed_index": 2,
+        "triplets": 12,
+        "median_ratios": {
+          "disabled_over_direct": 1.0386279123400834,
+          "enabled_over_disabled": 1.0042058842415997,
+          "enabled_over_direct": 1.0446522643654592
+        },
+        "observed_phases": {
+          "total_ns": 21565400,
+          "phase_ns": {
+            "chance_lease_setup": 397700,
+            "walk_construction": 673600,
+            "traversal": 6638400,
+            "seal": 10400,
+            "stage": 9787800,
+            "raw_serialization": 1962400,
+            "lease_finalize": 1143400,
+            "commit": 932900,
+            "return": 5500,
+            "outer_residual": 13300
+          },
+          "shares": {
+            "chance_lease_setup": 0.01844157771244679,
+            "walk_construction": 0.03123521937919074,
+            "traversal": 0.30782642566333107,
+            "seal": 0.0004822539809138713,
+            "stage": 0.45386591484507594,
+            "raw_serialization": 0.09099761655244049,
+            "lease_finalize": 0.05302011555547312,
+            "commit": 0.04325910949947601,
+            "return": 0.00025503816298329734,
+            "outer_residual": 0.0006167286486687008
+          },
+          "median_per_call_ns": {
+            "chance_lease_setup": 33150.0,
+            "walk_construction": 58150.0,
+            "traversal": 553000.0,
+            "seal": 900.0,
+            "stage": 833950.0,
+            "raw_serialization": 165350.0,
+            "lease_finalize": 96550.0,
+            "commit": 78350.0,
+            "return": 500.0,
+            "outer_residual": 1100.0
+          },
+          "median_final_export_ns": 143000.0
+        }
+      }
+    ],
+    "observed_pooled_phases": {
+      "total_ns": 84726500,
+      "phase_ns": {
+        "chance_lease_setup": 1244600,
+        "walk_construction": 1804900,
+        "traversal": 26509000,
+        "seal": 28800,
+        "stage": 40901400,
+        "raw_serialization": 7223100,
+        "lease_finalize": 3420200,
+        "commit": 3538200,
+        "return": 16800,
+        "outer_residual": 39500
+      },
+      "shares": {
+        "chance_lease_setup": 0.014689618950387423,
+        "walk_construction": 0.021302662095094214,
+        "traversal": 0.31287731701415733,
+        "seal": 0.000339917263193924,
+        "stage": 0.4827462482222209,
+        "raw_serialization": 0.08525195777000112,
+        "lease_finalize": 0.040367535540828434,
+        "commit": 0.041760252105303534,
+        "return": 0.00019828507019645567,
+        "outer_residual": 0.00046620596861666656
+      },
+      "median_per_call_ns": {
+        "chance_lease_setup": 33850.0,
+        "walk_construction": 47100.0,
+        "traversal": 587300.0,
+        "seal": 800.0,
+        "stage": 864900.0,
+        "raw_serialization": 176000.0,
+        "lease_finalize": 95900.0,
+        "commit": 84100.0,
+        "return": 500.0,
+        "outer_residual": 1100.0
+      },
+      "median_final_export_ns": 146150.0
+    },
+    "measured_native_calls": 108,
+    "warmup_native_calls": 9,
+    "scope": "Inclusive nonoverlapping wall-clock intervals on the exact leased proof9 T5 fixture; not exclusive CPU or general NLHE shares."
+  },
+  "stored_expanded_bytes": 3524650,
+  "native_calls": 0,
+  "quality_gate": false,
+  "native_T32_admitted": false,
+  "archived_source_executed": false
+}

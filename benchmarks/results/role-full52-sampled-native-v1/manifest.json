@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 379438,
+      "expanded_bytes": 738608,
+      "file": "observations.zip",
+      "manifest_sha256": "19b32f88f6224d3a83df358d8eac7856a1b01792305c4d3012fadb75435799b2",
+      "members": 727,
+      "sha256": "14c9e05bfdbb05f3758256c17972f6a5f5aacfcfe8ea52ef5dfe4aedef3c6e93"
+    },
+    {
+      "bytes": 59130,
+      "expanded_bytes": 108426,
+      "file": "builds.zip",
+      "manifest_sha256": "03f50c1935c75cf4c99dd911df2366caf72b75c4eadfd88e24a951eb14e85b36",
+      "members": 80,
+      "sha256": "a500aa2aa87db045fa7b41bac8e577f46a87fe19368036a001cbf1afb291c388"
+    },
+    {
+      "bytes": 1416729,
+      "expanded_bytes": 4341847,
+      "file": "objects.zip",
+      "manifest_sha256": "42610915f70cf60d1b458aa6e6acd3f3e632d68f39bac27ee878dac864894d06",
+      "members": 233,
+      "sha256": "2c44040366317f260a088f52fb07a3411b609919ddcf604c5ef081d22f4ef62c"
+    }
+  ],
+  "exact_shared_objects": 232,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "749ae949a9c3030cf9fcf89ecb6d340dcba323a35b34794ea84364ed20e9634c",
+  "scope": "Full-deck named sampled four-street T32 path, paired 20-call matrices, exact independent trajectory and physical state reconstruction, four quota refusals and thirteen domain/request controls. Three holdings per side and a fixed public betting menu; no full-deck whole-game quality certificate.",
+  "stored_expanded_bytes": 5188881,
+  "version": "role-full52-sampled-native-package-v1"
+}

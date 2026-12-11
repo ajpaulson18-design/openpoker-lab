@@ -1,0 +1,32 @@
+{
+  "status": "independent-proof9-row-residency-saved-replay-passed",
+  "source_head": "7990bb54a8c80891fb996a67d4d8a00b50de09ba",
+  "original_report_sha256": "4163d9742c09baf2600bf4012d302a129166bb9b40f4b5c0d80a57ea26ace374",
+  "seed_count": 3,
+  "epoch_count": 32,
+  "source_files": 87,
+  "geometry": {
+    "maximum_regret_action_slots": 198,
+    "maximum_quantized_rows_by_target": [
+      29,
+      47
+    ],
+    "maximum_quantized_rows_per_epoch": 76,
+    "maximum_observed_rows_per_epoch": 203,
+    "maximum_observed_slots_per_epoch": 546
+  },
+  "forecast_comparison": {
+    "old_unadmitted_T32_row_visits": 6496,
+    "old_unadmitted_T32_semantic_slot_visits": 17472,
+    "old_unadmitted_T32_quantizer_work": 77952000,
+    "structurally_tighter_T32_quantizer_work": 29184000,
+    "old_every_epoch_export_work": 46307584,
+    "scheduled_T5_T32_export_work": 3245008,
+    "export_contract_implemented": false,
+    "native_T32_admitted": false
+  },
+  "native_calls": 0,
+  "native_T32_admitted": false,
+  "quality_gate": false,
+  "archived_source_executed": false
+}

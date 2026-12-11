@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\pauls\Documents\Codex\2026-10-26\files-pasted-by-the-user-i\work\dyprofile-repo\scripts\replay_role_full52_durable_fresh_average_native.py", line 186, in <module>
+    print(json.dumps(replay(),indent=2))
+                     ^^^^^^^^
+  File "C:\Users\pauls\Documents\Codex\2026-10-26\files-pasted-by-the-user-i\work\dyprofile-repo\scripts\replay_role_full52_durable_fresh_average_native.py", line 101, in replay
+    need(set(core)<=set(built) and all(v==built[n] for n,v in core.items()),
+  File "C:\Users\pauls\Documents\Codex\2026-10-26\files-pasted-by-the-user-i\work\dyprofile-repo\scripts\replay_joint_cycles_packet.py", line 24, in need
+    if not value: raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fresh_average same native trainer core fresh_average-timed

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 641132,
+      "expanded_bytes": 2000306,
+      "file": "observations.zip",
+      "manifest_sha256": "d0701f8bbfb73411157e8d516d6dd61d1dbc0b6dffbc73a3217f7d5412b8b56f",
+      "members": 1087,
+      "sha256": "2ac21a815d0cfe9e8c53d9d233dcfe0fb570bb98ce50e9f886da8bd501198adf"
+    },
+    {
+      "bytes": 123037,
+      "expanded_bytes": 218373,
+      "file": "builds.zip",
+      "manifest_sha256": "7874e41d4d2a1fd4f7b6686497f98801f283e736a00a3141f72abac2105b889c",
+      "members": 162,
+      "sha256": "ec81807eea255984c5ece5ff6f3b7c03337b4a4fdc6ecaa335d4eb41adb7cad3"
+    },
+    {
+      "bytes": 1464460,
+      "expanded_bytes": 5801842,
+      "file": "objects.zip",
+      "manifest_sha256": "a0353a6ace33d9d5d9d94e4907205b38f111cb066004a1c3fda5b490b14b2e67",
+      "members": 225,
+      "sha256": "4c7d165f70cc53f21e4d52c545f7d2ee1e77e0bc5866d4b93d134d6b67a49176"
+    }
+  ],
+  "exact_shared_objects": 224,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "3404c6a43a4ebc7c6bf17353ed2797993a66d79cc5ee4b55902f57357606c6b4",
+  "scope": "Expanded T56 sampled Stage subphase attribution. Two strict builds and 117 actual native exits with exact raw and append parity, independently verified Stage row coordinates and update types, and predeclared observer overhead gates.",
+  "stored_expanded_bytes": 8020521,
+  "version": "role-proof11-t56-stage-diagnostic-package-v1"
+}

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 455353,
+      "expanded_bytes": 4236188,
+      "file": "observations.zip",
+      "manifest_sha256": "f2a524de304d0896d2664458f51bd5327cfd6b69c1e92237d34ec3c936d5f265",
+      "members": 733,
+      "sha256": "f5cc80851ca2c51a82f412a422ed55d5543179dd593f6e30524a696c59c92fc7"
+    },
+    {
+      "bytes": 105082,
+      "expanded_bytes": 192177,
+      "file": "builds.zip",
+      "manifest_sha256": "3dafd6c1d26241b3ad536d7d56d1987ec566220b9e7266e805c41f2f8b9a1054",
+      "members": 146,
+      "sha256": "8d6fc70a3d27522d527457d980c2b03c480715f04765948692dc6298c527ead3"
+    },
+    {
+      "bytes": 1190809,
+      "expanded_bytes": 3026951,
+      "file": "objects.zip",
+      "manifest_sha256": "095b2b07ea2968dad0043f66a7e9a450435867c40451d530dd82878de76465d1",
+      "members": 186,
+      "sha256": "664e21230a34d294c87e7d7001781e2ebcf788e4a5e9902275c0e653dd239151"
+    }
+  ],
+  "exact_shared_objects": 185,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "0db0302fa466d7f21d08a244a017fd8e0a4f686d25c119d81c84af6c77c90ea2",
+  "scope": "89 observed native exits, exact sampled five-epoch append training and immutable complete log files, five transaction/corruption controls, seven pre-admission refusals, measured matched native walk timing pass. No T32 native admission or equilibrium quality claim.",
+  "stored_expanded_bytes": 7455316,
+  "version": "role-proof9-cold-append-study-package-v1"
+}

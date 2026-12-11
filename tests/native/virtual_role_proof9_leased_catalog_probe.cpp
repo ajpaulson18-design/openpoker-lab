@@ -1,0 +1,4 @@
+#define OPENPOKER_ROLE_PROOF9_QUALITY
+#define OPENPOKER_ROLE_PROOF9_SCHEDULED
+#define OPENPOKER_ROLE_PROOF9_LEASED_CATALOG
+#include "virtual_role_five_worlds_probe.cpp"

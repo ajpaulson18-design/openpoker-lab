@@ -1,0 +1,53 @@
+name: Native paged role training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  paged-role-training:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Rebuild archived native timing results
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_paged_cow_measurements > "$RUNNER_TEMP/paged-cow-normal.json"
+          python -B -O -m scripts.replay_role_full52_paged_cow_measurements > "$RUNNER_TEMP/paged-cow-optimized.json"
+          cmp "$RUNNER_TEMP/paged-cow-normal.json" "$RUNNER_TEMP/paged-cow-optimized.json"
+      - name: Reproduce the exact authenticated native training continuation
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_full52_paged_training build ../paged-ci-build
+          python -B -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-normal
+          python -B -O -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-optimized
+          cmp ../paged-ci-normal/result.json ../paged-ci-optimized/result.json
+      - name: Collect native output and validation logs
+        if: always()
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/paged-role-training"
+          mkdir -p "$archive"
+          for path in paged-ci-normal paged-ci-optimized paged-ci-build/{build.log,compiler-version.log,source-identity.json,native-exact-build-manifest.json}; do
+            if [ -e "../$path" ]; then cp -R "../$path" "$archive/"; fi
+          done
+          for path in "$RUNNER_TEMP"/paged-cow-{normal,optimized}.json; do
+            if [ -f "$path" ]; then cp "$path" "$archive/"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paged-role-training-${{ matrix.os }}
+          path: ${{ runner.temp }}/paged-role-training
+          if-no-files-found: warn

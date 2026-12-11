@@ -1,0 +1,469 @@
+{
+  "status": "saved-exact-native-addressed-page-log-replay-pass",
+  "original_native_exits": 48,
+  "native_calls_during_replay": 0,
+  "stored_expanded_bytes": 11941566,
+  "correctness": {
+    "source_head": "108f6b46fc0615cedc083eb222a874a3b210e840",
+    "source_files": 203,
+    "status": "verified-native-address-bound-packed-page-log-combined-lookup-and-staging",
+    "native_calls": 24,
+    "parent_report_sha256": "77d6d43d60bbd65fc0a5800ac2903dbe7f785fa43fd83e6d58317104fdcf194b",
+    "actual_historical_stage_lookups": 940,
+    "actual_historical_epoch_updates": 48,
+    "successes": [
+      {
+        "label": "seed0",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "staged": {
+          "files": 18,
+          "bytes": 282618,
+          "inventory_sha256": "96d362eb940d9e7594ba8b51a2b317b020dbccae811a66d5d2e3921d03305dbe"
+        },
+        "receipt": [
+          72,
+          194304,
+          901,
+          8,
+          99,
+          240032,
+          0,
+          20,
+          2324,
+          330,
+          3,
+          16,
+          330,
+          330,
+          36826,
+          3,
+          51,
+          33,
+          2,
+          2,
+          20,
+          52,
+          16,
+          4,
+          16,
+          1,
+          16
+        ],
+        "stdout_sha256": "5eef7f15c6068d066f663fdeda22ecc1f340a49538bd47308e18f45e57867483",
+        "independent_full_epoch_audits": 16
+      },
+      {
+        "label": "seed1",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "prior": {
+          "files": 3,
+          "bytes": 196314,
+          "inventory_sha256": "1dfbbfb9bbe099241d85b5c8c4ffdc3459b4bdaae290f9e9be514110a9c75fd1"
+        },
+        "staged": {
+          "files": 18,
+          "bytes": 268962,
+          "inventory_sha256": "303b0d0a850ca06b1c595bf6f91401c57d65a4cdfa419955922e8fc9c2f0aeed"
+        },
+        "receipt": [
+          72,
+          183896,
+          884,
+          8,
+          95,
+          228472,
+          0,
+          9,
+          1545,
+          317,
+          3,
+          16,
+          317,
+          314,
+          34730,
+          3,
+          57,
+          33,
+          2,
+          2,
+          16,
+          56,
+          5,
+          4,
+          16,
+          1,
+          16
+        ],
+        "stdout_sha256": "f3ace710d5de67c732d1d84e65962c8ca0f0d8f29c77e626a52ade68f8464c43",
+        "independent_full_epoch_audits": 16
+      },
+      {
+        "label": "seed2",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "prior": {
+          "files": 3,
+          "bytes": 243665,
+          "inventory_sha256": "ee1ea9646b16ac535b545682988d418a68a0c9b707fc7be144822d40e60c4292"
+        },
+        "staged": {
+          "files": 18,
+          "bytes": 297341,
+          "inventory_sha256": "8e1f627e4fcc5eba7140445c500657936996bea8f42bda8b18876638d5b86657"
+        },
+        "receipt": [
+          85,
+          219896,
+          880,
+          8,
+          107,
+          259768,
+          0,
+          20,
+          2996,
+          293,
+          3,
+          16,
+          293,
+          293,
+          31813,
+          3,
+          47,
+          29,
+          2,
+          2,
+          22,
+          63,
+          14,
+          6,
+          16,
+          1,
+          16
+        ],
+        "stdout_sha256": "06c5c749c5edac389c44a231621aef83067587c8ae01a3454abd2d0f851d67c0",
+        "independent_full_epoch_audits": 16
+      },
+      {
+        "label": "deduplicated-identity-update",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "staged": {
+          "files": 3,
+          "bytes": 360,
+          "inventory_sha256": "fff59bdfc42f4d5991a019c54a76c25b469a2c45e0e56373d3740763ea709c2f"
+        },
+        "stdout_sha256": "c13a6f2870308f507616aa8203b8fef32434f559365fb88a47730e482a7e6bc7"
+      },
+      {
+        "label": "unread-corrupt-child-scope",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "f6caa8abc24779e5e816610587baa31e42f39ec91c0b8b0edbae3d1a043309f4"
+        },
+        "staged": {
+          "files": 3,
+          "bytes": 360,
+          "inventory_sha256": "fff59bdfc42f4d5991a019c54a76c25b469a2c45e0e56373d3740763ea709c2f"
+        },
+        "stdout_sha256": "c13a6f2870308f507616aa8203b8fef32434f559365fb88a47730e482a7e6bc7"
+      }
+    ],
+    "refusals": [
+      {
+        "label": "old-request-version",
+        "exit": 2,
+        "reason": "addressed page named combined request magic/version and prior epoch",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "duplicate-query",
+        "exit": 2,
+        "reason": "addressed page duplicate within-generation query",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "duplicate-update",
+        "exit": 2,
+        "reason": "addressed page sorted unique epoch updates",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "trailing-request-byte",
+        "exit": 2,
+        "reason": "addressed page exact complete combined request extent",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "wrong-trusted-generation",
+        "exit": 2,
+        "reason": "addressed page exact externally authenticated generation",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "wrong-game-profile-seed",
+        "exit": 2,
+        "reason": "addressed page exact expected game/profile/seed, epoch and available prefix",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "short-physical-page-prefix",
+        "exit": 2,
+        "reason": "addressed page exact expected game/profile/seed, epoch and available prefix",
+        "prior": {
+          "files": 3,
+          "bytes": 193048,
+          "inventory_sha256": "70909678f4f3a6fffcd62da7a9ca54560529864cc053ac435c976a462a965ad1"
+        },
+        "initial_stage": null,
+        "final_stage": null
+      },
+      {
+        "label": "corrupt-prior-root",
+        "exit": 2,
+        "reason": "addressed page exact bytes at authenticated physical address",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "c00611e7759f708e00f4aacfad8b418bbddf7437b0a7969897699b87d90fa203"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "reauthenticated-wrong-root-address",
+        "exit": 2,
+        "reason": "addressed page exact bytes at authenticated physical address",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "3b6c0e6d7493fcc7b16e3e3603e5c86f9f0b7f13b2efcd8477f8634d024ad849"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "access-corrupt-child",
+        "exit": 2,
+        "reason": "addressed page exact bytes at authenticated physical address",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "f6caa8abc24779e5e816610587baa31e42f39ec91c0b8b0edbae3d1a043309f4"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "access-corrupt-live-row",
+        "exit": 2,
+        "reason": "page COW exact new contiguous authenticated compact record",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "95e59606f90cf0dfe57200f1a62a7e6117ae28048f1fd5adddb2ee3969cfe0b1"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "reauthenticated-aliased-child-extent",
+        "exit": 2,
+        "reason": "addressed page disjoint direct child physical extents",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "59fa2c3e5cfa33c62a34d45dd97207b51fb5c5d202a4e32b60aa72621834f143"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "corrupt-row-delta-33",
+        "exit": 2,
+        "reason": "page COW exact new contiguous authenticated compact record",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "corrupt-row-delta-34",
+        "exit": 2,
+        "reason": "page COW exact new contiguous authenticated compact record",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 3,
+          "bytes": 20717,
+          "inventory_sha256": "9df5bb5fa966b76b232cf920bc70df9e53f7a07fc8caddb15e1fc7a06d170dec"
+        }
+      },
+      {
+        "label": "noncontiguous-row-delta",
+        "exit": 2,
+        "reason": "page COW exact new contiguous authenticated compact record",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "reauthenticated-wrong-row-census",
+        "exit": 2,
+        "reason": "page COW exact new row payload and typed family census",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "changed-existing-descriptor-shape",
+        "exit": 2,
+        "reason": "addressed page immutable descriptor shape",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      },
+      {
+        "label": "preexisting-stage",
+        "exit": 2,
+        "reason": "addressed page fresh isolated sibling staging owner",
+        "prior": {
+          "files": 3,
+          "bytes": 193049,
+          "inventory_sha256": "a57a10419976786ca43d95264f37670540c9482d7bb51cae117ff8854b70816e"
+        },
+        "initial_stage": {
+          "files": 1,
+          "bytes": 23,
+          "inventory_sha256": "ba8b506789aab01c36bf6a7f33b64f0015adde2a3be3331fba17879f0fb9cd27"
+        },
+        "final_stage": {
+          "files": 1,
+          "bytes": 23,
+          "inventory_sha256": "ba8b506789aab01c36bf6a7f33b64f0015adde2a3be3331fba17879f0fb9cd27"
+        }
+      },
+      {
+        "label": "reauthenticated-trimmed-row-extent",
+        "exit": 2,
+        "reason": "addressed page leaf record outside trusted row extent",
+        "prior": {
+          "files": 3,
+          "bytes": 193048,
+          "inventory_sha256": "d614e7ef51a985bebc9faf95275598634f99bfbafdb689d6c48ce4b75eccd9b0"
+        },
+        "initial_stage": null,
+        "final_stage": {
+          "files": 2,
+          "bytes": 0,
+          "inventory_sha256": "b89ea382f558929ff08d1396baa8bc175a54e9ac6711b0a9dc7700af4d9143f1"
+        }
+      }
+    ],
+    "one_cache_for_lookups_and_updates": true,
+    "separate_immutable_prefix_and_candidate_suffix_streams": true,
+    "os_atomic_publication_verified": false,
+    "native_training_admission_verified": false,
+    "power_loss_recovery_verified": false,
+    "full_prefix_audit_at_reopen": false,
+    "native_timing_verified": false
+  }
+}

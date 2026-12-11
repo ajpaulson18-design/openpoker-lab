@@ -1,0 +1,5512 @@
+{
+  "status": "independent-proof9-row-residency-census-complete",
+  "source_head": "7990bb54a8c80891fb996a67d4d8a00b50de09ba",
+  "source_files": 87,
+  "historical_source": "06778cdd5832d7ce2dc863f3a128f4871e489780",
+  "seed_count": 3,
+  "epoch_count": 32,
+  "geometry": {
+    "maximum_regret_action_slots": 198,
+    "maximum_quantized_rows_by_target": [
+      29,
+      47
+    ],
+    "maximum_quantized_rows_per_epoch": 76,
+    "maximum_observed_rows_per_epoch": 203,
+    "maximum_observed_slots_per_epoch": 546
+  },
+  "unchanged_caps": {
+    "store_work": 75000000,
+    "lifetime_row_visits": 1060,
+    "numeric_cells_per_family_per_image": 2564
+  },
+  "forecast_comparison": {
+    "old_unadmitted_T32_row_visits": 6496,
+    "old_unadmitted_T32_semantic_slot_visits": 17472,
+    "old_unadmitted_T32_quantizer_work": 77952000,
+    "structurally_tighter_T32_quantizer_work": 29184000,
+    "old_every_epoch_export_work": 46307584,
+    "scheduled_T5_T32_export_work": 3245008,
+    "export_contract_implemented": false,
+    "native_T32_admitted": false
+  },
+  "cell_order": [
+    "regret",
+    "average",
+    "nonuniform_policy",
+    "semantic_slots"
+  ],
+  "results": [
+    {
+      "seed_index": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "observed_rows": 21,
+          "observed_slots": 56,
+          "prior_retained_rows": 0,
+          "retained_rows": 21,
+          "new_retained_rows": 21,
+          "cold_retained_rows": 0,
+          "cold_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_stage_rows": 21,
+          "prior_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_cells": [
+            23,
+            39,
+            23,
+            56
+          ],
+          "retained_stage_cells": [
+            23,
+            39,
+            23,
+            56
+          ],
+          "current_plus_pending_cells": [
+            23,
+            39,
+            23,
+            56
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 23,
+          "nonzero_average_rows": 15,
+          "nonzero_average_slots": 39,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 21,
+          "repeated_observation_rows": 0,
+          "distinct_ever_observed_rows": 21
+        },
+        {
+          "epoch": 2,
+          "observed_rows": 7,
+          "observed_slots": 18,
+          "prior_retained_rows": 21,
+          "retained_rows": 28,
+          "new_retained_rows": 7,
+          "cold_retained_rows": 21,
+          "cold_retained_cells": [
+            23,
+            39,
+            23,
+            56
+          ],
+          "retained_stage_rows": 7,
+          "prior_cells": [
+            23,
+            39,
+            23,
+            56
+          ],
+          "retained_cells": [
+            33,
+            53,
+            33,
+            74
+          ],
+          "retained_stage_cells": [
+            10,
+            14,
+            10,
+            18
+          ],
+          "current_plus_pending_cells": [
+            33,
+            53,
+            33,
+            74
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 10,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 14,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 7,
+          "repeated_observation_rows": 0,
+          "distinct_ever_observed_rows": 28
+        },
+        {
+          "epoch": 3,
+          "observed_rows": 12,
+          "observed_slots": 30,
+          "prior_retained_rows": 28,
+          "retained_rows": 36,
+          "new_retained_rows": 8,
+          "cold_retained_rows": 24,
+          "cold_retained_cells": [
+            27,
+            42,
+            27,
+            63
+          ],
+          "retained_stage_rows": 12,
+          "prior_cells": [
+            33,
+            53,
+            33,
+            74
+          ],
+          "retained_cells": [
+            42,
+            63,
+            42,
+            93
+          ],
+          "retained_stage_cells": [
+            15,
+            21,
+            15,
+            30
+          ],
+          "current_plus_pending_cells": [
+            48,
+            74,
+            48,
+            104
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 8,
+          "nonzero_average_slots": 21,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 8,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 36
+        },
+        {
+          "epoch": 4,
+          "observed_rows": 7,
+          "observed_slots": 18,
+          "prior_retained_rows": 36,
+          "retained_rows": 39,
+          "new_retained_rows": 3,
+          "cold_retained_rows": 32,
+          "cold_retained_cells": [
+            36,
+            52,
+            36,
+            82
+          ],
+          "retained_stage_rows": 7,
+          "prior_cells": [
+            42,
+            63,
+            42,
+            93
+          ],
+          "retained_cells": [
+            46,
+            66,
+            46,
+            100
+          ],
+          "retained_stage_cells": [
+            10,
+            14,
+            10,
+            18
+          ],
+          "current_plus_pending_cells": [
+            52,
+            77,
+            52,
+            111
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 10,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 14,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 3,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 39
+        },
+        {
+          "epoch": 5,
+          "observed_rows": 6,
+          "observed_slots": 17,
+          "prior_retained_rows": 39,
+          "retained_rows": 41,
+          "new_retained_rows": 2,
+          "cold_retained_rows": 35,
+          "cold_retained_cells": [
+            40,
+            55,
+            40,
+            89
+          ],
+          "retained_stage_rows": 6,
+          "prior_cells": [
+            46,
+            66,
+            46,
+            100
+          ],
+          "retained_cells": [
+            48,
+            70,
+            48,
+            106
+          ],
+          "retained_stage_cells": [
+            8,
+            15,
+            8,
+            17
+          ],
+          "current_plus_pending_cells": [
+            54,
+            81,
+            54,
+            117
+          ],
+          "nonzero_regret_rows": 3,
+          "nonzero_regret_slots": 8,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 15,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 2,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 41
+        },
+        {
+          "epoch": 6,
+          "observed_rows": 5,
+          "observed_slots": 13,
+          "prior_retained_rows": 41,
+          "retained_rows": 41,
+          "new_retained_rows": 0,
+          "cold_retained_rows": 36,
+          "cold_retained_cells": [
+            40,
+            59,
+            40,
+            93
+          ],
+          "retained_stage_rows": 5,
+          "prior_cells": [
+            48,
+            70,
+            48,
+            106
+          ],
+          "retained_cells": [
+            48,
+            70,
+            48,
+            106
+          ],
+          "retained_stage_cells": [
+            8,
+            11,
+            8,
+            13
+          ],
+          "current_plus_pending_cells": [
+            56,
+            81,
+            56,
+            119
+          ],
+          "nonzero_regret_rows": 2,
+          "nonzero_regret_slots": 6,
+          "nonzero_average_rows": 4,
+          "nonzero_average_slots": 11,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 0,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 41
+        },
+        {
+          "epoch": 7,
+          "observed_rows": 5,
+          "observed_slots": 13,
+          "prior_retained_rows": 41,
+          "retained_rows": 42,
+          "new_retained_rows": 1,
+          "cold_retained_rows": 37,
+          "cold_retained_cells": [
+            42,
+            59,
+            42,
+            95
+          ],
+          "retained_stage_rows": 5,
+          "prior_cells": [
+            48,
+            70,
+            48,
+            106
+          ],
+          "retained_cells": [
+            50,
+            70,
+            50,
+            108
+          ],
+          "retained_stage_cells": [
+            8,
+            11,
+            8,
+            13
+          ],
+          "current_plus_pending_cells": [
+            56,
+            81,
+            56,
+            119
+          ],
+          "nonzero_regret_rows": 3,
+          "nonzero_regret_slots": 8,
+          "nonzero_average_rows": 4,
+          "nonzero_average_slots": 11,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 1,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 42
+        },
+        {
+          "epoch": 8,
+          "observed_rows": 5,
+          "observed_slots": 13,
+          "prior_retained_rows": 42,
+          "retained_rows": 42,
+          "new_retained_rows": 0,
+          "cold_retained_rows": 37,
+          "cold_retained_cells": [
+            42,
+            59,
+            42,
+            95
+          ],
+          "retained_stage_rows": 5,
+          "prior_cells": [
+            50,
+            70,
+            50,
+            108
+          ],
+          "retained_cells": [
+            50,
+            70,
+            50,
+            108
+          ],
+          "retained_stage_cells": [
+            8,
+            11,
+            8,
+            13
+          ],
+          "current_plus_pending_cells": [
+            58,
+            81,
+            58,
+            121
+          ],
+          "nonzero_regret_rows": 2,
+          "nonzero_regret_slots": 6,
+          "nonzero_average_rows": 4,
+          "nonzero_average_slots": 11,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 0,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 42
+        },
+        {
+          "epoch": 9,
+          "observed_rows": 18,
+          "observed_slots": 42,
+          "prior_retained_rows": 42,
+          "retained_rows": 55,
+          "new_retained_rows": 13,
+          "cold_retained_rows": 37,
+          "cold_retained_cells": [
+            42,
+            59,
+            42,
+            95
+          ],
+          "retained_stage_rows": 18,
+          "prior_cells": [
+            50,
+            70,
+            50,
+            108
+          ],
+          "retained_cells": [
+            66,
+            97,
+            66,
+            137
+          ],
+          "retained_stage_cells": [
+            24,
+            38,
+            24,
+            42
+          ],
+          "current_plus_pending_cells": [
+            74,
+            108,
+            74,
+            150
+          ],
+          "nonzero_regret_rows": 9,
+          "nonzero_regret_slots": 22,
+          "nonzero_average_rows": 16,
+          "nonzero_average_slots": 38,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 13,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 55
+        },
+        {
+          "epoch": 10,
+          "observed_rows": 23,
+          "observed_slots": 54,
+          "prior_retained_rows": 55,
+          "retained_rows": 66,
+          "new_retained_rows": 11,
+          "cold_retained_rows": 43,
+          "cold_retained_cells": [
+            48,
+            69,
+            48,
+            107
+          ],
+          "retained_stage_rows": 23,
+          "prior_cells": [
+            66,
+            97,
+            66,
+            137
+          ],
+          "retained_cells": [
+            81,
+            110,
+            81,
+            161
+          ],
+          "retained_stage_cells": [
+            33,
+            41,
+            33,
+            54
+          ],
+          "current_plus_pending_cells": [
+            99,
+            138,
+            99,
+            191
+          ],
+          "nonzero_regret_rows": 12,
+          "nonzero_regret_slots": 29,
+          "nonzero_average_rows": 16,
+          "nonzero_average_slots": 39,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 11,
+          "repeated_observation_rows": 12,
+          "distinct_ever_observed_rows": 66
+        },
+        {
+          "epoch": 11,
+          "observed_rows": 52,
+          "observed_slots": 124,
+          "prior_retained_rows": 66,
+          "retained_rows": 112,
+          "new_retained_rows": 46,
+          "cold_retained_rows": 60,
+          "cold_retained_cells": [
+            71,
+            99,
+            71,
+            146
+          ],
+          "retained_stage_rows": 52,
+          "prior_cells": [
+            81,
+            110,
+            81,
+            161
+          ],
+          "retained_cells": [
+            132,
+            191,
+            132,
+            270
+          ],
+          "retained_stage_cells": [
+            61,
+            92,
+            61,
+            124
+          ],
+          "current_plus_pending_cells": [
+            142,
+            202,
+            142,
+            285
+          ],
+          "nonzero_regret_rows": 23,
+          "nonzero_regret_slots": 57,
+          "nonzero_average_rows": 39,
+          "nonzero_average_slots": 92,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 46,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 112
+        },
+        {
+          "epoch": 12,
+          "observed_rows": 22,
+          "observed_slots": 53,
+          "prior_retained_rows": 112,
+          "retained_rows": 129,
+          "new_retained_rows": 17,
+          "cold_retained_rows": 107,
+          "cold_retained_cells": [
+            122,
+            180,
+            122,
+            257
+          ],
+          "retained_stage_rows": 22,
+          "prior_cells": [
+            132,
+            191,
+            132,
+            270
+          ],
+          "retained_cells": [
+            146,
+            217,
+            146,
+            310
+          ],
+          "retained_stage_cells": [
+            24,
+            37,
+            24,
+            53
+          ],
+          "current_plus_pending_cells": [
+            156,
+            228,
+            156,
+            323
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 20,
+          "nonzero_average_rows": 15,
+          "nonzero_average_slots": 37,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 17,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 129
+        },
+        {
+          "epoch": 13,
+          "observed_rows": 6,
+          "observed_slots": 17,
+          "prior_retained_rows": 129,
+          "retained_rows": 131,
+          "new_retained_rows": 2,
+          "cold_retained_rows": 125,
+          "cold_retained_cells": [
+            137,
+            206,
+            137,
+            299
+          ],
+          "retained_stage_rows": 6,
+          "prior_cells": [
+            146,
+            217,
+            146,
+            310
+          ],
+          "retained_cells": [
+            148,
+            221,
+            148,
+            316
+          ],
+          "retained_stage_cells": [
+            11,
+            15,
+            11,
+            17
+          ],
+          "current_plus_pending_cells": [
+            157,
+            232,
+            157,
+            327
+          ],
+          "nonzero_regret_rows": 3,
+          "nonzero_regret_slots": 8,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 15,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 2,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 131
+        },
+        {
+          "epoch": 14,
+          "observed_rows": 39,
+          "observed_slots": 102,
+          "prior_retained_rows": 131,
+          "retained_rows": 161,
+          "new_retained_rows": 30,
+          "cold_retained_rows": 122,
+          "cold_retained_cells": [
+            131,
+            200,
+            131,
+            291
+          ],
+          "retained_stage_rows": 39,
+          "prior_cells": [
+            148,
+            221,
+            148,
+            316
+          ],
+          "retained_cells": [
+            180,
+            278,
+            180,
+            393
+          ],
+          "retained_stage_cells": [
+            49,
+            78,
+            49,
+            102
+          ],
+          "current_plus_pending_cells": [
+            197,
+            299,
+            197,
+            418
+          ],
+          "nonzero_regret_rows": 14,
+          "nonzero_regret_slots": 39,
+          "nonzero_average_rows": 29,
+          "nonzero_average_slots": 76,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 30,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 161
+        },
+        {
+          "epoch": 15,
+          "observed_rows": 65,
+          "observed_slots": 170,
+          "prior_retained_rows": 161,
+          "retained_rows": 204,
+          "new_retained_rows": 43,
+          "cold_retained_rows": 140,
+          "cold_retained_cells": [
+            145,
+            228,
+            145,
+            333
+          ],
+          "retained_stage_rows": 64,
+          "prior_cells": [
+            180,
+            278,
+            180,
+            393
+          ],
+          "retained_cells": [
+            228,
+            350,
+            228,
+            501
+          ],
+          "retained_stage_cells": [
+            83,
+            122,
+            83,
+            168
+          ],
+          "current_plus_pending_cells": [
+            263,
+            400,
+            263,
+            561
+          ],
+          "nonzero_regret_rows": 25,
+          "nonzero_regret_slots": 67,
+          "nonzero_average_rows": 44,
+          "nonzero_average_slots": 118,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 44,
+          "repeated_observation_rows": 21,
+          "distinct_ever_observed_rows": 205
+        },
+        {
+          "epoch": 16,
+          "observed_rows": 87,
+          "observed_slots": 222,
+          "prior_retained_rows": 204,
+          "retained_rows": 285,
+          "new_retained_rows": 81,
+          "cold_retained_rows": 198,
+          "cold_retained_cells": [
+            215,
+            335,
+            215,
+            486
+          ],
+          "retained_stage_rows": 87,
+          "prior_cells": [
+            228,
+            350,
+            228,
+            501
+          ],
+          "retained_cells": [
+            309,
+            488,
+            309,
+            708
+          ],
+          "retained_stage_cells": [
+            94,
+            153,
+            94,
+            222
+          ],
+          "current_plus_pending_cells": [
+            322,
+            503,
+            322,
+            723
+          ],
+          "nonzero_regret_rows": 33,
+          "nonzero_regret_slots": 88,
+          "nonzero_average_rows": 59,
+          "nonzero_average_slots": 153,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 81,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 286
+        },
+        {
+          "epoch": 17,
+          "observed_rows": 26,
+          "observed_slots": 68,
+          "prior_retained_rows": 285,
+          "retained_rows": 307,
+          "new_retained_rows": 22,
+          "cold_retained_rows": 281,
+          "cold_retained_cells": [
+            301,
+            477,
+            301,
+            697
+          ],
+          "retained_stage_rows": 26,
+          "prior_cells": [
+            309,
+            488,
+            309,
+            708
+          ],
+          "retained_cells": [
+            330,
+            524,
+            330,
+            765
+          ],
+          "retained_stage_cells": [
+            29,
+            47,
+            29,
+            68
+          ],
+          "current_plus_pending_cells": [
+            338,
+            535,
+            338,
+            776
+          ],
+          "nonzero_regret_rows": 9,
+          "nonzero_regret_slots": 25,
+          "nonzero_average_rows": 18,
+          "nonzero_average_slots": 47,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 22,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 308
+        },
+        {
+          "epoch": 18,
+          "observed_rows": 55,
+          "observed_slots": 142,
+          "prior_retained_rows": 307,
+          "retained_rows": 354,
+          "new_retained_rows": 47,
+          "cold_retained_rows": 299,
+          "cold_retained_cells": [
+            315,
+            505,
+            315,
+            744
+          ],
+          "retained_stage_rows": 55,
+          "prior_cells": [
+            330,
+            524,
+            330,
+            765
+          ],
+          "retained_cells": [
+            384,
+            607,
+            384,
+            886
+          ],
+          "retained_stage_cells": [
+            69,
+            102,
+            69,
+            142
+          ],
+          "current_plus_pending_cells": [
+            399,
+            626,
+            399,
+            907
+          ],
+          "nonzero_regret_rows": 23,
+          "nonzero_regret_slots": 61,
+          "nonzero_average_rows": 38,
+          "nonzero_average_slots": 102,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 47,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 355
+        },
+        {
+          "epoch": 19,
+          "observed_rows": 24,
+          "observed_slots": 67,
+          "prior_retained_rows": 354,
+          "retained_rows": 374,
+          "new_retained_rows": 20,
+          "cold_retained_rows": 350,
+          "cold_retained_cells": [
+            375,
+            596,
+            375,
+            875
+          ],
+          "retained_stage_rows": 24,
+          "prior_cells": [
+            384,
+            607,
+            384,
+            886
+          ],
+          "retained_cells": [
+            403,
+            644,
+            403,
+            942
+          ],
+          "retained_stage_cells": [
+            28,
+            48,
+            28,
+            67
+          ],
+          "current_plus_pending_cells": [
+            412,
+            655,
+            412,
+            953
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 23,
+          "nonzero_average_rows": 17,
+          "nonzero_average_slots": 48,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 20,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 375
+        },
+        {
+          "epoch": 20,
+          "observed_rows": 81,
+          "observed_slots": 224,
+          "prior_retained_rows": 374,
+          "retained_rows": 448,
+          "new_retained_rows": 74,
+          "cold_retained_rows": 368,
+          "cold_retained_cells": [
+            390,
+            629,
+            390,
+            927
+          ],
+          "retained_stage_rows": 80,
+          "prior_cells": [
+            403,
+            644,
+            403,
+            942
+          ],
+          "retained_cells": [
+            481,
+            787,
+            481,
+            1149
+          ],
+          "retained_stage_cells": [
+            91,
+            158,
+            91,
+            222
+          ],
+          "current_plus_pending_cells": [
+            494,
+            802,
+            494,
+            1164
+          ],
+          "nonzero_regret_rows": 30,
+          "nonzero_regret_slots": 85,
+          "nonzero_average_rows": 56,
+          "nonzero_average_slots": 158,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 75,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 450
+        },
+        {
+          "epoch": 21,
+          "observed_rows": 54,
+          "observed_slots": 147,
+          "prior_retained_rows": 448,
+          "retained_rows": 496,
+          "new_retained_rows": 48,
+          "cold_retained_rows": 442,
+          "cold_retained_cells": [
+            468,
+            772,
+            468,
+            1134
+          ],
+          "retained_stage_rows": 54,
+          "prior_cells": [
+            481,
+            787,
+            481,
+            1149
+          ],
+          "retained_cells": [
+            534,
+            876,
+            534,
+            1281
+          ],
+          "retained_stage_cells": [
+            66,
+            104,
+            66,
+            147
+          ],
+          "current_plus_pending_cells": [
+            547,
+            891,
+            547,
+            1296
+          ],
+          "nonzero_regret_rows": 22,
+          "nonzero_regret_slots": 60,
+          "nonzero_average_rows": 37,
+          "nonzero_average_slots": 104,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 48,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 498
+        },
+        {
+          "epoch": 22,
+          "observed_rows": 13,
+          "observed_slots": 40,
+          "prior_retained_rows": 496,
+          "retained_rows": 502,
+          "new_retained_rows": 6,
+          "cold_retained_rows": 489,
+          "cold_retained_cells": [
+            514,
+            865,
+            514,
+            1259
+          ],
+          "retained_stage_rows": 13,
+          "prior_cells": [
+            534,
+            876,
+            534,
+            1281
+          ],
+          "retained_cells": [
+            542,
+            897,
+            542,
+            1299
+          ],
+          "retained_stage_cells": [
+            28,
+            32,
+            28,
+            40
+          ],
+          "current_plus_pending_cells": [
+            562,
+            908,
+            562,
+            1321
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 12,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 32,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 6,
+          "repeated_observation_rows": 7,
+          "distinct_ever_observed_rows": 504
+        },
+        {
+          "epoch": 23,
+          "observed_rows": 21,
+          "observed_slots": 54,
+          "prior_retained_rows": 502,
+          "retained_rows": 519,
+          "new_retained_rows": 17,
+          "cold_retained_rows": 498,
+          "cold_retained_cells": [
+            534,
+            886,
+            534,
+            1288
+          ],
+          "retained_stage_rows": 21,
+          "prior_cells": [
+            542,
+            897,
+            542,
+            1299
+          ],
+          "retained_cells": [
+            557,
+            925,
+            557,
+            1342
+          ],
+          "retained_stage_cells": [
+            23,
+            39,
+            23,
+            54
+          ],
+          "current_plus_pending_cells": [
+            565,
+            936,
+            565,
+            1353
+          ],
+          "nonzero_regret_rows": 7,
+          "nonzero_regret_slots": 19,
+          "nonzero_average_rows": 15,
+          "nonzero_average_slots": 39,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 17,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 521
+        },
+        {
+          "epoch": 24,
+          "observed_rows": 21,
+          "observed_slots": 55,
+          "prior_retained_rows": 519,
+          "retained_rows": 536,
+          "new_retained_rows": 17,
+          "cold_retained_rows": 515,
+          "cold_retained_cells": [
+            549,
+            914,
+            549,
+            1331
+          ],
+          "retained_stage_rows": 21,
+          "prior_cells": [
+            557,
+            925,
+            557,
+            1342
+          ],
+          "retained_cells": [
+            573,
+            953,
+            573,
+            1386
+          ],
+          "retained_stage_cells": [
+            24,
+            39,
+            24,
+            55
+          ],
+          "current_plus_pending_cells": [
+            581,
+            964,
+            581,
+            1397
+          ],
+          "nonzero_regret_rows": 7,
+          "nonzero_regret_slots": 20,
+          "nonzero_average_rows": 15,
+          "nonzero_average_slots": 39,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 17,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 538
+        },
+        {
+          "epoch": 25,
+          "observed_rows": 80,
+          "observed_slots": 216,
+          "prior_retained_rows": 536,
+          "retained_rows": 597,
+          "new_retained_rows": 61,
+          "cold_retained_rows": 517,
+          "cold_retained_cells": [
+            545,
+            903,
+            545,
+            1329
+          ],
+          "retained_stage_rows": 80,
+          "prior_cells": [
+            573,
+            953,
+            573,
+            1386
+          ],
+          "retained_cells": [
+            645,
+            1069,
+            645,
+            1545
+          ],
+          "retained_stage_cells": [
+            100,
+            166,
+            100,
+            216
+          ],
+          "current_plus_pending_cells": [
+            673,
+            1119,
+            673,
+            1602
+          ],
+          "nonzero_regret_rows": 30,
+          "nonzero_regret_slots": 86,
+          "nonzero_average_rows": 59,
+          "nonzero_average_slots": 160,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 61,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 599
+        },
+        {
+          "epoch": 26,
+          "observed_rows": 59,
+          "observed_slots": 146,
+          "prior_retained_rows": 597,
+          "retained_rows": 638,
+          "new_retained_rows": 41,
+          "cold_retained_rows": 579,
+          "cold_retained_cells": [
+            616,
+            1024,
+            616,
+            1494
+          ],
+          "retained_stage_rows": 59,
+          "prior_cells": [
+            645,
+            1069,
+            645,
+            1545
+          ],
+          "retained_cells": [
+            693,
+            1137,
+            693,
+            1640
+          ],
+          "retained_stage_cells": [
+            77,
+            113,
+            77,
+            146
+          ],
+          "current_plus_pending_cells": [
+            722,
+            1182,
+            722,
+            1691
+          ],
+          "nonzero_regret_rows": 25,
+          "nonzero_regret_slots": 65,
+          "nonzero_average_rows": 43,
+          "nonzero_average_slots": 111,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 41,
+          "repeated_observation_rows": 18,
+          "distinct_ever_observed_rows": 640
+        },
+        {
+          "epoch": 27,
+          "observed_rows": 63,
+          "observed_slots": 174,
+          "prior_retained_rows": 638,
+          "retained_rows": 690,
+          "new_retained_rows": 52,
+          "cold_retained_rows": 627,
+          "cold_retained_cells": [
+            676,
+            1112,
+            676,
+            1611
+          ],
+          "retained_stage_rows": 63,
+          "prior_cells": [
+            693,
+            1137,
+            693,
+            1640
+          ],
+          "retained_cells": [
+            756,
+            1240,
+            756,
+            1785
+          ],
+          "retained_stage_cells": [
+            80,
+            128,
+            80,
+            174
+          ],
+          "current_plus_pending_cells": [
+            773,
+            1265,
+            773,
+            1814
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 70,
+          "nonzero_average_rows": 45,
+          "nonzero_average_slots": 125,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 52,
+          "repeated_observation_rows": 11,
+          "distinct_ever_observed_rows": 692
+        },
+        {
+          "epoch": 28,
+          "observed_rows": 15,
+          "observed_slots": 38,
+          "prior_retained_rows": 690,
+          "retained_rows": 700,
+          "new_retained_rows": 10,
+          "cold_retained_rows": 685,
+          "cold_retained_cells": [
+            746,
+            1229,
+            746,
+            1772
+          ],
+          "retained_stage_rows": 15,
+          "prior_cells": [
+            756,
+            1240,
+            756,
+            1785
+          ],
+          "retained_cells": [
+            766,
+            1255,
+            766,
+            1810
+          ],
+          "retained_stage_cells": [
+            20,
+            26,
+            20,
+            38
+          ],
+          "current_plus_pending_cells": [
+            776,
+            1266,
+            776,
+            1823
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 16,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 26,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 10,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 702
+        },
+        {
+          "epoch": 29,
+          "observed_rows": 25,
+          "observed_slots": 65,
+          "prior_retained_rows": 700,
+          "retained_rows": 707,
+          "new_retained_rows": 7,
+          "cold_retained_rows": 682,
+          "cold_retained_cells": [
+            741,
+            1207,
+            741,
+            1760
+          ],
+          "retained_stage_rows": 25,
+          "prior_cells": [
+            766,
+            1255,
+            766,
+            1810
+          ],
+          "retained_cells": [
+            781,
+            1261,
+            781,
+            1825
+          ],
+          "retained_stage_cells": [
+            40,
+            54,
+            40,
+            65
+          ],
+          "current_plus_pending_cells": [
+            806,
+            1309,
+            806,
+            1875
+          ],
+          "nonzero_regret_rows": 12,
+          "nonzero_regret_slots": 31,
+          "nonzero_average_rows": 17,
+          "nonzero_average_slots": 47,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 7,
+          "repeated_observation_rows": 18,
+          "distinct_ever_observed_rows": 709
+        },
+        {
+          "epoch": 30,
+          "observed_rows": 52,
+          "observed_slots": 132,
+          "prior_retained_rows": 707,
+          "retained_rows": 740,
+          "new_retained_rows": 33,
+          "cold_retained_rows": 688,
+          "cold_retained_cells": [
+            749,
+            1211,
+            749,
+            1772
+          ],
+          "retained_stage_rows": 52,
+          "prior_cells": [
+            781,
+            1261,
+            781,
+            1825
+          ],
+          "retained_cells": [
+            817,
+            1311,
+            817,
+            1904
+          ],
+          "retained_stage_cells": [
+            68,
+            100,
+            68,
+            132
+          ],
+          "current_plus_pending_cells": [
+            849,
+            1361,
+            849,
+            1957
+          ],
+          "nonzero_regret_rows": 21,
+          "nonzero_regret_slots": 56,
+          "nonzero_average_rows": 37,
+          "nonzero_average_slots": 98,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 33,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 742
+        },
+        {
+          "epoch": 31,
+          "observed_rows": 30,
+          "observed_slots": 77,
+          "prior_retained_rows": 740,
+          "retained_rows": 748,
+          "new_retained_rows": 8,
+          "cold_retained_rows": 718,
+          "cold_retained_cells": [
+            782,
+            1257,
+            782,
+            1846
+          ],
+          "retained_stage_rows": 30,
+          "prior_cells": [
+            817,
+            1311,
+            817,
+            1904
+          ],
+          "retained_cells": [
+            826,
+            1323,
+            826,
+            1923
+          ],
+          "retained_stage_cells": [
+            44,
+            66,
+            44,
+            77
+          ],
+          "current_plus_pending_cells": [
+            861,
+            1377,
+            861,
+            1981
+          ],
+          "nonzero_regret_rows": 13,
+          "nonzero_regret_slots": 33,
+          "nonzero_average_rows": 21,
+          "nonzero_average_slots": 57,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 8,
+          "repeated_observation_rows": 22,
+          "distinct_ever_observed_rows": 750
+        },
+        {
+          "epoch": 32,
+          "observed_rows": 17,
+          "observed_slots": 43,
+          "prior_retained_rows": 748,
+          "retained_rows": 757,
+          "new_retained_rows": 9,
+          "cold_retained_rows": 740,
+          "cold_retained_cells": [
+            813,
+            1304,
+            813,
+            1902
+          ],
+          "retained_stage_rows": 17,
+          "prior_cells": [
+            826,
+            1323,
+            826,
+            1923
+          ],
+          "retained_cells": [
+            838,
+            1335,
+            838,
+            1945
+          ],
+          "retained_stage_cells": [
+            25,
+            31,
+            25,
+            43
+          ],
+          "current_plus_pending_cells": [
+            851,
+            1354,
+            851,
+            1966
+          ],
+          "nonzero_regret_rows": 7,
+          "nonzero_regret_slots": 18,
+          "nonzero_average_rows": 11,
+          "nonzero_average_slots": 29,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 9,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 759
+        }
+      ],
+      "total_row_visits": 1016,
+      "total_slot_visits": 2650,
+      "distinct_ever_observed_rows": 759,
+      "final_retained_rows": 757,
+      "final_retained_cells": [
+        838,
+        1335,
+        838,
+        1945
+      ],
+      "total_first_observations": 759,
+      "total_repeated_observations": 257,
+      "total_zero_delta_rows": 2,
+      "total_zero_delta_prior_retained_rows": 0,
+      "total_zero_delta_numeric_copy_payload_bytes": 0,
+      "total_quantized_rows": 407,
+      "peak_cold_retained_rows": 740,
+      "peak_current_plus_pending_cells": [
+        861,
+        1377,
+        861,
+        1981
+      ],
+      "total_every_epoch_export_rows": 10546,
+      "total_checkpoint_export_rows": 798,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 1,
+      "epochs": [
+        {
+          "epoch": 1,
+          "observed_rows": 53,
+          "observed_slots": 140,
+          "prior_retained_rows": 0,
+          "retained_rows": 53,
+          "new_retained_rows": 53,
+          "cold_retained_rows": 0,
+          "cold_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_stage_rows": 53,
+          "prior_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_cells": [
+            57,
+            102,
+            57,
+            140
+          ],
+          "retained_stage_cells": [
+            57,
+            102,
+            57,
+            140
+          ],
+          "current_plus_pending_cells": [
+            57,
+            102,
+            57,
+            140
+          ],
+          "nonzero_regret_rows": 21,
+          "nonzero_regret_slots": 57,
+          "nonzero_average_rows": 37,
+          "nonzero_average_slots": 102,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 53,
+          "repeated_observation_rows": 0,
+          "distinct_ever_observed_rows": 53
+        },
+        {
+          "epoch": 2,
+          "observed_rows": 30,
+          "observed_slots": 78,
+          "prior_retained_rows": 53,
+          "retained_rows": 80,
+          "new_retained_rows": 27,
+          "cold_retained_rows": 50,
+          "cold_retained_cells": [
+            54,
+            95,
+            54,
+            133
+          ],
+          "retained_stage_rows": 30,
+          "prior_cells": [
+            57,
+            102,
+            57,
+            140
+          ],
+          "retained_cells": [
+            86,
+            150,
+            86,
+            211
+          ],
+          "retained_stage_cells": [
+            32,
+            55,
+            32,
+            78
+          ],
+          "current_plus_pending_cells": [
+            89,
+            157,
+            89,
+            218
+          ],
+          "nonzero_regret_rows": 12,
+          "nonzero_regret_slots": 32,
+          "nonzero_average_rows": 21,
+          "nonzero_average_slots": 55,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 27,
+          "repeated_observation_rows": 3,
+          "distinct_ever_observed_rows": 80
+        },
+        {
+          "epoch": 3,
+          "observed_rows": 64,
+          "observed_slots": 162,
+          "prior_retained_rows": 80,
+          "retained_rows": 138,
+          "new_retained_rows": 58,
+          "cold_retained_rows": 74,
+          "cold_retained_cells": [
+            77,
+            135,
+            77,
+            196
+          ],
+          "retained_stage_rows": 64,
+          "prior_cells": [
+            86,
+            150,
+            86,
+            211
+          ],
+          "retained_cells": [
+            145,
+            238,
+            145,
+            358
+          ],
+          "retained_stage_cells": [
+            68,
+            103,
+            68,
+            162
+          ],
+          "current_plus_pending_cells": [
+            154,
+            253,
+            154,
+            373
+          ],
+          "nonzero_regret_rows": 27,
+          "nonzero_regret_slots": 68,
+          "nonzero_average_rows": 40,
+          "nonzero_average_slots": 103,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 58,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 138
+        },
+        {
+          "epoch": 4,
+          "observed_rows": 15,
+          "observed_slots": 42,
+          "prior_retained_rows": 138,
+          "retained_rows": 147,
+          "new_retained_rows": 9,
+          "cold_retained_rows": 132,
+          "cold_retained_cells": [
+            136,
+            223,
+            136,
+            343
+          ],
+          "retained_stage_rows": 15,
+          "prior_cells": [
+            145,
+            238,
+            145,
+            358
+          ],
+          "retained_cells": [
+            155,
+            255,
+            155,
+            385
+          ],
+          "retained_stage_cells": [
+            19,
+            32,
+            19,
+            42
+          ],
+          "current_plus_pending_cells": [
+            164,
+            270,
+            164,
+            400
+          ],
+          "nonzero_regret_rows": 7,
+          "nonzero_regret_slots": 19,
+          "nonzero_average_rows": 11,
+          "nonzero_average_slots": 32,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 9,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 147
+        },
+        {
+          "epoch": 5,
+          "observed_rows": 52,
+          "observed_slots": 136,
+          "prior_retained_rows": 147,
+          "retained_rows": 192,
+          "new_retained_rows": 45,
+          "cold_retained_rows": 141,
+          "cold_retained_cells": [
+            146,
+            240,
+            146,
+            370
+          ],
+          "retained_stage_rows": 51,
+          "prior_cells": [
+            155,
+            255,
+            155,
+            385
+          ],
+          "retained_cells": [
+            201,
+            341,
+            201,
+            504
+          ],
+          "retained_stage_cells": [
+            55,
+            101,
+            55,
+            134
+          ],
+          "current_plus_pending_cells": [
+            210,
+            356,
+            210,
+            519
+          ],
+          "nonzero_regret_rows": 19,
+          "nonzero_regret_slots": 53,
+          "nonzero_average_rows": 38,
+          "nonzero_average_slots": 101,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 46,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 193
+        },
+        {
+          "epoch": 6,
+          "observed_rows": 75,
+          "observed_slots": 195,
+          "prior_retained_rows": 192,
+          "retained_rows": 261,
+          "new_retained_rows": 69,
+          "cold_retained_rows": 186,
+          "cold_retained_cells": [
+            192,
+            326,
+            192,
+            489
+          ],
+          "retained_stage_rows": 75,
+          "prior_cells": [
+            201,
+            341,
+            201,
+            504
+          ],
+          "retained_cells": [
+            273,
+            456,
+            273,
+            684
+          ],
+          "retained_stage_cells": [
+            81,
+            130,
+            81,
+            195
+          ],
+          "current_plus_pending_cells": [
+            282,
+            471,
+            282,
+            699
+          ],
+          "nonzero_regret_rows": 30,
+          "nonzero_regret_slots": 79,
+          "nonzero_average_rows": 50,
+          "nonzero_average_slots": 130,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 69,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 262
+        },
+        {
+          "epoch": 7,
+          "observed_rows": 35,
+          "observed_slots": 88,
+          "prior_retained_rows": 261,
+          "retained_rows": 295,
+          "new_retained_rows": 34,
+          "cold_retained_rows": 260,
+          "cold_retained_cells": [
+            269,
+            452,
+            269,
+            680
+          ],
+          "retained_stage_rows": 35,
+          "prior_cells": [
+            273,
+            456,
+            273,
+            684
+          ],
+          "retained_cells": [
+            301,
+            514,
+            301,
+            768
+          ],
+          "retained_stage_cells": [
+            32,
+            62,
+            32,
+            88
+          ],
+          "current_plus_pending_cells": [
+            305,
+            518,
+            305,
+            772
+          ],
+          "nonzero_regret_rows": 12,
+          "nonzero_regret_slots": 32,
+          "nonzero_average_rows": 25,
+          "nonzero_average_slots": 62,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 34,
+          "repeated_observation_rows": 1,
+          "distinct_ever_observed_rows": 296
+        },
+        {
+          "epoch": 8,
+          "observed_rows": 43,
+          "observed_slots": 110,
+          "prior_retained_rows": 295,
+          "retained_rows": 332,
+          "new_retained_rows": 37,
+          "cold_retained_rows": 289,
+          "cold_retained_cells": [
+            290,
+            499,
+            290,
+            753
+          ],
+          "retained_stage_rows": 43,
+          "prior_cells": [
+            301,
+            514,
+            301,
+            768
+          ],
+          "retained_cells": [
+            343,
+            572,
+            343,
+            863
+          ],
+          "retained_stage_cells": [
+            53,
+            73,
+            53,
+            110
+          ],
+          "current_plus_pending_cells": [
+            354,
+            587,
+            354,
+            878
+          ],
+          "nonzero_regret_rows": 20,
+          "nonzero_regret_slots": 51,
+          "nonzero_average_rows": 28,
+          "nonzero_average_slots": 73,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 37,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 333
+        },
+        {
+          "epoch": 9,
+          "observed_rows": 49,
+          "observed_slots": 125,
+          "prior_retained_rows": 332,
+          "retained_rows": 368,
+          "new_retained_rows": 36,
+          "cold_retained_rows": 320,
+          "cold_retained_cells": [
+            324,
+            537,
+            324,
+            828
+          ],
+          "retained_stage_rows": 48,
+          "prior_cells": [
+            343,
+            572,
+            343,
+            863
+          ],
+          "retained_cells": [
+            379,
+            630,
+            379,
+            951
+          ],
+          "retained_stage_cells": [
+            55,
+            93,
+            55,
+            123
+          ],
+          "current_plus_pending_cells": [
+            398,
+            665,
+            398,
+            986
+          ],
+          "nonzero_regret_rows": 17,
+          "nonzero_regret_slots": 47,
+          "nonzero_average_rows": 35,
+          "nonzero_average_slots": 91,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 37,
+          "repeated_observation_rows": 12,
+          "distinct_ever_observed_rows": 370
+        },
+        {
+          "epoch": 10,
+          "observed_rows": 54,
+          "observed_slots": 147,
+          "prior_retained_rows": 368,
+          "retained_rows": 413,
+          "new_retained_rows": 45,
+          "cold_retained_rows": 359,
+          "cold_retained_cells": [
+            361,
+            612,
+            361,
+            925
+          ],
+          "retained_stage_rows": 54,
+          "prior_cells": [
+            379,
+            630,
+            379,
+            951
+          ],
+          "retained_cells": [
+            428,
+            727,
+            428,
+            1072
+          ],
+          "retained_stage_cells": [
+            67,
+            115,
+            67,
+            147
+          ],
+          "current_plus_pending_cells": [
+            446,
+            745,
+            446,
+            1098
+          ],
+          "nonzero_regret_rows": 23,
+          "nonzero_regret_slots": 63,
+          "nonzero_average_rows": 39,
+          "nonzero_average_slots": 112,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 45,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 415
+        },
+        {
+          "epoch": 11,
+          "observed_rows": 23,
+          "observed_slots": 53,
+          "prior_retained_rows": 413,
+          "retained_rows": 430,
+          "new_retained_rows": 17,
+          "cold_retained_rows": 407,
+          "cold_retained_cells": [
+            422,
+            711,
+            422,
+            1056
+          ],
+          "retained_stage_rows": 23,
+          "prior_cells": [
+            428,
+            727,
+            428,
+            1072
+          ],
+          "retained_cells": [
+            444,
+            750,
+            444,
+            1109
+          ],
+          "retained_stage_cells": [
+            22,
+            39,
+            22,
+            53
+          ],
+          "current_plus_pending_cells": [
+            450,
+            766,
+            450,
+            1125
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 20,
+          "nonzero_average_rows": 16,
+          "nonzero_average_slots": 37,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 17,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 432
+        },
+        {
+          "epoch": 12,
+          "observed_rows": 79,
+          "observed_slots": 204,
+          "prior_retained_rows": 430,
+          "retained_rows": 480,
+          "new_retained_rows": 50,
+          "cold_retained_rows": 401,
+          "cold_retained_cells": [
+            409,
+            680,
+            409,
+            1027
+          ],
+          "retained_stage_rows": 79,
+          "prior_cells": [
+            444,
+            750,
+            444,
+            1109
+          ],
+          "retained_cells": [
+            503,
+            835,
+            503,
+            1231
+          ],
+          "retained_stage_cells": [
+            94,
+            155,
+            94,
+            204
+          ],
+          "current_plus_pending_cells": [
+            538,
+            905,
+            538,
+            1313
+          ],
+          "nonzero_regret_rows": 29,
+          "nonzero_regret_slots": 80,
+          "nonzero_average_rows": 56,
+          "nonzero_average_slots": 145,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 50,
+          "repeated_observation_rows": 29,
+          "distinct_ever_observed_rows": 482
+        },
+        {
+          "epoch": 13,
+          "observed_rows": 85,
+          "observed_slots": 223,
+          "prior_retained_rows": 480,
+          "retained_rows": 537,
+          "new_retained_rows": 57,
+          "cold_retained_rows": 452,
+          "cold_retained_cells": [
+            465,
+            768,
+            465,
+            1154
+          ],
+          "retained_stage_rows": 85,
+          "prior_cells": [
+            503,
+            835,
+            503,
+            1231
+          ],
+          "retained_cells": [
+            563,
+            928,
+            563,
+            1377
+          ],
+          "retained_stage_cells": [
+            98,
+            160,
+            98,
+            223
+          ],
+          "current_plus_pending_cells": [
+            601,
+            995,
+            601,
+            1454
+          ],
+          "nonzero_regret_rows": 32,
+          "nonzero_regret_slots": 88,
+          "nonzero_average_rows": 60,
+          "nonzero_average_slots": 157,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 57,
+          "repeated_observation_rows": 28,
+          "distinct_ever_observed_rows": 539
+        },
+        {
+          "epoch": 14,
+          "observed_rows": 72,
+          "observed_slots": 189,
+          "prior_retained_rows": 537,
+          "retained_rows": 597,
+          "new_retained_rows": 60,
+          "cold_retained_rows": 525,
+          "cold_retained_cells": [
+            548,
+            896,
+            548,
+            1341
+          ],
+          "retained_stage_rows": 72,
+          "prior_cells": [
+            563,
+            928,
+            563,
+            1377
+          ],
+          "retained_cells": [
+            629,
+            1037,
+            629,
+            1530
+          ],
+          "retained_stage_cells": [
+            81,
+            141,
+            81,
+            189
+          ],
+          "current_plus_pending_cells": [
+            644,
+            1069,
+            644,
+            1566
+          ],
+          "nonzero_regret_rows": 29,
+          "nonzero_regret_slots": 77,
+          "nonzero_average_rows": 53,
+          "nonzero_average_slots": 141,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 60,
+          "repeated_observation_rows": 12,
+          "distinct_ever_observed_rows": 599
+        },
+        {
+          "epoch": 15,
+          "observed_rows": 36,
+          "observed_slots": 93,
+          "prior_retained_rows": 597,
+          "retained_rows": 627,
+          "new_retained_rows": 30,
+          "cold_retained_rows": 591,
+          "cold_retained_cells": [
+            618,
+            1022,
+            618,
+            1515
+          ],
+          "retained_stage_rows": 36,
+          "prior_cells": [
+            629,
+            1037,
+            629,
+            1530
+          ],
+          "retained_cells": [
+            660,
+            1090,
+            660,
+            1608
+          ],
+          "retained_stage_cells": [
+            42,
+            68,
+            42,
+            93
+          ],
+          "current_plus_pending_cells": [
+            671,
+            1105,
+            671,
+            1623
+          ],
+          "nonzero_regret_rows": 14,
+          "nonzero_regret_slots": 38,
+          "nonzero_average_rows": 26,
+          "nonzero_average_slots": 68,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 30,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 629
+        },
+        {
+          "epoch": 16,
+          "observed_rows": 82,
+          "observed_slots": 214,
+          "prior_retained_rows": 627,
+          "retained_rows": 690,
+          "new_retained_rows": 63,
+          "cold_retained_rows": 608,
+          "cold_retained_cells": [
+            639,
+            1045,
+            639,
+            1553
+          ],
+          "retained_stage_rows": 82,
+          "prior_cells": [
+            660,
+            1090,
+            660,
+            1608
+          ],
+          "retained_cells": [
+            732,
+            1187,
+            732,
+            1767
+          ],
+          "retained_stage_cells": [
+            93,
+            142,
+            93,
+            214
+          ],
+          "current_plus_pending_cells": [
+            753,
+            1232,
+            753,
+            1822
+          ],
+          "nonzero_regret_rows": 33,
+          "nonzero_regret_slots": 89,
+          "nonzero_average_rows": 54,
+          "nonzero_average_slots": 142,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 63,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 692
+        },
+        {
+          "epoch": 17,
+          "observed_rows": 57,
+          "observed_slots": 143,
+          "prior_retained_rows": 690,
+          "retained_rows": 741,
+          "new_retained_rows": 51,
+          "cold_retained_rows": 684,
+          "cold_retained_cells": [
+            721,
+            1172,
+            721,
+            1752
+          ],
+          "retained_stage_rows": 57,
+          "prior_cells": [
+            732,
+            1187,
+            732,
+            1767
+          ],
+          "retained_cells": [
+            783,
+            1270,
+            783,
+            1895
+          ],
+          "retained_stage_cells": [
+            62,
+            98,
+            62,
+            143
+          ],
+          "current_plus_pending_cells": [
+            794,
+            1285,
+            794,
+            1910
+          ],
+          "nonzero_regret_rows": 23,
+          "nonzero_regret_slots": 58,
+          "nonzero_average_rows": 38,
+          "nonzero_average_slots": 98,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 51,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 743
+        },
+        {
+          "epoch": 18,
+          "observed_rows": 78,
+          "observed_slots": 208,
+          "prior_retained_rows": 741,
+          "retained_rows": 800,
+          "new_retained_rows": 59,
+          "cold_retained_rows": 722,
+          "cold_retained_cells": [
+            762,
+            1225,
+            762,
+            1840
+          ],
+          "retained_stage_rows": 78,
+          "prior_cells": [
+            783,
+            1270,
+            783,
+            1895
+          ],
+          "retained_cells": [
+            848,
+            1368,
+            848,
+            2048
+          ],
+          "retained_stage_cells": [
+            86,
+            143,
+            86,
+            208
+          ],
+          "current_plus_pending_cells": [
+            869,
+            1413,
+            869,
+            2103
+          ],
+          "nonzero_regret_rows": 30,
+          "nonzero_regret_slots": 82,
+          "nonzero_average_rows": 53,
+          "nonzero_average_slots": 143,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 59,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 802
+        },
+        {
+          "epoch": 19,
+          "observed_rows": 32,
+          "observed_slots": 79,
+          "prior_retained_rows": 800,
+          "retained_rows": 813,
+          "new_retained_rows": 13,
+          "cold_retained_rows": 781,
+          "cold_retained_cells": [
+            820,
+            1325,
+            820,
+            1996
+          ],
+          "retained_stage_rows": 32,
+          "prior_cells": [
+            848,
+            1368,
+            848,
+            2048
+          ],
+          "retained_cells": [
+            865,
+            1382,
+            865,
+            2075
+          ],
+          "retained_stage_cells": [
+            45,
+            57,
+            45,
+            79
+          ],
+          "current_plus_pending_cells": [
+            893,
+            1425,
+            893,
+            2127
+          ],
+          "nonzero_regret_rows": 15,
+          "nonzero_regret_slots": 37,
+          "nonzero_average_rows": 21,
+          "nonzero_average_slots": 55,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 13,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 815
+        },
+        {
+          "epoch": 20,
+          "observed_rows": 49,
+          "observed_slots": 123,
+          "prior_retained_rows": 813,
+          "retained_rows": 838,
+          "new_retained_rows": 25,
+          "cold_retained_rows": 789,
+          "cold_retained_cells": [
+            831,
+            1331,
+            831,
+            2013
+          ],
+          "retained_stage_rows": 49,
+          "prior_cells": [
+            865,
+            1382,
+            865,
+            2075
+          ],
+          "retained_cells": [
+            891,
+            1417,
+            891,
+            2136
+          ],
+          "retained_stage_cells": [
+            60,
+            86,
+            60,
+            123
+          ],
+          "current_plus_pending_cells": [
+            925,
+            1468,
+            925,
+            2198
+          ],
+          "nonzero_regret_rows": 20,
+          "nonzero_regret_slots": 52,
+          "nonzero_average_rows": 33,
+          "nonzero_average_slots": 84,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 25,
+          "repeated_observation_rows": 24,
+          "distinct_ever_observed_rows": 840
+        },
+        {
+          "epoch": 21,
+          "observed_rows": 56,
+          "observed_slots": 149,
+          "prior_retained_rows": 838,
+          "retained_rows": 888,
+          "new_retained_rows": 50,
+          "cold_retained_rows": 832,
+          "cold_retained_cells": [
+            880,
+            1402,
+            880,
+            2121
+          ],
+          "retained_stage_rows": 56,
+          "prior_cells": [
+            891,
+            1417,
+            891,
+            2136
+          ],
+          "retained_cells": [
+            950,
+            1514,
+            950,
+            2270
+          ],
+          "retained_stage_cells": [
+            70,
+            112,
+            70,
+            149
+          ],
+          "current_plus_pending_cells": [
+            961,
+            1529,
+            961,
+            2285
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 66,
+          "nonzero_average_rows": 41,
+          "nonzero_average_slots": 112,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 50,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 890
+        },
+        {
+          "epoch": 22,
+          "observed_rows": 46,
+          "observed_slots": 120,
+          "prior_retained_rows": 888,
+          "retained_rows": 917,
+          "new_retained_rows": 29,
+          "cold_retained_rows": 871,
+          "cold_retained_cells": [
+            928,
+            1470,
+            928,
+            2221
+          ],
+          "retained_stage_rows": 46,
+          "prior_cells": [
+            950,
+            1514,
+            950,
+            2270
+          ],
+          "retained_cells": [
+            988,
+            1560,
+            988,
+            2341
+          ],
+          "retained_stage_cells": [
+            60,
+            90,
+            60,
+            120
+          ],
+          "current_plus_pending_cells": [
+            1010,
+            1604,
+            1010,
+            2390
+          ],
+          "nonzero_regret_rows": 21,
+          "nonzero_regret_slots": 54,
+          "nonzero_average_rows": 32,
+          "nonzero_average_slots": 86,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 29,
+          "repeated_observation_rows": 17,
+          "distinct_ever_observed_rows": 919
+        },
+        {
+          "epoch": 23,
+          "observed_rows": 52,
+          "observed_slots": 136,
+          "prior_retained_rows": 917,
+          "retained_rows": 945,
+          "new_retained_rows": 28,
+          "cold_retained_rows": 893,
+          "cold_retained_cells": [
+            951,
+            1511,
+            951,
+            2278
+          ],
+          "retained_stage_rows": 52,
+          "prior_cells": [
+            988,
+            1560,
+            988,
+            2341
+          ],
+          "retained_cells": [
+            1020,
+            1607,
+            1020,
+            2414
+          ],
+          "retained_stage_cells": [
+            69,
+            96,
+            69,
+            136
+          ],
+          "current_plus_pending_cells": [
+            1057,
+            1656,
+            1057,
+            2477
+          ],
+          "nonzero_regret_rows": 20,
+          "nonzero_regret_slots": 57,
+          "nonzero_average_rows": 36,
+          "nonzero_average_slots": 94,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 28,
+          "repeated_observation_rows": 24,
+          "distinct_ever_observed_rows": 947
+        },
+        {
+          "epoch": 24,
+          "observed_rows": 58,
+          "observed_slots": 152,
+          "prior_retained_rows": 945,
+          "retained_rows": 995,
+          "new_retained_rows": 50,
+          "cold_retained_rows": 938,
+          "cold_retained_cells": [
+            1007,
+            1592,
+            1007,
+            2395
+          ],
+          "retained_stage_rows": 57,
+          "prior_cells": [
+            1020,
+            1607,
+            1020,
+            2414
+          ],
+          "retained_cells": [
+            1072,
+            1712,
+            1072,
+            2545
+          ],
+          "retained_stage_cells": [
+            65,
+            120,
+            65,
+            150
+          ],
+          "current_plus_pending_cells": [
+            1085,
+            1727,
+            1085,
+            2564
+          ],
+          "nonzero_regret_rows": 23,
+          "nonzero_regret_slots": 63,
+          "nonzero_average_rows": 44,
+          "nonzero_average_slots": 120,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 51,
+          "repeated_observation_rows": 7,
+          "distinct_ever_observed_rows": 998
+        },
+        {
+          "epoch": 25,
+          "observed_rows": 25,
+          "observed_slots": 70,
+          "prior_retained_rows": 995,
+          "retained_rows": 1015,
+          "new_retained_rows": 20,
+          "cold_retained_rows": 990,
+          "cold_retained_cells": [
+            1061,
+            1697,
+            1061,
+            2530
+          ],
+          "retained_stage_rows": 25,
+          "prior_cells": [
+            1072,
+            1712,
+            1072,
+            2545
+          ],
+          "retained_cells": [
+            1093,
+            1746,
+            1093,
+            2600
+          ],
+          "retained_stage_cells": [
+            32,
+            49,
+            32,
+            70
+          ],
+          "current_plus_pending_cells": [
+            1104,
+            1761,
+            1104,
+            2615
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 25,
+          "nonzero_average_rows": 18,
+          "nonzero_average_slots": 49,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 20,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 1018
+        },
+        {
+          "epoch": 26,
+          "observed_rows": 37,
+          "observed_slots": 96,
+          "prior_retained_rows": 1015,
+          "retained_rows": 1046,
+          "new_retained_rows": 31,
+          "cold_retained_rows": 1009,
+          "cold_retained_cells": [
+            1085,
+            1731,
+            1085,
+            2585
+          ],
+          "retained_stage_rows": 37,
+          "prior_cells": [
+            1093,
+            1746,
+            1093,
+            2600
+          ],
+          "retained_cells": [
+            1127,
+            1796,
+            1127,
+            2681
+          ],
+          "retained_stage_cells": [
+            42,
+            65,
+            42,
+            96
+          ],
+          "current_plus_pending_cells": [
+            1135,
+            1811,
+            1135,
+            2696
+          ],
+          "nonzero_regret_rows": 16,
+          "nonzero_regret_slots": 40,
+          "nonzero_average_rows": 24,
+          "nonzero_average_slots": 65,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 31,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 1049
+        },
+        {
+          "epoch": 27,
+          "observed_rows": 36,
+          "observed_slots": 88,
+          "prior_retained_rows": 1046,
+          "retained_rows": 1064,
+          "new_retained_rows": 18,
+          "cold_retained_rows": 1028,
+          "cold_retained_cells": [
+            1101,
+            1753,
+            1101,
+            2631
+          ],
+          "retained_stage_rows": 36,
+          "prior_cells": [
+            1127,
+            1796,
+            1127,
+            2681
+          ],
+          "retained_cells": [
+            1146,
+            1823,
+            1146,
+            2719
+          ],
+          "retained_stage_cells": [
+            45,
+            70,
+            45,
+            88
+          ],
+          "current_plus_pending_cells": [
+            1172,
+            1866,
+            1172,
+            2769
+          ],
+          "nonzero_regret_rows": 14,
+          "nonzero_regret_slots": 37,
+          "nonzero_average_rows": 27,
+          "nonzero_average_slots": 68,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 18,
+          "repeated_observation_rows": 18,
+          "distinct_ever_observed_rows": 1067
+        },
+        {
+          "epoch": 28,
+          "observed_rows": 21,
+          "observed_slots": 55,
+          "prior_retained_rows": 1064,
+          "retained_rows": 1076,
+          "new_retained_rows": 12,
+          "cold_retained_rows": 1055,
+          "cold_retained_cells": [
+            1131,
+            1804,
+            1131,
+            2694
+          ],
+          "retained_stage_rows": 21,
+          "prior_cells": [
+            1146,
+            1823,
+            1146,
+            2719
+          ],
+          "retained_cells": [
+            1162,
+            1848,
+            1162,
+            2749
+          ],
+          "retained_stage_cells": [
+            31,
+            44,
+            31,
+            55
+          ],
+          "current_plus_pending_cells": [
+            1177,
+            1867,
+            1177,
+            2774
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 22,
+          "nonzero_average_rows": 15,
+          "nonzero_average_slots": 39,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 12,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 1079
+        },
+        {
+          "epoch": 29,
+          "observed_rows": 70,
+          "observed_slots": 196,
+          "prior_retained_rows": 1076,
+          "retained_rows": 1125,
+          "new_retained_rows": 49,
+          "cold_retained_rows": 1056,
+          "cold_retained_cells": [
+            1132,
+            1797,
+            1132,
+            2693
+          ],
+          "retained_stage_rows": 69,
+          "prior_cells": [
+            1162,
+            1848,
+            1162,
+            2749
+          ],
+          "retained_cells": [
+            1213,
+            1941,
+            1213,
+            2885
+          ],
+          "retained_stage_cells": [
+            81,
+            144,
+            81,
+            192
+          ],
+          "current_plus_pending_cells": [
+            1243,
+            1992,
+            1243,
+            2941
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 68,
+          "nonzero_average_rows": 49,
+          "nonzero_average_slots": 139,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 50,
+          "repeated_observation_rows": 20,
+          "distinct_ever_observed_rows": 1129
+        },
+        {
+          "epoch": 30,
+          "observed_rows": 31,
+          "observed_slots": 91,
+          "prior_retained_rows": 1125,
+          "retained_rows": 1150,
+          "new_retained_rows": 25,
+          "cold_retained_rows": 1119,
+          "cold_retained_cells": [
+            1202,
+            1926,
+            1202,
+            2870
+          ],
+          "retained_stage_rows": 31,
+          "prior_cells": [
+            1213,
+            1941,
+            1213,
+            2885
+          ],
+          "retained_cells": [
+            1242,
+            1990,
+            1242,
+            2961
+          ],
+          "retained_stage_cells": [
+            40,
+            64,
+            40,
+            91
+          ],
+          "current_plus_pending_cells": [
+            1253,
+            2005,
+            1253,
+            2976
+          ],
+          "nonzero_regret_rows": 13,
+          "nonzero_regret_slots": 36,
+          "nonzero_average_rows": 21,
+          "nonzero_average_slots": 64,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 25,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 1154
+        },
+        {
+          "epoch": 31,
+          "observed_rows": 26,
+          "observed_slots": 67,
+          "prior_retained_rows": 1150,
+          "retained_rows": 1172,
+          "new_retained_rows": 22,
+          "cold_retained_rows": 1146,
+          "cold_retained_cells": [
+            1233,
+            1979,
+            1233,
+            2950
+          ],
+          "retained_stage_rows": 26,
+          "prior_cells": [
+            1242,
+            1990,
+            1242,
+            2961
+          ],
+          "retained_cells": [
+            1261,
+            2027,
+            1261,
+            3017
+          ],
+          "retained_stage_cells": [
+            28,
+            48,
+            28,
+            67
+          ],
+          "current_plus_pending_cells": [
+            1270,
+            2038,
+            1270,
+            3028
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 23,
+          "nonzero_average_rows": 19,
+          "nonzero_average_slots": 48,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 22,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 1176
+        },
+        {
+          "epoch": 32,
+          "observed_rows": 16,
+          "observed_slots": 43,
+          "prior_retained_rows": 1172,
+          "retained_rows": 1184,
+          "new_retained_rows": 12,
+          "cold_retained_rows": 1168,
+          "cold_retained_cells": [
+            1252,
+            2016,
+            1252,
+            3006
+          ],
+          "retained_stage_rows": 16,
+          "prior_cells": [
+            1261,
+            2027,
+            1261,
+            3017
+          ],
+          "retained_cells": [
+            1272,
+            2048,
+            1272,
+            3049
+          ],
+          "retained_stage_cells": [
+            20,
+            32,
+            20,
+            43
+          ],
+          "current_plus_pending_cells": [
+            1281,
+            2059,
+            1281,
+            3060
+          ],
+          "nonzero_regret_rows": 5,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 12,
+          "nonzero_average_slots": 32,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 12,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 1188
+        }
+      ],
+      "total_row_visits": 1537,
+      "total_slot_visits": 4015,
+      "distinct_ever_observed_rows": 1188,
+      "final_retained_rows": 1184,
+      "final_retained_cells": [
+        1272,
+        2048,
+        1272,
+        3049
+      ],
+      "total_first_observations": 1188,
+      "total_repeated_observations": 349,
+      "total_zero_delta_rows": 4,
+      "total_zero_delta_prior_retained_rows": 0,
+      "total_zero_delta_numeric_copy_payload_bytes": 0,
+      "total_quantized_rows": 605,
+      "peak_cold_retained_rows": 1168,
+      "peak_current_plus_pending_cells": [
+        1281,
+        2059,
+        1281,
+        3060
+      ],
+      "total_every_epoch_export_rows": 21409,
+      "total_checkpoint_export_rows": 1376,
+      "quality_gate": false
+    },
+    {
+      "seed_index": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "observed_rows": 14,
+          "observed_slots": 34,
+          "prior_retained_rows": 0,
+          "retained_rows": 14,
+          "new_retained_rows": 14,
+          "cold_retained_rows": 0,
+          "cold_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_stage_rows": 14,
+          "prior_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained_cells": [
+            19,
+            26,
+            19,
+            34
+          ],
+          "retained_stage_cells": [
+            19,
+            26,
+            19,
+            34
+          ],
+          "current_plus_pending_cells": [
+            19,
+            26,
+            19,
+            34
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 19,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 26,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 14,
+          "repeated_observation_rows": 0,
+          "distinct_ever_observed_rows": 14
+        },
+        {
+          "epoch": 2,
+          "observed_rows": 29,
+          "observed_slots": 80,
+          "prior_retained_rows": 14,
+          "retained_rows": 35,
+          "new_retained_rows": 21,
+          "cold_retained_rows": 6,
+          "cold_retained_cells": [
+            8,
+            7,
+            8,
+            13
+          ],
+          "retained_stage_rows": 29,
+          "prior_cells": [
+            19,
+            26,
+            19,
+            34
+          ],
+          "retained_cells": [
+            46,
+            67,
+            46,
+            93
+          ],
+          "retained_stage_cells": [
+            38,
+            60,
+            38,
+            80
+          ],
+          "current_plus_pending_cells": [
+            57,
+            86,
+            57,
+            114
+          ],
+          "nonzero_regret_rows": 11,
+          "nonzero_regret_slots": 31,
+          "nonzero_average_rows": 20,
+          "nonzero_average_slots": 55,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 21,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 35
+        },
+        {
+          "epoch": 3,
+          "observed_rows": 14,
+          "observed_slots": 33,
+          "prior_retained_rows": 35,
+          "retained_rows": 47,
+          "new_retained_rows": 12,
+          "cold_retained_rows": 35,
+          "cold_retained_cells": [
+            46,
+            67,
+            46,
+            93
+          ],
+          "retained_stage_rows": 12,
+          "prior_cells": [
+            46,
+            67,
+            46,
+            93
+          ],
+          "retained_cells": [
+            57,
+            91,
+            57,
+            122
+          ],
+          "retained_stage_cells": [
+            11,
+            24,
+            11,
+            29
+          ],
+          "current_plus_pending_cells": [
+            57,
+            91,
+            57,
+            122
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 11,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 24,
+          "zero_delta_rows": 2,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 14,
+          "repeated_observation_rows": 0,
+          "distinct_ever_observed_rows": 49
+        },
+        {
+          "epoch": 4,
+          "observed_rows": 16,
+          "observed_slots": 38,
+          "prior_retained_rows": 47,
+          "retained_rows": 57,
+          "new_retained_rows": 10,
+          "cold_retained_rows": 42,
+          "cold_retained_cells": [
+            49,
+            80,
+            49,
+            109
+          ],
+          "retained_stage_rows": 15,
+          "prior_cells": [
+            57,
+            91,
+            57,
+            122
+          ],
+          "retained_cells": [
+            64,
+            107,
+            64,
+            145
+          ],
+          "retained_stage_cells": [
+            15,
+            27,
+            15,
+            36
+          ],
+          "current_plus_pending_cells": [
+            72,
+            118,
+            72,
+            158
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 11,
+          "nonzero_average_slots": 27,
+          "zero_delta_rows": 1,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 11,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 60
+        },
+        {
+          "epoch": 5,
+          "observed_rows": 11,
+          "observed_slots": 29,
+          "prior_retained_rows": 57,
+          "retained_rows": 64,
+          "new_retained_rows": 7,
+          "cold_retained_rows": 53,
+          "cold_retained_cells": [
+            56,
+            96,
+            56,
+            134
+          ],
+          "retained_stage_rows": 11,
+          "prior_cells": [
+            64,
+            107,
+            64,
+            145
+          ],
+          "retained_cells": [
+            71,
+            118,
+            71,
+            163
+          ],
+          "retained_stage_cells": [
+            15,
+            22,
+            15,
+            29
+          ],
+          "current_plus_pending_cells": [
+            79,
+            129,
+            79,
+            174
+          ],
+          "nonzero_regret_rows": 5,
+          "nonzero_regret_slots": 13,
+          "nonzero_average_rows": 8,
+          "nonzero_average_slots": 22,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 7,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 67
+        },
+        {
+          "epoch": 6,
+          "observed_rows": 7,
+          "observed_slots": 18,
+          "prior_retained_rows": 64,
+          "retained_rows": 67,
+          "new_retained_rows": 3,
+          "cold_retained_rows": 60,
+          "cold_retained_cells": [
+            65,
+            107,
+            65,
+            152
+          ],
+          "retained_stage_rows": 7,
+          "prior_cells": [
+            71,
+            118,
+            71,
+            163
+          ],
+          "retained_cells": [
+            75,
+            121,
+            75,
+            170
+          ],
+          "retained_stage_cells": [
+            10,
+            14,
+            10,
+            18
+          ],
+          "current_plus_pending_cells": [
+            81,
+            132,
+            81,
+            181
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 10,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 14,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 3,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 70
+        },
+        {
+          "epoch": 7,
+          "observed_rows": 14,
+          "observed_slots": 33,
+          "prior_retained_rows": 67,
+          "retained_rows": 76,
+          "new_retained_rows": 9,
+          "cold_retained_rows": 62,
+          "cold_retained_cells": [
+            67,
+            110,
+            67,
+            157
+          ],
+          "retained_stage_rows": 14,
+          "prior_cells": [
+            75,
+            121,
+            75,
+            170
+          ],
+          "retained_cells": [
+            82,
+            134,
+            82,
+            190
+          ],
+          "retained_stage_cells": [
+            15,
+            24,
+            15,
+            33
+          ],
+          "current_plus_pending_cells": [
+            90,
+            145,
+            90,
+            203
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 24,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 9,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 79
+        },
+        {
+          "epoch": 8,
+          "observed_rows": 15,
+          "observed_slots": 38,
+          "prior_retained_rows": 76,
+          "retained_rows": 87,
+          "new_retained_rows": 11,
+          "cold_retained_rows": 72,
+          "cold_retained_cells": [
+            74,
+            123,
+            74,
+            179
+          ],
+          "retained_stage_rows": 15,
+          "prior_cells": [
+            82,
+            134,
+            82,
+            190
+          ],
+          "retained_cells": [
+            93,
+            150,
+            93,
+            217
+          ],
+          "retained_stage_cells": [
+            19,
+            27,
+            19,
+            38
+          ],
+          "current_plus_pending_cells": [
+            101,
+            161,
+            101,
+            228
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 27,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 11,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 90
+        },
+        {
+          "epoch": 9,
+          "observed_rows": 7,
+          "observed_slots": 18,
+          "prior_retained_rows": 87,
+          "retained_rows": 89,
+          "new_retained_rows": 2,
+          "cold_retained_rows": 82,
+          "cold_retained_cells": [
+            85,
+            139,
+            85,
+            204
+          ],
+          "retained_stage_rows": 7,
+          "prior_cells": [
+            93,
+            150,
+            93,
+            217
+          ],
+          "retained_cells": [
+            95,
+            153,
+            95,
+            222
+          ],
+          "retained_stage_cells": [
+            10,
+            14,
+            10,
+            18
+          ],
+          "current_plus_pending_cells": [
+            103,
+            164,
+            103,
+            235
+          ],
+          "nonzero_regret_rows": 4,
+          "nonzero_regret_slots": 10,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 14,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 2,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 92
+        },
+        {
+          "epoch": 10,
+          "observed_rows": 60,
+          "observed_slots": 155,
+          "prior_retained_rows": 89,
+          "retained_rows": 143,
+          "new_retained_rows": 54,
+          "cold_retained_rows": 83,
+          "cold_retained_cells": [
+            85,
+            142,
+            85,
+            207
+          ],
+          "retained_stage_rows": 60,
+          "prior_cells": [
+            95,
+            153,
+            95,
+            222
+          ],
+          "retained_cells": [
+            152,
+            251,
+            152,
+            362
+          ],
+          "retained_stage_cells": [
+            67,
+            109,
+            67,
+            155
+          ],
+          "current_plus_pending_cells": [
+            162,
+            262,
+            162,
+            377
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 63,
+          "nonzero_average_rows": 42,
+          "nonzero_average_slots": 109,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 54,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 146
+        },
+        {
+          "epoch": 11,
+          "observed_rows": 44,
+          "observed_slots": 120,
+          "prior_retained_rows": 143,
+          "retained_rows": 183,
+          "new_retained_rows": 40,
+          "cold_retained_rows": 139,
+          "cold_retained_cells": [
+            143,
+            240,
+            143,
+            351
+          ],
+          "retained_stage_rows": 44,
+          "prior_cells": [
+            152,
+            251,
+            152,
+            362
+          ],
+          "retained_cells": [
+            188,
+            324,
+            188,
+            471
+          ],
+          "retained_stage_cells": [
+            45,
+            84,
+            45,
+            120
+          ],
+          "current_plus_pending_cells": [
+            197,
+            335,
+            197,
+            482
+          ],
+          "nonzero_regret_rows": 14,
+          "nonzero_regret_slots": 40,
+          "nonzero_average_rows": 31,
+          "nonzero_average_slots": 84,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 40,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 186
+        },
+        {
+          "epoch": 12,
+          "observed_rows": 25,
+          "observed_slots": 63,
+          "prior_retained_rows": 183,
+          "retained_rows": 204,
+          "new_retained_rows": 21,
+          "cold_retained_rows": 179,
+          "cold_retained_cells": [
+            180,
+            313,
+            180,
+            460
+          ],
+          "retained_stage_rows": 25,
+          "prior_cells": [
+            188,
+            324,
+            188,
+            471
+          ],
+          "retained_cells": [
+            206,
+            358,
+            206,
+            523
+          ],
+          "retained_stage_cells": [
+            26,
+            45,
+            26,
+            63
+          ],
+          "current_plus_pending_cells": [
+            214,
+            369,
+            214,
+            534
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 22,
+          "nonzero_average_rows": 18,
+          "nonzero_average_slots": 45,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 21,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 207
+        },
+        {
+          "epoch": 13,
+          "observed_rows": 49,
+          "observed_slots": 129,
+          "prior_retained_rows": 204,
+          "retained_rows": 247,
+          "new_retained_rows": 43,
+          "cold_retained_rows": 198,
+          "cold_retained_cells": [
+            193,
+            343,
+            193,
+            508
+          ],
+          "retained_stage_rows": 49,
+          "prior_cells": [
+            206,
+            358,
+            206,
+            523
+          ],
+          "retained_cells": [
+            248,
+            438,
+            248,
+            637
+          ],
+          "retained_stage_cells": [
+            55,
+            95,
+            55,
+            129
+          ],
+          "current_plus_pending_cells": [
+            261,
+            453,
+            261,
+            652
+          ],
+          "nonzero_regret_rows": 17,
+          "nonzero_regret_slots": 49,
+          "nonzero_average_rows": 36,
+          "nonzero_average_slots": 95,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 43,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 250
+        },
+        {
+          "epoch": 14,
+          "observed_rows": 52,
+          "observed_slots": 132,
+          "prior_retained_rows": 247,
+          "retained_rows": 293,
+          "new_retained_rows": 46,
+          "cold_retained_rows": 241,
+          "cold_retained_cells": [
+            235,
+            423,
+            235,
+            622
+          ],
+          "retained_stage_rows": 52,
+          "prior_cells": [
+            248,
+            438,
+            248,
+            637
+          ],
+          "retained_cells": [
+            293,
+            516,
+            293,
+            754
+          ],
+          "retained_stage_cells": [
+            58,
+            93,
+            58,
+            132
+          ],
+          "current_plus_pending_cells": [
+            306,
+            531,
+            306,
+            769
+          ],
+          "nonzero_regret_rows": 20,
+          "nonzero_regret_slots": 52,
+          "nonzero_average_rows": 36,
+          "nonzero_average_slots": 93,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 46,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 296
+        },
+        {
+          "epoch": 15,
+          "observed_rows": 68,
+          "observed_slots": 179,
+          "prior_retained_rows": 293,
+          "retained_rows": 352,
+          "new_retained_rows": 59,
+          "cold_retained_rows": 284,
+          "cold_retained_cells": [
+            277,
+            496,
+            277,
+            731
+          ],
+          "retained_stage_rows": 68,
+          "prior_cells": [
+            293,
+            516,
+            293,
+            754
+          ],
+          "retained_cells": [
+            362,
+            625,
+            362,
+            910
+          ],
+          "retained_stage_cells": [
+            85,
+            129,
+            85,
+            179
+          ],
+          "current_plus_pending_cells": [
+            378,
+            645,
+            378,
+            933
+          ],
+          "nonzero_regret_rows": 28,
+          "nonzero_regret_slots": 76,
+          "nonzero_average_rows": 46,
+          "nonzero_average_slots": 124,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 59,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 355
+        },
+        {
+          "epoch": 16,
+          "observed_rows": 34,
+          "observed_slots": 91,
+          "prior_retained_rows": 352,
+          "retained_rows": 377,
+          "new_retained_rows": 25,
+          "cold_retained_rows": 343,
+          "cold_retained_cells": [
+            346,
+            605,
+            346,
+            887
+          ],
+          "retained_stage_rows": 34,
+          "prior_cells": [
+            362,
+            625,
+            362,
+            910
+          ],
+          "retained_cells": [
+            393,
+            672,
+            393,
+            978
+          ],
+          "retained_stage_cells": [
+            47,
+            67,
+            47,
+            91
+          ],
+          "current_plus_pending_cells": [
+            409,
+            692,
+            409,
+            1001
+          ],
+          "nonzero_regret_rows": 15,
+          "nonzero_regret_slots": 40,
+          "nonzero_average_rows": 24,
+          "nonzero_average_slots": 65,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 25,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 380
+        },
+        {
+          "epoch": 17,
+          "observed_rows": 46,
+          "observed_slots": 130,
+          "prior_retained_rows": 377,
+          "retained_rows": 414,
+          "new_retained_rows": 37,
+          "cold_retained_rows": 368,
+          "cold_retained_cells": [
+            378,
+            651,
+            378,
+            955
+          ],
+          "retained_stage_rows": 46,
+          "prior_cells": [
+            393,
+            672,
+            393,
+            978
+          ],
+          "retained_cells": [
+            437,
+            745,
+            437,
+            1085
+          ],
+          "retained_stage_cells": [
+            59,
+            94,
+            59,
+            130
+          ],
+          "current_plus_pending_cells": [
+            452,
+            766,
+            452,
+            1108
+          ],
+          "nonzero_regret_rows": 19,
+          "nonzero_regret_slots": 53,
+          "nonzero_average_rows": 33,
+          "nonzero_average_slots": 94,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 37,
+          "repeated_observation_rows": 9,
+          "distinct_ever_observed_rows": 417
+        },
+        {
+          "epoch": 18,
+          "observed_rows": 61,
+          "observed_slots": 153,
+          "prior_retained_rows": 414,
+          "retained_rows": 469,
+          "new_retained_rows": 55,
+          "cold_retained_rows": 408,
+          "cold_retained_cells": [
+            424,
+            730,
+            424,
+            1070
+          ],
+          "retained_stage_rows": 61,
+          "prior_cells": [
+            437,
+            745,
+            437,
+            1085
+          ],
+          "retained_cells": [
+            495,
+            830,
+            495,
+            1223
+          ],
+          "retained_stage_cells": [
+            71,
+            100,
+            71,
+            153
+          ],
+          "current_plus_pending_cells": [
+            508,
+            845,
+            508,
+            1238
+          ],
+          "nonzero_regret_rows": 26,
+          "nonzero_regret_slots": 67,
+          "nonzero_average_rows": 40,
+          "nonzero_average_slots": 100,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 55,
+          "repeated_observation_rows": 6,
+          "distinct_ever_observed_rows": 472
+        },
+        {
+          "epoch": 19,
+          "observed_rows": 35,
+          "observed_slots": 87,
+          "prior_retained_rows": 469,
+          "retained_rows": 485,
+          "new_retained_rows": 16,
+          "cold_retained_rows": 450,
+          "cold_retained_cells": [
+            464,
+            779,
+            464,
+            1170
+          ],
+          "retained_stage_rows": 35,
+          "prior_cells": [
+            495,
+            830,
+            495,
+            1223
+          ],
+          "retained_cells": [
+            515,
+            848,
+            515,
+            1257
+          ],
+          "retained_stage_cells": [
+            51,
+            69,
+            51,
+            87
+          ],
+          "current_plus_pending_cells": [
+            546,
+            899,
+            546,
+            1310
+          ],
+          "nonzero_regret_rows": 16,
+          "nonzero_regret_slots": 40,
+          "nonzero_average_rows": 24,
+          "nonzero_average_slots": 61,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 16,
+          "repeated_observation_rows": 19,
+          "distinct_ever_observed_rows": 488
+        },
+        {
+          "epoch": 20,
+          "observed_rows": 42,
+          "observed_slots": 109,
+          "prior_retained_rows": 485,
+          "retained_rows": 505,
+          "new_retained_rows": 20,
+          "cold_retained_rows": 463,
+          "cold_retained_cells": [
+            477,
+            793,
+            477,
+            1197
+          ],
+          "retained_stage_rows": 42,
+          "prior_cells": [
+            515,
+            848,
+            515,
+            1257
+          ],
+          "retained_cells": [
+            536,
+            876,
+            536,
+            1306
+          ],
+          "retained_stage_cells": [
+            59,
+            83,
+            59,
+            109
+          ],
+          "current_plus_pending_cells": [
+            574,
+            931,
+            574,
+            1366
+          ],
+          "nonzero_regret_rows": 19,
+          "nonzero_regret_slots": 48,
+          "nonzero_average_rows": 28,
+          "nonzero_average_slots": 75,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 20,
+          "repeated_observation_rows": 22,
+          "distinct_ever_observed_rows": 508
+        },
+        {
+          "epoch": 21,
+          "observed_rows": 25,
+          "observed_slots": 68,
+          "prior_retained_rows": 505,
+          "retained_rows": 522,
+          "new_retained_rows": 17,
+          "cold_retained_rows": 497,
+          "cold_retained_cells": [
+            522,
+            853,
+            522,
+            1283
+          ],
+          "retained_stage_rows": 25,
+          "prior_cells": [
+            536,
+            876,
+            536,
+            1306
+          ],
+          "retained_cells": [
+            552,
+            905,
+            552,
+            1351
+          ],
+          "retained_stage_cells": [
+            30,
+            52,
+            30,
+            68
+          ],
+          "current_plus_pending_cells": [
+            566,
+            928,
+            566,
+            1374
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 23,
+          "nonzero_average_rows": 18,
+          "nonzero_average_slots": 49,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 17,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 525
+        },
+        {
+          "epoch": 22,
+          "observed_rows": 64,
+          "observed_slots": 161,
+          "prior_retained_rows": 522,
+          "retained_rows": 566,
+          "new_retained_rows": 44,
+          "cold_retained_rows": 502,
+          "cold_retained_cells": [
+            525,
+            855,
+            525,
+            1295
+          ],
+          "retained_stage_rows": 64,
+          "prior_cells": [
+            552,
+            905,
+            552,
+            1351
+          ],
+          "retained_cells": [
+            603,
+            970,
+            603,
+            1456
+          ],
+          "retained_stage_cells": [
+            78,
+            115,
+            78,
+            161
+          ],
+          "current_plus_pending_cells": [
+            630,
+            1020,
+            630,
+            1512
+          ],
+          "nonzero_regret_rows": 25,
+          "nonzero_regret_slots": 69,
+          "nonzero_average_rows": 45,
+          "nonzero_average_slots": 113,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 44,
+          "repeated_observation_rows": 20,
+          "distinct_ever_observed_rows": 569
+        },
+        {
+          "epoch": 23,
+          "observed_rows": 63,
+          "observed_slots": 163,
+          "prior_retained_rows": 566,
+          "retained_rows": 608,
+          "new_retained_rows": 42,
+          "cold_retained_rows": 545,
+          "cold_retained_cells": [
+            574,
+            921,
+            574,
+            1399
+          ],
+          "retained_stage_rows": 63,
+          "prior_cells": [
+            603,
+            970,
+            603,
+            1456
+          ],
+          "retained_cells": [
+            649,
+            1045,
+            649,
+            1562
+          ],
+          "retained_stage_cells": [
+            75,
+            124,
+            75,
+            163
+          ],
+          "current_plus_pending_cells": [
+            678,
+            1094,
+            678,
+            1619
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 62,
+          "nonzero_average_rows": 45,
+          "nonzero_average_slots": 118,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 42,
+          "repeated_observation_rows": 21,
+          "distinct_ever_observed_rows": 611
+        },
+        {
+          "epoch": 24,
+          "observed_rows": 13,
+          "observed_slots": 35,
+          "prior_retained_rows": 608,
+          "retained_rows": 617,
+          "new_retained_rows": 9,
+          "cold_retained_rows": 604,
+          "cold_retained_cells": [
+            640,
+            1034,
+            640,
+            1551
+          ],
+          "retained_stage_rows": 13,
+          "prior_cells": [
+            649,
+            1045,
+            649,
+            1562
+          ],
+          "retained_cells": [
+            658,
+            1060,
+            658,
+            1586
+          ],
+          "retained_stage_cells": [
+            18,
+            26,
+            18,
+            35
+          ],
+          "current_plus_pending_cells": [
+            667,
+            1071,
+            667,
+            1597
+          ],
+          "nonzero_regret_rows": 5,
+          "nonzero_regret_slots": 13,
+          "nonzero_average_rows": 9,
+          "nonzero_average_slots": 26,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 9,
+          "repeated_observation_rows": 4,
+          "distinct_ever_observed_rows": 620
+        },
+        {
+          "epoch": 25,
+          "observed_rows": 7,
+          "observed_slots": 18,
+          "prior_retained_rows": 617,
+          "retained_rows": 619,
+          "new_retained_rows": 2,
+          "cold_retained_rows": 612,
+          "cold_retained_cells": [
+            647,
+            1049,
+            647,
+            1573
+          ],
+          "retained_stage_rows": 7,
+          "prior_cells": [
+            658,
+            1060,
+            658,
+            1586
+          ],
+          "retained_cells": [
+            660,
+            1063,
+            660,
+            1591
+          ],
+          "retained_stage_cells": [
+            13,
+            14,
+            13,
+            18
+          ],
+          "current_plus_pending_cells": [
+            671,
+            1074,
+            671,
+            1604
+          ],
+          "nonzero_regret_rows": 3,
+          "nonzero_regret_slots": 8,
+          "nonzero_average_rows": 5,
+          "nonzero_average_slots": 14,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 2,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 622
+        },
+        {
+          "epoch": 26,
+          "observed_rows": 57,
+          "observed_slots": 138,
+          "prior_retained_rows": 619,
+          "retained_rows": 655,
+          "new_retained_rows": 36,
+          "cold_retained_rows": 598,
+          "cold_retained_cells": [
+            627,
+            1014,
+            627,
+            1532
+          ],
+          "retained_stage_rows": 57,
+          "prior_cells": [
+            660,
+            1063,
+            660,
+            1591
+          ],
+          "retained_cells": [
+            703,
+            1120,
+            703,
+            1670
+          ],
+          "retained_stage_cells": [
+            76,
+            106,
+            76,
+            138
+          ],
+          "current_plus_pending_cells": [
+            736,
+            1169,
+            736,
+            1729
+          ],
+          "nonzero_regret_rows": 24,
+          "nonzero_regret_slots": 62,
+          "nonzero_average_rows": 41,
+          "nonzero_average_slots": 99,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 36,
+          "repeated_observation_rows": 21,
+          "distinct_ever_observed_rows": 658
+        },
+        {
+          "epoch": 27,
+          "observed_rows": 15,
+          "observed_slots": 36,
+          "prior_retained_rows": 655,
+          "retained_rows": 662,
+          "new_retained_rows": 7,
+          "cold_retained_rows": 647,
+          "cold_retained_cells": [
+            691,
+            1103,
+            691,
+            1649
+          ],
+          "retained_stage_rows": 15,
+          "prior_cells": [
+            703,
+            1120,
+            703,
+            1670
+          ],
+          "retained_cells": [
+            710,
+            1128,
+            710,
+            1685
+          ],
+          "retained_stage_cells": [
+            19,
+            25,
+            19,
+            36
+          ],
+          "current_plus_pending_cells": [
+            722,
+            1145,
+            722,
+            1706
+          ],
+          "nonzero_regret_rows": 6,
+          "nonzero_regret_slots": 15,
+          "nonzero_average_rows": 10,
+          "nonzero_average_slots": 25,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 7,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 665
+        },
+        {
+          "epoch": 28,
+          "observed_rows": 73,
+          "observed_slots": 195,
+          "prior_retained_rows": 662,
+          "retained_rows": 699,
+          "new_retained_rows": 37,
+          "cold_retained_rows": 626,
+          "cold_retained_cells": [
+            660,
+            1057,
+            660,
+            1585
+          ],
+          "retained_stage_rows": 73,
+          "prior_cells": [
+            710,
+            1128,
+            710,
+            1685
+          ],
+          "retained_cells": [
+            755,
+            1202,
+            755,
+            1780
+          ],
+          "retained_stage_cells": [
+            95,
+            145,
+            95,
+            195
+          ],
+          "current_plus_pending_cells": [
+            805,
+            1273,
+            805,
+            1880
+          ],
+          "nonzero_regret_rows": 28,
+          "nonzero_regret_slots": 78,
+          "nonzero_average_rows": 51,
+          "nonzero_average_slots": 138,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 37,
+          "repeated_observation_rows": 36,
+          "distinct_ever_observed_rows": 702
+        },
+        {
+          "epoch": 29,
+          "observed_rows": 23,
+          "observed_slots": 53,
+          "prior_retained_rows": 699,
+          "retained_rows": 714,
+          "new_retained_rows": 15,
+          "cold_retained_rows": 691,
+          "cold_retained_cells": [
+            742,
+            1186,
+            742,
+            1759
+          ],
+          "retained_stage_rows": 23,
+          "prior_cells": [
+            755,
+            1202,
+            755,
+            1780
+          ],
+          "retained_cells": [
+            766,
+            1223,
+            766,
+            1812
+          ],
+          "retained_stage_cells": [
+            24,
+            37,
+            24,
+            53
+          ],
+          "current_plus_pending_cells": [
+            779,
+            1239,
+            779,
+            1833
+          ],
+          "nonzero_regret_rows": 8,
+          "nonzero_regret_slots": 20,
+          "nonzero_average_rows": 16,
+          "nonzero_average_slots": 37,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 15,
+          "repeated_observation_rows": 8,
+          "distinct_ever_observed_rows": 717
+        },
+        {
+          "epoch": 30,
+          "observed_rows": 13,
+          "observed_slots": 34,
+          "prior_retained_rows": 714,
+          "retained_rows": 720,
+          "new_retained_rows": 6,
+          "cold_retained_rows": 707,
+          "cold_retained_cells": [
+            756,
+            1206,
+            756,
+            1793
+          ],
+          "retained_stage_rows": 13,
+          "prior_cells": [
+            766,
+            1223,
+            766,
+            1812
+          ],
+          "retained_cells": [
+            773,
+            1231,
+            773,
+            1827
+          ],
+          "retained_stage_cells": [
+            17,
+            25,
+            17,
+            34
+          ],
+          "current_plus_pending_cells": [
+            783,
+            1248,
+            783,
+            1846
+          ],
+          "nonzero_regret_rows": 5,
+          "nonzero_regret_slots": 13,
+          "nonzero_average_rows": 9,
+          "nonzero_average_slots": 25,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 6,
+          "repeated_observation_rows": 7,
+          "distinct_ever_observed_rows": 723
+        },
+        {
+          "epoch": 31,
+          "observed_rows": 18,
+          "observed_slots": 43,
+          "prior_retained_rows": 720,
+          "retained_rows": 733,
+          "new_retained_rows": 13,
+          "cold_retained_rows": 715,
+          "cold_retained_cells": [
+            763,
+            1220,
+            763,
+            1814
+          ],
+          "retained_stage_rows": 18,
+          "prior_cells": [
+            773,
+            1231,
+            773,
+            1827
+          ],
+          "retained_cells": [
+            785,
+            1249,
+            785,
+            1857
+          ],
+          "retained_stage_cells": [
+            22,
+            29,
+            22,
+            43
+          ],
+          "current_plus_pending_cells": [
+            795,
+            1260,
+            795,
+            1870
+          ],
+          "nonzero_regret_rows": 7,
+          "nonzero_regret_slots": 18,
+          "nonzero_average_rows": 12,
+          "nonzero_average_slots": 29,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 13,
+          "repeated_observation_rows": 5,
+          "distinct_ever_observed_rows": 736
+        },
+        {
+          "epoch": 32,
+          "observed_rows": 41,
+          "observed_slots": 113,
+          "prior_retained_rows": 733,
+          "retained_rows": 758,
+          "new_retained_rows": 25,
+          "cold_retained_rows": 717,
+          "cold_retained_cells": [
+            762,
+            1206,
+            762,
+            1810
+          ],
+          "retained_stage_rows": 41,
+          "prior_cells": [
+            785,
+            1249,
+            785,
+            1857
+          ],
+          "retained_cells": [
+            813,
+            1293,
+            813,
+            1923
+          ],
+          "retained_stage_cells": [
+            51,
+            87,
+            51,
+            113
+          ],
+          "current_plus_pending_cells": [
+            836,
+            1336,
+            836,
+            1970
+          ],
+          "nonzero_regret_rows": 16,
+          "nonzero_regret_slots": 42,
+          "nonzero_average_rows": 29,
+          "nonzero_average_slots": 84,
+          "zero_delta_rows": 0,
+          "zero_delta_prior_retained_rows": 0,
+          "zero_delta_prior_retained_cells": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "zero_delta_numeric_copy_payload_bytes": 0,
+          "first_observation_rows": 25,
+          "repeated_observation_rows": 16,
+          "distinct_ever_observed_rows": 761
+        }
+      ],
+      "total_row_visits": 1055,
+      "total_slot_visits": 2726,
+      "distinct_ever_observed_rows": 761,
+      "final_retained_rows": 758,
+      "final_retained_cells": [
+        813,
+        1293,
+        813,
+        1923
+      ],
+      "total_first_observations": 761,
+      "total_repeated_observations": 294,
+      "total_zero_delta_rows": 3,
+      "total_zero_delta_prior_retained_rows": 0,
+      "total_zero_delta_numeric_copy_payload_bytes": 0,
+      "total_quantized_rows": 419,
+      "peak_cold_retained_rows": 717,
+      "peak_current_plus_pending_cells": [
+        836,
+        1336,
+        836,
+        1970
+      ],
+      "total_every_epoch_export_rows": 12081,
+      "total_checkpoint_export_rows": 822,
+      "quality_gate": false
+    }
+  ],
+  "native_calls": 0,
+  "quality_gate": false
+}

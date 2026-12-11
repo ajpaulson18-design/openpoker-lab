@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 780797,
+      "expanded_bytes": 2329264,
+      "file": "observations.zip",
+      "manifest_sha256": "5955992ce18634fb5bef839bc70ca9775db30e50da7217210bf716af85d90c43",
+      "members": 1205,
+      "sha256": "ebdc343dcc9edb4d4f9d5dc24868ad8ae7ef9048c45869746253fa8ad7443f55"
+    },
+    {
+      "bytes": 5469,
+      "expanded_bytes": 11661,
+      "file": "builds.zip",
+      "manifest_sha256": "ad408f038efd527965e47b4d8fa156ed93956a7331206be9154ea42cb7ec41e3",
+      "members": 4,
+      "sha256": "a98e69580cc41d0122b6e1f145236b2345cbed7d95a07cb2989c8fed7d2a1562"
+    },
+    {
+      "bytes": 585722,
+      "expanded_bytes": 1575561,
+      "file": "objects.zip",
+      "manifest_sha256": "24c23ac9949b2a73ec166830d57b04d431cfdced9ddfa79760e6549467ef57eb",
+      "members": 235,
+      "sha256": "71257488e63d000185117f0a0c8eb2ad78c7cddb982b76d3e38155f9f29157dd"
+    }
+  ],
+  "exact_shared_objects": 234,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "26fb84ea1781c59191c55250bc6e6fe754bb0061ca8d7f255abe89b05521551d",
+  "scope": "Original actual narrow and expanded own-holding factored whole-game exact certificates. Every original scalar exit, source closure and sparse native input is retained. Expanded results evaluate inherited policies with uniform defaults.",
+  "stored_expanded_bytes": 3916486,
+  "version": "role-proof11-own-holding-quality-package-v1"
+}

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+2026-12-10T16:09:18.6522177Z   File "<frozen runpy>", line 203, in _run_module_as_main
+2026-12-10T16:09:18.6522670Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-10T16:09:18.6523339Z   File "D:\a\openpoker-lab\openpoker-lab\scripts\replay_role_full52_authenticated_page_reader_native.py", line 137, in <module>
+2026-12-10T16:09:18.6524064Z     print(json.dumps(replay(),indent=2))
+2026-12-10T16:09:18.6524688Z                      ~~~~~~^^
+2026-12-10T16:09:18.6525343Z   File "D:\a\openpoker-lab\openpoker-lab\scripts\replay_role_full52_authenticated_page_reader_native.py", line 44, in replay
+2026-12-10T16:09:18.6526048Z     manifest,packet,pins=load()
+2026-12-10T16:09:18.6526297Z                          ~~~~^^
+2026-12-10T16:09:18.6526816Z   File "D:\a\openpoker-lab\openpoker-lab\scripts\replay_role_full52_authenticated_page_reader_native.py", line 40, in load
+2026-12-10T16:09:18.6527570Z     return archive.load(PACKET,helper,pin=PIN,version=VERSION,labels=('observations','builds','objects'),
+2026-12-10T16:09:18.6528114Z            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T16:09:18.6528587Z                         packager='package_role_full52_authenticated_page_reader_native1.py.txt')
+2026-12-10T16:09:18.6529333Z                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T16:09:18.6529890Z   File "D:\a\openpoker-lab\openpoker-lab\scripts\joint_evidence_archive.py", line 27, in load
+2026-12-10T16:09:18.6530595Z     raw = read(packet / 'manifest.json'); need((len(raw), digest(raw)) == pin, 'joint CPU literal packet pin: manifest.json')
+2026-12-10T16:09:18.6531191Z                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T16:09:18.6531730Z   File "D:\a\openpoker-lab\openpoker-lab\scripts\joint_evidence_archive.py", line 13, in need
+2026-12-10T16:09:18.6532187Z     if not value: raise ValueError(message)
+2026-12-10T16:09:18.6532451Z                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T16:09:18.6532762Z ValueError: joint CPU literal packet pin: manifest.json
+2026-12-10T16:09:18.6807179Z ##[error]Process completed with exit code 1.

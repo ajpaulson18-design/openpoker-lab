@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 228124,
+      "expanded_bytes": 577558,
+      "file": "observations.zip",
+      "manifest_sha256": "3ef92278de47468fb7c0a9e29970f2cdf9ab8c1d615b4d41f705e6e028f30c37",
+      "members": 381,
+      "sha256": "ec75dcd9d9f892436cac2abca18cbbe1776f6b2a25d60c47e79368c218652def"
+    },
+    {
+      "bytes": 5422,
+      "expanded_bytes": 11436,
+      "file": "builds.zip",
+      "manifest_sha256": "c763bda816c281dba77caa6db0b809101537d49d544650ac55f53cae48c2b8e2",
+      "members": 4,
+      "sha256": "b4ccf5ed1aa05d815913fea9e68b3c7259e00cdd2682389eaca95881c0992097"
+    },
+    {
+      "bytes": 642444,
+      "expanded_bytes": 1832709,
+      "file": "objects.zip",
+      "manifest_sha256": "0c59c2f61d7536471cf8035bd92349b9f2b06a5e3de3e54ca3d980ccfa013aeb",
+      "members": 186,
+      "sha256": "2571e3953ec4b25bf0265761ffc7baa22ce6c7b667beee9ac31a9220a70ca05a"
+    }
+  ],
+  "exact_shared_objects": 185,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "374cd9b3b496a3a4f1d85fae8d7b1e06567939598e6b82a2719093902663f32d",
+  "scope": "Exact sparse coupled legal response lower bounds for all six saved full52 T48 current and average policies. All three average target misses and inconclusive current bounds preserved. Complete deterministic response witnesses, small exact marginal/coupling controls, no full-world or rank enumeration.",
+  "stored_expanded_bytes": 2421703,
+  "version": "role-full52-coupled-response-study-package-v1"
+}

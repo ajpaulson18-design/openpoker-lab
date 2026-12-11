@@ -1,0 +1,2 @@
+#define OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST
+#include "virtual_role_full52_durable_sequential_timing_probe.cpp"

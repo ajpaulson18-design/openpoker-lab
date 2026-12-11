@@ -1,0 +1,36 @@
+{
+  "status": "verified-paired-saved-root-trusted-admission-study",
+  "source_head": "6275056",
+  "native_calls_during_replay": 0,
+  "original_study_exits": 2,
+  "archive": {
+    "bytes": 81002,
+    "sha256": "68f6d520bd7c138b93c17e0e3211c79d30589a7eccfa93d4da66d113111bd22d"
+  },
+  "files": {
+    "normal.stdout": {
+      "bytes": 390514,
+      "sha256": "d17ac8e55376c05ad57e3efd06e16eff5cbfb0189cfb76a8978bccb847f37579"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 390514,
+      "sha256": "d17ac8e55376c05ad57e3efd06e16eff5cbfb0189cfb76a8978bccb847f37579"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+name: Exact full52 tabular chance coverage ceilings
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  coverage-ceiling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay exact orbit mass ceilings and occupancy controls
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_coverage_ceiling_study > "$RUNNER_TEMP/coverage-ceiling-normal.json"
+          python -B -O -m scripts.replay_role_full52_coverage_ceiling_study > "$RUNNER_TEMP/coverage-ceiling-optimized.json"
+          cmp "$RUNNER_TEMP/coverage-ceiling-normal.json" "$RUNNER_TEMP/coverage-ceiling-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-coverage-ceiling-study
+          path: ${{ runner.temp }}/coverage-ceiling-*.json
+          if-no-files-found: warn

@@ -1,0 +1,19 @@
+{
+  "replay_head": "dc6dc3c7d3d95137eb1a1f1ee4042cc2a4d1bd46",
+  "source_head": "06778cdd5832d7ce2dc863f3a128f4871e489780",
+  "original_study_exits": 12,
+  "arithmetic_crosscheck_exits": 2,
+  "seeds": 3,
+  "native_calls_during_saved_replay": 0,
+  "normal_optimized_byte_match": true,
+  "final_target_misses": 3,
+  "raw_sha256": {
+    "normal.stdout": "11abe0c8ed8965f382310a8692837a42c98f027720ae75238956d7222178fa4b",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "11abe0c8ed8965f382310a8692837a42c98f027720ae75238956d7222178fa4b",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "quality_gate": false
+}

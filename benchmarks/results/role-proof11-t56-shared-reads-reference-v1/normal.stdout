@@ -1,0 +1,44 @@
+{
+  "status": "verified-prospective-shared-final-read-reservation",
+  "native_admission_attempted": false,
+  "symbolic_controls": {
+    "checked_transitions": 9906,
+    "terminal_states": 471,
+    "unobserved_insert_guard": {
+      "lookups": 0,
+      "hits": 0,
+      "projected_visible": 1
+    }
+  },
+  "seeds": [
+    {
+      "lookup_calls": 950,
+      "hit_reads": 260,
+      "misses": 690,
+      "final_export_reads": 686,
+      "combined_actual_reads": 946,
+      "unused_shared_capacity": 4
+    },
+    {
+      "lookup_calls": 1526,
+      "hit_reads": 266,
+      "misses": 1260,
+      "final_export_reads": 1258,
+      "combined_actual_reads": 1524,
+      "unused_shared_capacity": 2
+    },
+    {
+      "lookup_calls": 1175,
+      "hit_reads": 285,
+      "misses": 890,
+      "final_export_reads": 883,
+      "combined_actual_reads": 1168,
+      "unused_shared_capacity": 7
+    }
+  ],
+  "original_read_reservation": 3200,
+  "shared_candidate_read_reservation": 1600,
+  "released_modeled_work": 8396800,
+  "candidate_combined_component_work": 66477552,
+  "candidate_total_work": 200779744
+}

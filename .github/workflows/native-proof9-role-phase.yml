@@ -1,0 +1,65 @@
+name: Native proof9 role phase diagnostic
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  phase-diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay original phase data and malformed-frame controls
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof9_phase > "$RUNNER_TEMP/role-phase-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof9_phase > "$RUNNER_TEMP/role-phase-saved-optimized.json"
+          python -B -m unittest tests.test_role_proof9_phase_reference -v
+          python -O -B -m unittest tests.test_role_proof9_phase_reference -v
+      - name: Reproduce exact native partition and observer controls
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof9_leased_catalog --output-dir "$RUNNER_TEMP/role-phase-direct"
+          python -B -m scripts.build_role_proof9_phase --output-dir "$RUNNER_TEMP/role-phase-diagnostic"
+          # Fresh timings are environment-specific, not a CI speed gate.
+          python -B -m scripts.run_role_proof9_phase_study "$RUNNER_TEMP/role-phase-direct/native-role-proof9-leased-catalog-five-worlds$suffix" "$RUNNER_TEMP/role-phase-diagnostic/native-role-proof9-phase-five-worlds$suffix" ../role-phase-current > "$RUNNER_TEMP/role-phase-fresh.jsonl"
+      - name: Retain actual fresh native evidence
+        shell: python
+        if: always()
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']); out=temp/'role-phase-evidence';out.mkdir(exist_ok=True)
+          p=Path.cwd().parent/'role-phase-current'
+          if p.is_dir():shutil.copytree(p,out/p.name)
+          for label in ('role-phase-direct','role-phase-diagnostic'):
+              p=temp/label
+              if p.is_dir():
+                  dst=out/label;dst.mkdir()
+                  for n in ('build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json','source-identity.json'):
+                      if (p/n).is_file():shutil.copyfile(p/n,dst/n)
+                  if (p/'source').is_dir():shutil.copytree(p/'source',dst/'source')
+          for p in temp.glob('role-phase-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: role-phase-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/role-phase-evidence
+          if-no-files-found: warn

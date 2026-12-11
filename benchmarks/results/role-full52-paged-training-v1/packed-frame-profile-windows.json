@@ -1,0 +1,2720 @@
+{
+  "actual_process_exits": 42,
+  "seeds": [
+    {
+      "seed_index": 0,
+      "warmup": {
+        "order": [
+          "control",
+          "stream"
+        ],
+        "timing": {
+          "control": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 17554800
+            },
+            "page_validation": {
+              "calls": 171,
+              "ns": 12425000
+            },
+            "cache_open": {
+              "calls": 973,
+              "ns": 7327600
+            },
+            "physical_read": {
+              "calls": 92,
+              "ns": 2000400
+            },
+            "physical_append": {
+              "calls": 115,
+              "ns": 2440200
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 763600
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 42875400
+            },
+            "page_put": {
+              "calls": 99,
+              "ns": 18401600
+            },
+            "visible_orbit": {
+              "calls": 4251,
+              "ns": 6787000
+            },
+            "carrier_lookup": {
+              "calls": 330,
+              "ns": 9183900
+            },
+            "carrier_stage": {
+              "calls": 330,
+              "ns": 2081500
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 42957800
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 65164800
+            },
+            "external": {
+              "calls": 1,
+              "ns": 170873100
+            }
+          },
+          "stream": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 598900
+            },
+            "page_validation": {
+              "calls": 171,
+              "ns": 11758000
+            },
+            "cache_open": {
+              "calls": 973,
+              "ns": 6689800
+            },
+            "physical_read": {
+              "calls": 92,
+              "ns": 1581700
+            },
+            "physical_append": {
+              "calls": 115,
+              "ns": 3050300
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 620500
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 24694000
+            },
+            "page_put": {
+              "calls": 99,
+              "ns": 17950900
+            },
+            "visible_orbit": {
+              "calls": 4251,
+              "ns": 6415500
+            },
+            "carrier_lookup": {
+              "calls": 330,
+              "ns": 8377100
+            },
+            "carrier_stage": {
+              "calls": 330,
+              "ns": 2034000
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 24771300
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 44558400
+            },
+            "external": {
+              "calls": 1,
+              "ns": 240628400
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 607200
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 11552300
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 6570100
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1482700
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2769200
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 709800
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 24154100
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 17282900
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 6500200
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 8405400
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 2173000
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 24225600
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 45275000
+              },
+              "external": {
+                "calls": 1,
+                "ns": 88019500
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 20400800
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 16334600
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 9590900
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 2413300
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 4590000
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 1040200
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 54444300
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 24570400
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 9880600
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 12509800
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 3050400
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 54555600
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 86325200
+              },
+              "external": {
+                "calls": 1,
+                "ns": 143877100
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 47669400
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8650000
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 5212000
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1329300
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 1705000
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 585300
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 64899200
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 12243900
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5384900
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6843600
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1613500
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 64965300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 86409300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 223273500
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 18577600
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8338500
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 4774000
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1111500
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 1692500
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 480300
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 35208300
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 11965200
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5072500
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6197300
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1646600
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 35264800
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 51559900
+              },
+              "external": {
+                "calls": 1,
+                "ns": 124814600
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 479000
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 11002200
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 4846600
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1230000
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 1968300
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 517900
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 20172900
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 14913300
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 4901300
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6258500
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1596600
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 20229300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 36389700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 104499900
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 24773100
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8560600
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 5068000
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1348300
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2243600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 629600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 42968600
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 12902700
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5139700
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6535300
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 8462700
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 43048000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 66893400
+              },
+              "external": {
+                "calls": 1,
+                "ns": 130173400
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 18781000
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8535400
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 4931100
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1196300
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2493800
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 564600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 39421600
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 15678600
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5149800
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6379300
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1613800
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 39484400
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 56034700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 108539300
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 504600
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 9039900
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 5523800
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1211500
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2185700
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 569700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 17839700
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 12533700
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5044900
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6978400
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1598300
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 17899200
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 34824100
+              },
+              "external": {
+                "calls": 1,
+                "ns": 95883900
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 469700
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 10783700
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 6038800
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1264200
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 3913600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 578600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 30696100
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 25339900
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5070300
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 7527600
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1650400
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 30753500
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 48651300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 140087400
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 85516500
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8673300
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 5100900
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1322100
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2374600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 694700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 104112400
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 13179700
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5217400
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6581300
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1629700
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 104173600
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 121234900
+              },
+              "external": {
+                "calls": 1,
+                "ns": 194045500
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 25954800
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 8622200
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 5353300
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1369400
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 1890600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 631500
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 43406600
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 12356300
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5221000
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6832700
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1655100
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 43469800
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 60844300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 90877500
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 516100
+              },
+              "page_validation": {
+                "calls": 171,
+                "ns": 11365300
+              },
+              "cache_open": {
+                "calls": 973,
+                "ns": 4944100
+              },
+              "physical_read": {
+                "calls": 92,
+                "ns": 1297200
+              },
+              "physical_append": {
+                "calls": 115,
+                "ns": 2248100
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 676400
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 21313900
+              },
+              "page_put": {
+                "calls": 99,
+                "ns": 15825200
+              },
+              "visible_orbit": {
+                "calls": 4251,
+                "ns": 5044700
+              },
+              "carrier_lookup": {
+                "calls": 330,
+                "ns": 6403200
+              },
+              "carrier_stage": {
+                "calls": 330,
+                "ns": 1622900
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 21373000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 39029300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 68278400
+              }
+            }
+          }
+        }
+      ],
+      "results": {
+        "carrier_commit": {
+          "control_ns": 49012700.0,
+          "candidate_ns": 22799300.0,
+          "ratio": 0.46162380420311744
+        },
+        "complete_walk": {
+          "control_ns": 76609300.0,
+          "candidate_ns": 42152150.0,
+          "ratio": 0.570344623063458
+        },
+        "visible_orbit": {
+          "control_ns": 5219200.0,
+          "candidate_ns": 5057600.0,
+          "ratio": 0.9599242461544761
+        },
+        "page_validation": {
+          "control_ns": 8636100.0,
+          "candidate_ns": 10892950.0,
+          "ratio": 1.1512141183171483
+        },
+        "fresh_file": {
+          "control_ns": 25363950.0,
+          "candidate_ns": 510350.0,
+          "ratio": 0.023376073746902627
+        },
+        "external": {
+          "control_ns": 137025250.0,
+          "candidate_ns": 100191900.0,
+          "ratio": 0.7366270830586092
+        }
+      }
+    },
+    {
+      "seed_index": 1,
+      "warmup": {
+        "order": [
+          "stream",
+          "control"
+        ],
+        "timing": {
+          "stream": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 499400
+            },
+            "page_validation": {
+              "calls": 167,
+              "ns": 7975700
+            },
+            "cache_open": {
+              "calls": 956,
+              "ns": 4741700
+            },
+            "physical_read": {
+              "calls": 81,
+              "ns": 1146000
+            },
+            "physical_append": {
+              "calls": 111,
+              "ns": 1938600
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 511200
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 16801800
+            },
+            "page_put": {
+              "calls": 95,
+              "ns": 11712100
+            },
+            "visible_orbit": {
+              "calls": 4018,
+              "ns": 4959900
+            },
+            "carrier_lookup": {
+              "calls": 317,
+              "ns": 6050400
+            },
+            "carrier_stage": {
+              "calls": 317,
+              "ns": 1568800
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 16850600
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 32861700
+            },
+            "external": {
+              "calls": 1,
+              "ns": 115053700
+            }
+          },
+          "control": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 14618500
+            },
+            "page_validation": {
+              "calls": 167,
+              "ns": 12074300
+            },
+            "cache_open": {
+              "calls": 956,
+              "ns": 8777500
+            },
+            "physical_read": {
+              "calls": 81,
+              "ns": 1112200
+            },
+            "physical_append": {
+              "calls": 111,
+              "ns": 1880500
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 561200
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 31322000
+            },
+            "page_put": {
+              "calls": 95,
+              "ns": 11848900
+            },
+            "visible_orbit": {
+              "calls": 4018,
+              "ns": 4918300
+            },
+            "carrier_lookup": {
+              "calls": 317,
+              "ns": 10055400
+            },
+            "carrier_stage": {
+              "calls": 317,
+              "ns": 1581000
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 31377800
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 51602000
+            },
+            "external": {
+              "calls": 1,
+              "ns": 101588000
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 29663600
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8697000
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 5299000
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1219300
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1990400
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 654600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 52871300
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 17803200
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 5951800
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6821900
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1806800
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 52930600
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 72871500
+              },
+              "external": {
+                "calls": 1,
+                "ns": 142684400
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 497100
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8540900
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4850200
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1160500
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 2187900
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 611100
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 19017100
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 12630800
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 5068400
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6180500
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1605700
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 19067700
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 36164900
+              },
+              "external": {
+                "calls": 1,
+                "ns": 88546600
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 488300
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8074800
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4671600
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1077700
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1859700
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 650800
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 21920100
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 11821900
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 5026100
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 5917500
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1581300
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 21970700
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 38886200
+              },
+              "external": {
+                "calls": 1,
+                "ns": 84739700
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 14217600
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 11982800
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 8779200
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1149100
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1957600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 514700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 31264500
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 11909500
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 9147400
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 10082600
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1587400
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 31318800
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 52413400
+              },
+              "external": {
+                "calls": 1,
+                "ns": 111538600
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 21818400
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 12240500
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4756800
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1091400
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 2367900
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 566200
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 43427100
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 16625300
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 5111000
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6083300
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1615000
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 43480800
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 59887600
+              },
+              "external": {
+                "calls": 1,
+                "ns": 103731500
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 491900
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8076100
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4652900
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1047300
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 9844400
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 568600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 24955600
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 19763100
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4978500
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 5921000
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1575900
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 25006500
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 40811700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 79780400
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 485800
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 9164100
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4779800
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1056400
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 2192700
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 583400
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 18597800
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 13453400
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4877300
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6040900
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1550700
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 18646300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 34950800
+              },
+              "external": {
+                "calls": 1,
+                "ns": 77140700
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 66037300
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8308700
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4919100
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1109900
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 2065500
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 663300
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 83424900
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 12259400
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4846200
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6149000
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1555100
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 83479400
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 99419300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 170437700
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 11687300
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 7918000
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4715200
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1101300
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1834400
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 525800
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 28194300
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 11782900
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4657000
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 5919600
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1535100
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 28251400
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 43904500
+              },
+              "external": {
+                "calls": 1,
+                "ns": 76997900
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 483400
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 7986100
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4521200
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 930300
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1491300
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 465500
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 16256000
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 11344200
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4808200
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 5709900
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1532600
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 16306100
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 31397700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 66497100
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 478300
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 7803300
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4483500
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1030100
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 1755000
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 517800
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 16502200
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 11522500
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 4665300
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 5707300
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1491700
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 16552000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 31735300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 58784100
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 12447100
+              },
+              "page_validation": {
+                "calls": 167,
+                "ns": 8228800
+              },
+              "cache_open": {
+                "calls": 956,
+                "ns": 4875800
+              },
+              "physical_read": {
+                "calls": 81,
+                "ns": 1133000
+              },
+              "physical_append": {
+                "calls": 111,
+                "ns": 2144300
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 616300
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 29602000
+              },
+              "page_put": {
+                "calls": 95,
+                "ns": 12261600
+              },
+              "visible_orbit": {
+                "calls": 4018,
+                "ns": 5038800
+              },
+              "carrier_lookup": {
+                "calls": 317,
+                "ns": 6119900
+              },
+              "carrier_stage": {
+                "calls": 317,
+                "ns": 1589500
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 29662300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 46066700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 85016500
+              }
+            }
+          }
+        }
+      ],
+      "results": {
+        "carrier_commit": {
+          "control_ns": 37399800.0,
+          "candidate_ns": 18857000.0,
+          "ratio": 0.5665653161255537
+        },
+        "complete_walk": {
+          "control_ns": 56150500.0,
+          "candidate_ns": 35557850.0,
+          "ratio": 0.6851852730785768
+        },
+        "visible_orbit": {
+          "control_ns": 5074900.0,
+          "candidate_ns": 4927900.0,
+          "ratio": 0.9499753658819456
+        },
+        "page_validation": {
+          "control_ns": 8502850.0,
+          "candidate_ns": 8075450.0,
+          "ratio": 0.9651713244788784
+        },
+        "fresh_file": {
+          "control_ns": 18018000.0,
+          "candidate_ns": 487050.0,
+          "ratio": 0.028444973505194048
+        },
+        "external": {
+          "control_ns": 107635050.0,
+          "candidate_ns": 78460550.0,
+          "ratio": 0.7255888619744129
+        }
+      }
+    },
+    {
+      "seed_index": 2,
+      "warmup": {
+        "order": [
+          "control",
+          "stream"
+        ],
+        "timing": {
+          "control": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 12369600
+            },
+            "page_validation": {
+              "calls": 192,
+              "ns": 9531000
+            },
+            "cache_open": {
+              "calls": 965,
+              "ns": 6081500
+            },
+            "physical_read": {
+              "calls": 105,
+              "ns": 1631500
+            },
+            "physical_append": {
+              "calls": 123,
+              "ns": 2272800
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 765100
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 31004900
+            },
+            "page_put": {
+              "calls": 107,
+              "ns": 13525900
+            },
+            "visible_orbit": {
+              "calls": 4246,
+              "ns": 5181200
+            },
+            "carrier_lookup": {
+              "calls": 293,
+              "ns": 7560000
+            },
+            "carrier_stage": {
+              "calls": 293,
+              "ns": 1445800
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 31060900
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 48296200
+            },
+            "external": {
+              "calls": 1,
+              "ns": 120009300
+            }
+          },
+          "stream": {
+            "fresh_file": {
+              "calls": 16,
+              "ns": 292100
+            },
+            "page_validation": {
+              "calls": 192,
+              "ns": 6619400
+            },
+            "cache_open": {
+              "calls": 965,
+              "ns": 4043600
+            },
+            "physical_read": {
+              "calls": 105,
+              "ns": 954900
+            },
+            "physical_append": {
+              "calls": 123,
+              "ns": 1544100
+            },
+            "physical_flush": {
+              "calls": 32,
+              "ns": 533100
+            },
+            "page_advance": {
+              "calls": 16,
+              "ns": 13172800
+            },
+            "page_put": {
+              "calls": 107,
+              "ns": 9566000
+            },
+            "visible_orbit": {
+              "calls": 4246,
+              "ns": 3418000
+            },
+            "carrier_lookup": {
+              "calls": 293,
+              "ns": 4914700
+            },
+            "carrier_stage": {
+              "calls": 293,
+              "ns": 917700
+            },
+            "carrier_commit": {
+              "calls": 16,
+              "ns": 13207300
+            },
+            "complete_walk": {
+              "calls": 1,
+              "ns": 23637000
+            },
+            "external": {
+              "calls": 1,
+              "ns": 61068000
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 313600
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 6259000
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 3789300
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 954000
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 1758200
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 539200
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 13165300
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 9626500
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 3128000
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 4644900
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 925200
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 13197300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 23282100
+              },
+              "external": {
+                "calls": 1,
+                "ns": 58788200
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 16344300
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9321200
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5566100
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1362300
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2058900
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 731700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 34919000
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13421100
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5177200
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 6940100
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1436900
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 34972500
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 51259700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 95543500
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 12672200
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9432900
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 6225900
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1946300
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2011500
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 624700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 31181400
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13506300
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5174300
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 7369500
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1416400
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 31232000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 48558300
+              },
+              "external": {
+                "calls": 1,
+                "ns": 88374100
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 282800
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 6297600
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 3723900
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 894900
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 1238700
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 576600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 12634300
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 9052300
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 3194400
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 4563100
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 931400
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 12665900
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 22545700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 54656300
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 315000
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 6307000
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 3771700
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 923000
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 1304900
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 583000
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 12763400
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 9196900
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 3084200
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 4611900
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 915900
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 12795400
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 22833500
+              },
+              "external": {
+                "calls": 1,
+                "ns": 52287700
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 11576900
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9351600
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5680900
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1422100
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 1868600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 1104700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 30262900
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13248700
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5134800
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 7080900
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1468300
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 30315500
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 46961000
+              },
+              "external": {
+                "calls": 1,
+                "ns": 84611000
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 11969100
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9361000
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5732700
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1459900
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 3024300
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 724600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 31291400
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 14261900
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5218000
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 7180400
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1436100
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 31348000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 47862400
+              },
+              "external": {
+                "calls": 1,
+                "ns": 92385400
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 412000
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9512500
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5576300
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1377400
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2653700
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 765800
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 19758300
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 14173900
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5166300
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 6956100
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1492500
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 19806700
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 36976100
+              },
+              "external": {
+                "calls": 1,
+                "ns": 66326200
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "stream",
+            "control"
+          ],
+          "timing": {
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 382400
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9114000
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5280900
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1249700
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2205600
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 697600
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 19115100
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13916000
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5027100
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 6596200
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1414600
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 19164200
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 34520700
+              },
+              "external": {
+                "calls": 1,
+                "ns": 85347800
+              }
+            },
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 12652500
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9290800
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5625900
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1437600
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2025400
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 775200
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 44335800
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13358100
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5153800
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 7116200
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1456800
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 44391000
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 60828800
+              },
+              "external": {
+                "calls": 1,
+                "ns": 96919300
+              }
+            }
+          }
+        },
+        {
+          "order": [
+            "control",
+            "stream"
+          ],
+          "timing": {
+            "control": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 15866400
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9184600
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5591300
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1453800
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2478200
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 794700
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 34723000
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13646400
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5149000
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 6999200
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1454800
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 34776300
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 51410500
+              },
+              "external": {
+                "calls": 1,
+                "ns": 101580700
+              }
+            },
+            "stream": {
+              "fresh_file": {
+                "calls": 16,
+                "ns": 412600
+              },
+              "page_validation": {
+                "calls": 192,
+                "ns": 9215900
+              },
+              "cache_open": {
+                "calls": 965,
+                "ns": 5496000
+              },
+              "physical_read": {
+                "calls": 105,
+                "ns": 1347600
+              },
+              "physical_append": {
+                "calls": 123,
+                "ns": 2406200
+              },
+              "physical_flush": {
+                "calls": 32,
+                "ns": 770300
+              },
+              "page_advance": {
+                "calls": 16,
+                "ns": 19662400
+              },
+              "page_put": {
+                "calls": 107,
+                "ns": 13634500
+              },
+              "visible_orbit": {
+                "calls": 4246,
+                "ns": 5162900
+              },
+              "carrier_lookup": {
+                "calls": 293,
+                "ns": 6882600
+              },
+              "carrier_stage": {
+                "calls": 293,
+                "ns": 1445300
+              },
+              "carrier_commit": {
+                "calls": 16,
+                "ns": 19709900
+              },
+              "complete_walk": {
+                "calls": 1,
+                "ns": 36072100
+              },
+              "external": {
+                "calls": 1,
+                "ns": 96086600
+              }
+            }
+          }
+        }
+      ],
+      "results": {
+        "carrier_commit": {
+          "control_ns": 33062150.0,
+          "candidate_ns": 16180750.0,
+          "ratio": 0.4268940759916965
+        },
+        "complete_walk": {
+          "control_ns": 49909000.0,
+          "candidate_ns": 28901400.0,
+          "ratio": 0.5268642313709924
+        },
+        "visible_orbit": {
+          "control_ns": 5164050.0,
+          "candidate_ns": 4110750.0,
+          "ratio": 0.796387533777904
+        },
+        "page_validation": {
+          "control_ns": 9336400.0,
+          "candidate_ns": 7710500.0,
+          "ratio": 0.8277002332049639
+        },
+        "fresh_file": {
+          "control_ns": 12662350.0,
+          "candidate_ns": 348700.0,
+          "ratio": 0.026606997648462773
+        },
+        "external": {
+          "control_ns": 93964450.0,
+          "candidate_ns": 62557200.0,
+          "ratio": 0.6681972974638439
+        }
+      }
+    }
+  ]
+}

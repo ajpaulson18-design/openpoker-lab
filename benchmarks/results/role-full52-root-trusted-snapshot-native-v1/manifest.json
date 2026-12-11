@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 756368,
+      "expanded_bytes": 1013174,
+      "file": "observations.zip",
+      "manifest_sha256": "d943f79e14b8b5848c80a3f1c2f85cd702309d7028d28b30027bfe0c3f52a830",
+      "members": 1709,
+      "sha256": "097e873480eeece7fc6d377ee431f113a71f0b5339c5d655940689d99cbb63bc"
+    },
+    {
+      "bytes": 60274,
+      "expanded_bytes": 122275,
+      "file": "builds.zip",
+      "manifest_sha256": "94ea722a4fae9d7b30e706cdc37e8c4252a38b4eceb2c1c9dc1edbd671017c06",
+      "members": 69,
+      "sha256": "6f9e7b7f554e1d08ec6d3bd7753042c58f473e2113ac84afd3075f2f1895f32b"
+    },
+    {
+      "bytes": 2160412,
+      "expanded_bytes": 5770187,
+      "file": "objects.zip",
+      "manifest_sha256": "4824e59c249d89c96e63e09e2403a12e17beb7bd077335a87eeb6bdaec408f89",
+      "members": 753,
+      "sha256": "4405b344de9a71bf50e3c99dfe81dcdd983f6029c5b060709e61f4f6f037699e"
+    }
+  ],
+  "exact_shared_objects": 752,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "f912349732609fd7812a7e2cb99f355e9876ea7e93d075b4bf879be4da6fe64c",
+  "scope": "Two strict source-frozen Windows native snapshot matrices, each reading 51 historical authenticated certificates and all 940 actual Stage keys plus six exact refusals. Retains earlier compiler and History budget refusals. Read-only root and Stage parity only, no trainer integration, policy quality or elapsed-performance claim.",
+  "stored_expanded_bytes": 6905636,
+  "version": "role-full52-root-trusted-snapshot-native-package-v1"
+}

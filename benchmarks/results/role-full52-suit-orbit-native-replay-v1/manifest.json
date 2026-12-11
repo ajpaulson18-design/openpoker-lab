@@ -1,0 +1,46 @@
+{
+  "status": "paired saved native suit-orbit replays passed",
+  "members": {
+    "first-checkout-refusal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "first-checkout-refusal.stderr": {
+      "bytes": 1138,
+      "sha256": "95e12046022d04684f2a61e93a613a8afe3a01248b932b04bbee29e75eadb7bd"
+    },
+    "first-checkout-refusal.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "normal.stdout": {
+      "bytes": 102694,
+      "sha256": "cc0613fd1d4a6aa52cbc245fb4cd9a83580431d2c40e68c4e889b49084eb0f3c"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 102694,
+      "sha256": "cc0613fd1d4a6aa52cbc245fb4cd9a83580431d2c40e68c4e889b49084eb0f3c"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "first_checkout_refusal": "Mixed working-file newlines after removing extra EOF line; normalized to exact committed bytes. No committed source or archived evidence changed.",
+  "report_sha256": "cc0613fd1d4a6aa52cbc245fb4cd9a83580431d2c40e68c4e889b49084eb0f3c",
+  "original_native_exits_per_replay": 65,
+  "earlier_exact_raw_artifacts_per_replay": 58,
+  "native_calls_during_replay": 0
+}

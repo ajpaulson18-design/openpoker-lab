@@ -1,0 +1,33 @@
+{
+  "status": "paired exact saved native cold owner replay passed",
+  "members": {
+    "normal.stdout": {
+      "bytes": 3710,
+      "sha256": "b472fe3a78a81b26fb224fa9cd5c04356918b94ed87d1bca0303057acfd70282"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "optimized.stdout": {
+      "bytes": 3710,
+      "sha256": "b472fe3a78a81b26fb224fa9cd5c04356918b94ed87d1bca0303057acfd70282"
+    },
+    "optimized.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "report_sha256": "b472fe3a78a81b26fb224fa9cd5c04356918b94ed87d1bca0303057acfd70282",
+  "original_native_exits_per_replay": 24,
+  "earlier_exact_raw_artifacts": 60,
+  "native_calls_during_replay": 0
+}

@@ -933,14 +933,14 @@ def make_server(port=8765, database="data/pokerlab.sqlite3", *,
                                 request_path, data,
                                 self.headers.get("X-OpenPoker-External-AI") == "1")
                         except (ValueError, TypeError, KeyError, OverflowError):
-                            return self.respond({"error": "Current coach request is invalid.",
-                                                 "code": "invalid_request"}, 400)
+                            result, status_code = {"error": "Current coach request is invalid.",
+                                                   "code": "invalid_request"}, 400
                         except Exception:
-                            return self.respond({"status": "failed",
-                                                 "error": "Current coach request failed safely."}, 500)
-                        return self.respond(result, status_code)
+                            result, status_code = {"status": "failed",
+                                                   "error": "Current coach request failed safely."}, 500
                     finally:
                         coach_lock.release()
+                    return self.respond(result, status_code)
                 if request_path.startswith("/api/v1/hands/"):
                     if not preview_lock.acquire(blocking=False):
                         return self.respond({"error": "A study preview is already running. Try again shortly."}, 429)
@@ -962,14 +962,16 @@ def make_server(port=8765, database="data/pokerlab.sqlite3", *,
                                 request_path, data,
                                 self.headers.get("X-OpenPoker-External-AI") == "1")
                         except ActionConflict as error:
-                            return self.respond({"error": str(error)}, 409)
+                            result, status_code = {"error": str(error)}, 409
                         except (ValueError, TypeError, KeyError, OverflowError):
-                            return self.respond({"error": "Coach request is invalid."}, 400)
+                            result, status_code = {"error": "Coach request is invalid."}, 400
                         except Exception:
-                            return self.respond({"error": "Coach request failed safely."}, 500)
-                        return self.respond(result, status_code)
+                            result, status_code = {"error": "Coach request failed safely."}, 500
                     finally:
+                        # The lock admits computations, not response transport.
+                        # A client may receive the result before respond returns.
                         coach_lock.release()
+                    return self.respond(result, status_code)
                 if not work_lock.acquire(blocking=False):
                     return self.respond({"error": "Two calculations are already running. Try again shortly."}, 429)
                 try:

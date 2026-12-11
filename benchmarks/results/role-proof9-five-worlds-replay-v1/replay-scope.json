@@ -1,0 +1,33 @@
+{
+  "source_head": "7704924",
+  "packet_sha256": "24482ea8aeb62920d3308b047ad5acaed7b4b2030bc596d4f8b02695106d7789",
+  "native_calls": 0,
+  "normal_and_optimized_equal": true,
+  "quality_gate": false,
+  "original_receipts": {
+    "role-proof9-five-worlds-replay-normal1.stdout": {
+      "bytes": 10272,
+      "sha256": "69088caa9e3fbc27e28c68f3a563067609532ee047c4fbab7d9a2acd96f9b60a"
+    },
+    "role-proof9-five-worlds-replay-normal1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-five-worlds-replay-normal1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "role-proof9-five-worlds-replay-optimized1.stdout": {
+      "bytes": 10272,
+      "sha256": "69088caa9e3fbc27e28c68f3a563067609532ee047c4fbab7d9a2acd96f9b60a"
+    },
+    "role-proof9-five-worlds-replay-optimized1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role-proof9-five-worlds-replay-optimized1.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

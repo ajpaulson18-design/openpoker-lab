@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 217470,
+      "expanded_bytes": 598873,
+      "file": "observations.zip",
+      "manifest_sha256": "818630eaabc3d038dc60d52b55c014c5c23e2267a9f95e436af3cb96bd2faa1a",
+      "members": 438,
+      "sha256": "52989277c22e761b00aaecabe7bc5e2a7bfd99c2bae985abd7322354398c52e0"
+    },
+    {
+      "bytes": 120296,
+      "expanded_bytes": 211245,
+      "file": "builds.zip",
+      "manifest_sha256": "012fe90acc81d62871359ab423898ef317516d853d2cfe6f55a3492cfc68fcb0",
+      "members": 158,
+      "sha256": "91adddcf4405ec2d218a3c444b3a7a26488109b8e1430d76aca76f0c6987c815"
+    },
+    {
+      "bytes": 1034026,
+      "expanded_bytes": 2621468,
+      "file": "objects.zip",
+      "manifest_sha256": "97cbbb70df142898878359e829ae0f105ea82d1de86d4f6d0a2ee7b895522ba0",
+      "members": 130,
+      "sha256": "17dc1985bc77226b0c09b25082ed9a3b40938311ad6627e61b243845900175d9"
+    }
+  ],
+  "exact_shared_objects": 129,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "ddb65b93b1dff22be7cc59cd125b851089ea502314741ca67de817545feeb13f",
+  "scope": "Sixteen fixed paired complete-call observations with 48 exact native outputs, two range fixtures and one Windows host. No exclusive native phase timing or quality claim.",
+  "stored_expanded_bytes": 3431586,
+  "version": "role-checkpoint-cost-package-v1"
+}

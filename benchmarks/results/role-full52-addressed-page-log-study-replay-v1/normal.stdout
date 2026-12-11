@@ -1,0 +1,1603 @@
+{
+  "status": "saved-exact-full52-addressed-page-log-study-replay-pass",
+  "original_study_exits": 2,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "prospective-exact-address-bound-packed-page-log",
+    "parent_page_report_sha256": "93b337242c60ce22b3b4602cd0b683b58bd8766cb1e6661bf44d76d10687ad21",
+    "native_calls": 0,
+    "exact_admitted_page_log_bytes_cap": 8388608,
+    "exact_admitted_row_log_bytes_cap": 8388608,
+    "structural_address_offset_bits": 52,
+    "structural_page_size_bits": 12,
+    "max_page_bytes": 4096,
+    "physical_address_not_a_resource_admission_increase": true,
+    "branch_reference_bytes": 120,
+    "leaf_entry_bytes": 128,
+    "fixed_cache_pages": 8,
+    "generation_frame_bytes": 360,
+    "negative_filter_omitted": true,
+    "full_prefix_audit_at_root_reopen": false,
+    "full_chain_offline_audit": true,
+    "native_training_admission_verified": false,
+    "os_exclusive_writer_verified": false,
+    "atomic_publication_verified": false,
+    "power_loss_recovery_verified": false,
+    "structural_snapshot_forecasts": [
+      {
+        "indexed_descriptors": 1600,
+        "minimum_leaf_descriptor_bytes": 204800,
+        "upper_one_snapshot_pages": 113,
+        "upper_one_snapshot_packed_page_bytes": 229992,
+        "maximum_balanced_lookup_pages": 3,
+        "full_materialization_admitted": false,
+        "excludes_numeric_backing_and_historical_COW_versions": true
+      },
+      {
+        "indexed_descriptors": 850866,
+        "minimum_leaf_descriptor_bytes": 108910848,
+        "upper_one_snapshot_pages": 60506,
+        "upper_one_snapshot_packed_page_bytes": 122464072,
+        "maximum_balanced_lookup_pages": 5,
+        "full_materialization_admitted": false,
+        "excludes_numeric_backing_and_historical_COW_versions": true
+      },
+      {
+        "indexed_descriptors": 686363758366,
+        "minimum_leaf_descriptor_bytes": 87854561070848,
+        "upper_one_snapshot_pages": 48808089484,
+        "upper_one_snapshot_packed_page_bytes": 98787573115144,
+        "maximum_balanced_lookup_pages": 10,
+        "full_materialization_admitted": false,
+        "excludes_numeric_backing_and_historical_COW_versions": true
+      },
+      {
+        "indexed_descriptors": 15875591230356,
+        "minimum_leaf_descriptor_bytes": 2032075677485568,
+        "upper_one_snapshot_pages": 1128930931936,
+        "upper_one_snapshot_packed_page_bytes": 2284956206239112,
+        "maximum_balanced_lookup_pages": 11,
+        "full_materialization_admitted": false,
+        "excludes_numeric_backing_and_historical_COW_versions": true
+      }
+    ],
+    "seeds": [
+      {
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "initial_page_log_bytes": 108040,
+        "final_page_log_bytes": 348072,
+        "initial_page_build": {
+          "page_writes": 28,
+          "page_write_bytes": 108040
+        },
+        "initial_height": 2,
+        "initial_reachable_pages": 28,
+        "root_only_reopen": {
+          "page_reads": 1,
+          "page_read_bytes": 3344,
+          "peak_cache": 1
+        },
+        "generation_frame_bytes": 360,
+        "v1_combined_receipt": {
+          "page_read_misses": 72,
+          "page_read_bytes": 189248,
+          "peak_cached_pages": 8,
+          "page_cache_hits": 901,
+          "new_page_writes": 99,
+          "new_page_bytes": 234760,
+          "live_record_reads": 20,
+          "live_record_read_bytes": 2324
+        },
+        "v2_combined_receipt": {
+          "page_reads": 72,
+          "page_read_bytes": 194304,
+          "peak_cache": 8,
+          "page_hits": 901,
+          "page_writes": 99,
+          "page_write_bytes": 240032,
+          "record_reads": 20,
+          "record_bytes": 2324
+        },
+        "immutable_log_prefix_verified": true,
+        "actual_stage_queries": 330,
+        "max_depth": 3,
+        "full_independent_successor_audits": 16,
+        "chain_delta_bytes_audited": true,
+        "epochs": [
+          {
+            "epoch": 33,
+            "generation_digest": "57662f45c9715f7f47f3cab398b0f7af4feb93eb3a0095ff450879bf5fca024c",
+            "root_digest": "74c7cc60abba7ad5581e7165814303d97c408d18021f7a203600245112a3495c",
+            "root_address": 494571007,
+            "rows_extent": 88718,
+            "pages_extent": 124328,
+            "root_aggregate": [
+              833,
+              826,
+              2106,
+              2223199,
+              877,
+              1474,
+              877,
+              88162
+            ],
+            "reachable_pages": 30,
+            "height": 2
+          },
+          {
+            "epoch": 34,
+            "generation_digest": "d92baeeb60adbcf1ce1a1ed97a90102840fd75e67c836d0f48726ae11dadbcb2",
+            "root_digest": "0b103d61b3149aa280679d1f4217e20815ed0c4a7de8bb26640e76d1380f015f",
+            "root_address": 550801135,
+            "rows_extent": 91074,
+            "pages_extent": 138296,
+            "root_aggregate": [
+              850,
+              843,
+              2152,
+              2270573,
+              899,
+              1504,
+              899,
+              90195
+            ],
+            "reachable_pages": 32,
+            "height": 2
+          },
+          {
+            "epoch": 35,
+            "generation_digest": "5eabe39a32461285b01f38e084b6b4e9364b0d7bd280d08066d9434894585ad3",
+            "root_digest": "825def48aded6374eee695a7570de9e5b7895815d7a489d0aea839af8d2089a5",
+            "root_address": 597724911,
+            "rows_extent": 91663,
+            "pages_extent": 149752,
+            "root_aggregate": [
+              852,
+              845,
+              2158,
+              2277467,
+              905,
+              1508,
+              905,
+              90629
+            ],
+            "reachable_pages": 32,
+            "height": 2
+          },
+          {
+            "epoch": 36,
+            "generation_digest": "f6445580ff5e2c6dffbd5d343e9b813fab08f27892a997632a86dba586777834",
+            "root_digest": "03b3ff82022aec044a074e985379cf30d4eb8d1d13731daed53a2ab918f39267",
+            "root_address": 676725079,
+            "rows_extent": 94755,
+            "pages_extent": 165560,
+            "root_aggregate": [
+              880,
+              873,
+              2226,
+              2353307,
+              937,
+              1555,
+              937,
+              93721
+            ],
+            "reachable_pages": 36,
+            "height": 3
+          },
+          {
+            "epoch": 37,
+            "generation_digest": "bdf711832bbcb7aa8956dfe9b452c2e2d771bb12266b13b5b3466851a4ec599b",
+            "root_digest": "18187df19d3a1a2e50e9234ae9a11595778777fa9226d0e1ac8e7df7d4612584",
+            "root_address": 736166231,
+            "rows_extent": 96249,
+            "pages_extent": 180072,
+            "root_aggregate": [
+              894,
+              887,
+              2259,
+              2390836,
+              952,
+              1579,
+              952,
+              95215
+            ],
+            "reachable_pages": 38,
+            "height": 3
+          },
+          {
+            "epoch": 38,
+            "generation_digest": "834d302ba0bee001397b4dde9b83d632d26662434428502b20061d3ef17db22e",
+            "root_digest": "2b2252b3f5db5a2fff924598246e4a6b6a9a275ab876289761e395d44dde4c71",
+            "root_address": 801309015,
+            "rows_extent": 101101,
+            "pages_extent": 195976,
+            "root_aggregate": [
+              935,
+              928,
+              2367,
+              2502806,
+              999,
+              1654,
+              999,
+              99800
+            ],
+            "reachable_pages": 40,
+            "height": 3
+          },
+          {
+            "epoch": 39,
+            "generation_digest": "8675ddcc6f1bb51549d7a3ce9d89940462acbbc428e88aa93931737c91854083",
+            "root_digest": "221e97cc1c5a01d428d6d8c755c9c736f3c693ddee83340c715e188152a7c45e",
+            "root_address": 842039639,
+            "rows_extent": 102004,
+            "pages_extent": 205920,
+            "root_aggregate": [
+              942,
+              935,
+              2385,
+              2522681,
+              1009,
+              1668,
+              1009,
+              100703
+            ],
+            "reachable_pages": 41,
+            "height": 3
+          },
+          {
+            "epoch": 40,
+            "generation_digest": "b59fc1bafb4a04b296044353baa2cf2b13aa2090df43ed0d724e0ffb5351bf6d",
+            "root_digest": "dd88c00438f04bf8f5a435762e81e18bfe16c219d97972d43a1460fe0c75f426",
+            "root_address": 914948439,
+            "rows_extent": 107116,
+            "pages_extent": 223720,
+            "root_aggregate": [
+              987,
+              980,
+              2522,
+              2646235,
+              1057,
+              1766,
+              1057,
+              105660
+            ],
+            "reachable_pages": 43,
+            "height": 3
+          },
+          {
+            "epoch": 41,
+            "generation_digest": "780abc1d31e36ee66c714740c212dd7e8a3b705dd4eee3594d71b6e21be482f9",
+            "root_digest": "8a84af2ed87683dccb84c5ae0800fc08894452c3a6c679cef4806e1093e37afe",
+            "root_address": 977830231,
+            "rows_extent": 109515,
+            "pages_extent": 239072,
+            "root_aggregate": [
+              1009,
+              1002,
+              2573,
+              2703590,
+              1077,
+              1799,
+              1077,
+              107770
+            ],
+            "reachable_pages": 45,
+            "height": 3
+          },
+          {
+            "epoch": 42,
+            "generation_digest": "2fc42b36f8a481628ca49b22ad1914a382d5ef88e1e240ad2639be4cd12fddb9",
+            "root_digest": "00921d1c7dd950f4cf67bc379ed12a0fe73342b8d68f55f823c5e7e275ffee60",
+            "root_address": 1049035095,
+            "rows_extent": 112471,
+            "pages_extent": 256456,
+            "root_aggregate": [
+              1037,
+              1030,
+              2641,
+              2778552,
+              1107,
+              1843,
+              1107,
+              110726
+            ],
+            "reachable_pages": 47,
+            "height": 3
+          },
+          {
+            "epoch": 43,
+            "generation_digest": "20a6ad70375102d934796089e028d1c878fb3e173e984582e0e3ec363e718903",
+            "root_digest": "a25c66026bfc671879ba683d8bd683221cf7f1fcc90c42e43515c38b9653fc26",
+            "root_address": 1097367895,
+            "rows_extent": 113172,
+            "pages_extent": 268256,
+            "root_aggregate": [
+              1042,
+              1035,
+              2654,
+              2793128,
+              1115,
+              1854,
+              1115,
+              111427
+            ],
+            "reachable_pages": 47,
+            "height": 3
+          },
+          {
+            "epoch": 44,
+            "generation_digest": "cd5bec05eead503847339ee35d064a3ff8189ca372d3639a3ee2e4b52384754e",
+            "root_digest": "209bd4f696eb7ab3e89e55300745dfe9c9ae95cc36da9d9bdb9863cf97eccb5b",
+            "root_address": 1158545751,
+            "rows_extent": 114140,
+            "pages_extent": 283192,
+            "root_aggregate": [
+              1049,
+              1042,
+              2672,
+              2811545,
+              1121,
+              1868,
+              1121,
+              112106
+            ],
+            "reachable_pages": 49,
+            "height": 3
+          },
+          {
+            "epoch": 45,
+            "generation_digest": "f1a94a647b529c135d37f2b38fab785fbe799cd61bbb731eeadc34979651693b",
+            "root_digest": "4c14a353269d574978d4c9a18d4c98e0ab842fbfbb3bc1959773d8423cb67b6e",
+            "root_address": 1220706647,
+            "rows_extent": 114931,
+            "pages_extent": 298368,
+            "root_aggregate": [
+              1056,
+              1049,
+              2690,
+              2830671,
+              1129,
+              1882,
+              1129,
+              112897
+            ],
+            "reachable_pages": 51,
+            "height": 3
+          },
+          {
+            "epoch": 46,
+            "generation_digest": "f06a634ec1a62229003f4fa834cfc5a256a8ab768287a063168298f3c4986891",
+            "root_digest": "84c142f2f715c1bcc0101c9e2332a07d6572143d683b215bc82e155fa5469020",
+            "root_address": 1282933079,
+            "rows_extent": 117329,
+            "pages_extent": 313560,
+            "root_aggregate": [
+              1075,
+              1068,
+              2740,
+              2882602,
+              1151,
+              1916,
+              1151,
+              115028
+            ],
+            "reachable_pages": 52,
+            "height": 3
+          },
+          {
+            "epoch": 47,
+            "generation_digest": "9a17bf3d7261c0dd39b7904471518b9c176840704a5b9c4a2850719ca5cbfb4e",
+            "root_digest": "5240397d433d69746e8e9f76e096fab4bbbcf96159595fae12db2aeb6a9801eb",
+            "root_address": 1368359255,
+            "rows_extent": 120684,
+            "pages_extent": 334416,
+            "root_aggregate": [
+              1099,
+              1092,
+              2803,
+              2948633,
+              1179,
+              1968,
+              1179,
+              117804
+            ],
+            "reachable_pages": 55,
+            "height": 3
+          },
+          {
+            "epoch": 48,
+            "generation_digest": "1b98bd86ebf72604d48b897689066bb256f55a3ca0945f66ed512c6e4cc5330b",
+            "root_digest": "9e0b3370b0ea9ebeca019ef19217cac2d1953be338548f723a1d6541b8561723",
+            "root_address": 1424294231,
+            "rows_extent": 121475,
+            "pages_extent": 348072,
+            "root_aggregate": [
+              1106,
+              1099,
+              2821,
+              2967764,
+              1187,
+              1982,
+              1187,
+              118595
+            ],
+            "reachable_pages": 55,
+            "height": 3
+          }
+        ],
+        "logical_v1_page_object_open_read_calls": 72,
+        "logical_v1_page_object_create_calls": 99,
+        "v2_named_page_backing_streams": 1,
+        "actual_os_open_or_elapsed_timing_verified": false,
+        "adverse_controls": {
+          "refusals": [
+            "incorrect-trusted-frame",
+            "incorrect-game-profile-seed",
+            "short-physical-prefix",
+            "reauthenticated-conflicting-cached-reference",
+            "missing-chain-predecessor",
+            "accessed-corrupt-child",
+            "full-chain-corrupt-delta",
+            "accessed-corrupt-root",
+            "reauthenticated-wrong-root-offset",
+            "reauthenticated-forward-child-address",
+            "reauthenticated-aliased-child-extent",
+            "future-root-under-old-extent",
+            "reauthenticated-trimmed-row-extent",
+            "accessed-corrupt-live-row"
+          ],
+          "old_root_with_future_physical_suffix_success": true,
+          "offpath_corruption_root_only_scope_success": true,
+          "deduplicated_identity_update": {
+            "page_reads": 2,
+            "page_read_bytes": 7288,
+            "peak_cache": 2,
+            "page_hits": 1,
+            "dedup_pages": 2
+          }
+        },
+        "artifacts": [
+          {
+            "name": "generation32.bin",
+            "bytes": 360,
+            "sha256": "1fab13768854cd79ccca915f42b94a6e6a8fe0b3f530eb8ec37a87233e1b2f63"
+          },
+          {
+            "name": "generation33.bin",
+            "bytes": 360,
+            "sha256": "c8a66fa122dcb2621e0e5174dfa18b4c17a530d3a08751686710842d4095c82d"
+          },
+          {
+            "name": "generation34.bin",
+            "bytes": 360,
+            "sha256": "b273542cc18479f82b40646d692ebc5289bebc651ff1e5915bd7c23fd07a2b83"
+          },
+          {
+            "name": "generation35.bin",
+            "bytes": 360,
+            "sha256": "93d1941ca001141ba6327355abcfd46f4833887267ae4df58b66cfba9745c5e0"
+          },
+          {
+            "name": "generation36.bin",
+            "bytes": 360,
+            "sha256": "bce68b9963ad415cd9de5ba515003c2872ec0f8a0e75ea7eb28adeb473d9e124"
+          },
+          {
+            "name": "generation37.bin",
+            "bytes": 360,
+            "sha256": "df301f718ff947b91ad2724b11d612f20eaef5014bd2d4f01a4a6d7ab7d33b1f"
+          },
+          {
+            "name": "generation38.bin",
+            "bytes": 360,
+            "sha256": "1c4878acc45473a5b8d2addd8dafdd85d5557201404ac944e89518cca4fb2b9e"
+          },
+          {
+            "name": "generation39.bin",
+            "bytes": 360,
+            "sha256": "4f25c97dbf2e76f77ddeb81ad318954f1e774a6fbc184748956325cd48e9fc4d"
+          },
+          {
+            "name": "generation40.bin",
+            "bytes": 360,
+            "sha256": "2b7c871c352abbca50e999e1fd6936041ceff96ae6750fb45ed76acd25955763"
+          },
+          {
+            "name": "generation41.bin",
+            "bytes": 360,
+            "sha256": "95ca2dd8f350e824fe8f094fe4e280f0daac74ece9accfb4cc395303e4fb4f96"
+          },
+          {
+            "name": "generation42.bin",
+            "bytes": 360,
+            "sha256": "e769e8aaba6678e4b6bb4cf5c08758d75f3460a1ee18e7b286b748c1883bade0"
+          },
+          {
+            "name": "generation43.bin",
+            "bytes": 360,
+            "sha256": "99d4d8a16e6b5998771b8944dec04b5abf94aaf4dae72513fb9e917264b27ea5"
+          },
+          {
+            "name": "generation44.bin",
+            "bytes": 360,
+            "sha256": "78f7a885b269ad25fe37c3a6131ec1f18bb56af87838f99b1e189cef71a53e61"
+          },
+          {
+            "name": "generation45.bin",
+            "bytes": 360,
+            "sha256": "633ad526176b73c4f40d369391c7c72aa68b09d864a132078ed3f69ba09fddd6"
+          },
+          {
+            "name": "generation46.bin",
+            "bytes": 360,
+            "sha256": "eea19aedc9b4a9f5136499fac55648ef58a97d9fb6beeb22cbf8b4ac4344937e"
+          },
+          {
+            "name": "generation47.bin",
+            "bytes": 360,
+            "sha256": "a4ad9ded54a0414a7f589d8ad547c70a8cd9731062229ee8a6fbf9bfd34884ad"
+          },
+          {
+            "name": "generation48.bin",
+            "bytes": 360,
+            "sha256": "55741c0bfa77a7599fc84bd68c1911be5bd1b18990c6953d985507b01a3f1ff6"
+          },
+          {
+            "name": "lookup-plan.json",
+            "bytes": 39529,
+            "sha256": "99df4b71b0cefd43829db251e8c31ddc535e43bcba9250ba1bf825b356b9a4b8"
+          },
+          {
+            "name": "pages32.bin",
+            "bytes": 108040,
+            "sha256": "d6ff7d34111681d428842c4068d0cf5f4a2b36eff0b8d27a5587b3e47fb3abe2"
+          },
+          {
+            "name": "pages48.bin",
+            "bytes": 348072,
+            "sha256": "e4c3c6f7c023457ff9e4d35d25e3534b269ba27bb4c54fc2a2b287e5fcfe41d9"
+          },
+          {
+            "name": "rows32.bin",
+            "bytes": 84649,
+            "sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+          },
+          {
+            "name": "rows48.bin",
+            "bytes": 121475,
+            "sha256": "386d769d481a3627b8d1000ec51886d2d3e8a9ec6e6dcf023f6b67f540321a1d"
+          },
+          {
+            "name": "upsert-plan.bin",
+            "bytes": 79522,
+            "sha256": "ffe872b7a61b1200c629366747fb3e6edfa0bc23e99f0e8e8c483b8ac177704c"
+          }
+        ]
+      },
+      {
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "initial_page_log_bytes": 107784,
+        "final_page_log_bytes": 336256,
+        "initial_page_build": {
+          "page_writes": 28,
+          "page_write_bytes": 107784
+        },
+        "initial_height": 2,
+        "initial_reachable_pages": 28,
+        "root_only_reopen": {
+          "page_reads": 1,
+          "page_read_bytes": 3344,
+          "peak_cache": 1
+        },
+        "generation_frame_bytes": 360,
+        "v1_combined_receipt": {
+          "page_read_misses": 72,
+          "page_read_bytes": 179056,
+          "peak_cached_pages": 8,
+          "page_cache_hits": 884,
+          "new_page_writes": 95,
+          "new_page_bytes": 223448,
+          "live_record_reads": 9,
+          "live_record_read_bytes": 1545
+        },
+        "v2_combined_receipt": {
+          "page_reads": 72,
+          "page_read_bytes": 183896,
+          "peak_cache": 8,
+          "page_hits": 884,
+          "page_writes": 95,
+          "page_write_bytes": 228472,
+          "record_reads": 9,
+          "record_bytes": 1545
+        },
+        "immutable_log_prefix_verified": true,
+        "actual_stage_queries": 317,
+        "max_depth": 3,
+        "full_independent_successor_audits": 16,
+        "chain_delta_bytes_audited": true,
+        "epochs": [
+          {
+            "epoch": 33,
+            "generation_digest": "5b4b82a9b9b786f5aefa7799b44dcc50b0743f262ca6d9019b94ce51385779d4",
+            "root_digest": "e5c3e81f097b9dccb57497bb2f3b865f842344e15f9db8734990291e45241a9b",
+            "root_address": 487755263,
+            "rows_extent": 91317,
+            "pages_extent": 122664,
+            "root_aggregate": [
+              821,
+              817,
+              2149,
+              2213192,
+              886,
+              1517,
+              886,
+              88713
+            ],
+            "reachable_pages": 30,
+            "height": 2
+          },
+          {
+            "epoch": 34,
+            "generation_digest": "cfbc459a5d2001c304776ed49a37745e84c8e1d5d61436823f33837a178a006f",
+            "root_digest": "a8ce13c73c0af0b80021c89ca0eb0f59932fd1095d59ac97844408dd6925b72c",
+            "root_address": 547131119,
+            "rows_extent": 93948,
+            "pages_extent": 137400,
+            "root_aggregate": [
+              844,
+              840,
+              2212,
+              2276546,
+              913,
+              1562,
+              913,
+              91344
+            ],
+            "reachable_pages": 32,
+            "height": 2
+          },
+          {
+            "epoch": 35,
+            "generation_digest": "c6977e0c4207345c25e14723e664fd52c19349702edf8b2c6cebc1162ec51e5a",
+            "root_digest": "1af99f8922e0c456279cdb6cf6bce8feb90a34e8bf9104bdb75f9e7a7aa32a7f",
+            "root_address": 621936983,
+            "rows_extent": 95766,
+            "pages_extent": 152184,
+            "root_aggregate": [
+              862,
+              858,
+              2259,
+              2324388,
+              930,
+              1596,
+              930,
+              93162
+            ],
+            "reachable_pages": 36,
+            "height": 3
+          },
+          {
+            "epoch": 36,
+            "generation_digest": "1ef623e8644335e5b53b77e782c69ab78742daf2d3c7e349ea8d4dbfb364d568",
+            "root_digest": "7ff452cc1574795d93cf4cf5d775aa8b85553e5b8e7c678faecc0d5fed3fc175",
+            "root_address": 682426711,
+            "rows_extent": 97463,
+            "pages_extent": 166952,
+            "root_aggregate": [
+              879,
+              875,
+              2301,
+              2369303,
+              946,
+              1626,
+              946,
+              94859
+            ],
+            "reachable_pages": 38,
+            "height": 3
+          },
+          {
+            "epoch": 37,
+            "generation_digest": "768d4c90e23bf48c97c9066be8afd2b975ce40410c6ddd9b8162d74fdcef4cfe",
+            "root_digest": "585222a9016e1fa149f9c02ce449d1b200f460e9dce68b963ea9639ca12b13c4",
+            "root_address": 744423767,
+            "rows_extent": 100025,
+            "pages_extent": 182088,
+            "root_aggregate": [
+              905,
+              901,
+              2366,
+              2437819,
+              970,
+              1671,
+              970,
+              97421
+            ],
+            "reachable_pages": 40,
+            "height": 3
+          },
+          {
+            "epoch": 38,
+            "generation_digest": "1c7db6bf803f8b376ddb8747cf332cb882b91d77c69c0c5aa82aa954d50f5a7c",
+            "root_digest": "f93f8f6d3a7895eb75d47bdd836d75112cb93de86ad278adf32a99f5e97bfe38",
+            "root_address": 841384279,
+            "rows_extent": 105920,
+            "pages_extent": 205760,
+            "root_aggregate": [
+              957,
+              953,
+              2511,
+              2577578,
+              1022,
+              1767,
+              1022,
+              102817
+            ],
+            "reachable_pages": 42,
+            "height": 3
+          },
+          {
+            "epoch": 39,
+            "generation_digest": "9adcef798fa23ff94d95f95922210c4d5d4aefb087cee21d7f47ca90eba97129",
+            "root_digest": "aa14a8041ad9898ac5261e7239afa3159ee22ab1674e5a49fa9fff0e7c8e088b",
+            "root_address": 886735191,
+            "rows_extent": 106621,
+            "pages_extent": 216832,
+            "root_aggregate": [
+              961,
+              957,
+              2520,
+              2588189,
+              1026,
+              1774,
+              1026,
+              103229
+            ],
+            "reachable_pages": 42,
+            "height": 3
+          },
+          {
+            "epoch": 40,
+            "generation_digest": "99ac45c6d0b514479cff76876ec37298695628ec2750d4567e7be0952de046bc",
+            "root_digest": "b0d32ac1c3abbf1117ba36420bdc3c3d1c23efaceeee242fd3383689c5e65706",
+            "root_address": 943489367,
+            "rows_extent": 108025,
+            "pages_extent": 230688,
+            "root_aggregate": [
+              973,
+              969,
+              2550,
+              2621265,
+              1041,
+              1795,
+              1041,
+              104633
+            ],
+            "reachable_pages": 43,
+            "height": 3
+          },
+          {
+            "epoch": 41,
+            "generation_digest": "34df8e246cebe7486e58ac113dc82459c0c031114676df64e9328101cd1ea710",
+            "root_digest": "aca24379bf310bedcb9b172823fcce2f42e26887ea05842b992c6bd20e2760a5",
+            "root_address": 1009516887,
+            "rows_extent": 110785,
+            "pages_extent": 246808,
+            "root_aggregate": [
+              997,
+              993,
+              2606,
+              2686860,
+              1070,
+              1838,
+              1070,
+              107393
+            ],
+            "reachable_pages": 45,
+            "height": 3
+          },
+          {
+            "epoch": 42,
+            "generation_digest": "3972ef108bf208786d09abd87f03cdb52ef105e56b65cc1fc4a7dfa65c585cab",
+            "root_digest": "469b57fb8abf904ecbabfa269b05df277a4559b5f65d90a8127f82eb1924e3c4",
+            "root_address": 1065648471,
+            "rows_extent": 112400,
+            "pages_extent": 260512,
+            "root_aggregate": [
+              1013,
+              1008,
+              2644,
+              2727315,
+              1086,
+              1866,
+              1086,
+              109008
+            ],
+            "reachable_pages": 46,
+            "height": 3
+          },
+          {
+            "epoch": 43,
+            "generation_digest": "23bf5289f9b33ff4704c1e7ebf4305d8432e796bbc50b86a4f29698d87b17a47",
+            "root_digest": "2ddb3b6ca9d590c5004c733abb147cfa5d3bf248e10a517361c42cbb519c8a10",
+            "root_address": 1131184471,
+            "rows_extent": 115493,
+            "pages_extent": 276512,
+            "root_aggregate": [
+              1044,
+              1037,
+              2724,
+              2805734,
+              1115,
+              1930,
+              1115,
+              112101
+            ],
+            "reachable_pages": 47,
+            "height": 3
+          },
+          {
+            "epoch": 44,
+            "generation_digest": "4e018683f9e6a88eece4fb70d13b5ac1ee276af1b23020f89b51e44d7bb07f08",
+            "root_digest": "3e81f745a3a4b5f87c0970fe9cb4062eb4b4e3f0307ebee82198392e01ee8c4d",
+            "root_address": 1189347671,
+            "rows_extent": 117084,
+            "pages_extent": 290712,
+            "root_aggregate": [
+              1059,
+              1052,
+              2761,
+              2845972,
+              1131,
+              1955,
+              1131,
+              113692
+            ],
+            "reachable_pages": 48,
+            "height": 3
+          },
+          {
+            "epoch": 45,
+            "generation_digest": "31cc1f48b6653faf51d1cecee5942322e4b07f534ffa6872808efef15e56c23b",
+            "root_digest": "de977454ef5cb09032ee461af65f909eb97770c8fd803e4aed6c72e430300bd8",
+            "root_address": 1220116823,
+            "rows_extent": 118939,
+            "pages_extent": 298224,
+            "root_aggregate": [
+              1074,
+              1067,
+              2800,
+              2888052,
+              1151,
+              1985,
+              1151,
+              115547
+            ],
+            "reachable_pages": 49,
+            "height": 3
+          },
+          {
+            "epoch": 46,
+            "generation_digest": "50ad8279941e18d7503c7b5836b2cc26a58152156a77d0f009efe6f9436a0114",
+            "root_digest": "dbe29c33d0a66383d1cdb10963ce07369d7d922a7adef9a244ab24b3dd046cb8",
+            "root_address": 1280311639,
+            "rows_extent": 120384,
+            "pages_extent": 312920,
+            "root_aggregate": [
+              1087,
+              1080,
+              2831,
+              2923222,
+              1166,
+              2007,
+              1166,
+              116992
+            ],
+            "reachable_pages": 50,
+            "height": 3
+          },
+          {
+            "epoch": 47,
+            "generation_digest": "598b32300a4f1d99e3eb06a764a2c25d372d7dd418bcc3f68e685552d86b77c8",
+            "root_digest": "bf238b714e764926a67004e82d1bbb2c4abd214ed790219030a909704d7faf45",
+            "root_address": 1327694167,
+            "rows_extent": 122031,
+            "pages_extent": 324488,
+            "root_aggregate": [
+              1102,
+              1095,
+              2867,
+              2963762,
+              1183,
+              2032,
+              1183,
+              118639
+            ],
+            "reachable_pages": 51,
+            "height": 3
+          },
+          {
+            "epoch": 48,
+            "generation_digest": "221cb14da4616c32eb1123388ce346ea31a33d7c68f7014d6eb48089bbbce99d",
+            "root_digest": "8c771f37b2068787f78514058ca9bedc2232b6c0d6823590f1c1d753e8f3d0de",
+            "root_address": 1375895895,
+            "rows_extent": 122900,
+            "pages_extent": 336256,
+            "root_aggregate": [
+              1102,
+              1095,
+              2867,
+              2964503,
+              1185,
+              2032,
+              1185,
+              118751
+            ],
+            "reachable_pages": 51,
+            "height": 3
+          }
+        ],
+        "logical_v1_page_object_open_read_calls": 72,
+        "logical_v1_page_object_create_calls": 95,
+        "v2_named_page_backing_streams": 1,
+        "actual_os_open_or_elapsed_timing_verified": false,
+        "adverse_controls": {
+          "refusals": [
+            "incorrect-trusted-frame",
+            "incorrect-game-profile-seed",
+            "short-physical-prefix",
+            "reauthenticated-conflicting-cached-reference",
+            "missing-chain-predecessor",
+            "accessed-corrupt-child",
+            "full-chain-corrupt-delta",
+            "accessed-corrupt-root",
+            "reauthenticated-wrong-root-offset",
+            "reauthenticated-forward-child-address",
+            "reauthenticated-aliased-child-extent",
+            "future-root-under-old-extent",
+            "reauthenticated-trimmed-row-extent",
+            "accessed-corrupt-live-row"
+          ],
+          "old_root_with_future_physical_suffix_success": true,
+          "offpath_corruption_root_only_scope_success": true,
+          "deduplicated_identity_update": {
+            "page_reads": 2,
+            "page_read_bytes": 7288,
+            "peak_cache": 2,
+            "page_hits": 1,
+            "dedup_pages": 2
+          }
+        },
+        "artifacts": [
+          {
+            "name": "generation32.bin",
+            "bytes": 360,
+            "sha256": "87d6fec7a47f663b10fa9ac01f9716fdf82a2c0104bfc5f4251110765da48490"
+          },
+          {
+            "name": "generation33.bin",
+            "bytes": 360,
+            "sha256": "01813a6b239cf1178464621366dab0ebf67b7a6972a8a404b4d362f59b11a953"
+          },
+          {
+            "name": "generation34.bin",
+            "bytes": 360,
+            "sha256": "a4439ccbccd88dea04b020f68689ee8621276bd3c15fe20513dbdf98ea8b60f8"
+          },
+          {
+            "name": "generation35.bin",
+            "bytes": 360,
+            "sha256": "f309e40f5bd79bcd6c19ece368e0360aec8bd514482fc07e22a668026e154457"
+          },
+          {
+            "name": "generation36.bin",
+            "bytes": 360,
+            "sha256": "66c7fd70452715f107d3f20859bbe854bb44db29c8916755f3748edf6fb7dc80"
+          },
+          {
+            "name": "generation37.bin",
+            "bytes": 360,
+            "sha256": "bed41bbd44ab20abf62a43c4cbadf6a14c56540de939040024b514a6b710448f"
+          },
+          {
+            "name": "generation38.bin",
+            "bytes": 360,
+            "sha256": "2a77528fca3273110b1a8b608c7068907d59c3276814177e876cc02b4a1c7db8"
+          },
+          {
+            "name": "generation39.bin",
+            "bytes": 360,
+            "sha256": "63623d0682519fa571e965789d403ed798c2794beb45e3e9df29cd45e003cd09"
+          },
+          {
+            "name": "generation40.bin",
+            "bytes": 360,
+            "sha256": "1c840df508784a3e6d6b75251c809ab52c82883172af17384161098ab9a152fe"
+          },
+          {
+            "name": "generation41.bin",
+            "bytes": 360,
+            "sha256": "d2ddbe5acd5b4fc8c36bd5eb1ba11f47c6d37f07f38254032fcf3b5530575328"
+          },
+          {
+            "name": "generation42.bin",
+            "bytes": 360,
+            "sha256": "ed27ba91cca0f9aac69bd9c79dfa0f2821db0a063b504a138c637bb58b9af74f"
+          },
+          {
+            "name": "generation43.bin",
+            "bytes": 360,
+            "sha256": "7d9e44338d0a03281e0d857a8cc6ef198d489b4b85cb870e1fc1e94570a9f848"
+          },
+          {
+            "name": "generation44.bin",
+            "bytes": 360,
+            "sha256": "1ff594867932242e95c9487e0bf92f4b6e0dc0cb7fb1544fca1981fc55cba20a"
+          },
+          {
+            "name": "generation45.bin",
+            "bytes": 360,
+            "sha256": "59b1943ec56e7c5c219fd02e153d409818a147c39c5ac5c335e881c63c2c9ef3"
+          },
+          {
+            "name": "generation46.bin",
+            "bytes": 360,
+            "sha256": "60c7704605009877eb5cb2077d6dce13805d55d6fcd837d47314a1665ab85529"
+          },
+          {
+            "name": "generation47.bin",
+            "bytes": 360,
+            "sha256": "0613d29d341c6207109bffb3e81873e34a6174e29fe56e52dc744dd8896a1828"
+          },
+          {
+            "name": "generation48.bin",
+            "bytes": 360,
+            "sha256": "c0d2a0db2634067a606cf8c65249b816f20e03c703b4fc36b4846cfd6c30e272"
+          },
+          {
+            "name": "lookup-plan.json",
+            "bytes": 34454,
+            "sha256": "68ef60b8b8755fc7f27a0fcddc89edc53d1bf34321c8349c71eec79580fa4eec"
+          },
+          {
+            "name": "pages32.bin",
+            "bytes": 107784,
+            "sha256": "fdf2299c4ea2d3b88a21e92d748993a660e9fbcade48130aec04712b1fb39b56"
+          },
+          {
+            "name": "pages48.bin",
+            "bytes": 336256,
+            "sha256": "6cfd74e8eb83d6bdea9617a76f716d27ad21887939d3943b07af7518008493c0"
+          },
+          {
+            "name": "rows32.bin",
+            "bytes": 88170,
+            "sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422"
+          },
+          {
+            "name": "rows48.bin",
+            "bytes": 122900,
+            "sha256": "b8d500f01bdb28fb59193bb2a130eef1d77cdeb10da2abfd1903c37c748207cb"
+          },
+          {
+            "name": "upsert-plan.bin",
+            "bytes": 75762,
+            "sha256": "694da50dce7a7b302caca157e20f5fe6becca0987d1860aeb0289d2ef621222a"
+          }
+        ]
+      },
+      {
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "initial_page_log_bytes": 136296,
+        "final_page_log_bytes": 396064,
+        "initial_page_build": {
+          "page_writes": 37,
+          "page_write_bytes": 136296
+        },
+        "initial_height": 3,
+        "initial_reachable_pages": 37,
+        "root_only_reopen": {
+          "page_reads": 1,
+          "page_read_bytes": 344,
+          "peak_cache": 1
+        },
+        "generation_frame_bytes": 360,
+        "v1_combined_receipt": {
+          "page_read_misses": 85,
+          "page_read_bytes": 213736,
+          "peak_cached_pages": 8,
+          "page_cache_hits": 880,
+          "new_page_writes": 107,
+          "new_page_bytes": 253432,
+          "live_record_reads": 20,
+          "live_record_read_bytes": 2996
+        },
+        "v2_combined_receipt": {
+          "page_reads": 85,
+          "page_read_bytes": 219896,
+          "peak_cache": 8,
+          "page_hits": 880,
+          "page_writes": 107,
+          "page_write_bytes": 259768,
+          "record_reads": 20,
+          "record_bytes": 2996
+        },
+        "immutable_log_prefix_verified": true,
+        "actual_stage_queries": 293,
+        "max_depth": 3,
+        "full_independent_successor_audits": 16,
+        "chain_delta_bytes_audited": true,
+        "epochs": [
+          {
+            "epoch": 33,
+            "generation_digest": "0545a85a39a5b447475cef582485900c98f1fd34b96231b23455854e788eab98",
+            "root_digest": "38117f3abb4f99b57e5cbf97f91612c970d36da11a8a1fb8a88698393ff6db5b",
+            "root_address": 612073815,
+            "rows_extent": 107598,
+            "pages_extent": 149776,
+            "root_aggregate": [
+              1006,
+              997,
+              2591,
+              2683963,
+              1046,
+              1851,
+              1046,
+              106285
+            ],
+            "reachable_pages": 39,
+            "height": 3
+          },
+          {
+            "epoch": 34,
+            "generation_digest": "03ecbc2e835a8e3fa5387de3b32e970fda8f03057cd52f2630840be2c3725e03",
+            "root_digest": "4cb49939d11e26d87ca726a8e46435d7d573f9039416c6a32ba2e0528e91e9be",
+            "root_address": 677183831,
+            "rows_extent": 109812,
+            "pages_extent": 165672,
+            "root_aggregate": [
+              1028,
+              1019,
+              2647,
+              2742301,
+              1067,
+              1890,
+              1067,
+              108499
+            ],
+            "reachable_pages": 41,
+            "height": 3
+          },
+          {
+            "epoch": 35,
+            "generation_digest": "b1989f64f0a4a58d397c9b9188726e1da10a375ca757638cc8c842997aff24c4",
+            "root_digest": "0060361d52ebb9c377e99640276d36631fc55320d06731ad45546596f7807b17",
+            "root_address": 732922199,
+            "rows_extent": 111457,
+            "pages_extent": 179280,
+            "root_aggregate": [
+              1040,
+              1031,
+              2675,
+              2774941,
+              1081,
+              1912,
+              1081,
+              109855
+            ],
+            "reachable_pages": 42,
+            "height": 3
+          },
+          {
+            "epoch": 36,
+            "generation_digest": "24108bb29281028102c48886b4e34aff0045d7e39bb758dad706f1f54f3a9415",
+            "root_digest": "19728b24b8ff1b1e3ee79944763583b7faee93f31ea1df7cb2d736026e660551",
+            "root_address": 797409623,
+            "rows_extent": 114266,
+            "pages_extent": 195024,
+            "root_aggregate": [
+              1065,
+              1056,
+              2738,
+              2843109,
+              1110,
+              1957,
+              1110,
+              112664
+            ],
+            "reachable_pages": 44,
+            "height": 3
+          },
+          {
+            "epoch": 37,
+            "generation_digest": "cf21b674b9ae62318563beff52199b985f2d5d0ecd7a0a3b81b60f800d017336",
+            "root_digest": "9b0e7a78cbe2a7395f92add92e433fb351297bfe0f25f0f047699b9a448cab24",
+            "root_address": 861831511,
+            "rows_extent": 116237,
+            "pages_extent": 210752,
+            "root_aggregate": [
+              1081,
+              1072,
+              2781,
+              2887036,
+              1129,
+              1985,
+              1129,
+              114480
+            ],
+            "reachable_pages": 46,
+            "height": 3
+          },
+          {
+            "epoch": 38,
+            "generation_digest": "4396e0c8c5f1de26dd43c25dda2041f84bac28023b021db17e85154824d4c3b1",
+            "root_digest": "a58cfdc9c467e9e3583877e44ebc971b3354b90cfd6e4f0f3681d5fae328c666",
+            "root_address": 921600343,
+            "rows_extent": 118441,
+            "pages_extent": 225344,
+            "root_aggregate": [
+              1101,
+              1092,
+              2830,
+              2941161,
+              1152,
+              2017,
+              1152,
+              116684
+            ],
+            "reachable_pages": 47,
+            "height": 3
+          },
+          {
+            "epoch": 39,
+            "generation_digest": "e16706b5c6010b1ecc42152cb3690f18f7fd7c43d5bafbd7a5d533fa0cab48d1",
+            "root_digest": "43fb14ab31affed2d6371306f6a72d39e06f1360ccae2ad4a0b9f0171b49dde1",
+            "root_address": 998408535,
+            "rows_extent": 121961,
+            "pages_extent": 244096,
+            "root_aggregate": [
+              1130,
+              1121,
+              2906,
+              3021122,
+              1187,
+              2073,
+              1187,
+              120049
+            ],
+            "reachable_pages": 49,
+            "height": 3
+          },
+          {
+            "epoch": 40,
+            "generation_digest": "7e5aa40a4cd47b4427fd48720bba0abf450caa0cc38551d6f246b784c3fc8611",
+            "root_digest": "fb062b2385ff767e157c244e6c9993d92c1d3994ef530d54c2de1bc432e6a9e8",
+            "root_address": 1088782679,
+            "rows_extent": 125218,
+            "pages_extent": 266160,
+            "root_aggregate": [
+              1161,
+              1152,
+              2977,
+              3100898,
+              1212,
+              2121,
+              1212,
+              122856
+            ],
+            "reachable_pages": 51,
+            "height": 3
+          },
+          {
+            "epoch": 41,
+            "generation_digest": "6df3d5626bd92bac95ba4f27c7f991a11d7f318e83d2d379a3842aabe673c5d4",
+            "root_digest": "1d511227727ceb77a6e90bdd6a45dcb360d6e68d38c1b942b3396d4ca2c7fc41",
+            "root_address": 1152057687,
+            "rows_extent": 127826,
+            "pages_extent": 281608,
+            "root_aggregate": [
+              1184,
+              1175,
+              3033,
+              3161751,
+              1234,
+              2162,
+              1234,
+              125175
+            ],
+            "reachable_pages": 52,
+            "height": 3
+          },
+          {
+            "epoch": 42,
+            "generation_digest": "edd7a247a191bcd9e224da8f257bc898747adb56458e5e67b0c644ace08adc2d",
+            "root_digest": "fc196c98831a2d7a2bf88bf1c4a2e570389eaaf98654016857173a9e955edcf5",
+            "root_address": 1223033175,
+            "rows_extent": 130613,
+            "pages_extent": 298936,
+            "root_aggregate": [
+              1211,
+              1202,
+              3110,
+              3234314,
+              1260,
+              2217,
+              1260,
+              127962
+            ],
+            "reachable_pages": 54,
+            "height": 3
+          },
+          {
+            "epoch": 43,
+            "generation_digest": "a35bbcbe179bfc2bbda17df749f1d97d70e78ccd0f23713732efa3ab55c5d0f2",
+            "root_digest": "134a11acd116c1a0dea6dca18d32afd88810718f28059a08405f862ee6d97624",
+            "root_address": 1287782743,
+            "rows_extent": 132680,
+            "pages_extent": 314744,
+            "root_aggregate": [
+              1230,
+              1221,
+              3166,
+              3286194,
+              1280,
+              2257,
+              1280,
+              130029
+            ],
+            "reachable_pages": 55,
+            "height": 3
+          },
+          {
+            "epoch": 44,
+            "generation_digest": "21bf877ef63f361e551150714b1522b7e6de5b3fa720707137c612df2f556e5e",
+            "root_digest": "1d0d4a9d9b22fe3ade8f61f7225531cff15be316f922efa250f8949428fa2641",
+            "root_address": 1345683799,
+            "rows_extent": 133269,
+            "pages_extent": 328880,
+            "root_aggregate": [
+              1235,
+              1226,
+              3179,
+              3300034,
+              1286,
+              2268,
+              1286,
+              130618
+            ],
+            "reachable_pages": 56,
+            "height": 3
+          },
+          {
+            "epoch": 45,
+            "generation_digest": "d48bf1d8c8bc3a89269b2552ff26cc0f56158d04ffdc25dea48402415f0291f2",
+            "root_digest": "b34256e1d5a509d706e1d75c6720b0cabd8840cc4cdee5d6aebdbb6e49a48a80",
+            "root_address": 1408270679,
+            "rows_extent": 134723,
+            "pages_extent": 344160,
+            "root_aggregate": [
+              1249,
+              1240,
+              3215,
+              3337482,
+              1300,
+              2294,
+              1300,
+              132072
+            ],
+            "reachable_pages": 57,
+            "height": 3
+          },
+          {
+            "epoch": 46,
+            "generation_digest": "87cff73fd8df89cfce60875e797076d854fb197a4770824961178cc19b314456",
+            "root_digest": "5ab1009f2703221729b4619981b6a9a4c03966810463b700ae2100ef629d17e6",
+            "root_address": 1475051863,
+            "rows_extent": 136385,
+            "pages_extent": 360464,
+            "root_aggregate": [
+              1258,
+              1249,
+              3235,
+              3361178,
+              1309,
+              2307,
+              1309,
+              132977
+            ],
+            "reachable_pages": 57,
+            "height": 3
+          },
+          {
+            "epoch": 47,
+            "generation_digest": "ae9075783c4a54e5873194e1ac5b4a27f9a25e8a98dbbd6af2f5bd1bc93f88f5",
+            "root_digest": "98de4892767c75e6f4b8288260f4fda8d05c2936cf94b39c4df5a05f4a7463a3",
+            "root_address": 1567162711,
+            "rows_extent": 138233,
+            "pages_extent": 382952,
+            "root_aggregate": [
+              1270,
+              1261,
+              3268,
+              3393364,
+              1321,
+              2328,
+              1321,
+              134213
+            ],
+            "reachable_pages": 59,
+            "height": 3
+          },
+          {
+            "epoch": 48,
+            "generation_digest": "12c0556645a6f2c694ffdb58786addc5fe7275f7e9de872ed9b213e5cfcd24f8",
+            "root_digest": "b36ceb6f633e46de5985f5e70d9118e1510ec753289a42fd08102f14731c6e3d",
+            "root_address": 1620869463,
+            "rows_extent": 138822,
+            "pages_extent": 396064,
+            "root_aggregate": [
+              1274,
+              1265,
+              3277,
+              3403238,
+              1323,
+              2335,
+              1323,
+              134513
+            ],
+            "reachable_pages": 59,
+            "height": 3
+          }
+        ],
+        "logical_v1_page_object_open_read_calls": 85,
+        "logical_v1_page_object_create_calls": 107,
+        "v2_named_page_backing_streams": 1,
+        "actual_os_open_or_elapsed_timing_verified": false,
+        "adverse_controls": {
+          "refusals": [
+            "incorrect-trusted-frame",
+            "incorrect-game-profile-seed",
+            "short-physical-prefix",
+            "reauthenticated-conflicting-cached-reference",
+            "missing-chain-predecessor",
+            "accessed-corrupt-child",
+            "full-chain-corrupt-delta",
+            "accessed-corrupt-root",
+            "reauthenticated-wrong-root-offset",
+            "reauthenticated-forward-child-address",
+            "reauthenticated-aliased-child-extent",
+            "future-root-under-old-extent",
+            "reauthenticated-trimmed-row-extent",
+            "accessed-corrupt-live-row"
+          ],
+          "old_root_with_future_physical_suffix_success": true,
+          "offpath_corruption_root_only_scope_success": true,
+          "deduplicated_identity_update": {
+            "page_reads": 3,
+            "page_read_bytes": 6432,
+            "peak_cache": 3,
+            "page_hits": 1,
+            "dedup_pages": 3
+          }
+        },
+        "artifacts": [
+          {
+            "name": "generation32.bin",
+            "bytes": 360,
+            "sha256": "c0a83190eebea3439cf7f4a43e0c1e308bee830d1562e98e97af2396987fc630"
+          },
+          {
+            "name": "generation33.bin",
+            "bytes": 360,
+            "sha256": "168984a2bc4eb94fb7ab73b7b8b59b5904a971c5b56c27e7920cb0db8667d5cb"
+          },
+          {
+            "name": "generation34.bin",
+            "bytes": 360,
+            "sha256": "a7c299ff2550aff1e2ebadf9999c45690f3c2193eb155a87c6990b78b48d1db9"
+          },
+          {
+            "name": "generation35.bin",
+            "bytes": 360,
+            "sha256": "bbf070331078117701ff535cf1d534d00ecb44ac93045dce418b166b47467fb7"
+          },
+          {
+            "name": "generation36.bin",
+            "bytes": 360,
+            "sha256": "a47a40b00e5b8ea8c97932318ef90429186e170e590f90b9810a4aed676277eb"
+          },
+          {
+            "name": "generation37.bin",
+            "bytes": 360,
+            "sha256": "231a2ec1001ccc8c0d9263f94069a3ffface96de3eee97c0dfad0e69cedc0b28"
+          },
+          {
+            "name": "generation38.bin",
+            "bytes": 360,
+            "sha256": "c521523e6916e302351f65d08fb5f15260c31d41097469e3b7f96ec95efbc05b"
+          },
+          {
+            "name": "generation39.bin",
+            "bytes": 360,
+            "sha256": "cbf110f245a2ef68ac00e72297b45bdc9d3dfe6a1ec955b84a6ebe4affe051c5"
+          },
+          {
+            "name": "generation40.bin",
+            "bytes": 360,
+            "sha256": "4d1375d13b46617c83447c30d9be2cd70052aa297dc4dd04ea4e9edc46374b68"
+          },
+          {
+            "name": "generation41.bin",
+            "bytes": 360,
+            "sha256": "fc20f2682d080c9dd06b9395e4ca7e4e4e43af67ffc9d6b39ee6ff59971d9942"
+          },
+          {
+            "name": "generation42.bin",
+            "bytes": 360,
+            "sha256": "becd3ec85ccb799750688ad29930255e0d30f6c2597c0cf24ee33231378ae8ea"
+          },
+          {
+            "name": "generation43.bin",
+            "bytes": 360,
+            "sha256": "11428bc77e4be2c2dc163f7a85064a6f7e13d9872f0dc114082ec079f64c98ea"
+          },
+          {
+            "name": "generation44.bin",
+            "bytes": 360,
+            "sha256": "fc188efb685f86c8ff513dacd60d3ae44790bda90f6e1dedc79b1a5a968e6712"
+          },
+          {
+            "name": "generation45.bin",
+            "bytes": 360,
+            "sha256": "d531b87b1b2a530f901191056665f44dbc475215928834be85c02b6dc19210c2"
+          },
+          {
+            "name": "generation46.bin",
+            "bytes": 360,
+            "sha256": "23965082a4413b0bb506336be9f4f2896c74827529d1b6e08274e6f1690f525e"
+          },
+          {
+            "name": "generation47.bin",
+            "bytes": 360,
+            "sha256": "61fdfe8c0670f51d039b9167bf65857790f6a941b0c7d4bd590adf3c54963d03"
+          },
+          {
+            "name": "generation48.bin",
+            "bytes": 360,
+            "sha256": "ff106f6f917c38ce8eace9b6a4da48a8ead95033f5373ccf487acd851c58dd8f"
+          },
+          {
+            "name": "lookup-plan.json",
+            "bytes": 35768,
+            "sha256": "0314290d7a8bb8f89206dd0c323d8e82d720c546f604d39102166771c4d7a2d8"
+          },
+          {
+            "name": "pages32.bin",
+            "bytes": 136296,
+            "sha256": "e57df3745d3afb78b8f9c558ff2ab63c18056609bb1528ef77c4898c93c4f906"
+          },
+          {
+            "name": "pages48.bin",
+            "bytes": 396064,
+            "sha256": "fdc9b85088d5be84af355f43706e1796ff0d6db5e382cefd10e7b0c97257c233"
+          },
+          {
+            "name": "rows32.bin",
+            "bytes": 107009,
+            "sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e"
+          },
+          {
+            "name": "rows48.bin",
+            "bytes": 138822,
+            "sha256": "b208402d364ab2299d2bcab647c6de49b54955557cffff4ef25684f3157e4d05"
+          },
+          {
+            "name": "upsert-plan.bin",
+            "bytes": 69773,
+            "sha256": "8123b006d414980da4ccd1ad4281ecb557f2b14187bdf0d50fc1045a3d27cc3e"
+          }
+        ]
+      }
+    ]
+  }
+}

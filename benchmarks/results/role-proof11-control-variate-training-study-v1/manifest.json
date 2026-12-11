@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 210683,
+      "expanded_bytes": 293835,
+      "file": "observations.zip",
+      "manifest_sha256": "545413a924f05f61f62a7e026c4561f25b24b4616e6225b5d270215fcb188f4c",
+      "members": 396,
+      "sha256": "831abbd85f1da7ce54bc880e7b06a01c8c7229e66cf2af4ce0c0fb1bde80abee"
+    },
+    {
+      "bytes": 5945,
+      "expanded_bytes": 12930,
+      "file": "builds.zip",
+      "manifest_sha256": "b3141b4c17e79cf3742dec6eeb8b3ee1a798ea483068638fd25a6bd441a046c1",
+      "members": 4,
+      "sha256": "5a469fc416b9fab9c5a5d8899cef0ce124b657f041aa3936db00d308c4e5a058"
+    },
+    {
+      "bytes": 1149238,
+      "expanded_bytes": 8065768,
+      "file": "objects.zip",
+      "manifest_sha256": "7f12f33873fc81b7af4e45827d43ae75d34366cc724619276f4447a88a440f1a",
+      "members": 192,
+      "sha256": "0f34b3fbf04161f94feacabaef1dad70b51484ab691877461c6ac8079baebec7"
+    }
+  ],
+  "exact_shared_objects": 191,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "99117d79e69d9551c199f70a7be624af631df19251474bbddc2021c7ac310069",
+  "scope": "Prospective matched weighted proof11 physical and envelope-bounded control-variate T32 learning on three seeds, exact independent sampled path and Stage parity, zero-correction and malformed sample controls, full legal visible-information current/average responses plus independent literal scalar checks. Complete raw trajectories and policies, paired original source-frozen reports, no native admission or unrestricted quality claim.",
+  "stored_expanded_bytes": 8372533,
+  "version": "role-proof11-control-variate-training-study-package-v1"
+}

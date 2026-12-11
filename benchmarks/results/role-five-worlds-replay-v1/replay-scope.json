@@ -1,0 +1,25 @@
+{
+  "replay_head": "18e02d318c4fe66401e4b11fe85ca66adf8cc5b1",
+  "source_head": "ad8e2409c592a0cde77c718e1bc124e465c2ad51",
+  "all_original_native_exits": 145,
+  "reproduced_prior_binary_members": 268,
+  "coordinates_per_mode": 18781,
+  "native_calls_during_saved_replay": 0,
+  "normal_optimized_byte_match": true,
+  "first_replay_refusal": "JSON arrays versus Python tuples in typed receipt report comparison; corrected without new native runs",
+  "raw_sha256": {
+    "first-failed-normal.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first-failed-normal.stderr": "32fbcb950286b55eb8924ea093fdd5c16002ea8cda23402a39778d950b0101ce",
+    "first-failed-normal.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "first-failed-optimized.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first-failed-optimized.stderr": "32fbcb950286b55eb8924ea093fdd5c16002ea8cda23402a39778d950b0101ce",
+    "first-failed-optimized.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "normal.stdout": "ac44389ce2274b7aaa66e0922c4a08dd2fd71ad6b56faf20d4246f7431302eaa",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "ac44389ce2274b7aaa66e0922c4a08dd2fd71ad6b56faf20d4246f7431302eaa",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "quality_gate": null
+}

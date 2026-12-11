@@ -1,0 +1,3845 @@
+{
+  "status": "saved-exact-full52-rank-profile-replay-pass",
+  "original_native_exits": 184,
+  "native_calls_during_replay": 0,
+  "study": {
+    "source_head": "10fa56def811469f5ad0df784724d0e2bfff24a3",
+    "source_files": 179,
+    "native_validation_calls": 92,
+    "status": "verified-full52-exact-sparse-profile-rank-pattern-census",
+    "parents": {
+      "expanded11": [
+        1732,
+        "5a7bdf29876c6a66117af25163a53b983fb4c4ccaeaa3ebefe03655c6e667180"
+      ],
+      "full52": [
+        1615,
+        "e8cc029a6ed2d67ee603a3631b0916c715adc922a6b52916fd61e99b0e76380e"
+      ],
+      "sparse_profile_study": [
+        1514,
+        "9210bc0a42a0473fce69fa08c53148b3f4e57bc7e2aedefb02514080eedeb692"
+      ]
+    },
+    "query_censuses": [
+      {
+        "key": [
+          0,
+          0,
+          []
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "6be14f35fae7b00f5400048ce7285ac466cbbbf7a219ed8b7634526ec4182369",
+        "wins": 1119307,
+        "ties": 7135,
+        "losses": 585862,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": 533445,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": 10668900,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6127,
+        "suit_branches": 20493,
+        "flush_adjustments": 20493,
+        "pattern_nodes": 26824,
+        "rank_binomial_factors": 79651,
+        "suit_binomial_factors": 266409,
+        "rank_only_scores": 12254,
+        "flush_scores": 40986,
+        "corrected_board_assignments": 51183,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            1,
+            13,
+            28
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "03ac4ae73962d666f6d02af05b8d1077e5d02c67056e16e5117a2c74adaa789b",
+        "wins": 698,
+        "ties": 0,
+        "losses": 292,
+        "unordered_count": 990,
+        "unordered_sign_sum": 406,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 812,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            1,
+            26,
+            49,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "dec8ef4e32ba32c5fa97959cf856a90a8751c1cfc5a4123306e037764e0296bc",
+        "wins": 44,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 44,
+        "unordered_sign_sum": 44,
+        "ordered_count": 44,
+        "ordered_sign_sum": 44,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            1,
+            26,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "3fe4be7abcb426afb40ab8777dfb684592d12bc9cb864393d86e9d0fa1d25b21",
+        "wins": 808,
+        "ties": 0,
+        "losses": 182,
+        "unordered_count": 990,
+        "unordered_sign_sum": 626,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1252,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            1,
+            27,
+            40
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "65baaeab9870b054a6d6ca27436429f1ebbec5b1044deb7addeae51c98c276cc",
+        "wins": 792,
+        "ties": 0,
+        "losses": 198,
+        "unordered_count": 990,
+        "unordered_sign_sum": 594,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1188,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            2,
+            22,
+            27
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "84f619bebb527b86d2bc44e7c7afa896c2d574380c83f0713a5cfc2b39b4faec",
+        "wins": 219,
+        "ties": 0,
+        "losses": 771,
+        "unordered_count": 990,
+        "unordered_sign_sum": -552,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1104,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            2,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "fd07d578ad9f41d61594e6f4b4cab185a97042da0d2fe98f2f8fe506bbb3be93",
+        "wins": 761,
+        "ties": 0,
+        "losses": 229,
+        "unordered_count": 990,
+        "unordered_sign_sum": 532,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1064,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            2,
+            30,
+            38
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "df161852621bdb3237c83db65c4fc35a288df98e74375b2b8a4c4dd62308b406",
+        "wins": 219,
+        "ties": 45,
+        "losses": 726,
+        "unordered_count": 990,
+        "unordered_sign_sum": -507,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1014,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            3,
+            26,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "8f7628f7cbe0cd154ed09f72e4c90d5ea0ebeb931260def7b83e80f6b83eaaf0",
+        "wins": 255,
+        "ties": 0,
+        "losses": 735,
+        "unordered_count": 990,
+        "unordered_sign_sum": -480,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -960,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            6,
+            14,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "83092c9a36184e042297e7a459b2cfc20744827d732e217f8a8e01dedb1a4fd4",
+        "wins": 44,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 44,
+        "unordered_sign_sum": 44,
+        "ordered_count": 44,
+        "ordered_sign_sum": 44,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            6,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "efafbd2b6a4457674c15bb414e9923f5ec8ba590126b3d0e14357917a4c1b567",
+        "wins": 959,
+        "ties": 16,
+        "losses": 15,
+        "unordered_count": 990,
+        "unordered_sign_sum": 944,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1888,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            8,
+            14,
+            20
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "de27c127d933557236c6d6e06c8076caa11d9a440b2cb328015bfbec929d0d5f",
+        "wins": 629,
+        "ties": 12,
+        "losses": 349,
+        "unordered_count": 990,
+        "unordered_sign_sum": 280,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 560,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            9,
+            11,
+            13
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "514b301428580469f63b138defa90c3bcc35a0239017aae82d645cef895c4543",
+        "wins": 715,
+        "ties": 9,
+        "losses": 266,
+        "unordered_count": 990,
+        "unordered_sign_sum": 449,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 898,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            9,
+            13,
+            39
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "3b2733ab808d02753e63803620d73db889bf04360082c0dc5dae4a3d7f7d1dce",
+        "wins": 234,
+        "ties": 0,
+        "losses": 756,
+        "unordered_count": 990,
+        "unordered_sign_sum": -522,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1044,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            12,
+            14,
+            33
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "41102c1f5093ceccf7c1d3358ebfa3c98112a931a13c604b98afd2e85d5e14b2",
+        "wins": 752,
+        "ties": 9,
+        "losses": 229,
+        "unordered_count": 990,
+        "unordered_sign_sum": 523,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1046,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            12,
+            16,
+            17,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "1af63a30528836bd422d3a5992c7fa900471d33c609f96505ca18a9ccd47e189",
+        "wins": 34,
+        "ties": 0,
+        "losses": 10,
+        "unordered_count": 44,
+        "unordered_sign_sum": 24,
+        "ordered_count": 44,
+        "ordered_sign_sum": 24,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            12,
+            17,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "2a4b19327dfe9eb4e448fb8b7c0a1900a2ada29295c10541c32676db1cbcff17",
+        "wins": 619,
+        "ties": 12,
+        "losses": 359,
+        "unordered_count": 990,
+        "unordered_sign_sum": 260,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 520,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            13,
+            28,
+            39
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "31b1bbf01462c78247b22ca74d09d9656271c19d943c18aa619e9bc1f2dc8cd6",
+        "wins": 235,
+        "ties": 0,
+        "losses": 755,
+        "unordered_count": 990,
+        "unordered_sign_sum": -520,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1040,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            18,
+            30,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "b557a5ddd057f3641621e0c7c9df8d9cce37c853b23d1757e4114771f8c6ac1a",
+        "wins": 931,
+        "ties": 0,
+        "losses": 59,
+        "unordered_count": 990,
+        "unordered_sign_sum": 872,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1744,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            22,
+            34,
+            46
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "6f9544876678699f3265503a3f6f688bbcb8ba55bc200a6123e14a431ec7448a",
+        "wins": 702,
+        "ties": 45,
+        "losses": 243,
+        "unordered_count": 990,
+        "unordered_sign_sum": 459,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 918,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          0,
+          [
+            25,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "924b08d39d7d6fbb869257d7a9b0d6546702005303a2fe7207248c0a9c7dbdde",
+        "wins": 212,
+        "ties": 0,
+        "losses": 778,
+        "unordered_count": 990,
+        "unordered_sign_sum": -566,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1132,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          []
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "142fcd077f697bfd604a3e2a6ac0bee7bc1423f879b07b823fa9ae4bffe86b9c",
+        "wins": 1078397,
+        "ties": 8071,
+        "losses": 625836,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": 452561,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": 9051220,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6127,
+        "suit_branches": 23703,
+        "flush_adjustments": 23703,
+        "pattern_nodes": 26804,
+        "rank_binomial_factors": 79651,
+        "suit_binomial_factors": 308139,
+        "rank_only_scores": 12254,
+        "flush_scores": 47406,
+        "corrected_board_assignments": 113778,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            0,
+            7,
+            30,
+            38,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "73b7575cbf299c7a69301928d4d9bad5dde27b53fcac21a0d0a2df6164409b4a",
+        "wins": 1,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 1,
+        "unordered_sign_sum": 1,
+        "ordered_count": 1,
+        "ordered_sign_sum": 1,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 1,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 14,
+        "rank_binomial_factors": 13,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 2,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 1,
+          "pattern_nodes": 14,
+          "suit_branches": 4,
+          "rank_binomial_factors": 13,
+          "suit_binomial_factors": 52
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            1,
+            13,
+            28
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "52c7d0f2145dd3707e4f7ef8595f79f1affa3fbc1cce0ab1e91b1c49b9a635a5",
+        "wins": 711,
+        "ties": 0,
+        "losses": 279,
+        "unordered_count": 990,
+        "unordered_sign_sum": 432,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 864,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            1,
+            26,
+            49,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "fea99efb76775681a4b2f1d6fcbbe9e394c9f2b9b1ba53127f23059932a0c470",
+        "wins": 44,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 44,
+        "unordered_sign_sum": 44,
+        "ordered_count": 44,
+        "ordered_sign_sum": 44,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            1,
+            26,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "f7fd7181f1425e6a10041cbe4278d4e1e0372f58c72b6f4ec832302f9b3b70e3",
+        "wins": 959,
+        "ties": 0,
+        "losses": 31,
+        "unordered_count": 990,
+        "unordered_sign_sum": 928,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1856,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            2,
+            22,
+            27
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "ac88d0c97ee7a6d99ac4e3a95356baa2879be74f00dcbfa6371bbb3b0a9ce640",
+        "wins": 615,
+        "ties": 0,
+        "losses": 375,
+        "unordered_count": 990,
+        "unordered_sign_sum": 240,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 480,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            2,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "4d9fb82a04b99fd3da4538da6ee66a23c043e5e1c0410f32740826f849d1fa2d",
+        "wins": 727,
+        "ties": 0,
+        "losses": 263,
+        "unordered_count": 990,
+        "unordered_sign_sum": 464,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 928,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            2,
+            30,
+            38
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "1f0404ca4ea2e08951dce5a2cac7a9763c226dacb0bf42d98631b7083e8fe809",
+        "wins": 730,
+        "ties": 45,
+        "losses": 215,
+        "unordered_count": 990,
+        "unordered_sign_sum": 515,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1030,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            3,
+            5,
+            26,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "e1105e059b42239155b31cd7ce26586f7e9b8fe7fd63dea3c9b24dc31a36f580",
+        "wins": 34,
+        "ties": 0,
+        "losses": 10,
+        "unordered_count": 44,
+        "unordered_sign_sum": 24,
+        "ordered_count": 44,
+        "ordered_sign_sum": 24,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            3,
+            26,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "0446418de855035994087acf4ac1f211de057c5332fba1ce94aed7aa39a96921",
+        "wins": 652,
+        "ties": 0,
+        "losses": 338,
+        "unordered_count": 990,
+        "unordered_sign_sum": 314,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 628,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            6,
+            14,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "cc7fd0f5bb468b688a95ef9872e858caeb87b9c34932631f834613a24289a2db",
+        "wins": 44,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 44,
+        "unordered_sign_sum": 44,
+        "ordered_count": 44,
+        "ordered_sign_sum": 44,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            6,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "f59fd37ec8bde8e69948d7cccae89e9f08e1ccd9bb24735a1cccaafb234026a3",
+        "wins": 943,
+        "ties": 0,
+        "losses": 47,
+        "unordered_count": 990,
+        "unordered_sign_sum": 896,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1792,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            7,
+            30,
+            38,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "ce5f5a7810e75c6ed392dfd37f5982d7c78047fc62ee2c0c94da46c9ab6a7a41",
+        "wins": 38,
+        "ties": 0,
+        "losses": 6,
+        "unordered_count": 44,
+        "unordered_sign_sum": 32,
+        "ordered_count": 44,
+        "ordered_sign_sum": 32,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            7,
+            30,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "16e59ad4a0156743c3f34513eb0fe3f996567198a7eba3a100760f33618307ef",
+        "wins": 761,
+        "ties": 0,
+        "losses": 229,
+        "unordered_count": 990,
+        "unordered_sign_sum": 532,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1064,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            8,
+            14,
+            20
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "80fc35d26461f37ce3716fddb3488f3f3148a8193740e9a0f9d7b4fb070044a5",
+        "wins": 355,
+        "ties": 18,
+        "losses": 617,
+        "unordered_count": 990,
+        "unordered_sign_sum": -262,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -524,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 132,
+        "flush_adjustments": 132,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 1716,
+        "rank_only_scores": 182,
+        "flush_scores": 264,
+        "corrected_board_assignments": 324,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            9,
+            13,
+            39
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "a3522bb2cf4e6fe47262cd7e47d3c5478e573b0e7abb89ef8f540a870d848380",
+        "wins": 741,
+        "ties": 0,
+        "losses": 249,
+        "unordered_count": 990,
+        "unordered_sign_sum": 492,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 984,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            12,
+            17,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "cfab6a880eb5c57a4899adc07687c4a3ae507bda2d131faa6042d70d9f59c554",
+        "wins": 211,
+        "ties": 0,
+        "losses": 779,
+        "unordered_count": 990,
+        "unordered_sign_sum": -568,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1136,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            17,
+            21,
+            37
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "f9d9bbf1db20a8ac5b8b3ea2bd7c1dac16619ec26ab1412401e1e13b92b6e536",
+        "wins": 224,
+        "ties": 45,
+        "losses": 721,
+        "unordered_count": 990,
+        "unordered_sign_sum": -497,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -994,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            18,
+            30,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "0606480618654b98c1ce79743f06533f93a5ac732409f4afd56f741c26f97245",
+        "wins": 792,
+        "ties": 0,
+        "losses": 198,
+        "unordered_count": 990,
+        "unordered_sign_sum": 594,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1188,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            22,
+            34,
+            46
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "92bb6575a9ec9d35842ebd8e43033b1cb31dffda2a42fafdea8e08ce7f48cb1f",
+        "wins": 343,
+        "ties": 45,
+        "losses": 602,
+        "unordered_count": 990,
+        "unordered_sign_sum": -259,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -518,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            24,
+            25,
+            28
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "b4275afc3c19e801c4e41ba4ca1996b3945bd9a74b20eecdaa1ca3726e158201",
+        "wins": 435,
+        "ties": 9,
+        "losses": 546,
+        "unordered_count": 990,
+        "unordered_sign_sum": -111,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -222,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 132,
+        "flush_adjustments": 132,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 1716,
+        "rank_only_scores": 182,
+        "flush_scores": 264,
+        "corrected_board_assignments": 324,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          1,
+          [
+            25,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "431f6f60c54903736c7181f036dffba8650df9b8d9d462093c9e8bf0079e4d2e",
+        "wins": 604,
+        "ties": 0,
+        "losses": 386,
+        "unordered_count": 990,
+        "unordered_sign_sum": 218,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 436,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          []
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "cd02bfb72d93aea3fbd26d1ae1018af6d5e0047d7a1d6b171817237b9d99d7a0",
+        "wins": 1113102,
+        "ties": 9209,
+        "losses": 589993,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": 523109,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": 10462180,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6127,
+        "suit_branches": 23703,
+        "flush_adjustments": 23703,
+        "pattern_nodes": 26794,
+        "rank_binomial_factors": 79651,
+        "suit_binomial_factors": 308139,
+        "rank_only_scores": 12254,
+        "flush_scores": 47406,
+        "corrected_board_assignments": 113778,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            1,
+            13,
+            28
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "2d6b47c970b54693a6420d8c9cfaf262f6630bb2ef76823f700e8a88b217f6e4",
+        "wins": 235,
+        "ties": 0,
+        "losses": 755,
+        "unordered_count": 990,
+        "unordered_sign_sum": -520,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1040,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            1,
+            26,
+            49,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "49cc6ec572d714d4b280487cf878e2c96236aa98bbd335152c7bb066daf97683",
+        "wins": 44,
+        "ties": 0,
+        "losses": 0,
+        "unordered_count": 44,
+        "unordered_sign_sum": 44,
+        "ordered_count": 44,
+        "ordered_sign_sum": 44,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            1,
+            26,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "21fb2e7af15e8748ccc7de6f6e4b302ec4821ba055f916fefb65e4f0e269e373",
+        "wins": 808,
+        "ties": 0,
+        "losses": 182,
+        "unordered_count": 990,
+        "unordered_sign_sum": 626,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1252,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            2,
+            22,
+            27
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "7a6b1e3108f8315f786631485ee15b9ae717d6e5b62e2367f49daefbe5f482bd",
+        "wins": 228,
+        "ties": 0,
+        "losses": 762,
+        "unordered_count": 990,
+        "unordered_sign_sum": -534,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1068,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            2,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "99bba5276acb726050dc80e8c58c61b59e48b8a5369f7880792dbad207807ed0",
+        "wins": 221,
+        "ties": 0,
+        "losses": 769,
+        "unordered_count": 990,
+        "unordered_sign_sum": -548,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1096,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            2,
+            30,
+            38
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "ae5474b4ff922ab6641e061a0130322005e29b888f5f036dbcfcd0735466a4d7",
+        "wins": 213,
+        "ties": 45,
+        "losses": 732,
+        "unordered_count": 990,
+        "unordered_sign_sum": -519,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -1038,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            3,
+            26,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "0be382b1ffe1ecdf418a3cf2d96f62011a77ba4639b43311ae0fe8f72bde2960",
+        "wins": 264,
+        "ties": 0,
+        "losses": 726,
+        "unordered_count": 990,
+        "unordered_sign_sum": -462,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -924,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            6,
+            14,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "7be1d9d61e25eac0cb8bfa47b600d2664d67cc2ebfa507afdbb8f69d7e757865",
+        "wins": 40,
+        "ties": 0,
+        "losses": 4,
+        "unordered_count": 44,
+        "unordered_sign_sum": 36,
+        "ordered_count": 44,
+        "ordered_sign_sum": 36,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            6,
+            15,
+            50
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "ddd5700e51aacc5d160160ce73a827b2abcf9b11edec2924750ad78f5d15aa23",
+        "wins": 805,
+        "ties": 12,
+        "losses": 173,
+        "unordered_count": 990,
+        "unordered_sign_sum": 632,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1264,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            7,
+            30,
+            38,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "24d15c3eba6746bbdd28642371796ae2a8da0464a86f748089dddce2bb8eb8a0",
+        "wins": 38,
+        "ties": 0,
+        "losses": 6,
+        "unordered_count": 44,
+        "unordered_sign_sum": 32,
+        "ordered_count": 44,
+        "ordered_sign_sum": 32,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            7,
+            30,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "df3f9a93f70bc9eba08a542a8bb1a21a46f4d369427cfaed0d3695b3b51ba59b",
+        "wins": 777,
+        "ties": 0,
+        "losses": 213,
+        "unordered_count": 990,
+        "unordered_sign_sum": 564,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1128,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            8,
+            14,
+            20
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "ea6fdd352eab4b3ec953cb225f345a9bff76d4216745099a914b6daefc0e1765",
+        "wins": 505,
+        "ties": 18,
+        "losses": 467,
+        "unordered_count": 990,
+        "unordered_sign_sum": 38,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 76,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 132,
+        "flush_adjustments": 132,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 1716,
+        "rank_only_scores": 182,
+        "flush_scores": 264,
+        "corrected_board_assignments": 324,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            8,
+            14,
+            20,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "e883e5ecceac60873b7be32b4bc8c067998e826605a387a50b9f4bdde6d52dc3",
+        "wins": 30,
+        "ties": 0,
+        "losses": 14,
+        "unordered_count": 44,
+        "unordered_sign_sum": 16,
+        "ordered_count": 44,
+        "ordered_sign_sum": 16,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 8,
+        "flush_adjustments": 8,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 104,
+        "rank_only_scores": 26,
+        "flush_scores": 16,
+        "corrected_board_assignments": 8,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            9,
+            13,
+            39
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "953d6b24d22433c27715061ebb9617e72d94d078075b58e7ef79fa30195ada73",
+        "wins": 773,
+        "ties": 0,
+        "losses": 217,
+        "unordered_count": 990,
+        "unordered_sign_sum": 556,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1112,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            12,
+            16,
+            17,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "24bf4f2c59c1b4a4860479e696bfe83ac97e25c46792c80673cb3d48e4e2500b",
+        "wins": 30,
+        "ties": 0,
+        "losses": 14,
+        "unordered_count": 44,
+        "unordered_sign_sum": 16,
+        "ordered_count": 44,
+        "ordered_sign_sum": 16,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 8,
+        "flush_adjustments": 8,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 104,
+        "rank_only_scores": 26,
+        "flush_scores": 16,
+        "corrected_board_assignments": 8,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            12,
+            17,
+            31
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "079921844e11bc48961ff496301c6785add66be200d993680bc3e4202a60a4f6",
+        "wins": 711,
+        "ties": 0,
+        "losses": 279,
+        "unordered_count": 990,
+        "unordered_sign_sum": 432,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 864,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            17,
+            21,
+            37
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "6595ee67b75cb02fa48f173ea7c4436a91c789cbea5de965a0263bba8d46d694",
+        "wins": 741,
+        "ties": 45,
+        "losses": 204,
+        "unordered_count": 990,
+        "unordered_sign_sum": 537,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1074,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            18,
+            30,
+            51
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "b323fcf825ad55f5065bfb97e044c9940fd3696cdf48e6cb68844cbfc8592866",
+        "wins": 959,
+        "ties": 0,
+        "losses": 31,
+        "unordered_count": 990,
+        "unordered_sign_sum": 928,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1856,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            22,
+            34,
+            46
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "e5bcc43dc76e1922149de98298613ee00457191b7990253bd260d539ef593da6",
+        "wins": 343,
+        "ties": 45,
+        "losses": 602,
+        "unordered_count": 990,
+        "unordered_sign_sum": -259,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -518,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          0,
+          2,
+          [
+            25,
+            29,
+            44
+          ]
+        ],
+        "hands": [
+          [
+            43,
+            48
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "738e3ee677735ba22dbec0d6c21c90b773359991487617a29a87337072ad051c",
+        "wins": 712,
+        "ties": 0,
+        "losses": 278,
+        "unordered_count": 990,
+        "unordered_sign_sum": 434,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 868,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          []
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "ea140a56b824655f7e700bd66cd0a2528e9d79487190c029f1186e46307999ae",
+        "wins": 1110330,
+        "ties": 15692,
+        "losses": 586282,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": 524048,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": 10480960,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6127,
+        "suit_branches": 20493,
+        "flush_adjustments": 20493,
+        "pattern_nodes": 26829,
+        "rank_binomial_factors": 79651,
+        "suit_binomial_factors": 266409,
+        "rank_only_scores": 12254,
+        "flush_scores": 40986,
+        "corrected_board_assignments": 51183,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            3,
+            28,
+            49
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "bf20b745d89afa67d8af8259754ba8d168af13d662f1c7718a981b76d6dcc3e6",
+        "wins": 759,
+        "ties": 9,
+        "losses": 222,
+        "unordered_count": 990,
+        "unordered_sign_sum": 537,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1074,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            4,
+            12,
+            45
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "1bc5198f28adb6ff2ac01c8e80ed3f9c889486d198b4e39cca86b9f3c2c16f96",
+        "wins": 788,
+        "ties": 9,
+        "losses": 193,
+        "unordered_count": 990,
+        "unordered_sign_sum": 595,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1190,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 36,
+        "flush_adjustments": 36,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 468,
+        "rank_only_scores": 182,
+        "flush_scores": 72,
+        "corrected_board_assignments": 36,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            5,
+            10,
+            30
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "0fadec72857840c4f1b4412d4a6e6d3906ab16eb6c42685c148b918edcafa6d2",
+        "wins": 768,
+        "ties": 0,
+        "losses": 222,
+        "unordered_count": 990,
+        "unordered_sign_sum": 546,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1092,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            11,
+            31,
+            36
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "e7096e483a4cb3fbe3d3c5c72f1f804b54a91f771825b0891dda9e6fd27b656e",
+        "wins": 402,
+        "ties": 0,
+        "losses": 588,
+        "unordered_count": 990,
+        "unordered_sign_sum": -186,
+        "ordered_count": 1980,
+        "ordered_sign_sum": -372,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 45,
+        "flush_adjustments": 45,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 585,
+        "rank_only_scores": 182,
+        "flush_scores": 90,
+        "corrected_board_assignments": 45,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            11,
+            31,
+            36,
+            48
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "f71a28ace59803f2c1cf454f0fc8a800f6c76cd3852a52f075e4c696bb437140",
+        "wins": 10,
+        "ties": 0,
+        "losses": 34,
+        "unordered_count": 44,
+        "unordered_sign_sum": -24,
+        "ordered_count": 44,
+        "ordered_sign_sum": -24,
+        "ordered_multiplicity": 1,
+        "rank_patterns": 13,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 105,
+        "rank_binomial_factors": 169,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 26,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 13,
+          "pattern_nodes": 105,
+          "suit_branches": 104,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 1352
+        }
+      },
+      {
+        "key": [
+          1,
+          0,
+          [
+            12,
+            41,
+            46
+          ]
+        ],
+        "hands": [
+          [
+            32,
+            43
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "a76e825989cb464128ab3f880edaca500df2c7c3afd6be0ca7c29209dca065e8",
+        "wins": 951,
+        "ties": 0,
+        "losses": 39,
+        "unordered_count": 990,
+        "unordered_sign_sum": 912,
+        "ordered_count": 1980,
+        "ordered_sign_sum": 1824,
+        "ordered_multiplicity": 2,
+        "rank_patterns": 91,
+        "suit_branches": 0,
+        "flush_adjustments": 0,
+        "pattern_nodes": 560,
+        "rank_binomial_factors": 1183,
+        "suit_binomial_factors": 0,
+        "rank_only_scores": 182,
+        "flush_scores": 0,
+        "corrected_board_assignments": 0,
+        "operation_bounds": {
+          "rank_patterns": 91,
+          "pattern_nodes": 560,
+          "suit_branches": 1456,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 18928
+        }
+      },
+      {
+        "key": [
+          2,
+          0,
+          []
+        ],
+        "hands": [
+          [
+            1,
+            17
+          ],
+          [
+            24,
+            37
+          ]
+        ],
+        "literal_stdout_sha256": "82f4823a8c98a92476c933dbcbcf55dbc5e4ea59e8e2f55da16f6b280753010b",
+        "wins": 599674,
+        "ties": 23373,
+        "losses": 1089257,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": -489583,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": -9791660,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6127,
+        "suit_branches": 23703,
+        "flush_adjustments": 23703,
+        "pattern_nodes": 26748,
+        "rank_binomial_factors": 79651,
+        "suit_binomial_factors": 308139,
+        "rank_only_scores": 12254,
+        "flush_scores": 47406,
+        "corrected_board_assignments": 113778,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          2,
+          1,
+          []
+        ],
+        "hands": [
+          [
+            1,
+            17
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "618b52a79a6b23185791da07597504de4057dfc59fc357eccf933c8ab4a74d44",
+        "wins": 447383,
+        "ties": 128617,
+        "losses": 1136304,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": -688921,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": -13778420,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6061,
+        "suit_branches": 42108,
+        "flush_adjustments": 42108,
+        "pattern_nodes": 26374,
+        "rank_binomial_factors": 78793,
+        "suit_binomial_factors": 547404,
+        "rank_only_scores": 12122,
+        "flush_scores": 84216,
+        "corrected_board_assignments": 247698,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      },
+      {
+        "key": [
+          2,
+          2,
+          []
+        ],
+        "hands": [
+          [
+            1,
+            17
+          ],
+          [
+            0,
+            32
+          ]
+        ],
+        "literal_stdout_sha256": "477fa9ea5537f4cdac11e5aee62777f7233637042ea28a5d0d52b42579b38818",
+        "wins": 486317,
+        "ties": 105302,
+        "losses": 1120685,
+        "unordered_count": 1712304,
+        "unordered_sign_sum": -634368,
+        "ordered_count": 34246080,
+        "ordered_sign_sum": -12687360,
+        "ordered_multiplicity": 20,
+        "rank_patterns": 6061,
+        "suit_branches": 42108,
+        "flush_adjustments": 42108,
+        "pattern_nodes": 26354,
+        "rank_binomial_factors": 78793,
+        "suit_binomial_factors": 547404,
+        "rank_only_scores": 12122,
+        "flush_scores": 84216,
+        "corrected_board_assignments": 247698,
+        "operation_bounds": {
+          "rank_patterns": 6188,
+          "pattern_nodes": 27132,
+          "suit_branches": 792064,
+          "rank_binomial_factors": 80444,
+          "suit_binomial_factors": 10296832
+        }
+      }
+    ],
+    "unique_rank_queries": 74,
+    "counts": {
+      "unordered_count": 12039171,
+      "rank_patterns": 47750,
+      "pattern_nodes": 217786,
+      "suit_branches": 197803,
+      "flush_adjustments": 197803,
+      "rank_binomial_factors": 620750,
+      "suit_binomial_factors": 2571439,
+      "rank_only_scores": 95500,
+      "flush_scores": 395606,
+      "corrected_board_assignments": 941164,
+      "native_literal_rank_calls": 24078342
+    },
+    "profile_values": [
+      {
+        "seed_index": 0,
+        "kind": "current",
+        "policy_sha256": "381caa2108fb5b95c80c769e948b5b96f9b51f27305c816f0552a7a9434461ca",
+        "query_plan_sha256": "d178b41030528437513d628310a3d27f51ed3f19df23d32fc14dd23c784cd380",
+        "numerator": 6759477010236586745750871685737286277942474702831561102808128290656829882712395467915892809772835017773019990065252215924326662735913875667080433328529267276584517689131441663374398402666190995718770446713565385625711503787741321988549164138496,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": 15717174376964688841529959556003699482314340827392190174919244727914189750471820159535956014134415343898664753291740577221616452038513868205467595266551011976397483303796158974359387780119675306343658902257160220503233614334899085824818189172736,
+        "profile_sb": "1582284184445507139609292684782003576612461895779172523023960379702344583735672228906447148619476823347713991144575799892693116120556248653003428023/8360316609104586228649483222256243566815965704238503693448267129606966542228303450247715205440567466872371979985934100586893202684382246834075074560",
+        "profile_bb": "-1582284184445507139609292684782003576612461895779172523023960379702344583735672228906447148619476823347713991144575799892693116120556248653003428023/8360316609104586228649483222256243566815965704238503693448267129606966542228303450247715205440567466872371979985934100586893202684382246834075074560",
+        "profile_sb_bb_units": 0.18926127543092824,
+        "best_response_not_evaluated": true
+      },
+      {
+        "seed_index": 0,
+        "kind": "average",
+        "policy_sha256": "381caa2108fb5b95c80c769e948b5b96f9b51f27305c816f0552a7a9434461ca",
+        "query_plan_sha256": "37474784fa7c8337f30b7f5a0372829141f7108133476bcb907894ff2377a704",
+        "numerator": 1396200797625256376881524914337956768484142900241755373832842887355209259895868666348519211397230917110789108513678128824906072799242406078205210747560013826392316307823122099086089661178226919298680705774698918825981456932081398236211629260800,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": 10353898164353358472660612784604369972856009024802384445943959324612569127655293357968582415758811243236433871740166490122195862101842398616592372685581758526205281922487839410071079038631711229923569161318293753703503567479239162072480654295040,
+        "profile_sb": "16341400651611374973309531409700684256822458662806163951079536902186443544480213346623579821651532569123508789740068795677874267263330541505515645/418015830455229311432474161112812178340798285211925184672413356480348327111415172512385760272028373343618598999296705029344660134219112341703753728",
+        "profile_bb": "-16341400651611374973309531409700684256822458662806163951079536902186443544480213346623579821651532569123508789740068795677874267263330541505515645/418015830455229311432474161112812178340798285211925184672413356480348327111415172512385760272028373343618598999296705029344660134219112341703753728",
+        "profile_sb_bb_units": 0.03909277941415567,
+        "best_response_not_evaluated": true
+      },
+      {
+        "seed_index": 1,
+        "kind": "current",
+        "policy_sha256": "686460393ef7c30d6986b890dd92db64c54d67219b37cf0e9fb1ece53f5c5201",
+        "query_plan_sha256": "ccfae8eba9e9c1a9c9d68e7c09d63a451a595daaf014e5a86cd005a23cf478a9",
+        "numerator": 4039829699096594564585851641932504875994729687789430062828137100106775209066591340700467445601235879797724159669323128876709338406874599052355020349025689077870700479712013664121269710730162639048402939311264178971555116746225551070084464640000,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": 12997527065824696660364939512198918080366595812350059134939253537364135076826016032320530649962816205923368922895811490173999127709474591590742182287047433777683666094376730975106259088183646949673291394854859013849077227293383314906353489674240,
+        "profile_sb": "5910367243513695404579902717088806530812784805080822988172251475920481189028974168977297836929487618005034599034261301617440259953552218132755125/52251978806903663929059270139101522292599785651490648084051669560043540888926896564048220034003546667952324874912088128668082516777389042712969216",
+        "profile_bb": "-5910367243513695404579902717088806530812784805080822988172251475920481189028974168977297836929487618005034599034261301617440259953552218132755125/52251978806903663929059270139101522292599785651490648084051669560043540888926896564048220034003546667952324874912088128668082516777389042712969216",
+        "profile_sb_bb_units": 0.11311279263423422,
+        "best_response_not_evaluated": true
+      },
+      {
+        "seed_index": 1,
+        "kind": "average",
+        "policy_sha256": "686460393ef7c30d6986b890dd92db64c54d67219b37cf0e9fb1ece53f5c5201",
+        "query_plan_sha256": "e3a880029f4288e472d2c74f539297218b311841f453eb57e00b07f50980ac2b",
+        "numerator": -2341625849577446175624606357876474572643950433332747550873540744583012032253595917262201733375036441680620094981271859783276005701367142169944748247303024962503232817301243361740623069849944670651266296157270051565521502464107705637951399526400,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": 6616071517150655920154481512389938631727915691227881521237575692674347835505828774357861470986543884445024668245216501514013783601232850368442413690718719737309732797363473949244366307603539639973622159386324783312000608083050058198317625507840,
+        "profile_sb": "-11220856006923081651329774466012435045077393112024387474615311079566405958357589852054922097716866549265852881632436016777675908528160773728005993100926241692135/171143267115739923662463464240298616190211736089928934465496758423191383430144226560944730781487934123771171772164775498848097041951185770859615098188412127019008",
+        "profile_bb": "11220856006923081651329774466012435045077393112024387474615311079566405958357589852054922097716866549265852881632436016777675908528160773728005993100926241692135/171143267115739923662463464240298616190211736089928934465496758423191383430144226560944730781487934123771171772164775498848097041951185770859615098188412127019008",
+        "profile_sb_bb_units": -0.06556411009341487,
+        "best_response_not_evaluated": true
+      },
+      {
+        "seed_index": 2,
+        "kind": "current",
+        "policy_sha256": "a8aa1247247eaa99db1c9d79165bd03432320cbd51cd3f0331fcdf97fa89d439",
+        "query_plan_sha256": "5cee6515d2c65bfdc8b4f364ad97a5c8ddaeb68f83597ec018117da4b73330d8",
+        "numerator": -18948844098960969635922050417543662910201434860979808769163813320530209670993041138697377386788492248083930292312416912960352585628608781568938516443470218318035758598344446168853641281825069690327195809582981381052906991640032147830060789792768,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": -9991146732232867540142962547277249705829568736419179697052696883272849803233616447077314182426911921958285529085928551663062796326008789030551354505448473618222792983679728857868651904371585379702307354039386546175384881092874383993791764758528,
+        "profile_sb": "-12053309153105212731011688083344503436561123589450117828187302449656141732679595209390496928280014600743743998832574403383994925541080862380490113/22718251655175506056112726147435444475043385065865499166978986765236322125620389810455747840871107246935793423874820925507861963816256105527377920",
+        "profile_bb": "12053309153105212731011688083344503436561123589450117828187302449656141732679595209390496928280014600743743998832574403383994925541080862380490113/22718251655175506056112726147435444475043385065865499166978986765236322125620389810455747840871107246935793423874820925507861963816256105527377920",
+        "profile_sb_bb_units": -0.5305561949068082,
+        "best_response_not_evaluated": true
+      },
+      {
+        "seed_index": 2,
+        "kind": "average",
+        "policy_sha256": "a8aa1247247eaa99db1c9d79165bd03432320cbd51cd3f0331fcdf97fa89d439",
+        "query_plan_sha256": "5b5db8ff2c3fab3835c01f38e520327fd994f83062116fc15ff2c59d1726bd95",
+        "numerator": 2369621911419970968987643587170204266605565595599578862273946799329481730091210841731598451595016818281742596897293816775903708740035804970501044622503274920062617536771236980394718632149013994155994379997723424410669399286540093797178665861120,
+        "denominator": 35715055786483318001547629407274328388547400545328336416156410772759027767717543741636033033334945818214992993376152234290065332315808366202333552314380025792023149937844754986961141575048649206068400133710576633980250303629309606747658382213120,
+        "baseline": -8957697366728102095779087870266413204371866124560629072111116437257359867759424691620063204361580326125644763226488361297289789302599992538387161938021744699812965614664717310984989377453484310624888455543594834877522110547157763836269025034240,
+        "correction": 11327319278148073064766731457436617470977431720160207934385063236586841597850635533351661655956597144407387360123782178073193498042635797508888206560525019619875583151435954291379708009602498304780882835541318259288191509833697857633447690895360,
+        "profile_sb": "55469014361277044859763342926588890749580148757090357474392763250070243154352637519322286552678241420383090670859524806734038259407619512422425481/836031660910458622864948322225624356681596570423850369344826712960696654222830345024771520544056746687237197998593410058689320268438224683407507456",
+        "profile_bb": "-55469014361277044859763342926588890749580148757090357474392763250070243154352637519322286552678241420383090670859524806734038259407619512422425481/836031660910458622864948322225624356681596570423850369344826712960696654222830345024771520544056746687237197998593410058689320268438224683407507456",
+        "profile_sb_bb_units": 0.06634798292312273,
+        "best_response_not_evaluated": true
+      }
+    ],
+    "controls": {
+      "native_literal_controls": [
+        {
+          "label": "mixed-flop",
+          "hands": [
+            [
+              45,
+              48
+            ],
+            [
+              41,
+              44
+            ]
+          ],
+          "prefix": [
+            0,
+            17,
+            34
+          ],
+          "literal_sha256": "cfc3fcfd632bf54904878b6ad53a9ac9d0001aff511e9e439e991b9a8f5b2a73",
+          "wins": 854,
+          "ties": 0,
+          "losses": 136,
+          "unordered_count": 990,
+          "unordered_sign_sum": 718,
+          "ordered_count": 1980,
+          "ordered_sign_sum": 1436,
+          "ordered_multiplicity": 2,
+          "rank_patterns": 91,
+          "suit_branches": 0,
+          "flush_adjustments": 0,
+          "pattern_nodes": 560,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 0,
+          "rank_only_scores": 182,
+          "flush_scores": 0,
+          "corrected_board_assignments": 0,
+          "operation_bounds": {
+            "rank_patterns": 91,
+            "pattern_nodes": 560,
+            "suit_branches": 1456,
+            "rank_binomial_factors": 1183,
+            "suit_binomial_factors": 18928
+          }
+        },
+        {
+          "label": "flush-flop",
+          "hands": [
+            [
+              44,
+              48
+            ],
+            [
+              45,
+              49
+            ]
+          ],
+          "prefix": [
+            0,
+            4,
+            8
+          ],
+          "literal_sha256": "9f530f0d07d278d1024d14bdc6507b43f2898a803ed1c590c1536009c48a1f78",
+          "wins": 989,
+          "ties": 1,
+          "losses": 0,
+          "unordered_count": 990,
+          "unordered_sign_sum": 989,
+          "ordered_count": 1980,
+          "ordered_sign_sum": 1978,
+          "ordered_multiplicity": 2,
+          "rank_patterns": 91,
+          "suit_branches": 223,
+          "flush_adjustments": 223,
+          "pattern_nodes": 560,
+          "rank_binomial_factors": 1183,
+          "suit_binomial_factors": 2899,
+          "rank_only_scores": 182,
+          "flush_scores": 446,
+          "corrected_board_assignments": 990,
+          "operation_bounds": {
+            "rank_patterns": 91,
+            "pattern_nodes": 560,
+            "suit_branches": 1456,
+            "rank_binomial_factors": 1183,
+            "suit_binomial_factors": 18928
+          }
+        },
+        {
+          "label": "straight-flush-turn",
+          "hands": [
+            [
+              16,
+              20
+            ],
+            [
+              17,
+              21
+            ]
+          ],
+          "prefix": [
+            0,
+            4,
+            8,
+            12
+          ],
+          "literal_sha256": "0441d195637f8a8320e04cc42bc373699305620e0efc34776bc4877d191aa4c1",
+          "wins": 44,
+          "ties": 0,
+          "losses": 0,
+          "unordered_count": 44,
+          "unordered_sign_sum": 44,
+          "ordered_count": 44,
+          "ordered_sign_sum": 44,
+          "ordered_multiplicity": 1,
+          "rank_patterns": 13,
+          "suit_branches": 20,
+          "flush_adjustments": 20,
+          "pattern_nodes": 105,
+          "rank_binomial_factors": 169,
+          "suit_binomial_factors": 260,
+          "rank_only_scores": 26,
+          "flush_scores": 40,
+          "corrected_board_assignments": 44,
+          "operation_bounds": {
+            "rank_patterns": 13,
+            "pattern_nodes": 105,
+            "suit_branches": 104,
+            "rank_binomial_factors": 169,
+            "suit_binomial_factors": 1352
+          }
+        },
+        {
+          "label": "board-tie-river",
+          "hands": [
+            [
+              0,
+              5
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "prefix": [
+            32,
+            36,
+            40,
+            44,
+            48
+          ],
+          "literal_sha256": "893733dbd23e5bf1336d5df32bf63d750fd03491cd0c92e14e7249f5ea4462ec",
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "unordered_count": 1,
+          "unordered_sign_sum": 0,
+          "ordered_count": 1,
+          "ordered_sign_sum": 0,
+          "ordered_multiplicity": 1,
+          "rank_patterns": 1,
+          "suit_branches": 1,
+          "flush_adjustments": 1,
+          "pattern_nodes": 14,
+          "rank_binomial_factors": 13,
+          "suit_binomial_factors": 13,
+          "rank_only_scores": 2,
+          "flush_scores": 2,
+          "corrected_board_assignments": 1,
+          "operation_bounds": {
+            "rank_patterns": 1,
+            "pattern_nodes": 14,
+            "suit_branches": 4,
+            "rank_binomial_factors": 13,
+            "suit_binomial_factors": 52
+          }
+        },
+        {
+          "label": "wheel-river",
+          "hands": [
+            [
+              0,
+              48
+            ],
+            [
+              13,
+              33
+            ]
+          ],
+          "prefix": [
+            4,
+            8,
+            12,
+            16,
+            29
+          ],
+          "literal_sha256": "af3b8ff8dedb9aaa32d81a2487eab4a811a3ec6dc634c4dca0e3e0c8db77e44a",
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "unordered_count": 1,
+          "unordered_sign_sum": 1,
+          "ordered_count": 1,
+          "ordered_sign_sum": 1,
+          "ordered_multiplicity": 1,
+          "rank_patterns": 1,
+          "suit_branches": 1,
+          "flush_adjustments": 1,
+          "pattern_nodes": 14,
+          "rank_binomial_factors": 13,
+          "suit_binomial_factors": 13,
+          "rank_only_scores": 2,
+          "flush_scores": 2,
+          "corrected_board_assignments": 1,
+          "operation_bounds": {
+            "rank_patterns": 1,
+            "pattern_nodes": 14,
+            "suit_branches": 4,
+            "rank_binomial_factors": 13,
+            "suit_binomial_factors": 52
+          }
+        }
+      ],
+      "reduced_literal_controls": 72,
+      "reduced_max_rank_patterns": 91,
+      "native_refusals": [
+        {
+          "label": "wrong-protocol",
+          "reason": "protocol identifier"
+        },
+        {
+          "label": "private-repeat",
+          "reason": "private hands overlap or repeat"
+        },
+        {
+          "label": "unsorted-hand",
+          "reason": "private hands must be in canonical ascending order"
+        },
+        {
+          "label": "bad-prefix-size",
+          "reason": "prefix length must be 0, 3, 4, or 5"
+        },
+        {
+          "label": "blocked-prefix",
+          "reason": "prefix is blocked or repeats a card"
+        },
+        {
+          "label": "repeat-prefix",
+          "reason": "prefix is blocked or repeats a card"
+        },
+        {
+          "label": "unsorted-flop",
+          "reason": "flop prefix must be in canonical ascending order"
+        },
+        {
+          "label": "out-of-deck",
+          "reason": "private card id"
+        },
+        {
+          "label": "short-prefix",
+          "reason": "incomplete visible prefix"
+        },
+        {
+          "label": "extra-token",
+          "reason": "extra request token"
+        },
+        {
+          "label": "second-query",
+          "reason": "one query per process"
+        },
+        {
+          "label": "overlength",
+          "reason": "request line exceeds 256 bytes"
+        },
+        {
+          "label": "missing-newline",
+          "reason": "missing request newline"
+        }
+      ]
+    },
+    "reduced_exact": {
+      "profiles": [
+        {
+          "seed_index": 0,
+          "kind": "current",
+          "value": "-7/41",
+          "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4"
+        },
+        {
+          "seed_index": 0,
+          "kind": "average",
+          "value": "-2300908152503914281981235818507928444112265493944143644672369072559736264509065778179945074566302744747334465181220874174024819731735509564001/13670987456370388342384619216165752101895868941419169926400421866035182022724498488991208672778658992353368060788630688033959488219539457441792",
+          "policy_sha256": "47bc307739f423ddcf15bd46f56bb128cd34e4d8dc288fb0d377bec0402be2d4"
+        },
+        {
+          "seed_index": 1,
+          "kind": "current",
+          "value": "199951093690639980180068391867179929263345110540193959347629517157103030597099140575810807479809659519622820238690657531637719/867305431052806161824912884138995604254866944049136959701459219400020398102040485722648244096906453720039670176830646095183872",
+          "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6"
+        },
+        {
+          "seed_index": 1,
+          "kind": "average",
+          "value": "3816446011417664732402626829273989822541144607775539907438550092463331771039232043943914779982239222433685920004901856715918054136618542587941913755558234033/38480408758935253675777451744850778385865779905100168994066621343481462766311079823421379235739012837470391432995214965950273643670286655746264572647461355520",
+          "policy_sha256": "c5ac40e07f362288e97e6f895c3a686c8ba9b23b03f7ca5b7d0dd826ffc5c7c6"
+        },
+        {
+          "seed_index": 2,
+          "kind": "current",
+          "value": "12062546038787863496209357682982458535996611016889692316664996642187033704104644771373337808670894437536080217197296586661431/1897230630428013478991996934054052884307521440107487099346942042437544620848213562518293033961982867512586778511817038333214720",
+          "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52"
+        },
+        {
+          "seed_index": 2,
+          "kind": "average",
+          "value": "906791652905561888295646184832911274182827821256923133929551799191901969799898684770405444708955986782235812053286673762194661596064412582314239186058939421/15392163503574101470310980697940311354346311962040067597626648537392585106524431929368551694295605134988156573198085986380109457468114662298505829058984542208",
+          "policy_sha256": "5249c2102320a916fabee8b4bccf47761b131062c495e10394b47a98c41a3c52"
+        }
+      ],
+      "unique_rank_queries": 34
+    },
+    "physical_worlds_materialized": 0,
+    "ordered_world_occurrence_walks": 0,
+    "full52_profile_value_evaluated": true,
+    "best_response_evaluated": false,
+    "quality_gate": null,
+    "full_nlhe_quality_claim": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 580078,
+      "expanded_bytes": 1095739,
+      "file": "observations.zip",
+      "manifest_sha256": "db5300bd231f64c74e6a68bb0078eeef1ff2d0521cc31751f0098ea6e262b820",
+      "members": 1109,
+      "sha256": "25a8c7e317850775a75e484d0313870e35d72ef66ca81f9c09fc1fabe4429748"
+    },
+    {
+      "bytes": 117156,
+      "expanded_bytes": 209011,
+      "file": "builds.zip",
+      "manifest_sha256": "e3743b2f4b5c3bd7efebaa3ffa40b860bb5fba59887c10b7cf2eba9fb9ccfe99",
+      "members": 158,
+      "sha256": "70cdce8515afde64a7b5428f2da87a6d918fbcf0721a87601a321a81cf3aea31"
+    },
+    {
+      "bytes": 1593791,
+      "expanded_bytes": 6205358,
+      "file": "objects.zip",
+      "manifest_sha256": "d2c78496ab0e750d1df43ae2d4360a9c14ee349b94634f9d1cc4f03fd197b3b5",
+      "members": 252,
+      "sha256": "6534c7916c6826c6ef3641b6043b5d9dd3da387bb958e11c7b08b7da3dd3d5df"
+    }
+  ],
+  "exact_shared_objects": 251,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "83eb14f721c84a803835de50c48fb269a5e7552ddb04a6670014f3ddd79c7108",
+  "scope": "Full52 uniform complete private-range T32 training with 42 exact independent native exits and 20 byte-exact prior three-holding regression exits. No cap increase, full-range whole-game quality or convergence claim.",
+  "stored_expanded_bytes": 7510108,
+  "version": "role-full52-uniform-native-package-v1"
+}

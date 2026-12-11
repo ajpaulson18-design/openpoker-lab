@@ -1,0 +1,334 @@
+{
+  "status": "saved-exact-native-append-study-replay-pass",
+  "original_native_exits": 89,
+  "native_calls_during_replay": 0,
+  "source_head": "daf660db27b5106642294de4cd521b0e578169d2",
+  "results": [
+    {
+      "forecast": [
+        111634822,
+        1023747,
+        56737260,
+        505376,
+        4096,
+        3926088,
+        4986440,
+        195712,
+        45060616,
+        6314414,
+        900886,
+        0,
+        203,
+        546,
+        1015,
+        2730
+      ],
+      "reservation": [
+        18325888,
+        169744,
+        15168,
+        300440,
+        1015,
+        2030,
+        1015,
+        1015,
+        1,
+        8444800,
+        297040
+      ],
+      "native_sha256": "e9e922c0c7611517e86c8614ee9a51d6c543139f599e0e0e62460bf87c7ad229",
+      "physical_sha256": "53a66bbc253b0ca89c6bcd5a5b53fadc39445a5bb8b51b9805c10838c2d51d00",
+      "old_file_extent": 24272,
+      "append_file_extent": 15688,
+      "live_bytes": 12136,
+      "stale_bytes": 3552,
+      "old_write_seeks": 53,
+      "append_write_seeks": 5,
+      "read_seeks": 53,
+      "rows": 41,
+      "epochs": [
+        {
+          "epoch": 1,
+          "writes": 21,
+          "seek_calls": 1,
+          "file_extent": 6216,
+          "live_records": 21,
+          "stale_records": 0
+        },
+        {
+          "epoch": 2,
+          "writes": 7,
+          "seek_calls": 1,
+          "file_extent": 8288,
+          "live_records": 28,
+          "stale_records": 0
+        },
+        {
+          "epoch": 3,
+          "writes": 12,
+          "seek_calls": 1,
+          "file_extent": 11840,
+          "live_records": 36,
+          "stale_records": 4
+        },
+        {
+          "epoch": 4,
+          "writes": 7,
+          "seek_calls": 1,
+          "file_extent": 13912,
+          "live_records": 39,
+          "stale_records": 8
+        },
+        {
+          "epoch": 5,
+          "writes": 6,
+          "seek_calls": 1,
+          "file_extent": 15688,
+          "live_records": 41,
+          "stale_records": 12
+        }
+      ],
+      "canonical_state_sha256": "53fbcc720d8aea2e177c8a931c1ef0058a242edcb7cb55da72e21c68fe4622e9",
+      "quality_gate": false,
+      "seed_index": 0
+    },
+    {
+      "forecast": [
+        111634822,
+        1023747,
+        56737260,
+        505376,
+        4096,
+        3926088,
+        4986440,
+        195712,
+        45060616,
+        6314414,
+        900886,
+        0,
+        203,
+        546,
+        1015,
+        2730
+      ],
+      "reservation": [
+        18325888,
+        169744,
+        15168,
+        300440,
+        1015,
+        2030,
+        1015,
+        1015,
+        1,
+        8444800,
+        297040
+      ],
+      "native_sha256": "52965805d0ca9b5f2c16ec807a9d9f5f9489e2b154c777f56feaf0377608d7e2",
+      "physical_sha256": "6138f0422e88420176c29d22670d600e121c12d14afea646fda5238b3fd35633",
+      "old_file_extent": 114256,
+      "append_file_extent": 63048,
+      "live_bytes": 56832,
+      "stale_bytes": 6216,
+      "old_write_seeks": 213,
+      "append_write_seeks": 5,
+      "read_seeks": 213,
+      "rows": 192,
+      "epochs": [
+        {
+          "epoch": 1,
+          "writes": 53,
+          "seek_calls": 1,
+          "file_extent": 15688,
+          "live_records": 53,
+          "stale_records": 0
+        },
+        {
+          "epoch": 2,
+          "writes": 30,
+          "seek_calls": 1,
+          "file_extent": 24568,
+          "live_records": 80,
+          "stale_records": 3
+        },
+        {
+          "epoch": 3,
+          "writes": 64,
+          "seek_calls": 1,
+          "file_extent": 43512,
+          "live_records": 138,
+          "stale_records": 9
+        },
+        {
+          "epoch": 4,
+          "writes": 15,
+          "seek_calls": 1,
+          "file_extent": 47952,
+          "live_records": 147,
+          "stale_records": 15
+        },
+        {
+          "epoch": 5,
+          "writes": 51,
+          "seek_calls": 1,
+          "file_extent": 63048,
+          "live_records": 192,
+          "stale_records": 21
+        }
+      ],
+      "canonical_state_sha256": "a8462d93a0340873f3ada03a3d69e7623ecb8449d2d128872da306ecc014fb37",
+      "quality_gate": false,
+      "seed_index": 1
+    },
+    {
+      "forecast": [
+        111634822,
+        1023747,
+        56737260,
+        505376,
+        4096,
+        3926088,
+        4986440,
+        195712,
+        45060616,
+        6314414,
+        900886,
+        0,
+        203,
+        546,
+        1015,
+        2730
+      ],
+      "reservation": [
+        18325888,
+        169744,
+        15168,
+        300440,
+        1015,
+        2030,
+        1015,
+        1015,
+        1,
+        8444800,
+        297040
+      ],
+      "native_sha256": "a0ca4edc3aeb98901e257666ed2e93ca8b49a8ef191520f7a7cfc439098a44a7",
+      "physical_sha256": "515063368948a5b9bab9401ecf525f1527e39b732bec55940b11753141c128eb",
+      "old_file_extent": 39664,
+      "append_file_extent": 23976,
+      "live_bytes": 18944,
+      "stale_bytes": 5032,
+      "old_write_seeks": 81,
+      "append_write_seeks": 5,
+      "read_seeks": 81,
+      "rows": 64,
+      "epochs": [
+        {
+          "epoch": 1,
+          "writes": 14,
+          "seek_calls": 1,
+          "file_extent": 4144,
+          "live_records": 14,
+          "stale_records": 0
+        },
+        {
+          "epoch": 2,
+          "writes": 29,
+          "seek_calls": 1,
+          "file_extent": 12728,
+          "live_records": 35,
+          "stale_records": 8
+        },
+        {
+          "epoch": 3,
+          "writes": 12,
+          "seek_calls": 1,
+          "file_extent": 16280,
+          "live_records": 47,
+          "stale_records": 8
+        },
+        {
+          "epoch": 4,
+          "writes": 15,
+          "seek_calls": 1,
+          "file_extent": 20720,
+          "live_records": 57,
+          "stale_records": 13
+        },
+        {
+          "epoch": 5,
+          "writes": 11,
+          "seek_calls": 1,
+          "file_extent": 23976,
+          "live_records": 64,
+          "stale_records": 17
+        }
+      ],
+      "canonical_state_sha256": "f5e8887c834b37955ee869a5f55c3e156b5aae0e614941d9c18fa9cf838c8d97",
+      "quality_gate": false,
+      "seed_index": 2
+    }
+  ],
+  "summary": {
+    "paired_median_ratio": 0.5664590363285535,
+    "faster_pairs": 34,
+    "speed_gate": true,
+    "seeds": [
+      {
+        "seed_index": 0,
+        "pairs": 12,
+        "median_ratio": 0.5843792989836833,
+        "faster_pairs": 10,
+        "walk_medians_ns": {
+          "baseline": 2903750.0,
+          "append": 1595600.0
+        },
+        "export_medians_ns": {
+          "baseline": 286450.0,
+          "append": 276750.0
+        }
+      },
+      {
+        "seed_index": 1,
+        "pairs": 12,
+        "median_ratio": 0.5460220266204341,
+        "faster_pairs": 12,
+        "walk_medians_ns": {
+          "baseline": 7226250.0,
+          "append": 3828750.0
+        },
+        "export_medians_ns": {
+          "baseline": 1220300.0,
+          "append": 1225850.0
+        }
+      },
+      {
+        "seed_index": 2,
+        "pairs": 12,
+        "median_ratio": 0.5734205526699937,
+        "faster_pairs": 12,
+        "walk_medians_ns": {
+          "baseline": 4592950.0,
+          "append": 2812700.0
+        },
+        "export_medians_ns": {
+          "baseline": 436500.0,
+          "append": 430200.0
+        }
+      }
+    ],
+    "pairs": 36,
+    "measured_native_calls": 72,
+    "warmup_native_calls": 6,
+    "gate": {
+      "pooled_max": 0.95,
+      "minimum_seed_medians_at_most_0_95": 2,
+      "each_seed_max": 1.05
+    },
+    "measured_interval": "steady_clock inclusive write_seeded_worlds; separate final export; no phase observer"
+  },
+  "numerical_parity": true,
+  "component_work_changed": false,
+  "quality_gate": false,
+  "thirty_two_epoch_training_admitted": false
+}

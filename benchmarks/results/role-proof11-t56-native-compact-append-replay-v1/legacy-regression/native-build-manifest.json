@@ -1,0 +1,68 @@
+{
+  "command": [
+    "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "/nologo",
+    "/std:c++20",
+    "/O2",
+    "/W4",
+    "/WX",
+    "/EHsc",
+    "/MT",
+    "/fp:strict",
+    "/DBOOST_MP_STANDALONE",
+    "/IC:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\boost-include",
+    "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\dyprofile-repo\\tests\\native\\virtual_role_proof9_cold_rows_probe.cpp",
+    "/FoC:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\native-role-proof9-cold-rows.obj",
+    "/FeC:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\native-role-proof9-cold-rows.exe"
+  ],
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "compiler_sha256": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+  "compiler_version": "usage: cl [ option... ] filename... [ /link linkoption... ]\r\nMicrosoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\n",
+  "contract": "native-exact-build-v1",
+  "dependency_archive_sha256": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831",
+  "dependency_commit": "1f7acd34fe929573c131e869867dc1d12b8080b6",
+  "dependency_headers": 198,
+  "dependency_manifest_sha256": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555",
+  "executable": "C:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\native-role-proof9-cold-rows.exe",
+  "executable_sha256": "75028eba9a94db4d903184107275d420ec9d8faadffdfa68259e92575a2080be",
+  "flags": [
+    "/nologo",
+    "/std:c++20",
+    "/O2",
+    "/W4",
+    "/WX",
+    "/EHsc",
+    "/MT",
+    "/fp:strict",
+    "/DBOOST_MP_STANDALONE",
+    "/IC:\\Users\\pauls\\Documents\\Codex\\2026-10-26\\files-pasted-by-the-user-i\\work\\proof9-legacy-rows-after-compact-build1\\boost-include"
+  ],
+  "license": "BSL-1.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "scope": "Explicit native exact four-street engine candidate; acceptance requires whole-game policy proof.",
+  "source_lf_sha256": {
+    "native/virtual_role_cold_rows.hpp": "13ee013f724dc653ddcacda7f2d76b83eaea7669c96b1170067aae220f136598",
+    "scripts/build_native_exact_four_street.py": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106",
+    "scripts/build_role_proof9_cold_rows.py": "0405383811af7cdbd6af2ad28f10a49956b5b1652ae8c79fcf5ae6b8986bc4b2",
+    "tests/native/virtual_role_proof9_cold_rows_probe.cpp": "4dce428c1e10248cf8aa3cb76e4b7535540baac70ec20ceeb05d40b69c5debb5",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555"
+  },
+  "source_sha256": {
+    "native/virtual_role_cold_rows.hpp": "13ee013f724dc653ddcacda7f2d76b83eaea7669c96b1170067aae220f136598",
+    "scripts/build_native_exact_four_street.py": "b405a743fdcac448cb5331509cfaa8ff75514ee494ec1fd2429e0c7774e9b106",
+    "scripts/build_role_proof9_cold_rows.py": "0405383811af7cdbd6af2ad28f10a49956b5b1652ae8c79fcf5ae6b8986bc4b2",
+    "tests/native/virtual_role_proof9_cold_rows_probe.cpp": "4dce428c1e10248cf8aa3cb76e4b7535540baac70ec20ceeb05d40b69c5debb5",
+    "third_party/boost-multiprecision-1.92.0/LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "third_party/boost-multiprecision-1.92.0/headers.zip": "33c422ab3ebfa9e86c62f41f372ec2b9c2cefa303f1885391aa4d8250ef2f831",
+    "third_party/boost-multiprecision-1.92.0/manifest.json": "4d6f33341887e35a0c29e9dc5da2a326d546427940c2b16b485db0c61b042555"
+  },
+  "system_build_inputs": "SDK/standard headers, linker/libraries/runtime are environmental inputs, not exhaustively byte-attested; bit reproducibility unproven",
+  "target": "role-proof9-cold-rows",
+  "toolchain_environment": {
+    "INCLUDE": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include;C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\VS\\include;C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\ucrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\um;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\shared;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\winrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\cppwinrt;C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\include\\um",
+    "LIB": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\lib\\um\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\lib\\10.0.26100.0\\ucrt\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\\\lib\\10.0.26100.0\\\\um\\x64",
+    "LIBPATH": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x86\\store\\references;C:\\Program Files (x86)\\Windows Kits\\10\\UnionMetadata\\10.0.26100.0;C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0;C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319",
+    "VCINSTALLDIR": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\"
+  }
+}

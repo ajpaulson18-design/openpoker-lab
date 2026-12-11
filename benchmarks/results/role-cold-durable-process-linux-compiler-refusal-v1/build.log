@@ -1,0 +1,16 @@
+In file included from /home/runner/work/openpoker-lab/openpoker-lab/tests/native/virtual_role_cold_durable_process_probe.cpp:5:
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/../../native/virtual_role_durable_snapshot.hpp: In function ‘openpoker::virtual_role_durable_snapshot::Manifest openpoker::virtual_role_durable_snapshot::decode(std::span<const unsigned char>, const Digest&, const Identity&, uint64_t)’:
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/../../native/virtual_role_durable_snapshot.hpp:71:5: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
+   71 |     for(auto& w:m.cold_digest)w=r.word();s.entries.reserve(static_cast<std::size_t>(n));
+      |     ^~~
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/../../native/virtual_role_durable_snapshot.hpp:71:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   71 |     for(auto& w:m.cold_digest)w=r.word();s.entries.reserve(static_cast<std::size_t>(n));
+      |                                          ^
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/virtual_role_cold_durable_process_probe.cpp: In function ‘openpoker::virtual_role_durable_snapshot::Digest from_hex(std::string_view)’:
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/virtual_role_cold_durable_process_probe.cpp:19:5: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
+   19 |     for(std::size_t i=0;i<64;++i)out[i/8]|=std::uint64_t((nibble(v[2*i])<<4)|nibble(v[2*i+1]))<<(8*(i%8));return out;}
+      |     ^~~
+/home/runner/work/openpoker-lab/openpoker-lab/tests/native/virtual_role_cold_durable_process_probe.cpp:19:107: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   19 |     for(std::size_t i=0;i<64;++i)out[i/8]|=std::uint64_t((nibble(v[2*i])<<4)|nibble(v[2*i+1]))<<(8*(i%8));return out;}
+      |                                                                                                           ^~~~~~
+cc1plus: all warnings being treated as errors

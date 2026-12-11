@@ -1,0 +1,35 @@
+name: Proof11 bounded control-variate training quality controls
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  control-variate-training:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, optimized]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Authenticate paired studies and recompute every raw training update
+        shell: bash
+        run: |
+          if [ "${{ matrix.mode }}" = optimized ]; then opt=-O; else opt=; fi
+          python -B $opt -m scripts.replay_role_proof11_control_variate_training_study > "$RUNNER_TEMP/control-variate-training-audit.json"
+      - name: Recompute all full visible responses and literal scalar controls
+        shell: bash
+        run: |
+          if [ "${{ matrix.mode }}" = optimized ]; then opt=-O; else opt=; fi
+          python -B $opt -m scripts.replay_role_proof11_control_variate_training_study --full > "$RUNNER_TEMP/control-variate-training-full.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof11-control-variate-training-${{ matrix.mode }}
+          path: ${{ runner.temp }}/control-variate-training-*.json
+          if-no-files-found: warn

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 589990,
+      "expanded_bytes": 1066004,
+      "file": "observations.zip",
+      "manifest_sha256": "8cf559c553ddf17257c06345604b682b6c2af41c14e7db0549cd273b6320057d",
+      "members": 1142,
+      "sha256": "fdf4eae99d5c7246508e6bda7c01d58f97f0b118a2c6228ff335a44d5095cf7f"
+    },
+    {
+      "bytes": 121790,
+      "expanded_bytes": 215460,
+      "file": "builds.zip",
+      "manifest_sha256": "2070baee582fc20133943d2ec9248914fdd3bad012635b3719f99c443f2e7384",
+      "members": 162,
+      "sha256": "506258bb8999ef675a4456b90d8e2e75bab01e41fa714e4c193d7e73185524f9"
+    },
+    {
+      "bytes": 1660136,
+      "expanded_bytes": 6805385,
+      "file": "objects.zip",
+      "manifest_sha256": "d48db0ed5d564e0f87c7ea03b1c5c2db535bb05eb05c76dd3822daa8ff9bfe51",
+      "members": 260,
+      "sha256": "6c137458b1a655fd8ca54bcc9d388881758a284f9cf039981361a905614d58bc"
+    }
+  ],
+  "exact_shared_objects": 259,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "d9f4af892d1d311725f628b8ff58454e2ac39c616005b70cfd2575bccb837f2d",
+  "scope": "Full52 uniform visible-information suit-orbit T32 training with 44 exact independent native exits, pinned prospective trajectory equality and 21 exact prior uniform physical-policy regression exits. No cap increase, whole-game quality or convergence claim.",
+  "stored_expanded_bytes": 8086849,
+  "version": "role-full52-suit-orbit-native-package-v1"
+}

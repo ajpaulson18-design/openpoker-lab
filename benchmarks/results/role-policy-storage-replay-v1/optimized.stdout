@@ -1,0 +1,28 @@
+{
+  "status": "native-role-uniform-policy-storage-saved-replay-passed",
+  "build_head": "c469c1f84cf3db920b8135a9a7fdce215d6f05be",
+  "source_head": "e7d6d22a3e8fbc60630f7531b669280348eec914",
+  "original_native_processes": 72,
+  "earlier_binary_members_reproduced": 84,
+  "controls": {
+    "published_rows": 14,
+    "numeric_coordinates": 168,
+    "refused_contracts": 2
+  },
+  "policy_slots": [
+    2653,
+    1110
+  ],
+  "policy_vector_bytes": [
+    21224,
+    8880
+  ],
+  "total_numeric_vector_bytes": [
+    116648,
+    104304
+  ],
+  "stored_expanded_bytes": 5087643,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": null
+}

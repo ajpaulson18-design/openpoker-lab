@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 499260,
+      "expanded_bytes": 1198249,
+      "file": "observations.zip",
+      "manifest_sha256": "aeae86787e7647833df940919d70ec4b22dc9daaa2876a7df0f80e26d78866c4",
+      "members": 875,
+      "sha256": "c3fc7f70eedb938307d2806517557e077bb39e35e79ab5e1ab6f586de879b4e5"
+    },
+    {
+      "bytes": 133327,
+      "expanded_bytes": 236305,
+      "file": "builds.zip",
+      "manifest_sha256": "e65c8afbe073c3611086253f97273f6132b765e874a43e9cbaf7757a7a2e535a",
+      "members": 178,
+      "sha256": "39a6e4d257c982dc9bbf445b1014c5641125acb72c783d542bd846bb3433cf55"
+    },
+    {
+      "bytes": 1156100,
+      "expanded_bytes": 3381804,
+      "file": "objects.zip",
+      "manifest_sha256": "2e730a62445107794c8f2db933a5a219c7d1af61a1f45051de44ef76d7c31cf3",
+      "members": 166,
+      "sha256": "97555060184f48c4194b82471fdd961e0d49f278d0426cb181cbc444c9362518"
+    }
+  ],
+  "exact_shared_objects": 165,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "de3b67a974d1d0db5c26241c386f06e1cb1c213a739185ae489da225cbfdf7b6",
+  "scope": "Fixed scheduled native proof9 five-world trajectories in both Python modes, reduced admission, synthetic preallocation and export controls, all quality misses, and rebuilt unscheduled proof9 and full52 matrices.",
+  "stored_expanded_bytes": 4816358,
+  "version": "role-proof9-scheduled-five-worlds-package-v1"
+}

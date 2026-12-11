@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 173140,
+      "expanded_bytes": 253358,
+      "file": "observations.zip",
+      "manifest_sha256": "7fb9bfe5b893a440621557eace077e04a379e6a2189dc287ea37ef7434468255",
+      "members": 357,
+      "sha256": "191727e4fe797c33be044112725c7875f635f2e9e854aea3d44529df319d7e56"
+    },
+    {
+      "bytes": 17941,
+      "expanded_bytes": 35737,
+      "file": "builds.zip",
+      "manifest_sha256": "ea73a00d7e0caeb8d65de02472c23b8b156bffc4a0f1a80b76a30ae00a1e0839",
+      "members": 21,
+      "sha256": "efd89ac34ace201fdfdf0dccbc17126f6dca0b0add3a93fca19efd3e5e3a6c1b"
+    },
+    {
+      "bytes": 825597,
+      "expanded_bytes": 1521793,
+      "file": "objects.zip",
+      "manifest_sha256": "c2c139accf522edc74e954856dd37f11b1a629ffc5863ded837a6cd24c071955",
+      "members": 103,
+      "sha256": "2442b3e1ca396b2ce49a728336c4e139bf6d76717b223152bc835a071a17b89a"
+    }
+  ],
+  "exact_shared_objects": 102,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "99f9d69ee88eecd4d6dae8bb7f29a2c45e501f8652974b0608364421a1fff341",
+  "scope": "Two independent eight-call native process matrices. Exact synthetic 32+16 continuation through canonical manifest bytes, authenticated backing, exact predecessor preservation on five refusals, and separate actual process exits. Exclusive publication and production trainer integration remain open.",
+  "stored_expanded_bytes": 1810888,
+  "version": "role-cold-durable-process-native-package-v1"
+}

@@ -1,0 +1,15 @@
+{
+  "is_original_execution_receipt": false,
+  "first_passed_reader_head": "a8f2fe29da74e33a945e1f5bcafa35958f67e072",
+  "native_calls": 0,
+  "preserved_first_newline_failures": 2,
+  "corrected_passed_reader_head": "54fdfe0797c2d4f9fd7b1163b567d0b397e77389",
+  "corrected_exit_codes": [
+    0,
+    0
+  ],
+  "archived_source_executed": false,
+  "corrected_report_sha256": "6f027dc99827df0a89117189443f808575cf5fe8fb4ca8820a0262c831afecad",
+  "first_reader_head": "7edb1b530a78057fa24f81470318535a36b1b2ab",
+  "created_after_runs": true
+}

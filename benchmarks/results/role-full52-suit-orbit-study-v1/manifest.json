@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 235547,
+      "expanded_bytes": 574328,
+      "file": "observations.zip",
+      "manifest_sha256": "a54f32e5e1c94a874972d8010f6f22eb2f44998b1a0d62e37b682691c9c416b4",
+      "members": 363,
+      "sha256": "90cda4abb3415593e59414daafe9c227f722350bc7a7c2ff178a6c4d0d25ffd2"
+    },
+    {
+      "bytes": 5417,
+      "expanded_bytes": 11560,
+      "file": "builds.zip",
+      "manifest_sha256": "59f7b0f1ad4a800a050b07f7f2148b5f1aed73949d79879e33a118ef12fb8888",
+      "members": 4,
+      "sha256": "75f2bc838c1c858bd22b44bf36a664f8ed81f61134ca9ce6ca17e8cbb00082ba"
+    },
+    {
+      "bytes": 588313,
+      "expanded_bytes": 1672845,
+      "file": "objects.zip",
+      "manifest_sha256": "91ffc623ee28cb4a5fc7dd466af29b3c0e9ecf4cf79c2668c568c64298ced160",
+      "members": 174,
+      "sha256": "ed9c3d7580f1d0ad4d26ed0e7d9bef618901dc7b38e9f487c69e02f368159b03"
+    }
+  ],
+  "exact_shared_objects": 173,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "1189b740b2d48962b383de2bb35800408ec6f23cbe10066d67799f98a0e66eed",
+  "scope": "Exact uniform full52 visible suit-orbit geometry and independent prospective sampled tied-policy trajectories, physical chance unchanged, all 24 suit-permuted frozen transcript controls, bounded per-world carrier cache; no native quotient or quality claim.",
+  "stored_expanded_bytes": 2258733,
+  "version": "role-full52-suit-orbit-study-package-v1"
+}

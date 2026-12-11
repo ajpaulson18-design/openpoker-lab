@@ -1,0 +1,23 @@
+{
+  "replay_head": "3179474f3f6ad35fdbecdd4efa441c95603966b2",
+  "source_head": "4f95c181f3728c9d1ca92f084f2618835daeb92b",
+  "all_original_native_exits": 48,
+  "native_calls_during_saved_replay": 0,
+  "normal_optimized_byte_match": true,
+  "raw_sha256": {
+    "normal.stdout": "49916826c6b941a51619963ef421722529da390e831dc562cbdc2b6bcb3ff6ee",
+    "normal.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "optimized.stdout": "49916826c6b941a51619963ef421722529da390e831dc562cbdc2b6bcb3ff6ee",
+    "optimized.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "legacy.stdout": "df70d0c030b5a5352f254836981bc4e497c16cbca341e3fd0b383379137506a5",
+    "legacy.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "legacy-source-identity.json": "acc15fd18cfa50d3f6072977e6dfb5cb4c60834710ade9782846af2d0636062d",
+    "legacy-build-manifest.json": "8b46bc9c0416bca7c42ce0e0c5bfaab982bf7f8bb5215ee0fc5a1d3d794dca13"
+  },
+  "legacy_control_numeric_coordinates": 24,
+  "legacy_control_guards": 10,
+  "quality_gate": null
+}

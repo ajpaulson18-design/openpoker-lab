@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 403410,
+      "expanded_bytes": 1684195,
+      "file": "observations.zip",
+      "manifest_sha256": "422a6aec645c071ab8d6764a9633ed8a28f4f1f703232b3fee134078d41af13b",
+      "members": 255,
+      "sha256": "ac26af92dfc0c47c7c85f8660da8227a7ce28e810cef160e1df2fbef18253578"
+    },
+    {
+      "bytes": 5389,
+      "expanded_bytes": 11523,
+      "file": "builds.zip",
+      "manifest_sha256": "2a9a917e6e0d3783776f370a8380b3bfaaecf8dd786ed3b7b18667d524573437",
+      "members": 4,
+      "sha256": "6014d4c21ddbe180ff9cd2c0a7db79ee9c055380baa7304f541cbbc1d8bd6d97"
+    },
+    {
+      "bytes": 405232,
+      "expanded_bytes": 1178341,
+      "file": "objects.zip",
+      "manifest_sha256": "35cadee106490bd1cc0ff39ed2bef81f595ea92fd30485de24178f6de3672f46",
+      "members": 116,
+      "sha256": "a23c579a912a5a4540d8465df6b82d95e7e0284df7f361cd33ebb6274d0dbfb3"
+    }
+  ],
+  "exact_shared_objects": 115,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "5ac4ed7e89e86b618d56bf3a955eca836a11fe5b3acbf3ff2b91fc6ef2526bdd",
+  "scope": "Independent exact 11-card physical joint support, full information census and 96 sampled reference trajectories; unchanged native quota feasibility, quality scalar phase forecast only. No native admission or quality pass.",
+  "stored_expanded_bytes": 2874059,
+  "version": "role-proof11-sampled-reference-package-v1"
+}

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 2333380,
+      "expanded_bytes": 7015349,
+      "file": "observations.zip",
+      "manifest_sha256": "8df7d7979415a92c344f6c26743117fc27eb089fae794275f7fcf8807fb3512f",
+      "members": 1740,
+      "sha256": "8bc1a7b3c6cab31be3b209faa0615f76918d6624614e54a83d8f0443a819a1e4"
+    },
+    {
+      "bytes": 19549,
+      "expanded_bytes": 39337,
+      "file": "builds.zip",
+      "manifest_sha256": "362e3d21403eef35f6e326d860fc775dcf67d7e20eced359c52f4f5e4fd3c301",
+      "members": 23,
+      "sha256": "a4a626683425af7275cde892d18e6ec38e45667639dd16985225a9c4ddbaa57d"
+    },
+    {
+      "bytes": 1820570,
+      "expanded_bytes": 4886880,
+      "file": "objects.zip",
+      "manifest_sha256": "46cceb8de393a80db374030fa5f438c340ddbf510c9589365a77dcbaf9eda1e6",
+      "members": 289,
+      "sha256": "c769fe5455f3eec6dfe39c6de60d5b19fdc68197b8e7126fa6d87665a129bf26"
+    }
+  ],
+  "exact_shared_objects": 288,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "55ffaf0a9d65aae7612b8a9a3b9a6e5bcfbdd49c070b3c99ce1136900f3b6d43",
+  "scope": "Two strict source-frozen native 24-process combined addressed page log matrices; exact 940 Stage lookups and 48 historical epoch updates per mode with one bounded cache, immutable prefix/new suffix files, exact generation/delta authentication, stream open/read/append receipt census and 19 refusals. Not exclusive writer, atomic publisher, crash recovery, elapsed timing or native trainer.",
+  "stored_expanded_bytes": 11941566,
+  "version": "role-full52-addressed-page-log-native-package-v1"
+}

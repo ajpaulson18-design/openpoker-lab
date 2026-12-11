@@ -1,0 +1,300 @@
+{
+  "status": "native-proof9-direct-stage-saved-replay-passed",
+  "source_head": "3d74d153d39d946647926fade6720e177a788436",
+  "original_native_exits": 131,
+  "pre_native_controller_failures": 2,
+  "coordinates_per_mode": 5082,
+  "historical_binary_members": {
+    "baseline-first": 38,
+    "baseline": 38,
+    "full52": 87
+  },
+  "forecast": [
+    84858374,
+    986305,
+    54358444,
+    505064,
+    4096,
+    3926088,
+    4986440,
+    195712,
+    18289928,
+    6313646,
+    900886,
+    0,
+    203,
+    546,
+    1015,
+    2730
+  ],
+  "results": [
+    {
+      "coordinates": 745,
+      "final_rows": 41,
+      "final_slots": 106,
+      "staged_rows": 53,
+      "staged_slots": 139,
+      "typed_cells": [
+        48,
+        70,
+        48
+      ],
+      "requested_peak_cells": [
+        54,
+        81,
+        54
+      ],
+      "quality": {
+        "current": {
+          "exploitability": "2173988250436049926918344624570927903652191080173822047509517079922830077581843/839492646970542416820889641312987331936207388825894089286067484057370189889536",
+          "exploitability_bb": 2.589645374835945,
+          "passed_target": false,
+          "profile_sb": "82559750664604730528813423407628104192718199705482000579753150501209693029872917337834884709078999743060375800557157595380196528746425482347/107921013783411711108763598995210913260828669234852985590595664774341321499077323655472847209979614214462019208098402099571217649816704122880",
+          "best_responses": [
+            "2001377977699898040138162095346306599321601057929086451281832832810415995738643/419746323485271208410444820656493665968103694412947044643033742028685094944768",
+            "9581794953925187140485604754526277844794425311555108106125425/23300601641755358995358450338946857736571943409850496111869952"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 115156,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "12940633428740111008636373490580276800983989640657739644171282026816822119711327/4197463234852712084104448206564936659681036944129470446430337420286850949447680",
+          "exploitability_bb": 3.0829652827666028,
+          "passed_target": false,
+          "profile_sb": "249419907711821172949244210115122317669234073173968247052158526018538719735689641374727816390552815663203906947295987417447513311474092220195/690694488213834951096087033569349844869303483103059107779812254555784457594094871395026222143869530972556922931829773437255792958826906386432",
+          "best_responses": [
+            "2001377977699898040138162095346306599321601057929086451281832832810415995738643/419746323485271208410444820656493665968103694412947044643033742028685094944768",
+            "4628631169681024009522687575309535257204940079099/3311214647077826924055223449122828716407972167680"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 198900,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "store_work": 377894,
+      "parent_work": 1341699,
+      "output_bytes": 26592,
+      "quantized_per_epoch": [
+        8,
+        4,
+        6,
+        4,
+        3
+      ],
+      "normalized_sha256": "173ab0f77f3038a352f7dc5e485fd1bed80affa94be9e7f6f3d40bac5425df59",
+      "leased_normalized_sha256": "9ab8a02b0c5975c2dbf946a1fcb89632a7fc8959fb8156f99a7208a4730a8dc0",
+      "catalog_lookups": 94,
+      "previous_catalog_lookups": 200,
+      "catalog_work": 193480,
+      "previous_catalog_work": 1204248,
+      "direct_normalized_sha256": "56af2a980abbb97483d2026d04c8e91b40b573f9b9ecf4a60654d4d1f706a1e8",
+      "seed_index": 0,
+      "native_sha256": "126b2ebad223a98885085ecc2eeb297f3d2dad89f837c41df8c8d39054554225",
+      "canonical_state_sha256": "53fbcc720d8aea2e177c8a931c1ef0058a242edcb7cb55da72e21c68fe4622e9",
+      "leased_native_sha256": "56af2a980abbb97483d2026d04c8e91b40b573f9b9ecf4a60654d4d1f706a1e8"
+    },
+    {
+      "coordinates": 3196,
+      "final_rows": 192,
+      "final_slots": 504,
+      "staged_rows": 214,
+      "staged_slots": 558,
+      "typed_cells": [
+        201,
+        341,
+        201
+      ],
+      "requested_peak_cells": [
+        210,
+        356,
+        210
+      ],
+      "quality": {
+        "current": {
+          "exploitability": "57150901944762640779867741634894522125916391718911713393750322810992839694192503/16789852939410848336417792826259746638724147776517881785721349681147403797790720",
+          "exploitability_bb": 3.4038953260044487,
+          "passed_target": false,
+          "profile_sb": "772555464562954399127487221413844342023298367271891389315172505960200405514756667305362350608858645793125456143933222801907206683173231448831/6906944882138349510960870335693498448693034831030591077798122545557844575940948713950262221438695309725569229318297734372557929588269063864320",
+          "best_responses": [
+            "7888005393484823176831209421925077362156273510921028081775631139594823555659339/1678985293941084833641779282625974663872414777651788178572134968114740379779072",
+            "13971416866879435694759152589848423753486472624683/6622429294155653848110446898245657432815944335360"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 171768,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "104244168847102301719544082823358438037509700353808821698851959629554864776753/32792681522286813157066001613788567653758101126011487862737011095991023042560",
+          "exploitability_bb": 3.178885166077531,
+          "passed_target": false,
+          "profile_sb": "322579427454772879193614307688743440748156892333975102958361523072553284679819533703238517741055534578177025204298987961954219/153364984759337674956844351463602881240189886447713242874038520503662143566824232231443896822013946084641161189805419126587392",
+          "best_responses": [
+            "15780964247928310591353033920502536654524520341103023756525883498745839935805/3279268152228681315706600161378856765375810112601148786273701109599102304256",
+            "2558620248490414845908949578834911660842429360809/1655607323538913462027611724561414358203986083840"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 198900,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "store_work": 1478060,
+      "parent_work": 1931139,
+      "output_bytes": 102976,
+      "quantized_per_epoch": [
+        21,
+        12,
+        27,
+        7,
+        19
+      ],
+      "normalized_sha256": "13d447cf0809b198c6a963c0bfc5dd3c05f93e75e6417025bf8b5dce4088801c",
+      "leased_normalized_sha256": "cc4afb890df1b2fbc96c61559f5c7bcb3f0a30b333aa8f70a8c202a5ef3c3e02",
+      "catalog_lookups": 406,
+      "previous_catalog_lookups": 834,
+      "catalog_work": 795016,
+      "previous_catalog_work": 4982888,
+      "direct_normalized_sha256": "62a9ec1c0ddd15ca432068ef643cfd702b73525549bfd586f9b4ec211f5bfec9",
+      "seed_index": 1,
+      "native_sha256": "819811c55f1bbc4ec5af6981f07d52650dccd49748861149bf5970afd4fa9967",
+      "canonical_state_sha256": "a8462d93a0340873f3ada03a3d69e7623ecb8449d2d128872da306ecc014fb37",
+      "leased_native_sha256": "62a9ec1c0ddd15ca432068ef643cfd702b73525549bfd586f9b4ec211f5bfec9"
+    },
+    {
+      "coordinates": 1141,
+      "final_rows": 64,
+      "final_slots": 163,
+      "staged_rows": 84,
+      "staged_slots": 214,
+      "typed_cells": [
+        71,
+        118,
+        71
+      ],
+      "requested_peak_cells": [
+        79,
+        129,
+        79
+      ],
+      "quality": {
+        "current": {
+          "exploitability": "1971180341547197582991429053548578079796817951840163086626515473329273770334739/839492646970542416820889641312987331936207388825894089286067484057370189889536",
+          "exploitability_bb": 2.3480614733917564,
+          "passed_target": false,
+          "profile_sb": "20640466111757211020983719261291006188107372132886708218166936882027742619309039228884270579819353726746575679664696914212561956249329057933/172673622053458737774021758392337461217325870775764776944953063638946114398523717848756555535967382743139230732957443359313948239706726596608",
+          "best_responses": [
+            "1928632669785528550798158841840059515952498555685161402887937348956374981925395/419746323485271208410444820656493665968103694412947044643033742028685094944768",
+            "238487948400892796020182861028873/2352759514023593769177881149177856"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 110456,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        },
+        "average": {
+          "exploitability": "12054818277206598628581941138434997966193084313355046582902797765338639451767391/4197463234852712084104448206564936659681036944129470446430337420286850949447680",
+          "exploitability_bb": 2.871929449461777,
+          "passed_target": false,
+          "profile_sb": "589171212716304099084412448975820023847371931254855797219571092036286273651400704969661847608124443001746101511520352152639877249525163330419/1381388976427669902192174067138699689738606966206118215559624509111568915188189742790052444287739061945113845863659546874511585917653812772864",
+          "best_responses": [
+            "1928632669785528550798158841840059515952498555685161402887937348956374981925395/419746323485271208410444820656493665968103694412947044643033742028685094944768",
+            "2141979863060821886647697213521280078679069034323525116703655709/1864048131340428719628676027115748618925755472788039688949596160"
+          ],
+          "quality_receipt": {
+            "world_occurrence_visits": 198872,
+            "visit_bound": 198900,
+            "largest_integer_bits": 793,
+            "integer_bits_bound": 832
+          }
+        }
+      },
+      "quality_gate": false,
+      "store_work": 581472,
+      "parent_work": 1449177,
+      "output_bytes": 39392,
+      "quantized_per_epoch": [
+        8,
+        11,
+        4,
+        6,
+        5
+      ],
+      "normalized_sha256": "23090ba413e79a0ced4152735c604a8114ba891a05a596b899f09c6529d7edf7",
+      "leased_normalized_sha256": "8e2f9eb5e25bd26b90514bcdab5019495ecabc4e93aaa35d8789117c00ff4822",
+      "catalog_lookups": 148,
+      "previous_catalog_lookups": 316,
+      "catalog_work": 297592,
+      "previous_catalog_work": 1895608,
+      "direct_normalized_sha256": "9195850f2805297303a9ed48435a7e6a01adc300c0cc5efb7ddc652c1c5445e9",
+      "seed_index": 2,
+      "native_sha256": "9bd18650b473ab4a6b4dac1bb40ee5083220199f6503193071a29ff2408cc964",
+      "canonical_state_sha256": "f5e8887c834b37955ee869a5f55c3e156b5aae0e614941d9c18fa9cf838c8d97",
+      "leased_native_sha256": "9195850f2805297303a9ed48435a7e6a01adc300c0cc5efb7ddc652c1c5445e9"
+    }
+  ],
+  "timing": {
+    "paired_median_ratio": 0.8438435113128975,
+    "seeds": [
+      {
+        "seed_index": 0,
+        "pairs": 12,
+        "median_ratio": 0.8799681286109517,
+        "baseline_walk_median_ns": 1090100.0,
+        "candidate_walk_median_ns": 980150.0,
+        "baseline_export_median_ns": 88100.0,
+        "candidate_export_median_ns": 84350.0,
+        "pairs_candidate_faster": 8
+      },
+      {
+        "seed_index": 1,
+        "pairs": 12,
+        "median_ratio": 0.7758333065850582,
+        "baseline_walk_median_ns": 3573500.0,
+        "candidate_walk_median_ns": 2773050.0,
+        "baseline_export_median_ns": 391700.0,
+        "candidate_export_median_ns": 380100.0,
+        "pairs_candidate_faster": 12
+      },
+      {
+        "seed_index": 2,
+        "pairs": 12,
+        "median_ratio": 0.8480404466315277,
+        "baseline_walk_median_ns": 1340300.0,
+        "candidate_walk_median_ns": 1109350.0,
+        "baseline_export_median_ns": 117650.0,
+        "candidate_export_median_ns": 108750.0,
+        "pairs_candidate_faster": 9
+      }
+    ],
+    "speed_gate": true,
+    "predeclared_gate": {
+      "pooled_median_at_most": 0.95,
+      "minimum_seed_medians_at_most_0_95": 2,
+      "maximum_seed_median": 1.05
+    },
+    "measured_interval": "steady_clock: write_seeded_worlds (inclusive training, staging and in-memory raw serialization); export separately; no process launch or setup",
+    "measured_native_calls": 72,
+    "warmup_native_calls": 6
+  },
+  "stored_expanded_bytes": 5833013,
+  "native_calls": 0,
+  "archived_source_executed": false,
+  "quality_gate": false,
+  "speed_gate": true
+}

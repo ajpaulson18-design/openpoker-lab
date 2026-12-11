@@ -1,0 +1,288 @@
+{
+  "status": "saved-exact-native-t56-shared-read-replay-pass",
+  "original_native_exits": 34,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-native-t56-shared-read-reservation",
+    "source_head": "5931671da97b1dfc377ce67625d62e8fac171fe7",
+    "source_files": 220,
+    "native_calls": 17,
+    "owner_controls": {
+      "admission_refusals": 4,
+      "saturated_reads": 4,
+      "publication_refusals": 2,
+      "physical": {
+        "early-export.bin": {
+          "bytes": 49,
+          "sha256": "a5daf3b30286645a9a2d1a84c400dc15a6ccec335d9b7391c60ec6945e09b5e6"
+        },
+        "hit-credit.bin": {
+          "bytes": 106,
+          "sha256": "ef3af8a3d8f984a7c68c46378bb5c8565f57b1f83647be24f8ea74b0b83c7b38"
+        },
+        "no-credit.bin": {
+          "bytes": 49,
+          "sha256": "a5daf3b30286645a9a2d1a84c400dc15a6ccec335d9b7391c60ec6945e09b5e6"
+        },
+        "saturated.bin": {
+          "bytes": 324,
+          "sha256": "911aeb499908afc85d9a35ec374e1940bd7da2fa9d04895957b12518e9b331b3"
+        },
+        "short-read.bin": {
+          "bytes": 48,
+          "sha256": "bb2887feb0aad7dc4a4c0cb7cd133febbc662fdb001cf3c191d01fda5d7e475c"
+        },
+        "short-write.bin": {
+          "bytes": 123,
+          "sha256": "717bba2973de32d191b96cf8b7bd1f5561d5fb0b736f2d2f93f44a24466ef02e"
+        }
+      }
+    },
+    "training": [
+      {
+        "seed_index": 0,
+        "wire_sha256": "f4613e67ecb826e86fe18b679468523cdbbbdf447be121d830af72e4d306183d",
+        "row_visits": 950,
+        "physical": {
+          "records_read": 946,
+          "records_written": 946,
+          "fixed_read_bytes": 280016,
+          "compact_read_bytes": 107122,
+          "fixed_append_bytes": 280016,
+          "compact_append_bytes": 107122,
+          "fixed_live_bytes": 203056,
+          "compact_live_bytes": 69078,
+          "compact_sha256": "f96403ed40288166ca6ac8612a8ab2be95dd243ec89687602e400ed06b9ede37"
+        }
+      },
+      {
+        "seed_index": 1,
+        "wire_sha256": "705eee18a912955ba7bfd708acae4f4b06af694a9be9ba9cfd6ed0932d8ce35d",
+        "row_visits": 1526,
+        "physical": {
+          "records_read": 1524,
+          "records_written": 1524,
+          "fixed_read_bytes": 451104,
+          "compact_read_bytes": 170708,
+          "fixed_append_bytes": 451104,
+          "compact_append_bytes": 170708,
+          "fixed_live_bytes": 372368,
+          "compact_live_bytes": 129450,
+          "compact_sha256": "caa4a0eec2c6d738af57b11b2282e1d5da7bb654bcc402ee59661ece5141b92b"
+        }
+      },
+      {
+        "seed_index": 2,
+        "wire_sha256": "d726c6fcd29155eda415b30973a3510a30a2bfcdf9d462afa4909b5295520ca9",
+        "row_visits": 1175,
+        "physical": {
+          "records_read": 1168,
+          "records_written": 1168,
+          "fixed_read_bytes": 345728,
+          "compact_read_bytes": 135560,
+          "fixed_append_bytes": 345728,
+          "compact_append_bytes": 135560,
+          "fixed_live_bytes": 261368,
+          "compact_live_bytes": 89563,
+          "compact_sha256": "2d3adefb317a8d509a91d68a8be79431e0692d86caecaa14904ce48fc66aa100"
+        }
+      }
+    ],
+    "quota_refusals": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          8,
+          232,
+          203,
+          203,
+          190,
+          485,
+          80,
+          8,
+          190,
+          203,
+          190,
+          21206,
+          21206,
+          56720
+        ],
+        "diagnostic": "role lifetime row quota"
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          8,
+          240,
+          211,
+          211,
+          190,
+          485,
+          80,
+          8,
+          190,
+          211,
+          190,
+          21206,
+          21206,
+          56720
+        ],
+        "diagnostic": "role lifetime observed slot quota"
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          6,
+          204,
+          178,
+          178,
+          153,
+          387,
+          65,
+          6,
+          153,
+          178,
+          153,
+          16921,
+          16921,
+          45232
+        ],
+        "diagnostic": "role epoch role encounter bound"
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          33,
+          29,
+          29,
+          3,
+          11,
+          1,
+          0,
+          3,
+          29,
+          3,
+          0,
+          411,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded"
+      }
+    ],
+    "request_refusals": [
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed expanded proof11 version/profile/lifetime/start"
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed"
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes"
+      },
+      {
+        "label": "wrong-magic",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory"
+      },
+      {
+        "label": "old-fixed",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-compact",
+        "diagnostic": "role input version magic"
+      }
+    ],
+    "native_T56_admitted": true,
+    "complete_unique_training_epochs": 168,
+    "reservation": {
+      "epochs": 56,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 7168,
+        "read": 2201600,
+        "stage": 6518544,
+        "commit": 2111488,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 20654848,
+        "role": 8688128
+      },
+      "component": 62794352,
+      "role_combined": 66477552,
+      "borrowed_catalog": 3136000,
+      "borrowed_history": 460800,
+      "role_extra_history": 86400,
+      "catalog_work": 3152928,
+      "catalog_entries": 177984,
+      "history_work": 6393920,
+      "chance_work": 891392,
+      "parent_work": 57086544,
+      "raw_per_world": 900886,
+      "seed_work": 5117440,
+      "cold": {
+        "work": 20654848,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 1600,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 856096,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 13697536,
+      "work": 200779744,
+      "entries": 613264,
+      "payload_bits": 60755876,
+      "input_bytes": 4096,
+      "role_headroom": 8522448,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      },
+      "ticket_wire_bound": 1800
+    },
+    "quality_evaluated": false,
+    "full_nlhe_quality_claim": false
+  }
+}

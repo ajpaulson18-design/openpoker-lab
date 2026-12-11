@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 298440,
+      "expanded_bytes": 495858,
+      "file": "observations.zip",
+      "manifest_sha256": "ef892c2e2d9c9c4094a6eef195091246c415a517b3e19dd72194e5f03ebf41f8",
+      "members": 536,
+      "sha256": "51027b2ae62db2f39e00dbf27b4dcf420e11747ac4586645f621f3f598946ceb"
+    },
+    {
+      "bytes": 5770,
+      "expanded_bytes": 12570,
+      "file": "builds.zip",
+      "manifest_sha256": "342e20ff1d64c370df54afa4ec8da1c863b26ee48aa0476769b9d4e2d4e4f1c2",
+      "members": 4,
+      "sha256": "ee4d887a6234bf0433a2167a7b78173848162d1ccb61213e8511055e8ee23899"
+    },
+    {
+      "bytes": 1264976,
+      "expanded_bytes": 4386444,
+      "file": "objects.zip",
+      "manifest_sha256": "fe3e47f7cb3faf5395d5ee457260633bfa35e4a51e687ed3679471f2ac1b50d1",
+      "members": 260,
+      "sha256": "092902de9ec9c501dc9e8eb0962ff71f4b1a2245ea143eb8dd83b1c7ffa5424d"
+    }
+  ],
+  "exact_shared_objects": 259,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "f76a8d0aed2e70ad93a3e537c63879421041ba4a51b9066260c2a5fb8709db9f",
+  "scope": "Exact prospective address-bound immutable-prefix packed page log over actual three-seed T32+16 stages; exact V1/V2 combined lookups and changes, complete per-epoch offline numeric and generation-delta chain audits, local dedup and fourteen adverse controls per seed. Physical page-addressed native handoff prefix/final bytes and 17 generation frames. No actual OS timing, native training or publication admission.",
+  "stored_expanded_bytes": 4894872,
+  "version": "role-full52-addressed-page-log-study-package-v1"
+}

@@ -1,0 +1,54 @@
+name: Native authenticated role snapshot
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  root-trusted-snapshot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Authenticate all exact saved snapshot executions
+        shell: bash
+        run: |
+          python -B -m scripts.validate_paged_evidence_transport
+          python -B -m scripts.replay_role_full52_root_trusted_snapshot_native > "$RUNNER_TEMP/snapshot-normal.json"
+          python -B -O -m scripts.replay_role_full52_root_trusted_snapshot_native > "$RUNNER_TEMP/snapshot-optimized.json"
+          cmp "$RUNNER_TEMP/snapshot-normal.json" "$RUNNER_TEMP/snapshot-optimized.json"
+      - name: Rebuild and reproduce the independently audited Stage reads
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_full52_root_trusted_admission_study ../snapshot-ci-model
+          python -B -m scripts.build_role_root_trusted_snapshot --output-dir ../snapshot-ci-build
+          python -B -m scripts.run_role_full52_root_trusted_snapshot ../snapshot-ci-build/native-role-root-trusted-snapshot$suffix ../snapshot-ci-model ../snapshot-ci-normal
+          python -B -O -m scripts.run_role_full52_root_trusted_snapshot ../snapshot-ci-build/native-role-root-trusted-snapshot$suffix ../snapshot-ci-model ../snapshot-ci-optimized
+          cmp ../snapshot-ci-normal/result.json ../snapshot-ci-optimized/result.json
+      - name: Collect native output and validation logs
+        if: always()
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/root-trusted-snapshot"
+          mkdir -p "$archive"
+          for path in snapshot-ci-normal snapshot-ci-optimized snapshot-ci-build/{build.log,compiler-version.log,source-identity.json,native-exact-build-manifest.json}; do
+            if [ -e "../$path" ]; then cp -R "../$path" "$archive/"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: root-trusted-snapshot-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/snapshot-*.json
+            ${{ runner.temp }}/root-trusted-snapshot
+          if-no-files-found: warn

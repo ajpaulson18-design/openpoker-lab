@@ -1,0 +1,3960 @@
+{
+  "status": "saved-exact-full52-suit-orbit-native-replay-pass",
+  "original_suit_orbit_native_exits": 44,
+  "original_uniform_regression_native_exits": 21,
+  "earlier_exact_raw_artifacts": 58,
+  "native_calls_during_replay": 0,
+  "study": {
+    "status": "verified-native-full52-uniform-suit-orbit-T32",
+    "source_head": "d73839c63798ee06ee9a216f8799c2c7ca02b409",
+    "source_files": 231,
+    "native_calls": 22,
+    "scope": {
+      "deck": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "holdings_per_seat": 1326,
+      "compatible_pairs": 1624350,
+      "private_normalizer": 1624350,
+      "compatible_opponent_hands_per_holding": 1225,
+      "ordered_runouts_per_pair": 34246080,
+      "joint_worlds": 55627620048000,
+      "chance_denominator": 55627620048000,
+      "materialized_private_pairs": 0,
+      "materialized_worlds": 0,
+      "shared_nodes": 388,
+      "shared_occurrences": 1105
+    },
+    "reservation": {
+      "epochs": 32,
+      "quotas": {
+        "encounters": 1800,
+        "rows": 1600,
+        "slots": 4200,
+        "quantized": 640
+      },
+      "per_epoch": {
+        "encounters": 204,
+        "rows": 203,
+        "slots": 546,
+        "quantized": 76
+      },
+      "component_costs": {
+        "constructor": 2048,
+        "lease": 4096,
+        "read": 2201600,
+        "stage": 6493968,
+        "commit": 2062336,
+        "enumeration": 1024000,
+        "export": 594528,
+        "quantizer": 7680000,
+        "codec": 13312000,
+        "backing": 20624128,
+        "role": 9815040
+      },
+      "component": 63813744,
+      "role_combined": 68213744,
+      "borrowed_catalog": 3392000,
+      "borrowed_history": 460800,
+      "role_extra_history": 547200,
+      "catalog_work": 3408928,
+      "catalog_entries": 209984,
+      "history_work": 6289280,
+      "chance_work": 46714880,
+      "parent_work": 33613376,
+      "raw_per_world": 900886,
+      "seed_work": 2925568,
+      "cold": {
+        "work": 20624128,
+        "metadata_bytes": 263344,
+        "numeric_bytes": 15168,
+        "file_bytes": 473600,
+        "lookups": 1600,
+        "reads": 1600,
+        "writes": 1600,
+        "export_rows": 1600,
+        "exports": 1,
+        "codec_work": 13312000,
+        "backing_bytes": 390640
+      },
+      "output_disk_bytes": 993184,
+      "spool_buffer_bytes": 12288,
+      "spool_extra_work": 15890944,
+      "work": 228687632,
+      "entries": 645328,
+      "payload_bits": 62807972,
+      "input_bytes": 4096,
+      "role_headroom": 6786256,
+      "caps": {
+        "work": 500000000,
+        "component": 75000000,
+        "entries": 2000000,
+        "payload_bits": 1073741824,
+        "catalog": 42000000,
+        "history": 42000000,
+        "chance": 110000000,
+        "parent": 115000000
+      },
+      "orbit": {
+        "carrier_work": 4096,
+        "lookup_work": 64,
+        "cursor_work": 288,
+        "cache_entries": 64,
+        "max_carriers_per_world": 8,
+        "own_work": 1163776,
+        "history_work": 460800
+      }
+    },
+    "training": [
+      {
+        "native_sha256": "aaa42b2f9ed9c53b89d034f83194b3e20497ef13f06a035662920c32b7a268c1",
+        "physical_sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b",
+        "canonical_state_sha256": "6461612216c95dfbeac62b42cb43afbe349e5f9f89eb14aaf77d234db8ead962",
+        "policy_sha256": "00499543cc13061d11808c24561e8f2f6fbbb7b1eb461c56d0ac341d2ec47a4d",
+        "epochs": 32,
+        "rows": 800,
+        "slots": 2038,
+        "encounters": 875,
+        "quantized": 320,
+        "final_rows": 789,
+        "final_slots": 2013,
+        "typed_cells": [
+          836,
+          1405,
+          836
+        ],
+        "logical_peak_cells": [
+          840,
+          1409,
+          840
+        ],
+        "append_file_bytes": 84649,
+        "append_write_seeks": 32,
+        "peak_cached_records": 83,
+        "peak_cached_present": 3,
+        "component_work": 24748864,
+        "store_work": 9053624,
+        "quantizer_work": 203208,
+        "cold_work": 10258944,
+        "codec_work": 3366912,
+        "parent_work": 4907451,
+        "output_bytes": 397592,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "physical": {
+          "records_read": 793,
+          "records_written": 793,
+          "fixed_read_bytes": 234728,
+          "compact_read_bytes": 84649,
+          "fixed_append_bytes": 234728,
+          "compact_append_bytes": 84649,
+          "fixed_live_bytes": 233544,
+          "compact_live_bytes": 84093,
+          "compact_sha256": "e9ef291a1fd259c1f3edc13b4c426879ccce8e9d7cf92cac3dc245c26054e65b"
+        },
+        "orbit_actual_own_work": 916160,
+        "orbit_actual_history_work": 230400,
+        "sampled_boards": [
+          [
+            8,
+            11,
+            24,
+            4,
+            2
+          ],
+          [
+            37,
+            47,
+            51,
+            23,
+            14
+          ],
+          [
+            4,
+            11,
+            15,
+            35,
+            7
+          ],
+          [
+            23,
+            24,
+            39,
+            17,
+            9
+          ],
+          [
+            8,
+            37,
+            38,
+            40,
+            50
+          ],
+          [
+            5,
+            17,
+            36,
+            20,
+            51
+          ],
+          [
+            6,
+            18,
+            25,
+            0,
+            17
+          ],
+          [
+            1,
+            4,
+            46,
+            5,
+            43
+          ],
+          [
+            7,
+            17,
+            32,
+            16,
+            44
+          ],
+          [
+            1,
+            35,
+            36,
+            41,
+            51
+          ],
+          [
+            3,
+            42,
+            44,
+            11,
+            32
+          ],
+          [
+            5,
+            37,
+            39,
+            26,
+            24
+          ],
+          [
+            20,
+            45,
+            49,
+            36,
+            6
+          ],
+          [
+            8,
+            13,
+            35,
+            16,
+            29
+          ],
+          [
+            27,
+            34,
+            40,
+            9,
+            16
+          ],
+          [
+            1,
+            13,
+            38,
+            4,
+            31
+          ],
+          [
+            10,
+            16,
+            41,
+            23,
+            24
+          ],
+          [
+            10,
+            38,
+            51,
+            13,
+            48
+          ],
+          [
+            12,
+            16,
+            37,
+            23,
+            46
+          ],
+          [
+            32,
+            35,
+            44,
+            17,
+            19
+          ],
+          [
+            13,
+            31,
+            36,
+            12,
+            29
+          ],
+          [
+            21,
+            25,
+            50,
+            45,
+            36
+          ],
+          [
+            8,
+            34,
+            46,
+            37,
+            33
+          ],
+          [
+            4,
+            7,
+            15,
+            22,
+            35
+          ],
+          [
+            14,
+            32,
+            40,
+            8,
+            29
+          ],
+          [
+            5,
+            27,
+            37,
+            23,
+            38
+          ],
+          [
+            5,
+            16,
+            26,
+            42,
+            23
+          ],
+          [
+            36,
+            50,
+            51,
+            2,
+            43
+          ],
+          [
+            13,
+            27,
+            43,
+            41,
+            0
+          ],
+          [
+            1,
+            12,
+            44,
+            2,
+            24
+          ],
+          [
+            10,
+            28,
+            45,
+            8,
+            6
+          ],
+          [
+            3,
+            16,
+            44,
+            7,
+            41
+          ]
+        ],
+        "private_tickets": [
+          895553,
+          493589,
+          1350903,
+          97433,
+          336405,
+          677077,
+          1095344,
+          901140,
+          1146675,
+          4577,
+          802926,
+          847489,
+          570554,
+          174644,
+          283184,
+          848596,
+          316789,
+          1279714,
+          192639,
+          1383461,
+          452293,
+          1245311,
+          567191,
+          507740,
+          1380357,
+          571967,
+          17498,
+          1202181,
+          1004643,
+          834807,
+          1617923,
+          1279765
+        ],
+        "showdown_signs": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          0,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "reference": {
+          "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+          "epochs": [
+            {
+              "epoch": 1,
+              "raw_sha256": "86bc5b783dc9c2cb7d9be44c25ed9a1550311a75f0332e2796502c0bbc892b0f",
+              "visits": {
+                "rows": 32,
+                "slots": 77,
+                "encounters": 39,
+                "quantized": 14
+              },
+              "writes": 31,
+              "private_ticket": 895553,
+              "board_rank": 13311673,
+              "holding_indices": [
+                731,
+                82
+              ],
+              "board": [
+                8,
+                11,
+                24,
+                4,
+                2
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 2,
+              "raw_sha256": "d2a29a35e1f688d9c740644c577afe3498495a5050865edfa6f04f536ddfe5c9",
+              "visits": {
+                "rows": 7,
+                "slots": 18,
+                "encounters": 8,
+                "quantized": 3
+              },
+              "writes": 7,
+              "private_ticket": 493589,
+              "board_rank": 33797601,
+              "holding_indices": [
+                402,
+                1240
+              ],
+              "board": [
+                37,
+                47,
+                51,
+                23,
+                14
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 3,
+              "raw_sha256": "3258f1c3b3123c6f6750f9f135cb6bb462b7be08888e751eaafde17059f1cb9e",
+              "visits": {
+                "rows": 7,
+                "slots": 18,
+                "encounters": 9,
+                "quantized": 4
+              },
+              "writes": 7,
+              "private_ticket": 1350903,
+              "board_rank": 8499442,
+              "holding_indices": [
+                1102,
+                1006
+              ],
+              "board": [
+                4,
+                11,
+                15,
+                35,
+                7
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 4,
+              "raw_sha256": "2fe595c7f40b7059be1ea80f47c0f087ead25ddaab6142af1d26717785cb3ec9",
+              "visits": {
+                "rows": 15,
+                "slots": 36,
+                "encounters": 17,
+                "quantized": 7
+              },
+              "writes": 15,
+              "private_ticket": 97433,
+              "board_rank": 28480988,
+              "holding_indices": [
+                79,
+                725
+              ],
+              "board": [
+                23,
+                24,
+                39,
+                17,
+                9
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 5,
+              "raw_sha256": "b55ffa348314c4282d1699d55273c8602dcd2432dd556f71a4b3e814093befbf",
+              "visits": {
+                "rows": 83,
+                "slots": 207,
+                "encounters": 86,
+                "quantized": 32
+              },
+              "writes": 82,
+              "private_ticket": 336405,
+              "board_rank": 14505038,
+              "holding_indices": [
+                274,
+                825
+              ],
+              "board": [
+                8,
+                37,
+                38,
+                40,
+                50
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 6,
+              "raw_sha256": "3194c87bbe9b43c85ce35f5a9247a4bc3e8cb2a55642ed7b4fb3438d5618c50c",
+              "visits": {
+                "rows": 16,
+                "slots": 39,
+                "encounters": 18,
+                "quantized": 8
+              },
+              "writes": 16,
+              "private_ticket": 677077,
+              "board_rank": 10564047,
+              "holding_indices": [
+                552,
+                978
+              ],
+              "board": [
+                5,
+                17,
+                36,
+                20,
+                51
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 7,
+              "raw_sha256": "4c84e6f79febeaf8556277467b7410765f8975d8437eb8daa7d20fef30feb5e3",
+              "visits": {
+                "rows": 21,
+                "slots": 57,
+                "encounters": 23,
+                "quantized": 8
+              },
+              "writes": 21,
+              "private_ticket": 1095344,
+              "board_rank": 10543513,
+              "holding_indices": [
+                894,
+                202
+              ],
+              "board": [
+                6,
+                18,
+                25,
+                0,
+                17
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 8,
+              "raw_sha256": "1f5066565d63b77e092a9f85dbed139d990ef5ffa16cdb1694f2f43eaf1b88a2",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 7,
+                "quantized": 3
+              },
+              "writes": 5,
+              "private_ticket": 901140,
+              "board_rank": 2390028,
+              "holding_indices": [
+                735,
+                836
+              ],
+              "board": [
+                1,
+                4,
+                46,
+                5,
+                43
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 9,
+              "raw_sha256": "49b508f81573ac825616ee034765c87fd9aea1d7a8e0889c1d65c48e72c413f5",
+              "visits": {
+                "rows": 17,
+                "slots": 45,
+                "encounters": 18,
+                "quantized": 6
+              },
+              "writes": 17,
+              "private_ticket": 1146675,
+              "board_rank": 12181612,
+              "holding_indices": [
+                936,
+                78
+              ],
+              "board": [
+                7,
+                17,
+                32,
+                16,
+                44
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 10,
+              "raw_sha256": "0c01899d9a40fcb8dd7fcec70635f7777ee1509b5489bfdde8db4c0cc4074ede",
+              "visits": {
+                "rows": 16,
+                "slots": 44,
+                "encounters": 19,
+                "quantized": 8
+              },
+              "writes": 16,
+              "private_ticket": 4577,
+              "board_rank": 1872639,
+              "holding_indices": [
+                3,
+                1003
+              ],
+              "board": [
+                1,
+                35,
+                36,
+                41,
+                51
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 11,
+              "raw_sha256": "f260cf659b605fce332ea55082ddfc1236fd5e7acc3fe01f07a2d72004196b71",
+              "visits": {
+                "rows": 24,
+                "slots": 59,
+                "encounters": 25,
+                "quantized": 8
+              },
+              "writes": 23,
+              "private_ticket": 802926,
+              "board_rank": 7967988,
+              "holding_indices": [
+                655,
+                576
+              ],
+              "board": [
+                3,
+                42,
+                44,
+                11,
+                32
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 12,
+              "raw_sha256": "8d5a8955b8ec16be795ca10633d157f8644cdead5d3b58bdd8cdc456b81ca5a2",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 6,
+                "quantized": 2
+              },
+              "writes": 5,
+              "private_ticket": 847489,
+              "board_rank": 11364298,
+              "holding_indices": [
+                691,
+                1094
+              ],
+              "board": [
+                5,
+                37,
+                39,
+                26,
+                24
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 13,
+              "raw_sha256": "2d4bd780dae81e96c6fff64d0d4c8dea6ed589ccfddec35bd22a1dbb403c0c83",
+              "visits": {
+                "rows": 20,
+                "slots": 48,
+                "encounters": 22,
+                "quantized": 8
+              },
+              "writes": 20,
+              "private_ticket": 570554,
+              "board_rank": 26976890,
+              "holding_indices": [
+                465,
+                1030
+              ],
+              "board": [
+                20,
+                45,
+                49,
+                36,
+                6
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 14,
+              "raw_sha256": "9aaa94f64a947e062519f5c1803a081873a4a71b592e374b42796cd1c9521266",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 7,
+                "quantized": 3
+              },
+              "writes": 5,
+              "private_ticket": 174644,
+              "board_rank": 13476476,
+              "holding_indices": [
+                142,
+                762
+              ],
+              "board": [
+                8,
+                13,
+                35,
+                16,
+                29
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 15,
+              "raw_sha256": "2f8f0c20dd615048a47121956fc718c38315e7b1f2342676886bbb1578bd1de8",
+              "visits": {
+                "rows": 10,
+                "slots": 25,
+                "encounters": 11,
+                "quantized": 4
+              },
+              "writes": 10,
+              "private_ticket": 283184,
+              "board_rank": 30478461,
+              "holding_indices": [
+                231,
+                264
+              ],
+              "board": [
+                27,
+                34,
+                40,
+                9,
+                16
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 16,
+              "raw_sha256": "c8814fdc5be30cd5d58b92506eb5a86b1271332e301cdb6b893f74e04ba9cce6",
+              "visits": {
+                "rows": 7,
+                "slots": 18,
+                "encounters": 9,
+                "quantized": 4
+              },
+              "writes": 7,
+              "private_ticket": 848596,
+              "board_rank": 3055298,
+              "holding_indices": [
+                692,
+                970
+              ],
+              "board": [
+                1,
+                13,
+                38,
+                4,
+                31
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 17,
+              "raw_sha256": "6fc33c9bb928d9c853c525ddba2c24f0f31dba35620d9d67751e9f4ea457032f",
+              "visits": {
+                "rows": 70,
+                "slots": 180,
+                "encounters": 73,
+                "quantized": 26
+              },
+              "writes": 70,
+              "private_ticket": 316789,
+              "board_rank": 16539750,
+              "holding_indices": [
+                258,
+                840
+              ],
+              "board": [
+                10,
+                16,
+                41,
+                23,
+                24
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 18,
+              "raw_sha256": "87d78297392df74b529524f1e2ba57d43140a9dfe2b4b032440a1bc41509ddd4",
+              "visits": {
+                "rows": 14,
+                "slots": 33,
+                "encounters": 16,
+                "quantized": 4
+              },
+              "writes": 12,
+              "private_ticket": 1279714,
+              "board_rank": 18751169,
+              "holding_indices": [
+                1044,
+                856
+              ],
+              "board": [
+                10,
+                38,
+                51,
+                13,
+                48
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 19,
+              "raw_sha256": "5a5d4f583f788fefa6c17b2a5a3481a76bd9b7387d0a75a8c2d13c210c74f589",
+              "visits": {
+                "rows": 19,
+                "slots": 50,
+                "encounters": 21,
+                "quantized": 8
+              },
+              "writes": 19,
+              "private_ticket": 192639,
+              "board_rank": 16405130,
+              "holding_indices": [
+                157,
+                372
+              ],
+              "board": [
+                12,
+                16,
+                37,
+                23,
+                46
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 20,
+              "raw_sha256": "821a470cc816c6d8b739f0110f4c76272719ba5ed9c209af947694fb635157be",
+              "visits": {
+                "rows": 25,
+                "slots": 62,
+                "encounters": 27,
+                "quantized": 10
+              },
+              "writes": 25,
+              "private_ticket": 1383461,
+              "board_rank": 32706361,
+              "holding_indices": [
+                1129,
+                455
+              ],
+              "board": [
+                32,
+                35,
+                44,
+                17,
+                19
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 21,
+              "raw_sha256": "f0e6aa1a3d2837abb6b4932ef172b534572c34cccaf763d8873bdb9a9f5fe046",
+              "visits": {
+                "rows": 46,
+                "slots": 129,
+                "encounters": 51,
+                "quantized": 17
+              },
+              "writes": 46,
+              "private_ticket": 452293,
+              "board_rank": 19778685,
+              "holding_indices": [
+                369,
+                279
+              ],
+              "board": [
+                13,
+                31,
+                36,
+                12,
+                29
+              ],
+              "showdown_sign": 0
+            },
+            {
+              "epoch": 22,
+              "raw_sha256": "0b7117f395eb10af8daced49fbdaca10f09c829b095f07b92d9a6737093710df",
+              "visits": {
+                "rows": 22,
+                "slots": 59,
+                "encounters": 23,
+                "quantized": 7
+              },
+              "writes": 22,
+              "private_ticket": 1245311,
+              "board_rank": 27951427,
+              "holding_indices": [
+                1016,
+                746
+              ],
+              "board": [
+                21,
+                25,
+                50,
+                45,
+                36
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 23,
+              "raw_sha256": "c80f4ebf53a734895bcfab4a59b547068e27d53d90fb7cd472de1bdf726a502f",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 6,
+                "quantized": 2
+              },
+              "writes": 5,
+              "private_ticket": 567191,
+              "board_rank": 14437617,
+              "holding_indices": [
+                463,
+                17
+              ],
+              "board": [
+                8,
+                34,
+                46,
+                37,
+                33
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 24,
+              "raw_sha256": "dcd013a7f40f16f143407b71c628517829fb14d118c0baa529f05cf51e4d7198",
+              "visits": {
+                "rows": 23,
+                "slots": 53,
+                "encounters": 25,
+                "quantized": 7
+              },
+              "writes": 21,
+              "private_ticket": 507740,
+              "board_rank": 8197977,
+              "holding_indices": [
+                414,
+                655
+              ],
+              "board": [
+                4,
+                7,
+                15,
+                22,
+                35
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 25,
+              "raw_sha256": "7a53dfa911a92ec6a0f1227ecc56d0475a94e70f403e649b092af2a36335e306",
+              "visits": {
+                "rows": 62,
+                "slots": 155,
+                "encounters": 65,
+                "quantized": 25
+              },
+              "writes": 62,
+              "private_ticket": 1380357,
+              "board_rank": 23154498,
+              "holding_indices": [
+                1126,
+                1065
+              ],
+              "board": [
+                14,
+                32,
+                40,
+                8,
+                29
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 26,
+              "raw_sha256": "b323b9b64d92b29734e2dae3e8b6595d663d80d4cb343ac11bea442970db66bf",
+              "visits": {
+                "rows": 15,
+                "slots": 38,
+                "encounters": 17,
+                "quantized": 6
+              },
+              "writes": 15,
+              "private_ticket": 571967,
+              "board_rank": 11031491,
+              "holding_indices": [
+                466,
+                1218
+              ],
+              "board": [
+                5,
+                27,
+                37,
+                23,
+                38
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 27,
+              "raw_sha256": "e05ef8a02f096062912bc407c2d411f04db50feed806da70f13a7a3ebd3d5dd1",
+              "visits": {
+                "rows": 25,
+                "slots": 63,
+                "encounters": 26,
+                "quantized": 8
+              },
+              "writes": 25,
+              "private_ticket": 17498,
+              "board_rank": 8652178,
+              "holding_indices": [
+                14,
+                407
+              ],
+              "board": [
+                5,
+                16,
+                26,
+                42,
+                23
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 28,
+              "raw_sha256": "54cc1237befb53d178e18da23c32a16bb9bab441fcfc05c4bacc124fd047911f",
+              "visits": {
+                "rows": 49,
+                "slots": 131,
+                "encounters": 52,
+                "quantized": 18
+              },
+              "writes": 49,
+              "private_ticket": 1202181,
+              "board_rank": 33343325,
+              "holding_indices": [
+                981,
+                476
+              ],
+              "board": [
+                36,
+                50,
+                51,
+                2,
+                43
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 29,
+              "raw_sha256": "0fc771654465fe248e390c0589d3732b1d2dd6c3b55eb58647c8771f336c7304",
+              "visits": {
+                "rows": 57,
+                "slots": 145,
+                "encounters": 61,
+                "quantized": 25
+              },
+              "writes": 57,
+              "private_ticket": 1004643,
+              "board_rank": 20815388,
+              "holding_indices": [
+                820,
+                149
+              ],
+              "board": [
+                13,
+                27,
+                43,
+                41,
+                0
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 30,
+              "raw_sha256": "087401e9607500279aabe866412be7b108fbd77723e02d66f5d0dff9a71c91c9",
+              "visits": {
+                "rows": 47,
+                "slots": 120,
+                "encounters": 54,
+                "quantized": 21
+              },
+              "writes": 47,
+              "private_ticket": 834807,
+              "board_rank": 2995803,
+              "holding_indices": [
+                681,
+                610
+              ],
+              "board": [
+                1,
+                12,
+                44,
+                2,
+                24
+              ],
+              "showdown_sign": 0
+            },
+            {
+              "epoch": 31,
+              "raw_sha256": "4328f2f096afce97d97250fba348ee417fe876d0d928ae350c3113d22eccaef8",
+              "visits": {
+                "rows": 13,
+                "slots": 31,
+                "encounters": 14,
+                "quantized": 5
+              },
+              "writes": 13,
+              "private_ticket": 1617923,
+              "board_rank": 18477718,
+              "holding_indices": [
+                1320,
+                973
+              ],
+              "board": [
+                10,
+                28,
+                45,
+                8,
+                6
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 32,
+              "raw_sha256": "d31cae7c910b1b6608a4d024d0f42c98b15d5db8b7569314ba2b4ad4fe94aec2",
+              "visits": {
+                "rows": 18,
+                "slots": 46,
+                "encounters": 20,
+                "quantized": 9
+              },
+              "writes": 18,
+              "private_ticket": 1279765,
+              "board_rank": 7088700,
+              "holding_indices": [
+                1044,
+                910
+              ],
+              "board": [
+                3,
+                16,
+                44,
+                7,
+                41
+              ],
+              "showdown_sign": 1
+            }
+          ],
+          "totals": {
+            "encounters": 875,
+            "rows": 800,
+            "slots": 2038,
+            "quantized": 320
+          },
+          "first_quota_excess": null,
+          "final_rows": 789,
+          "final_slots": 2013,
+          "policy_sha256": "00499543cc13061d11808c24561e8f2f6fbbb7b1eb461c56d0ac341d2ec47a4d",
+          "append_sha256": "2204fea0e7156e26618212c93939106c6b03d53916bdbe2cf80f1c98a7404242",
+          "append_bytes": 234728,
+          "max_observed_widths": {
+            "regret_bits": 368,
+            "average_bits": 53
+          },
+          "seed_blocks": 169,
+          "seed_action_words": 548,
+          "reference_receipt": {
+            "limits": {
+              "work": 16000000,
+              "entries": 600000,
+              "integer_bits": 4096,
+              "created_bits": 661672480
+            },
+            "work": 762595,
+            "entries": 8,
+            "created_bits": 31277837,
+            "max_forecast_bits": 1408,
+            "counters": {
+              "fraction_operations": 19555,
+              "literal_role_visits": 208768,
+              "ticket_cdf": 45312,
+              "proof9_role_state": 488960
+            }
+          }
+        },
+        "pinned_prospective_trajectory_parity": true,
+        "quotient_observed_physical_keys": 799,
+        "quotient_observed_canonical_keys": 796,
+        "physical_address_domain": 6,
+        "physical_chance_unchanged": true,
+        "physical_to_orbit_sha256": "168047978bde88b299f5e17c9b1d39e5725fff4d933dfbaff261da4d5a2f0f78",
+        "quotient_trace_coalescence": {
+          "0": {
+            "physical": 164,
+            "orbit": 161,
+            "coalesced": 3
+          },
+          "3": {
+            "physical": 229,
+            "orbit": 229,
+            "coalesced": 0
+          },
+          "4": {
+            "physical": 234,
+            "orbit": 234,
+            "coalesced": 0
+          },
+          "5": {
+            "physical": 172,
+            "orbit": 172,
+            "coalesced": 0
+          }
+        },
+        "observation_key_lookups": 800,
+        "canonical_carrier_evaluations": 210,
+        "peak_carrier_cache_entries": 8
+      },
+      {
+        "native_sha256": "d29a9e50fb289e1645ee6709c55ecb2bf07ead09cea777f1a06e9d3afd07d167",
+        "physical_sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422",
+        "canonical_state_sha256": "e177e7818b520a0c8dbb50210b61801b89b28991aea6222e0c50dcbdb7d7cb24",
+        "policy_sha256": "166d961f42b077cf9471ebae1511497883dcd16710fa9884475b4419b9e722f6",
+        "epochs": 32,
+        "rows": 814,
+        "slots": 2130,
+        "encounters": 898,
+        "quantized": 325,
+        "final_rows": 790,
+        "final_slots": 2068,
+        "typed_cells": [
+          854,
+          1459,
+          854
+        ],
+        "logical_peak_cells": [
+          854,
+          1459,
+          854
+        ],
+        "append_file_bytes": 88170,
+        "append_write_seeks": 32,
+        "peak_cached_records": 66,
+        "peak_cached_present": 3,
+        "component_work": 25318580,
+        "store_work": 9316964,
+        "quantizer_work": 207696,
+        "cold_work": 10468480,
+        "codec_work": 3503872,
+        "parent_work": 5001837,
+        "output_bytes": 409792,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "physical": {
+          "records_read": 810,
+          "records_written": 810,
+          "fixed_read_bytes": 239760,
+          "compact_read_bytes": 88170,
+          "fixed_append_bytes": 239760,
+          "compact_append_bytes": 88170,
+          "fixed_live_bytes": 233840,
+          "compact_live_bytes": 85566,
+          "compact_sha256": "0d0aa9d0b3342a509e7705cccd253726fb80e52408373369940a8f6f0f3b1422"
+        },
+        "orbit_actual_own_work": 925824,
+        "orbit_actual_history_work": 234432,
+        "sampled_boards": [
+          [
+            22,
+            27,
+            51,
+            39,
+            1
+          ],
+          [
+            16,
+            25,
+            42,
+            47,
+            10
+          ],
+          [
+            6,
+            31,
+            49,
+            20,
+            30
+          ],
+          [
+            26,
+            33,
+            35,
+            31,
+            32
+          ],
+          [
+            1,
+            47,
+            49,
+            20,
+            7
+          ],
+          [
+            3,
+            28,
+            47,
+            14,
+            1
+          ],
+          [
+            1,
+            18,
+            29,
+            36,
+            23
+          ],
+          [
+            12,
+            36,
+            40,
+            6,
+            10
+          ],
+          [
+            1,
+            21,
+            34,
+            23,
+            20
+          ],
+          [
+            41,
+            49,
+            50,
+            11,
+            40
+          ],
+          [
+            12,
+            14,
+            40,
+            28,
+            8
+          ],
+          [
+            22,
+            27,
+            29,
+            28,
+            25
+          ],
+          [
+            12,
+            24,
+            42,
+            10,
+            37
+          ],
+          [
+            5,
+            8,
+            43,
+            47,
+            36
+          ],
+          [
+            8,
+            16,
+            28,
+            38,
+            11
+          ],
+          [
+            18,
+            37,
+            51,
+            32,
+            14
+          ],
+          [
+            8,
+            30,
+            31,
+            36,
+            49
+          ],
+          [
+            4,
+            9,
+            25,
+            34,
+            30
+          ],
+          [
+            2,
+            13,
+            34,
+            29,
+            8
+          ],
+          [
+            9,
+            15,
+            26,
+            25,
+            48
+          ],
+          [
+            0,
+            1,
+            29,
+            4,
+            25
+          ],
+          [
+            13,
+            49,
+            50,
+            14,
+            26
+          ],
+          [
+            12,
+            30,
+            31,
+            28,
+            21
+          ],
+          [
+            13,
+            15,
+            46,
+            25,
+            9
+          ],
+          [
+            36,
+            40,
+            48,
+            34,
+            19
+          ],
+          [
+            8,
+            16,
+            33,
+            38,
+            22
+          ],
+          [
+            18,
+            34,
+            44,
+            40,
+            31
+          ],
+          [
+            46,
+            47,
+            50,
+            31,
+            21
+          ],
+          [
+            30,
+            46,
+            51,
+            35,
+            8
+          ],
+          [
+            12,
+            27,
+            42,
+            39,
+            49
+          ],
+          [
+            17,
+            26,
+            36,
+            5,
+            18
+          ],
+          [
+            1,
+            12,
+            18,
+            40,
+            7
+          ]
+        ],
+        "private_tickets": [
+          931188,
+          673838,
+          293288,
+          620467,
+          961585,
+          353634,
+          1535619,
+          1126559,
+          1315809,
+          1406109,
+          1252041,
+          1080639,
+          54709,
+          1382793,
+          955344,
+          337864,
+          296193,
+          979226,
+          337316,
+          1549398,
+          241890,
+          1121589,
+          847041,
+          1007445,
+          549001,
+          738789,
+          1312782,
+          223461,
+          1119217,
+          178990,
+          992414,
+          211136
+        ],
+        "showdown_signs": [
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "reference": {
+          "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "epochs": [
+            {
+              "epoch": 1,
+              "raw_sha256": "4e25610c44c2fe61000f6f762e4aaf804fe451329b8c5720ab724e3c1a69445b",
+              "visits": {
+                "rows": 58,
+                "slots": 146,
+                "encounters": 62,
+                "quantized": 20
+              },
+              "writes": 57,
+              "private_ticket": 931188,
+              "board_rank": 27996761,
+              "holding_indices": [
+                760,
+                196
+              ],
+              "board": [
+                22,
+                27,
+                51,
+                39,
+                1
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 2,
+              "raw_sha256": "845b8bb978774f03bd137cdb54d7ff38c5c4a08746265b7b24870ceae50ea565",
+              "visits": {
+                "rows": 13,
+                "slots": 33,
+                "encounters": 15,
+                "quantized": 7
+              },
+              "writes": 13,
+              "private_ticket": 673838,
+              "board_rank": 22833149,
+              "holding_indices": [
+                550,
+                92
+              ],
+              "board": [
+                16,
+                25,
+                42,
+                47,
+                10
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 3,
+              "raw_sha256": "9a4134b6c0700ca8d1cf02f9a202d131f11dcc687759b54af0c120d14c6ba0b9",
+              "visits": {
+                "rows": 18,
+                "slots": 54,
+                "encounters": 19,
+                "quantized": 6
+              },
+              "writes": 18,
+              "private_ticket": 293288,
+              "board_rank": 11207574,
+              "holding_indices": [
+                239,
+                575
+              ],
+              "board": [
+                6,
+                31,
+                49,
+                20,
+                30
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 4,
+              "raw_sha256": "39698cbdcd6ace9285a7814ec2474dc235d86ea92837c3a8c9ad8fc79344a9ad",
+              "visits": {
+                "rows": 8,
+                "slots": 22,
+                "encounters": 10,
+                "quantized": 4
+              },
+              "writes": 8,
+              "private_ticket": 620467,
+              "board_rank": 29938815,
+              "holding_indices": [
+                506,
+                718
+              ],
+              "board": [
+                26,
+                33,
+                35,
+                31,
+                32
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 5,
+              "raw_sha256": "3ebfa5b398519c55b2a380d0a2995fdb96bf2708fa6d7ebde78ef62f6b865423",
+              "visits": {
+                "rows": 7,
+                "slots": 18,
+                "encounters": 8,
+                "quantized": 3
+              },
+              "writes": 7,
+              "private_ticket": 961585,
+              "board_rank": 4178598,
+              "holding_indices": [
+                784,
+                1286
+              ],
+              "board": [
+                1,
+                47,
+                49,
+                20,
+                7
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 6,
+              "raw_sha256": "d0cea08352231137fd8feb5833754e7ea97b76c74bea0a4a0c59c52084a037db",
+              "visits": {
+                "rows": 59,
+                "slots": 157,
+                "encounters": 62,
+                "quantized": 21
+              },
+              "writes": 59,
+              "private_ticket": 353634,
+              "board_rank": 7599769,
+              "holding_indices": [
+                288,
+                906
+              ],
+              "board": [
+                3,
+                28,
+                47,
+                14,
+                1
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 7,
+              "raw_sha256": "c3d2e7457d778d0d58591ecb2b7c86d7afaf3109d834e6209d1e34014c0a6f4d",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 6,
+                "quantized": 2
+              },
+              "writes": 5,
+              "private_ticket": 1535619,
+              "board_rank": 3290208,
+              "holding_indices": [
+                1253,
+                728
+              ],
+              "board": [
+                1,
+                18,
+                29,
+                36,
+                23
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 8,
+              "raw_sha256": "11d71cccecface5e6e962e6fcc238321b0c612e607fed66cce7e029babe4bd05",
+              "visits": {
+                "rows": 22,
+                "slots": 54,
+                "encounters": 27,
+                "quantized": 11
+              },
+              "writes": 22,
+              "private_ticket": 1126559,
+              "board_rank": 21113013,
+              "holding_indices": [
+                919,
+                823
+              ],
+              "board": [
+                12,
+                36,
+                40,
+                6,
+                10
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 9,
+              "raw_sha256": "8c91bd6094d42d824ca84e238362a89f98d25708ba59eb348e26407cae0ab384",
+              "visits": {
+                "rows": 27,
+                "slots": 70,
+                "encounters": 30,
+                "quantized": 11
+              },
+              "writes": 27,
+              "private_ticket": 1315809,
+              "board_rank": 3406453,
+              "holding_indices": [
+                1074,
+                165
+              ],
+              "board": [
+                1,
+                21,
+                34,
+                23,
+                20
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 10,
+              "raw_sha256": "ad30be91a92c12fbf783701b33dffaecef609a955c2f6009d34b4c0bae0db2f3",
+              "visits": {
+                "rows": 17,
+                "slots": 45,
+                "encounters": 21,
+                "quantized": 8
+              },
+              "writes": 17,
+              "private_ticket": 1406109,
+              "board_rank": 34133741,
+              "holding_indices": [
+                1147,
+                1094
+              ],
+              "board": [
+                41,
+                49,
+                50,
+                11,
+                40
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 11,
+              "raw_sha256": "01a27ea075311e5d8c2827594534ff823bc36b53c362bf513cab1a8d43e0fd7d",
+              "visits": {
+                "rows": 40,
+                "slots": 110,
+                "encounters": 43,
+                "quantized": 16
+              },
+              "writes": 40,
+              "private_ticket": 1252041,
+              "board_rank": 18979363,
+              "holding_indices": [
+                1022,
+                94
+              ],
+              "board": [
+                12,
+                14,
+                40,
+                28,
+                8
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 12,
+              "raw_sha256": "199571b6a64c91a1da793f982de0e1593ffb83083c67980d2ef84069958dfc90",
+              "visits": {
+                "rows": 11,
+                "slots": 28,
+                "encounters": 13,
+                "quantized": 6
+              },
+              "writes": 11,
+              "private_ticket": 1080639,
+              "board_rank": 27956698,
+              "holding_indices": [
+                882,
+                197
+              ],
+              "board": [
+                22,
+                27,
+                29,
+                28,
+                25
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 13,
+              "raw_sha256": "fde0eb8556ae52b0709113869a60647e5a4206099c91106902346110f1514201",
+              "visits": {
+                "rows": 20,
+                "slots": 55,
+                "encounters": 22,
+                "quantized": 7
+              },
+              "writes": 20,
+              "private_ticket": 54709,
+              "board_rank": 19497488,
+              "holding_indices": [
+                44,
+                880
+              ],
+              "board": [
+                12,
+                24,
+                42,
+                10,
+                37
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 14,
+              "raw_sha256": "ef303740a74890249a7a4fadda6a58f1c3d50421a6647d2319084e10a2ad5af0",
+              "visits": {
+                "rows": 13,
+                "slots": 35,
+                "encounters": 15,
+                "quantized": 6
+              },
+              "writes": 13,
+              "private_ticket": 1382793,
+              "board_rank": 10036476,
+              "holding_indices": [
+                1128,
+                1049
+              ],
+              "board": [
+                5,
+                8,
+                43,
+                47,
+                36
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 15,
+              "raw_sha256": "a845f141bfa92f9cf6a5a82f4a35b627bbc3893d1da1f4a048282208edea0127",
+              "visits": {
+                "rows": 40,
+                "slots": 121,
+                "encounters": 43,
+                "quantized": 13
+              },
+              "writes": 40,
+              "private_ticket": 955344,
+              "board_rank": 15189998,
+              "holding_indices": [
+                779,
+                1152
+              ],
+              "board": [
+                8,
+                16,
+                28,
+                38,
+                11
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 16,
+              "raw_sha256": "693df374b33e312fbb969048dff99ef3659ed19c9f22c5087b7d903c162fc425",
+              "visits": {
+                "rows": 32,
+                "slots": 82,
+                "encounters": 35,
+                "quantized": 13
+              },
+              "writes": 32,
+              "private_ticket": 337864,
+              "board_rank": 26052149,
+              "holding_indices": [
+                275,
+                1068
+              ],
+              "board": [
+                18,
+                37,
+                51,
+                32,
+                14
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 17,
+              "raw_sha256": "2481f754a6f9fd0094c9540466a0a5b66062834a0fa86bb8200258b3e1d3c5b2",
+              "visits": {
+                "rows": 14,
+                "slots": 35,
+                "encounters": 16,
+                "quantized": 6
+              },
+              "writes": 14,
+              "private_ticket": 296193,
+              "board_rank": 14308885,
+              "holding_indices": [
+                241,
+                1045
+              ],
+              "board": [
+                8,
+                30,
+                31,
+                36,
+                49
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 18,
+              "raw_sha256": "414ac9bc55bab3932c7a1a56129e708f54e2e2259615d633889a3a984294ca49",
+              "visits": {
+                "rows": 54,
+                "slots": 135,
+                "encounters": 59,
+                "quantized": 20
+              },
+              "writes": 53,
+              "private_ticket": 979226,
+              "board_rank": 8366711,
+              "holding_indices": [
+                799,
+                471
+              ],
+              "board": [
+                4,
+                9,
+                25,
+                34,
+                30
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 19,
+              "raw_sha256": "656426f29b3fec4956112ea52eb800e6ac1195e7a68f51c42528be7fe9547e25",
+              "visits": {
+                "rows": 44,
+                "slots": 105,
+                "encounters": 46,
+                "quantized": 18
+              },
+              "writes": 44,
+              "private_ticket": 337316,
+              "board_rank": 4871906,
+              "holding_indices": [
+                275,
+                502
+              ],
+              "board": [
+                2,
+                13,
+                34,
+                29,
+                8
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 20,
+              "raw_sha256": "49536bd5edb3ca8bfeb9b52f6cac317fce1056f496c7d288fd33e534d8f793b7",
+              "visits": {
+                "rows": 66,
+                "slots": 174,
+                "encounters": 69,
+                "quantized": 25
+              },
+              "writes": 66,
+              "private_ticket": 1549398,
+              "board_rank": 16518212,
+              "holding_indices": [
+                1264,
+                1054
+              ],
+              "board": [
+                9,
+                15,
+                26,
+                25,
+                48
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 21,
+              "raw_sha256": "afb2245cb080230acafec9846d757e58603739e0bc1f7dfb3bc0632e1e1154de",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 6,
+                "quantized": 2
+              },
+              "writes": 5,
+              "private_ticket": 241890,
+              "board_rank": 47583,
+              "holding_indices": [
+                197,
+                629
+              ],
+              "board": [
+                0,
+                1,
+                29,
+                4,
+                25
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 22,
+              "raw_sha256": "e42593b7f718fa178a88730f474bcdf27f618820b2b595bfcd8715fb9fb7b3c8",
+              "visits": {
+                "rows": 22,
+                "slots": 60,
+                "encounters": 25,
+                "quantized": 10
+              },
+              "writes": 22,
+              "private_ticket": 1121589,
+              "board_rank": 22392414,
+              "holding_indices": [
+                915,
+                749
+              ],
+              "board": [
+                13,
+                49,
+                50,
+                14,
+                26
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 23,
+              "raw_sha256": "237e57ee1ced86be21431e7db48c97b99da8bd135dbc6b8dc06ab19cd83fd485",
+              "visits": {
+                "rows": 28,
+                "slots": 67,
+                "encounters": 34,
+                "quantized": 13
+              },
+              "writes": 28,
+              "private_ticket": 847041,
+              "board_rank": 20872254,
+              "holding_indices": [
+                691,
+                593
+              ],
+              "board": [
+                12,
+                30,
+                31,
+                28,
+                21
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 24,
+              "raw_sha256": "ad41ebbff5e6c62762be67a300dcda316526bd7375072537cfd25fd18dda420c",
+              "visits": {
+                "rows": 14,
+                "slots": 33,
+                "encounters": 15,
+                "quantized": 3
+              },
+              "writes": 12,
+              "private_ticket": 1007445,
+              "board_rank": 20230549,
+              "holding_indices": [
+                822,
+                518
+              ],
+              "board": [
+                13,
+                15,
+                46,
+                25,
+                9
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 25,
+              "raw_sha256": "728a7c8c23f3a45c6b3a5694eeb1c4395e16a9d89d957385e4ece76dafaf7350",
+              "visits": {
+                "rows": 19,
+                "slots": 45,
+                "encounters": 21,
+                "quantized": 9
+              },
+              "writes": 19,
+              "private_ticket": 549001,
+              "board_rank": 33229740,
+              "holding_indices": [
+                448,
+                210
+              ],
+              "board": [
+                36,
+                40,
+                48,
+                34,
+                19
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 26,
+              "raw_sha256": "007704db8e33804a3aebb92d62b889a2b51e7da067a562c1579597d24d1e0153",
+              "visits": {
+                "rows": 62,
+                "slots": 165,
+                "encounters": 67,
+                "quantized": 24
+              },
+              "writes": 62,
+              "private_ticket": 738789,
+              "board_rank": 13602001,
+              "holding_indices": [
+                603,
+                119
+              ],
+              "board": [
+                8,
+                16,
+                33,
+                38,
+                22
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 27,
+              "raw_sha256": "77f810c71b51d3b3e92964f7a1db9613599f581bdd4282d2e16fae30da572e63",
+              "visits": {
+                "rows": 31,
+                "slots": 84,
+                "encounters": 34,
+                "quantized": 13
+              },
+              "writes": 31,
+              "private_ticket": 1312782,
+              "board_rank": 26790968,
+              "holding_indices": [
+                1071,
+                848
+              ],
+              "board": [
+                18,
+                34,
+                44,
+                40,
+                31
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 28,
+              "raw_sha256": "5d78340bfa5ef197625c2858bbfb79b305ad5732e2a9cdf4a46ac04f376d1e58",
+              "visits": {
+                "rows": 8,
+                "slots": 22,
+                "encounters": 10,
+                "quantized": 4
+              },
+              "writes": 8,
+              "private_ticket": 223461,
+              "board_rank": 34211735,
+              "holding_indices": [
+                182,
+                574
+              ],
+              "board": [
+                46,
+                47,
+                50,
+                31,
+                21
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 29,
+              "raw_sha256": "47441f983e376c502ce12b44b1f3ee927f76e1268914ae3b87b88d1473ed9226",
+              "visits": {
+                "rows": 15,
+                "slots": 37,
+                "encounters": 17,
+                "quantized": 6
+              },
+              "writes": 15,
+              "private_ticket": 1119217,
+              "board_rank": 31968472,
+              "holding_indices": [
+                913,
+                833
+              ],
+              "board": [
+                30,
+                46,
+                51,
+                35,
+                8
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 30,
+              "raw_sha256": "1e8cf105bb30207b28cbe8699603e36e21c91980074215b52896a6d0101afdbf",
+              "visits": {
+                "rows": 15,
+                "slots": 41,
+                "encounters": 17,
+                "quantized": 6
+              },
+              "writes": 15,
+              "private_ticket": 178990,
+              "board_rank": 18389841,
+              "holding_indices": [
+                146,
+                193
+              ],
+              "board": [
+                12,
+                27,
+                42,
+                39,
+                49
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 31,
+              "raw_sha256": "c815c60f529df1c1546f275d089684510a30799fef4245389967c518abc6cf2c",
+              "visits": {
+                "rows": 22,
+                "slots": 58,
+                "encounters": 24,
+                "quantized": 9
+              },
+              "writes": 22,
+              "private_ticket": 992414,
+              "board_rank": 24768011,
+              "holding_indices": [
+                810,
+                171
+              ],
+              "board": [
+                17,
+                26,
+                36,
+                5,
+                18
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 32,
+              "raw_sha256": "816c9ccc90ed90ff7b3249339dec9f3ec7fdf36e0dac6d4fc3220e9959041a85",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 7,
+                "quantized": 3
+              },
+              "writes": 5,
+              "private_ticket": 211136,
+              "board_rank": 2809141,
+              "holding_indices": [
+                172,
+                497
+              ],
+              "board": [
+                1,
+                12,
+                18,
+                40,
+                7
+              ],
+              "showdown_sign": -1
+            }
+          ],
+          "totals": {
+            "encounters": 898,
+            "rows": 814,
+            "slots": 2130,
+            "quantized": 325
+          },
+          "first_quota_excess": null,
+          "final_rows": 790,
+          "final_slots": 2068,
+          "policy_sha256": "166d961f42b077cf9471ebae1511497883dcd16710fa9884475b4419b9e722f6",
+          "append_sha256": "042c6fad84b340c791ed385abb6d5376dfb722a16d0a181a1ac6c596facd4647",
+          "append_bytes": 239760,
+          "max_observed_widths": {
+            "regret_bits": 369,
+            "average_bits": 53
+          },
+          "seed_blocks": 169,
+          "seed_action_words": 569,
+          "reference_receipt": {
+            "limits": {
+              "work": 16000000,
+              "entries": 600000,
+              "integer_bits": 4096,
+              "created_bits": 661672480
+            },
+            "work": 807637,
+            "entries": 8,
+            "created_bits": 31572439,
+            "max_forecast_bits": 1408,
+            "counters": {
+              "fraction_operations": 20341,
+              "literal_role_visits": 214528,
+              "ticket_cdf": 48224,
+              "proof9_role_state": 524544
+            }
+          }
+        },
+        "pinned_prospective_trajectory_parity": true,
+        "quotient_observed_physical_keys": 812,
+        "quotient_observed_canonical_keys": 794,
+        "physical_address_domain": 6,
+        "physical_chance_unchanged": true,
+        "physical_to_orbit_sha256": "c5e998c780b874aa54fd3a3ac165df771af9bf2185f0e9a7c26923e6e67e2a8f",
+        "quotient_trace_coalescence": {
+          "0": {
+            "physical": 160,
+            "orbit": 142,
+            "coalesced": 18
+          },
+          "3": {
+            "physical": 241,
+            "orbit": 241,
+            "coalesced": 0
+          },
+          "4": {
+            "physical": 226,
+            "orbit": 226,
+            "coalesced": 0
+          },
+          "5": {
+            "physical": 185,
+            "orbit": 185,
+            "coalesced": 0
+          }
+        },
+        "observation_key_lookups": 814,
+        "canonical_carrier_evaluations": 212,
+        "peak_carrier_cache_entries": 8
+      },
+      {
+        "native_sha256": "7ca04eedf9429ef975d4b9087a5bce2da0bd401b05e77770835e0062d82005d3",
+        "physical_sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e",
+        "canonical_state_sha256": "6ac8d58a140857f015c6c77b8b548798058fb7247e068b3db5cd0d2c77fc8f54",
+        "policy_sha256": "494b9ff5507b3f95c33615973f753261fa20679444baaa2df3820259041dc78b",
+        "epochs": 32,
+        "rows": 1010,
+        "slots": 2620,
+        "encounters": 1111,
+        "quantized": 393,
+        "final_rows": 992,
+        "final_slots": 2578,
+        "typed_cells": [
+          1040,
+          1840,
+          1040
+        ],
+        "logical_peak_cells": [
+          1040,
+          1840,
+          1040
+        ],
+        "append_file_bytes": 107009,
+        "append_write_seeks": 32,
+        "peak_cached_records": 90,
+        "peak_cached_present": 3,
+        "component_work": 31112208,
+        "store_work": 11441680,
+        "quantizer_work": 248384,
+        "cold_work": 12938752,
+        "codec_work": 4266240,
+        "parent_work": 5718252,
+        "output_bytes": 504160,
+        "quality_evaluated": false,
+        "quality_gate": null,
+        "physical": {
+          "records_read": 1001,
+          "records_written": 1001,
+          "fixed_read_bytes": 296296,
+          "compact_read_bytes": 107009,
+          "fixed_append_bytes": 296296,
+          "compact_append_bytes": 107009,
+          "fixed_live_bytes": 293632,
+          "compact_live_bytes": 105696,
+          "compact_sha256": "c8fba126ade4d880a3ce2f82be9ec84a2db7bb472e59899ea647860ca5c5930e"
+        },
+        "orbit_actual_own_work": 1037760,
+        "orbit_actual_history_work": 290880,
+        "sampled_boards": [
+          [
+            4,
+            6,
+            7,
+            0,
+            10
+          ],
+          [
+            1,
+            8,
+            38,
+            50,
+            47
+          ],
+          [
+            17,
+            19,
+            28,
+            42,
+            33
+          ],
+          [
+            13,
+            44,
+            50,
+            8,
+            30
+          ],
+          [
+            0,
+            14,
+            42,
+            13,
+            7
+          ],
+          [
+            12,
+            19,
+            36,
+            18,
+            22
+          ],
+          [
+            7,
+            18,
+            50,
+            20,
+            33
+          ],
+          [
+            8,
+            14,
+            38,
+            33,
+            2
+          ],
+          [
+            9,
+            29,
+            34,
+            0,
+            38
+          ],
+          [
+            16,
+            22,
+            42,
+            3,
+            12
+          ],
+          [
+            2,
+            6,
+            13,
+            39,
+            49
+          ],
+          [
+            24,
+            28,
+            40,
+            12,
+            4
+          ],
+          [
+            1,
+            24,
+            44,
+            25,
+            26
+          ],
+          [
+            27,
+            40,
+            45,
+            32,
+            18
+          ],
+          [
+            9,
+            25,
+            32,
+            36,
+            19
+          ],
+          [
+            1,
+            14,
+            17,
+            51,
+            35
+          ],
+          [
+            4,
+            18,
+            39,
+            40,
+            48
+          ],
+          [
+            34,
+            37,
+            42,
+            6,
+            40
+          ],
+          [
+            7,
+            36,
+            50,
+            39,
+            15
+          ],
+          [
+            1,
+            25,
+            29,
+            42,
+            33
+          ],
+          [
+            11,
+            47,
+            50,
+            39,
+            18
+          ],
+          [
+            18,
+            36,
+            46,
+            43,
+            10
+          ],
+          [
+            5,
+            33,
+            41,
+            23,
+            44
+          ],
+          [
+            29,
+            46,
+            51,
+            33,
+            19
+          ],
+          [
+            4,
+            9,
+            25,
+            43,
+            44
+          ],
+          [
+            26,
+            35,
+            40,
+            51,
+            50
+          ],
+          [
+            21,
+            23,
+            41,
+            40,
+            22
+          ],
+          [
+            2,
+            25,
+            41,
+            5,
+            35
+          ],
+          [
+            18,
+            20,
+            49,
+            48,
+            0
+          ],
+          [
+            2,
+            18,
+            28,
+            37,
+            26
+          ],
+          [
+            17,
+            36,
+            49,
+            8,
+            40
+          ],
+          [
+            23,
+            41,
+            48,
+            18,
+            14
+          ]
+        ],
+        "private_tickets": [
+          666819,
+          1257616,
+          351761,
+          384148,
+          1136369,
+          1335770,
+          932636,
+          262786,
+          291003,
+          1599516,
+          629214,
+          998714,
+          940706,
+          1332143,
+          1121598,
+          1277033,
+          1349030,
+          313003,
+          303649,
+          858055,
+          287883,
+          1441539,
+          709649,
+          1073024,
+          5984,
+          490030,
+          1494647,
+          1105706,
+          1588656,
+          657903,
+          1401818,
+          1571251
+        ],
+        "showdown_signs": [
+          0,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          0,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        "reference": {
+          "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "epochs": [
+            {
+              "epoch": 1,
+              "raw_sha256": "b42df1688e25c99dbbecd2547ce4d6eba19d60ef21036d45b325422583664f00",
+              "visits": {
+                "rows": 41,
+                "slots": 109,
+                "encounters": 44,
+                "quantized": 17
+              },
+              "writes": 41,
+              "private_ticket": 666819,
+              "board_rank": 8106125,
+              "holding_indices": [
+                544,
+                438
+              ],
+              "board": [
+                4,
+                6,
+                7,
+                0,
+                10
+              ],
+              "showdown_sign": 0
+            },
+            {
+              "epoch": 2,
+              "raw_sha256": "d0cbc3e598b42e692430c1b3bf016431cd6de17ef54c8ff2208041222f05339c",
+              "visits": {
+                "rows": 25,
+                "slots": 69,
+                "encounters": 27,
+                "quantized": 10
+              },
+              "writes": 25,
+              "private_ticket": 1257616,
+              "board_rank": 2696712,
+              "holding_indices": [
+                1026,
+                804
+              ],
+              "board": [
+                1,
+                8,
+                38,
+                50,
+                47
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 3,
+              "raw_sha256": "8e970bc8274f8a5d10faf8becc07a9e7272cccf0655c412c8b1b3c1078fdb755",
+              "visits": {
+                "rows": 33,
+                "slots": 83,
+                "encounters": 37,
+                "quantized": 12
+              },
+              "writes": 33,
+              "private_ticket": 351761,
+              "board_rank": 23522076,
+              "holding_indices": [
+                287,
+                193
+              ],
+              "board": [
+                17,
+                19,
+                28,
+                42,
+                33
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 4,
+              "raw_sha256": "a9bd060ea68d84c1d7ca8b21d20638c705dff10dbb997ea0e2fecce47eceede9",
+              "visits": {
+                "rows": 29,
+                "slots": 68,
+                "encounters": 34,
+                "quantized": 11
+              },
+              "writes": 27,
+              "private_ticket": 384148,
+              "board_rank": 21253653,
+              "holding_indices": [
+                313,
+                792
+              ],
+              "board": [
+                13,
+                44,
+                50,
+                8,
+                30
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 5,
+              "raw_sha256": "fa94548a1885b938dc90727f5820a634755358a582c65d8078ec106bcca95d6b",
+              "visits": {
+                "rows": 20,
+                "slots": 50,
+                "encounters": 21,
+                "quantized": 7
+              },
+              "writes": 20,
+              "private_ticket": 1136369,
+              "board_rank": 1075674,
+              "holding_indices": [
+                927,
+                835
+              ],
+              "board": [
+                0,
+                14,
+                42,
+                13,
+                7
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 6,
+              "raw_sha256": "f76d11d577a540f3acee8e389f868f4eed0d8de4b9f92d8f1c53c0966c8db6f1",
+              "visits": {
+                "rows": 11,
+                "slots": 29,
+                "encounters": 12,
+                "quantized": 4
+              },
+              "writes": 11,
+              "private_ticket": 1335770,
+              "board_rank": 19278002,
+              "holding_indices": [
+                1090,
+                544
+              ],
+              "board": [
+                12,
+                19,
+                36,
+                18,
+                22
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 7,
+              "raw_sha256": "47247d1427119c5a4be958178deb54095218b47aaf85974620b05a4fe5af3d4c",
+              "visits": {
+                "rows": 90,
+                "slots": 230,
+                "encounters": 97,
+                "quantized": 33
+              },
+              "writes": 89,
+              "private_ticket": 932636,
+              "board_rank": 13698327,
+              "holding_indices": [
+                761,
+                429
+              ],
+              "board": [
+                7,
+                18,
+                50,
+                20,
+                33
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 8,
+              "raw_sha256": "a3432ce1ab25f776706f7cd95779595423433e79b866980062addde533f8a542",
+              "visits": {
+                "rows": 16,
+                "slots": 40,
+                "encounters": 18,
+                "quantized": 8
+              },
+              "writes": 16,
+              "private_ticket": 262786,
+              "board_rank": 13546370,
+              "holding_indices": [
+                214,
+                703
+              ],
+              "board": [
+                8,
+                14,
+                38,
+                33,
+                2
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 9,
+              "raw_sha256": "12f3089ec0519069d1ca51f10b3411eebb0b4573d7b2c1c316ba2672c3cc5cc1",
+              "visits": {
+                "rows": 23,
+                "slots": 55,
+                "encounters": 25,
+                "quantized": 10
+              },
+              "writes": 23,
+              "private_ticket": 291003,
+              "board_rank": 15741031,
+              "holding_indices": [
+                237,
+                745
+              ],
+              "board": [
+                9,
+                29,
+                34,
+                0,
+                38
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 10,
+              "raw_sha256": "34567f566adc2998ca6e320350fa61c0f84e7d0fdfedccc3f3f5f0fe938d619b",
+              "visits": {
+                "rows": 28,
+                "slots": 74,
+                "encounters": 30,
+                "quantized": 11
+              },
+              "writes": 28,
+              "private_ticket": 1599516,
+              "board_rank": 24736283,
+              "holding_indices": [
+                1305,
+                937
+              ],
+              "board": [
+                16,
+                22,
+                42,
+                3,
+                12
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 11,
+              "raw_sha256": "fb07fbbc8da957e99983e8c1b80bbf8a64b8a435d57fb9e8867fd777ca165a47",
+              "visits": {
+                "rows": 7,
+                "slots": 18,
+                "encounters": 8,
+                "quantized": 3
+              },
+              "writes": 7,
+              "private_ticket": 629214,
+              "board_rank": 4456494,
+              "holding_indices": [
+                513,
+                890
+              ],
+              "board": [
+                2,
+                6,
+                13,
+                39,
+                49
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 12,
+              "raw_sha256": "dcb1b0d91e29356a0fd4117826c14bd6f41a398c47d06ea9ff1245db47f28cff",
+              "visits": {
+                "rows": 68,
+                "slots": 171,
+                "encounters": 71,
+                "quantized": 26
+              },
+              "writes": 67,
+              "private_ticket": 998714,
+              "board_rank": 29211428,
+              "holding_indices": [
+                815,
+                354
+              ],
+              "board": [
+                24,
+                28,
+                40,
+                12,
+                4
+              ],
+              "showdown_sign": 0
+            },
+            {
+              "epoch": 13,
+              "raw_sha256": "2b70fa5221daef8bead0ec5328966243d95075cb7084c5862b007c9d39aa0dcb",
+              "visits": {
+                "rows": 28,
+                "slots": 66,
+                "encounters": 30,
+                "quantized": 9
+              },
+              "writes": 26,
+              "private_ticket": 940706,
+              "board_rank": 3582765,
+              "holding_indices": [
+                767,
+                1232
+              ],
+              "board": [
+                1,
+                24,
+                44,
+                25,
+                26
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 14,
+              "raw_sha256": "2b3f92df951c60a96825f31f7b9f7fca6a9f3fd26870537e68dab02d422ad220",
+              "visits": {
+                "rows": 14,
+                "slots": 36,
+                "encounters": 15,
+                "quantized": 5
+              },
+              "writes": 14,
+              "private_ticket": 1332143,
+              "board_rank": 31095169,
+              "holding_indices": [
+                1087,
+                594
+              ],
+              "board": [
+                27,
+                40,
+                45,
+                32,
+                18
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 15,
+              "raw_sha256": "d444f1da4c2332a4c3e4d8bb6ffb82d3e1877fa8b6af18d6efb3f8acb7f816bc",
+              "visits": {
+                "rows": 34,
+                "slots": 94,
+                "encounters": 38,
+                "quantized": 14
+              },
+              "writes": 34,
+              "private_ticket": 1121598,
+              "board_rank": 16962061,
+              "holding_indices": [
+                915,
+                758
+              ],
+              "board": [
+                9,
+                25,
+                32,
+                36,
+                19
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 16,
+              "raw_sha256": "3b1436bf315bba9e3bcbd2d325be30c34fde351f95a06fd7a2b0b4bd63d4f736",
+              "visits": {
+                "rows": 18,
+                "slots": 50,
+                "encounters": 20,
+                "quantized": 7
+              },
+              "writes": 18,
+              "private_ticket": 1277033,
+              "board_rank": 3017506,
+              "holding_indices": [
+                1042,
+                610
+              ],
+              "board": [
+                1,
+                14,
+                17,
+                51,
+                35
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 17,
+              "raw_sha256": "ad0c03486d036493e2ff7a64272abd61f70f98b1b00cdae3b7e6b60778d145f0",
+              "visits": {
+                "rows": 26,
+                "slots": 64,
+                "encounters": 28,
+                "quantized": 11
+              },
+              "writes": 26,
+              "private_ticket": 1349030,
+              "board_rank": 8925352,
+              "holding_indices": [
+                1101,
+                318
+              ],
+              "board": [
+                4,
+                18,
+                39,
+                40,
+                48
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 18,
+              "raw_sha256": "ab42262b18468c2366858bb9fc00d4955c6a9264497b4d927b08ddc6e3fc69d0",
+              "visits": {
+                "rows": 59,
+                "slots": 152,
+                "encounters": 62,
+                "quantized": 18
+              },
+              "writes": 57,
+              "private_ticket": 313003,
+              "board_rank": 32965274,
+              "holding_indices": [
+                255,
+                694
+              ],
+              "board": [
+                34,
+                37,
+                42,
+                6,
+                40
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 19,
+              "raw_sha256": "1ccbc333783e6bf065c87fbbb090617a5f5ad6eebe7645d8a8599ef26391e5b2",
+              "visits": {
+                "rows": 22,
+                "slots": 55,
+                "encounters": 28,
+                "quantized": 10
+              },
+              "writes": 22,
+              "private_ticket": 303649,
+              "board_rank": 12956604,
+              "holding_indices": [
+                247,
+                1175
+              ],
+              "board": [
+                7,
+                36,
+                50,
+                39,
+                15
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 20,
+              "raw_sha256": "365b8a66a1392de3108745d6f628985c1627d13635770bceb98039afaf7e50b7",
+              "visits": {
+                "rows": 15,
+                "slots": 38,
+                "encounters": 16,
+                "quantized": 6
+              },
+              "writes": 15,
+              "private_ticket": 858055,
+              "board_rank": 3553731,
+              "holding_indices": [
+                700,
+                581
+              ],
+              "board": [
+                1,
+                25,
+                29,
+                42,
+                33
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 21,
+              "raw_sha256": "ad7b05d1f9c1b86859081972e154c728a6e1eadde9b5b4ce7ad11de517f03c43",
+              "visits": {
+                "rows": 5,
+                "slots": 13,
+                "encounters": 6,
+                "quantized": 2
+              },
+              "writes": 5,
+              "private_ticket": 287883,
+              "board_rank": 16136574,
+              "holding_indices": [
+                235,
+                9
+              ],
+              "board": [
+                11,
+                47,
+                50,
+                39,
+                18
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 22,
+              "raw_sha256": "6b0d52a8ab028323af2bad4d4885383068ad0d9310456f2394b41e42031f7fab",
+              "visits": {
+                "rows": 62,
+                "slots": 169,
+                "encounters": 66,
+                "quantized": 24
+              },
+              "writes": 62,
+              "private_ticket": 1441539,
+              "board_rank": 26846478,
+              "holding_indices": [
+                1176,
+                991
+              ],
+              "board": [
+                18,
+                36,
+                46,
+                43,
+                10
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 23,
+              "raw_sha256": "64bb0508cd5a26efdf72b8be01a3206a4f6e5e1c9deb7e07b1af7320c91b2756",
+              "visits": {
+                "rows": 69,
+                "slots": 175,
+                "encounters": 76,
+                "quantized": 27
+              },
+              "writes": 68,
+              "private_ticket": 709649,
+              "board_rank": 11227473,
+              "holding_indices": [
+                579,
+                391
+              ],
+              "board": [
+                5,
+                33,
+                41,
+                23,
+                44
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 24,
+              "raw_sha256": "5f1a556aab1a99251349b02493e2938838afb5a13942ff8263b152ca7c00aedd",
+              "visits": {
+                "rows": 20,
+                "slots": 52,
+                "encounters": 22,
+                "quantized": 8
+              },
+              "writes": 20,
+              "private_ticket": 1073024,
+              "board_rank": 32307063,
+              "holding_indices": [
+                875,
+                1250
+              ],
+              "board": [
+                29,
+                46,
+                51,
+                33,
+                19
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 25,
+              "raw_sha256": "75594d0979e95a995e1c26e096c112c96ba4ba6d7789665814fe28e96c110f86",
+              "visits": {
+                "rows": 6,
+                "slots": 17,
+                "encounters": 8,
+                "quantized": 3
+              },
+              "writes": 6,
+              "private_ticket": 5984,
+              "board_rank": 6430725,
+              "holding_indices": [
+                4,
+                1185
+              ],
+              "board": [
+                4,
+                9,
+                25,
+                43,
+                44
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 26,
+              "raw_sha256": "86a5868a7b1c1da96b0b1e05abb612994d7b85807fa20461160aa51133c6a7d0",
+              "visits": {
+                "rows": 30,
+                "slots": 79,
+                "encounters": 33,
+                "quantized": 12
+              },
+              "writes": 30,
+              "private_ticket": 490030,
+              "board_rank": 30480119,
+              "holding_indices": [
+                400,
+                32
+              ],
+              "board": [
+                26,
+                35,
+                40,
+                51,
+                50
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 27,
+              "raw_sha256": "63cadfc93da91e8c3ce235b18759342fcd43d96371ad1f121df586454aeb735f",
+              "visits": {
+                "rows": 33,
+                "slots": 87,
+                "encounters": 42,
+                "quantized": 15
+              },
+              "writes": 33,
+              "private_ticket": 1494647,
+              "board_rank": 27097859,
+              "holding_indices": [
+                1220,
+                153
+              ],
+              "board": [
+                21,
+                23,
+                41,
+                40,
+                22
+              ],
+              "showdown_sign": 0
+            },
+            {
+              "epoch": 28,
+              "raw_sha256": "74a2b393d755245688e627071be434239b3b10aa62d9ed384b4d1f7731d50223",
+              "visits": {
+                "rows": 36,
+                "slots": 94,
+                "encounters": 39,
+                "quantized": 15
+              },
+              "writes": 36,
+              "private_ticket": 1105706,
+              "board_rank": 5583805,
+              "holding_indices": [
+                902,
+                794
+              ],
+              "board": [
+                2,
+                25,
+                41,
+                5,
+                35
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 29,
+              "raw_sha256": "26566b507e0df84a0edef68125cb968cfe8102e3011953d5550998ebee05e47b",
+              "visits": {
+                "rows": 30,
+                "slots": 76,
+                "encounters": 32,
+                "quantized": 12
+              },
+              "writes": 30,
+              "private_ticket": 1588656,
+              "board_rank": 26314112,
+              "holding_indices": [
+                1296,
+                1118
+              ],
+              "board": [
+                18,
+                20,
+                49,
+                48,
+                0
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 30,
+              "raw_sha256": "05da97a46c0ba53ce7d530b05f728fe8e047649af4202865ae2ba73cad19f311",
+              "visits": {
+                "rows": 56,
+                "slots": 157,
+                "encounters": 66,
+                "quantized": 21
+              },
+              "writes": 56,
+              "private_ticket": 657903,
+              "board_rank": 3226806,
+              "holding_indices": [
+                537,
+                81
+              ],
+              "board": [
+                2,
+                18,
+                28,
+                37,
+                26
+              ],
+              "showdown_sign": -1
+            },
+            {
+              "epoch": 31,
+              "raw_sha256": "5dbc3d17dac4ec21c897382e78c9106e843bd59fd672ba8df5179f682c5451e4",
+              "visits": {
+                "rows": 23,
+                "slots": 66,
+                "encounters": 25,
+                "quantized": 9
+              },
+              "writes": 23,
+              "private_ticket": 1401818,
+              "board_rank": 25160246,
+              "holding_indices": [
+                1144,
+                436
+              ],
+              "board": [
+                17,
+                36,
+                49,
+                8,
+                40
+              ],
+              "showdown_sign": 1
+            },
+            {
+              "epoch": 32,
+              "raw_sha256": "2bb0bfd39c5498a963de33383988b40b51ab6a633274b26460455f74e74e4544",
+              "visits": {
+                "rows": 33,
+                "slots": 84,
+                "encounters": 35,
+                "quantized": 13
+              },
+              "writes": 33,
+              "private_ticket": 1571251,
+              "board_rank": 29629526,
+              "holding_indices": [
+                1282,
+                841
+              ],
+              "board": [
+                23,
+                41,
+                48,
+                18,
+                14
+              ],
+              "showdown_sign": 1
+            }
+          ],
+          "totals": {
+            "encounters": 1111,
+            "rows": 1010,
+            "slots": 2620,
+            "quantized": 393
+          },
+          "first_quota_excess": null,
+          "final_rows": 992,
+          "final_slots": 2578,
+          "policy_sha256": "494b9ff5507b3f95c33615973f753261fa20679444baaa2df3820259041dc78b",
+          "append_sha256": "70a805580ecdec3041c748cd2d49758118d0cca823d5d53817761b90e8aab9d4",
+          "append_bytes": 296296,
+          "max_observed_widths": {
+            "regret_bits": 369,
+            "average_bits": 53
+          },
+          "seed_blocks": 189,
+          "seed_action_words": 709,
+          "reference_receipt": {
+            "limits": {
+              "work": 16000000,
+              "entries": 600000,
+              "integer_bits": 4096,
+              "created_bits": 661672480
+            },
+            "work": 987530,
+            "entries": 8,
+            "created_bits": 39675207,
+            "max_forecast_bits": 1408,
+            "counters": {
+              "fraction_operations": 24906,
+              "literal_role_visits": 264576,
+              "ticket_cdf": 59584,
+              "proof9_role_state": 638464
+            }
+          }
+        },
+        "pinned_prospective_trajectory_parity": true,
+        "quotient_observed_physical_keys": 1010,
+        "quotient_observed_canonical_keys": 1001,
+        "physical_address_domain": 6,
+        "physical_chance_unchanged": true,
+        "physical_to_orbit_sha256": "6465257e705d87f1e1e1705955b8bf5930792c842c5a7f9f9ed0941e1e34cbda",
+        "quotient_trace_coalescence": {
+          "0": {
+            "physical": 161,
+            "orbit": 152,
+            "coalesced": 9
+          },
+          "3": {
+            "physical": 294,
+            "orbit": 294,
+            "coalesced": 0
+          },
+          "4": {
+            "physical": 304,
+            "orbit": 304,
+            "coalesced": 0
+          },
+          "5": {
+            "physical": 251,
+            "orbit": 251,
+            "coalesced": 0
+          }
+        },
+        "observation_key_lookups": 1010,
+        "canonical_carrier_evaluations": 236,
+        "peak_carrier_cache_entries": 8
+      }
+    ],
+    "refusals": [
+      {
+        "label": "quota-rows",
+        "receipt": [
+          8,
+          224,
+          203,
+          203,
+          190,
+          497,
+          74,
+          8,
+          190,
+          203,
+          189,
+          20389,
+          20389,
+          57392
+        ],
+        "diagnostic": "role lifetime row quota"
+      },
+      {
+        "label": "quota-slots",
+        "receipt": [
+          8,
+          229,
+          208,
+          208,
+          190,
+          497,
+          74,
+          8,
+          190,
+          208,
+          189,
+          20389,
+          20389,
+          57392
+        ],
+        "diagnostic": "role lifetime observed slot quota"
+      },
+      {
+        "label": "quota-encounters",
+        "receipt": [
+          7,
+          204,
+          187,
+          187,
+          168,
+          443,
+          63,
+          7,
+          168,
+          187,
+          167,
+          17775,
+          17775,
+          50960
+        ],
+        "diagnostic": "role epoch role encounter bound"
+      },
+      {
+        "label": "quota-quantized",
+        "receipt": [
+          0,
+          62,
+          58,
+          58,
+          1,
+          4,
+          1,
+          0,
+          1,
+          58,
+          1,
+          0,
+          289,
+          200
+        ],
+        "diagnostic": "sparse scheduled quantized row bound exceeded"
+      }
+    ],
+    "frontdoor": [
+      {
+        "label": "wrong-profile",
+        "diagnostic": "budget32 fixed full52 uniform suit orbit version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-count",
+        "diagnostic": "budget32 fixed full52 uniform suit orbit version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-start",
+        "diagnostic": "budget32 fixed full52 uniform suit orbit version/profile/lifetime/start"
+      },
+      {
+        "label": "wrong-version",
+        "diagnostic": "budget32 fixed full52 uniform suit orbit version/profile/lifetime/start"
+      },
+      {
+        "label": "unknown-seed",
+        "diagnostic": "budget32 fixed study seed"
+      },
+      {
+        "label": "trailing",
+        "diagnostic": "role input trailing bytes"
+      },
+      {
+        "label": "existing-scratch",
+        "diagnostic": "budget32 fresh bounded scratch directory"
+      },
+      {
+        "label": "old-wire-7",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-8",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-9",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-10",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-11",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-12",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "old-wire-13",
+        "diagnostic": "role input version magic"
+      },
+      {
+        "label": "wrong-range",
+        "diagnostic": "role full52 uniform exact ordered weighted range identity"
+      }
+    ],
+    "distinct_sampled_boards": 96,
+    "distinct_sampled_pairs": 96,
+    "distinct_sampled_holding_indices": 182,
+    "quality_evaluated": false,
+    "quality_gate": null,
+    "full_nlhe_quality_claim": false,
+    "pinned_prospective_report_sha256": "c8ace6e6ceb9ae39c6c656e7cc9e3cf56ed34d4470e49910ea933f3dd1d5b2ec",
+    "physical_address_domain": 6,
+    "row_identity": "joint own-holding and visible board suit representative"
+  }
+}

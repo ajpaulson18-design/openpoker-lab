@@ -1,0 +1,27 @@
+name: Exact full52 prospective durable batch continuation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  durable-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay split trajectories and refusal recovery
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_durable_batch_study > "$RUNNER_TEMP/durable-batch-normal.json"
+          python -B -O -m scripts.replay_role_full52_durable_batch_study > "$RUNNER_TEMP/durable-batch-optimized.json"
+          cmp "$RUNNER_TEMP/durable-batch-normal.json" "$RUNNER_TEMP/durable-batch-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-durable-batch-study
+          path: ${{ runner.temp }}/durable-batch-*.json
+          if-no-files-found: warn

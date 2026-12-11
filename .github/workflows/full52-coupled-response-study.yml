@@ -1,0 +1,27 @@
+name: Exact sparse full52 coupled legal response bounds
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  coupled-response:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independently replay legal response witnesses and exact target misses
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_coupled_response_study > "$RUNNER_TEMP/coupled-response-normal.json"
+          python -B -O -m scripts.replay_role_full52_coupled_response_study > "$RUNNER_TEMP/coupled-response-optimized.json"
+          cmp "$RUNNER_TEMP/coupled-response-normal.json" "$RUNNER_TEMP/coupled-response-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-coupled-response-study
+          path: ${{ runner.temp }}/coupled-response-*.json
+          if-no-files-found: warn

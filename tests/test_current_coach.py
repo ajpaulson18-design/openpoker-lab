@@ -110,6 +110,29 @@ class CurrentCoachHTTPTests(unittest.TestCase):
         body.update(updates)
         return body
 
+    def test_completed_current_coach_releases_gate_before_transport_finishes(self):
+        handler = self.server.RequestHandlerClass
+        original = handler.respond
+        sent = threading.Event()
+        release = threading.Event()
+
+        def paused_response(request, value, status=200, content_type="application/json"):
+            original(request, value, status, content_type)
+            if request.path == self.current_path() and status == 200 and not sent.is_set():
+                sent.set()
+                release.wait(5)
+
+        with patch.object(handler, "respond", paused_response):
+            try:
+                first = self.post(self.current_path(), self.current_body(), external=True)
+                self.assertEqual(first["status"], "ready")
+                self.assertTrue(sent.wait(2))
+                second = self.post(self.current_path(), self.current_body(), external=True)
+                self.assertEqual(second["status"], "ready")
+                self.assertEqual(len(self.selector.calls), 2)
+            finally:
+                release.set()
+
     def test_opt_in_preview_answer_is_bound_and_contains_no_choice_or_loss(self):
         result = self.post(self.current_path(), self.current_body(question="Why this estimate?"),
                            external=True)

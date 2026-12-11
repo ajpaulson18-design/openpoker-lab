@@ -1,0 +1,56 @@
+name: Exact own-holding quality certificate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            mode: normal
+            flag: ''
+          - os: windows-latest
+            mode: optimized
+            flag: '-O'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Authenticate saved partitions and recompute the literal cross-check
+        shell: bash
+        run: |
+          python -B ${{ matrix.flag }} -m scripts.replay_role_proof11_own_holding_quality > "$RUNNER_TEMP/factored-saved.json"
+      - name: Execute fresh bounded holding partitions
+        shell: bash
+        run: |
+          python -B ${{ matrix.flag }} -m scripts.run_role_proof11_factored_quality "../proof11-factored-current" > "$RUNNER_TEMP/factored-current.log"
+      - name: Retain fresh partition observations
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+
+          temp = Path(os.environ['RUNNER_TEMP'])
+          archive = temp/'factored-evidence'
+          archive.mkdir(exist_ok=True)
+          source = Path.cwd().parent/'proof11-factored-current'
+          if source.is_dir():
+              shutil.copytree(source, archive/source.name)
+          for name in ('factored-saved.json', 'factored-current.log'):
+              if (temp/name).is_file():
+                  shutil.copyfile(temp/name, archive/name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof11-factored-${{ matrix.mode }}
+          path: ${{ runner.temp }}/factored-evidence
+          if-no-files-found: warn

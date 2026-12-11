@@ -1,0 +1,321 @@
+{
+  "status": "saved-exact-native-authenticated-page-reader-replay-pass",
+  "original_native_exits": 36,
+  "native_calls_during_replay": 0,
+  "stored_expanded_bytes": 12927071,
+  "correctness": {
+    "source_head": "fdedb5b889e067a0e385a9f98ce01f756856d620",
+    "source_files": 197,
+    "status": "verified-native-read-only-authenticated-page-index",
+    "native_calls": 18,
+    "parent_report_sha256": "93b337242c60ce22b3b4602cd0b683b58bd8766cb1e6661bf44d76d10687ad21",
+    "actual_saved_stage_query_cases": 1880,
+    "successes": [
+      {
+        "label": "seed0-plain",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "filter": false,
+        "receipt": [
+          16,
+          18560,
+          72,
+          189248,
+          844,
+          8,
+          330,
+          0,
+          0,
+          20,
+          2324,
+          3
+        ],
+        "stdout_sha256": "310fd758cd23326a3fad9c841ad9ab6871ae21bf89c1ecdb0bc01cd4bb891ede",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      },
+      {
+        "label": "seed0-filter",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "filter": true,
+        "receipt": [
+          16,
+          18560,
+          38,
+          85632,
+          49,
+          8,
+          330,
+          304,
+          6,
+          20,
+          2324,
+          3
+        ],
+        "stdout_sha256": "1eb3b5bb274783cd4194b97efd32105172d6d598b0b3176c5ec01492cec3caa6",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      },
+      {
+        "label": "seed1-plain",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "filter": false,
+        "receipt": [
+          16,
+          18560,
+          72,
+          179056,
+          827,
+          8,
+          317,
+          0,
+          0,
+          9,
+          1545,
+          3
+        ],
+        "stdout_sha256": "d41bc63b1799c7fa90b83eabe7667c6a7ec6b629907badaf621d911561d1a596",
+        "artifact_inventory": {
+          "files": 143,
+          "bytes": 596260,
+          "inventory_sha256": "40ec729a505770b9b6a8919c4d4dcf0967fa523f02db196c0970db63fb46e73d"
+        }
+      },
+      {
+        "label": "seed1-filter",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "filter": true,
+        "receipt": [
+          16,
+          18560,
+          35,
+          69352,
+          23,
+          8,
+          317,
+          303,
+          5,
+          9,
+          1545,
+          3
+        ],
+        "stdout_sha256": "d9a8b1de96a7ad5d23ec9e5af766364192252be2a5fc1aedf96b9302fdf8376d",
+        "artifact_inventory": {
+          "files": 143,
+          "bytes": 596260,
+          "inventory_sha256": "40ec729a505770b9b6a8919c4d4dcf0967fa523f02db196c0970db63fb46e73d"
+        }
+      },
+      {
+        "label": "seed2-plain",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "filter": false,
+        "receipt": [
+          16,
+          18560,
+          85,
+          213736,
+          810,
+          8,
+          293,
+          0,
+          0,
+          20,
+          2996,
+          3
+        ],
+        "stdout_sha256": "592e83499b631b1292109a2603d88915c91a5f79e8ac453ad2c85562c1b56056",
+        "artifact_inventory": {
+          "files": 164,
+          "bytes": 690759,
+          "inventory_sha256": "6c61031af732abd409f6c705efe7e1182c39a39edbb9d202b0a78474fad87a2a"
+        }
+      },
+      {
+        "label": "seed2-filter",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "filter": true,
+        "receipt": [
+          16,
+          18560,
+          42,
+          81536,
+          46,
+          8,
+          293,
+          269,
+          4,
+          20,
+          2996,
+          3
+        ],
+        "stdout_sha256": "e7350fb92c493a6779d09887fb23c4c0940c82558cf35750ec7aaf551e5fcf91",
+        "artifact_inventory": {
+          "files": 164,
+          "bytes": 690759,
+          "inventory_sha256": "6c61031af732abd409f6c705efe7e1182c39a39edbb9d202b0a78474fad87a2a"
+        }
+      },
+      {
+        "label": "offpath-root-only",
+        "filter": false,
+        "receipt": [
+          1,
+          1160,
+          1,
+          3128,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stdout_sha256": "8ea770b2a8a0a21a91afe120f16e0f887cbd32981535a28a4516a4fd7c2c6fd0",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "b9e469ae3ba2fbb4638b33bd30151158eef64504fa638c4913f2a6739d2a4154"
+        }
+      },
+      {
+        "label": "known-absent-and-unseen",
+        "filter": true,
+        "receipt": [
+          1,
+          1160,
+          2,
+          7072,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "stdout_sha256": "085e6e298bcd425e4c0b20f942bd96306edc3f2c69530dc51038e5f7720ff144",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      }
+    ],
+    "refusals": [
+      {
+        "label": "access-corrupt-child",
+        "exit": 2,
+        "reason": "page reader authenticated immutable page bytes",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "b9e469ae3ba2fbb4638b33bd30151158eef64504fa638c4913f2a6739d2a4154"
+        }
+      },
+      {
+        "label": "corrupt-root",
+        "exit": 2,
+        "reason": "page reader authenticated immutable page bytes",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "c0ddd7c18d0f61a721329e19dd69ae7c71b321b9462329b3907b163ca5113701"
+        }
+      },
+      {
+        "label": "wrong-trusted-generation",
+        "exit": 2,
+        "reason": "page reader authenticated generation frame",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      },
+      {
+        "label": "corrupt-filter-frame",
+        "exit": 2,
+        "reason": "page reader authenticated generation frame",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "208742c98162ff853415b366a4f088124fd0387f9f82f547e7a9354644a8107a"
+        }
+      },
+      {
+        "label": "access-corrupt-live-record",
+        "exit": 2,
+        "reason": "page reader authenticated accessed live record",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "e3cd6c1a012f0b29f12e93b05a2ecf4ef4e3cd1252c5f335edef04181e1c8755"
+        }
+      },
+      {
+        "label": "access-missing-child",
+        "exit": 2,
+        "reason": "page reader regular nonsymlink artifact",
+        "artifact_inventory": {
+          "files": 146,
+          "bytes": 604013,
+          "inventory_sha256": "0322a1a2c722cf2fdac2871fdf6c5ce30fd3c7fd40725619b5c958e317e592ac"
+        }
+      },
+      {
+        "label": "access-beyond-trusted-extent",
+        "exit": 2,
+        "reason": "page reader accessed row outside trusted generation extent",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "85d71444ee96b46a815ed7975f065abda784a80be84e4c189efe2e6d397d3c93"
+        }
+      },
+      {
+        "label": "reauthenticated-duplicate-leaf",
+        "exit": 2,
+        "reason": "page reader strictly sorted disjoint page entries",
+        "artifact_inventory": {
+          "files": 148,
+          "bytes": 611901,
+          "inventory_sha256": "14960cf6d85ebc9baae072f823e1594117d7f946e10a18f30a57abe2bab36621"
+        }
+      },
+      {
+        "label": "invalid-packed-key",
+        "exit": 2,
+        "reason": "page reader packed key extent",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      },
+      {
+        "label": "old-request-magic",
+        "exit": 2,
+        "reason": "page reader named request magic/version",
+        "artifact_inventory": {
+          "files": 147,
+          "bytes": 607957,
+          "inventory_sha256": "637380d491a6ad0e1c36ca37a2a9ef890d4dc1188dbcbf4d1e97d2f2165339d9"
+        }
+      }
+    ],
+    "full_prefix_authentication_at_reopen": false,
+    "complete_solver_catalog_authorization": false,
+    "os_atomic_publication_verified": false,
+    "power_loss_recovery_verified": false,
+    "native_training_admission_verified": false
+  }
+}

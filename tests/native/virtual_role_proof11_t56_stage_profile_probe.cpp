@@ -1,0 +1,3 @@
+#define OPENPOKER_ROLE_BUDGET32_TIMING
+#define OPENPOKER_ROLE_STAGE_DIAGNOSTICS
+#include "virtual_role_proof11_t56_probe.cpp"

@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 207910,
+      "expanded_bytes": 306198,
+      "file": "observations.zip",
+      "manifest_sha256": "cca72d00f7e6622a6971a13d9902672ee8574cfedf9d55b21da79232e93fbb7c",
+      "members": 383,
+      "sha256": "18bb8a390b6a95d7b0e73f97c58806e547c4e44ad7c13ac7d349d5069eb6fd19"
+    },
+    {
+      "bytes": 5426,
+      "expanded_bytes": 11425,
+      "file": "builds.zip",
+      "manifest_sha256": "f6da8eb8854b580b5c491a1c58c602ab809c9343e9b5f56ff55728b293337438",
+      "members": 4,
+      "sha256": "8d4eb954bffec2af985454457f41dedb69b320864af714e095ec34db7b0f88bc"
+    },
+    {
+      "bytes": 646272,
+      "expanded_bytes": 1842732,
+      "file": "objects.zip",
+      "manifest_sha256": "07cb52eddfdb6ec6169c037b54d6fa27c31044cc922de58a9064fe420e1d077e",
+      "members": 187,
+      "sha256": "02980c54154e230057fb2236bf9587b4f333bd24505b97fd338a833105491b80"
+    }
+  ],
+  "exact_shared_objects": 186,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "36766f8b8d05050b4e5a622628fb937b5b04fa296d5f68c08fc79c4e60ebc043",
+  "scope": "Exact suit-orbit size and chance-coverage ceilings for the complete uniform52 one-world sampler, with independently enumerated 12-card controls, certified IID occupancy intervals and actual retained T48 chance mass. Coverage thresholds are illustrative, not quality or capacity admissions.",
+  "stored_expanded_bytes": 2160355,
+  "version": "role-full52-coverage-ceiling-study-package-v1"
+}

@@ -1,0 +1,82 @@
+name: Native proof11 sampled training and exact quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  proof11:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            flags: ''
+          - os: windows-latest
+            label: windows
+            flags: ''
+          - os: ubuntu-latest
+            label: sanitized
+            flags: '--sanitize'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Recompute archived mathematical evidence without native execution
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof11_sampled_reference > "$RUNNER_TEMP/proof11-reference-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof11_sampled_reference > "$RUNNER_TEMP/proof11-reference-saved-optimized.json"
+          python -B -m scripts.replay_role_proof11_native_quality > "$RUNNER_TEMP/proof11-native-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof11_native_quality > "$RUNNER_TEMP/proof11-native-saved-optimized.json"
+      - name: Reproduce native training and private refusal evidence
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_proof11_budget32 --output-dir "$RUNNER_TEMP/proof11-native" ${{ matrix.flags }}
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python "${flags[@]}" -B -m scripts.run_role_proof11_budget32_matrix "$RUNNER_TEMP/proof11-native/native-role-proof11-budget32$suffix" "../proof11-fresh-$mode" > "$RUNNER_TEMP/proof11-fresh-$mode.jsonl"
+          done
+          python -B - <<'PY'
+          from pathlib import Path
+          root=Path.cwd().parent
+          for label in ('seed0','seed1','seed2','quota-rows','quota-slots','quota-encounters','quota-quantized'):
+              for name in (f'{label}/stdout.bin',f'{label}-storage/rows.bin',f'{label}-storage/wire.bin'):
+                  if (root/'proof11-fresh-normal'/name).read_bytes()!=(root/'proof11-fresh-optimized'/name).read_bytes():
+                      raise ValueError('proof11 paired evidence mismatch: '+name)
+          PY
+      - name: Certify each saved policy across the full physical game in separately admitted scalar phases
+        shell: bash
+        run: |
+          python -B -m scripts.run_role_proof11_quality_matrix "../proof11-fresh-normal" "../proof11-fresh-optimized" "../proof11-quality-current" > "$RUNNER_TEMP/proof11-quality-current.jsonl"
+      - name: Preserve raw fresh training, private refusals, source and scalar receipts
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'proof11-evidence';out.mkdir(exist_ok=True)
+          for name in ('proof11-fresh-normal','proof11-fresh-optimized','proof11-quality-current'):
+              src=Path.cwd().parent/name
+              if src.is_dir():shutil.copytree(src,out/src.name)
+          src=temp/'proof11-native'
+          if src.is_dir():
+              dst=out/src.name;dst.mkdir()
+              for n in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+              if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('proof11-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof11-evidence-${{ matrix.label }}
+          path: ${{ runner.temp }}/proof11-evidence
+          if-no-files-found: warn

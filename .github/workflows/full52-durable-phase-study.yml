@@ -1,0 +1,70 @@
+name: Full52 durable training phase observation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  full52-durable-phase:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay original measured phase observations and overhead gate
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_durable_phase_study > "$RUNNER_TEMP/full52-durable-phase-saved-normal.json"
+          python -B -O -m scripts.replay_role_full52_durable_phase_study > "$RUNNER_TEMP/full52-durable-phase-saved-optimized.json"
+          cmp "$RUNNER_TEMP/full52-durable-phase-saved-normal.json" "$RUNNER_TEMP/full52-durable-phase-saved-optimized.json"
+      - name: Reproduce fixed native observation and pinned artifact parity
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_full52_durable_training --output-dir "$RUNNER_TEMP/full52-durable-phase-baseline"
+          python -B -m scripts.build_role_full52_durable_training_timing --output-dir "$RUNNER_TEMP/full52-durable-phase-timed"
+          # Fresh times are environment-specific. The elapsed-time gate is recorded, not a CI exit condition.
+          python -B -m scripts.run_role_full52_durable_phase_study \
+            "$RUNNER_TEMP/full52-durable-phase-baseline/native-role-full52-durable-training$suffix" \
+            "$RUNNER_TEMP/full52-durable-phase-timed/native-role-full52-durable-training-timing$suffix" \
+            ../full52-durable-phase-current > "$RUNNER_TEMP/full52-durable-phase-current.log"
+      - name: Retain actual native observations and source snapshots
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+          temp=Path(os.environ['RUNNER_TEMP'])
+          out=temp/'full52-durable-phase-evidence'
+          out.mkdir(exist_ok=True)
+          study=Path.cwd().parent/'full52-durable-phase-current'
+          if study.is_dir():
+              shutil.copytree(study,out/study.name)
+          for label in ('full52-durable-phase-baseline','full52-durable-phase-timed'):
+              build=temp/label
+              if build.is_dir():
+                  target=out/label
+                  target.mkdir()
+                  for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                      if (build/name).is_file():
+                          shutil.copyfile(build/name,target/name)
+                  if (build/'source').is_dir():
+                      shutil.copytree(build/'source',target/'source')
+          for pattern in ('full52-durable-phase-*.json','full52-durable-phase-*.log'):
+              for path in temp.glob(pattern):
+                  shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full52-durable-phase-${{ matrix.os }}
+          path: ${{ runner.temp }}/full52-durable-phase-evidence
+          if-no-files-found: warn

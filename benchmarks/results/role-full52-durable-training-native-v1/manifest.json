@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 854870,
+      "expanded_bytes": 2639469,
+      "file": "observations.zip",
+      "manifest_sha256": "6688762b0f892358b86e4c751d07d3720cb72c9968b00deac360e650529665b2",
+      "members": 1445,
+      "sha256": "4a7bd16b312c1560680fe25683c1efdf85a74c9ab26703eead198b198f7fecc9"
+    },
+    {
+      "bytes": 138023,
+      "expanded_bytes": 246925,
+      "file": "builds.zip",
+      "manifest_sha256": "f61f30efa1ab4bb2067df709de0a27c65b0683541c85cfc84382ff373295d5cb",
+      "members": 184,
+      "sha256": "dcade2f948c9ad45e9a6c2fa4041e67a52beaa02cee96cf39ada45c8fc9a70be"
+    },
+    {
+      "bytes": 1805748,
+      "expanded_bytes": 7762491,
+      "file": "objects.zip",
+      "manifest_sha256": "d67f3c3dc282095a66b1657b7cd9f7f504611bee3d04a9d97d53ea91661f1c1b",
+      "members": 283,
+      "sha256": "d5b1a5851fcdb99777d05f6cfea9669af8bdf3bc51dc65c33fb6bbb820f674ec"
+    }
+  ],
+  "exact_shared_objects": 282,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "286a2b618f948a956a868879e98c59214131d268553eb2ea165a564f561319b9",
+  "scope": "Two independent full52 native matrices, each with three actual 32+16 four-street training trajectories, seven external refusal controls, independent exact physical tickets, numerical Stage and persistent state parity. Also 22 prior orbit and eight prior checkpoint process regression exits preserving 118 raw artifacts. The original incorrect launcher path refusal is retained. Exclusive atomic publication and whole-game quality remain open.",
+  "stored_expanded_bytes": 10648885,
+  "version": "role-full52-durable-training-native-package-v1"
+}

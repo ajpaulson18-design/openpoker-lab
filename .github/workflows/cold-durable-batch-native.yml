@@ -1,0 +1,72 @@
+name: Synthetic cold durable batch native primitive
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cold-durable-batch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Replay exact cold durable component and orbit regression evidence
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_cold_durable_batch_native > "$RUNNER_TEMP/cold-durable-batch-normal-replay.json"
+          python -B -O -m scripts.replay_role_cold_durable_batch_native > "$RUNNER_TEMP/cold-durable-batch-optimized-replay.json"
+          cmp "$RUNNER_TEMP/cold-durable-batch-normal-replay.json" "$RUNNER_TEMP/cold-durable-batch-optimized-replay.json"
+      - name: Reproduce the fixed synthetic cold durable batch component and refusals
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_cold_durable_batch --output-dir "$RUNNER_TEMP/cold-durable-batch-build"
+          for mode in normal optimized; do
+            flags=()
+            if [ "$mode" = optimized ]; then flags=(-O); fi
+            python -B "${flags[@]}" -m scripts.run_role_cold_durable_batch \
+              "$RUNNER_TEMP/cold-durable-batch-build/native-role-cold-durable-batch$suffix" \
+              "../cold-durable-batch-$mode" > "$RUNNER_TEMP/cold-durable-batch-$mode.log"
+          done
+          cmp ../cold-durable-batch-normal/result.json ../cold-durable-batch-optimized/result.json
+      - name: Retain original native receipts and source snapshots
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import shutil
+          temp=Path(os.environ['RUNNER_TEMP'])
+          out=temp/'cold-durable-batch-evidence'
+          out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              study=Path.cwd().parent/('cold-durable-batch-'+mode)
+              if study.is_dir():
+                  shutil.copytree(study,out/study.name)
+          build=temp/'cold-durable-batch-build'
+          if build.is_dir():
+              target=out/build.name
+              target.mkdir()
+              for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (build/name).is_file():
+                      shutil.copyfile(build/name,target/name)
+              if (build/'source').is_dir():
+                  shutil.copytree(build/'source',target/'source')
+          for pattern in ('cold-durable-batch-*.json','cold-durable-batch-*.log'):
+              for path in temp.glob(pattern):
+                  shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-durable-batch-${{ matrix.os }}
+          path: ${{ runner.temp }}/cold-durable-batch-evidence
+          if-no-files-found: warn

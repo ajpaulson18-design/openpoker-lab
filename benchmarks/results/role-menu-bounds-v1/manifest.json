@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 16935,
+      "expanded_bytes": 24415,
+      "file": "observations.zip",
+      "manifest_sha256": "957db0d26344ad9a4da52e351a3ca983cc3a875326e74845e97f22cae8b22c6e",
+      "members": 37,
+      "sha256": "418fae3bbe7391565d5b13d00b3c0c331bba48989e72884bd71db5f6c0b50511"
+    },
+    {
+      "bytes": 5335,
+      "expanded_bytes": 11496,
+      "file": "builds.zip",
+      "manifest_sha256": "115c18d72d2124744fb7f0064f70b5e1f976b24d9a7df2ee226f44bb464a4e64",
+      "members": 4,
+      "sha256": "6547dfa612dd93a2f1076937d6cafd1b4d7451d6d1ac133e6e25b1b70474b52d"
+    },
+    {
+      "bytes": 89740,
+      "expanded_bytes": 328176,
+      "file": "objects.zip",
+      "manifest_sha256": "0273949570460b3e5951d61ec3461bab3bfee7385d98c710ecbc1c8bd00552f8",
+      "members": 22,
+      "sha256": "31a26bc3c1976ab1cebc9fa39506ec6939e6ae97c260645ad72a017be2c73ed5"
+    }
+  ],
+  "exact_shared_objects": 21,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "e9e8175abb40fcdcba25baf9817c3891dff0cba552b3c555363dafbbc5595b28",
+  "scope": "Two source-frozen rank-free worksheet children and six separate maximum witnesses. Candidate lifetime bounds and unchanged caps, no extended native admission.",
+  "stored_expanded_bytes": 364087,
+  "version": "role-menu-bounds-package-v1"
+}

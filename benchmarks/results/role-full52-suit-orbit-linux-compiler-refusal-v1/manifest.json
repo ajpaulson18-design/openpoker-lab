@@ -1,0 +1,24 @@
+{
+  "run": 47696741087,
+  "job": 146231329703,
+  "artifact": 16008980738,
+  "artifact_sha256": "ce46710c032e28cee4a8ed0e4f5aba35586640aad06d080e5d0ec04488d1a8c9",
+  "members": {
+    "build.log": {
+      "bytes": 37143,
+      "sha256": "5e984d2aa46bfcfc73e095199df5ebb5a23c42fdd925e61bc78db6e3968adfd7"
+    },
+    "build-failure.json": {
+      "bytes": 556,
+      "sha256": "a9c9c705c2a5fee3f6097da45b5f1e9b0472112638da46d2428ff5a26929e12b"
+    },
+    "compiler-version.log": {
+      "bytes": 259,
+      "sha256": "e61c12990ebd03da62165bc47b2e2bb1470b3a6500f703aa912b9364a145caa3"
+    },
+    "source-identity.json": {
+      "bytes": 15420,
+      "sha256": "f6c713491f3f47707b3f61428997c36b303ea1f4aec4e9e2cc5edfaef8332c4b"
+    }
+  }
+}

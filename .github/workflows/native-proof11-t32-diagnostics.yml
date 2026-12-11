@@ -1,0 +1,57 @@
+name: Native proof11 T32 closed phase diagnostics
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Recompute all original native timing receipts without native execution
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_proof11_t32_diagnostic > "$RUNNER_TEMP/t32-diagnostic-saved-normal.json"
+          python -O -B -m scripts.replay_role_proof11_t32_diagnostic > "$RUNNER_TEMP/t32-diagnostic-saved-optimized.json"
+      - name: Reproduce exact native timed and instrumented paths; preserve all measured gates including misses
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          for m in timed profile; do
+            python -B -m scripts.build_role_proof11_budget32_profile --variant "$m" --output-dir "$RUNNER_TEMP/t32-diagnostic-$m"
+          done
+          python -B -m scripts.run_role_proof11_budget32_profile "$RUNNER_TEMP/t32-diagnostic-timed/native-role-proof11-budget32-timed$suffix" "$RUNNER_TEMP/t32-diagnostic-profile/native-role-proof11-budget32-profile$suffix" "../t32-diagnostic-current" > "$RUNNER_TEMP/t32-diagnostic-current.jsonl"
+      - name: Preserve actual raw and physical timing evidence
+        if: always()
+        shell: python
+        run: |
+          import os,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'t32-diagnostic-evidence';out.mkdir(exist_ok=True)
+          src=Path.cwd().parent/'t32-diagnostic-current'
+          if src.is_dir():shutil.copytree(src,out/src.name)
+          for name in ('t32-diagnostic-timed','t32-diagnostic-profile'):
+              src=temp/name
+              if src.is_dir():
+                  dst=out/name;dst.mkdir()
+                  for n in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                      if (src/n).is_file():shutil.copyfile(src/n,dst/n)
+                  if (src/'source').is_dir():shutil.copytree(src/'source',dst/'source')
+          for p in temp.glob('t32-diagnostic-*.json*'):shutil.copyfile(p,out/p.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t32-diagnostic-${{ matrix.os }}
+          path: ${{ runner.temp }}/t32-diagnostic-evidence
+          if-no-files-found: warn

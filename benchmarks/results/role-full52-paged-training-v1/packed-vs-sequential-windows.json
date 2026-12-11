@@ -1,0 +1,333 @@
+{
+  "status": "measured-native-paged-vs-sequential-training",
+  "head": "b7cf8c2c1ccd529e6c5f606acb6efea0aa67c86d",
+  "validation_sha256": "9b9a911bb9cb0841ce45f9ae0f574e5f73f71f3de9eee4616632f4f42bf761b6",
+  "clock": "QueryPerformanceCounter()",
+  "logical_scope": "T32+16 on three identical independently verified schedules; no terminal export or publication",
+  "timed_scope": "bounded child open through streamed exit; input materialization and verification outside timing",
+  "actual_process_exits": 54,
+  "pairs_per_seed_excluding_warmup": 8,
+  "seeds": [
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "warmup": {
+        "order": [
+          "paged",
+          "sequential"
+        ],
+        "seconds": {
+          "paged": 0.19110400002682582,
+          "sequential": 0.1732274999958463
+        },
+        "ratio": 1.1031966635286439
+      },
+      "measured": [
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.07726380001986399,
+            "paged": 0.15773159998934716
+          },
+          "ratio": 2.041468319559683
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.15831369999796152,
+            "sequential": 0.0913427000050433
+          },
+          "ratio": 1.7331839324786826
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.09225599997444078,
+            "paged": 0.17815619998145849
+          },
+          "ratio": 1.9311069202091578
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.18849490000866354,
+            "sequential": 0.07957569998688996
+          },
+          "ratio": 2.368749505687263
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.10377510002581403,
+            "paged": 0.19594740000320598
+          },
+          "ratio": 1.8881928319458534
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.2057181999552995,
+            "sequential": 0.10469720000401139
+          },
+          "ratio": 1.9648873126255293
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.10960710002109408,
+            "paged": 0.19643400004133582
+          },
+          "ratio": 1.7921649236548705
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.21716910001123324,
+            "sequential": 0.09382960002403706
+          },
+          "ratio": 2.3145052302855316
+        }
+      ],
+      "median_paged_seconds": 0.19222115000593476,
+      "median_sequential_seconds": 0.09304279999923892,
+      "median_paired_ratio": 1.9479971164173435
+    },
+    {
+      "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "warmup": {
+        "order": [
+          "sequential",
+          "paged"
+        ],
+        "seconds": {
+          "sequential": 0.09558050002669916,
+          "paged": 0.09299670002656057
+        },
+        "ratio": 0.9729672893590552
+      },
+      "measured": [
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.10787820001132786,
+            "sequential": 0.06803510000463575
+          },
+          "ratio": 1.58562565505125
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.07811559998663142,
+            "paged": 0.11380460002692416
+          },
+          "ratio": 1.4568741716942646
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.11809120001271367,
+            "sequential": 0.08553579996805638
+          },
+          "ratio": 1.3806055482828852
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.12474350002594292,
+            "paged": 0.12511279998579994
+          },
+          "ratio": 1.0029604745720635
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.14338219998171553,
+            "sequential": 0.0983600000035949
+          },
+          "ratio": 1.457728751285839
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.07464780000736937,
+            "paged": 0.12994830001844093
+          },
+          "ratio": 1.7408188855614257
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.14195929997367784,
+            "sequential": 0.09384180000051856
+          },
+          "ratio": 1.512751247023111
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.08693779999157414,
+            "paged": 0.10348059999523684
+          },
+          "ratio": 1.1902831680266353
+        }
+      ],
+      "median_paged_seconds": 0.1216019999992568,
+      "median_sequential_seconds": 0.08623679997981526,
+      "median_paired_ratio": 1.4573014614900517
+    },
+    {
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "warmup": {
+        "order": [
+          "paged",
+          "sequential"
+        ],
+        "seconds": {
+          "paged": 0.1065876999637112,
+          "sequential": 0.12786160001996905
+        },
+        "ratio": 0.8336177550340732
+      },
+      "measured": [
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.08212739997543395,
+            "paged": 0.10347249999176711
+          },
+          "ratio": 1.2599022984134154
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.11538900004234165,
+            "sequential": 0.08276769996155053
+          },
+          "ratio": 1.3941308033924493
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.08511210000142455,
+            "paged": 0.1124712000018917
+          },
+          "ratio": 1.3214478317420113
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.11912039999151602,
+            "sequential": 0.08105480001540855
+          },
+          "ratio": 1.4696279550238998
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.11587330000475049,
+            "paged": 0.17780560004757717
+          },
+          "ratio": 1.534482922642987
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.13637810002546757,
+            "sequential": 0.1354692000313662
+          },
+          "ratio": 1.0067092740924943
+        },
+        {
+          "order": [
+            "sequential",
+            "paged"
+          ],
+          "seconds": {
+            "sequential": 0.08654769998975098,
+            "paged": 0.12381750001804903
+          },
+          "ratio": 1.4306272729686815
+        },
+        {
+          "order": [
+            "paged",
+            "sequential"
+          ],
+          "seconds": {
+            "paged": 0.10045219998573884,
+            "sequential": 0.09779560001334175
+          },
+          "ratio": 1.0271648210352475
+        }
+      ],
+      "median_paged_seconds": 0.11725470001692884,
+      "median_sequential_seconds": 0.08582989999558777,
+      "median_paired_ratio": 1.3577893175672302
+    }
+  ]
+}
