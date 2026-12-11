@@ -18,3 +18,5 @@ The paired source-frozen runs captured 193 source files at commit `d257995a75eb0
 
     python -B -m scripts.replay_role_full52_root_trusted_admission_study
     python -B -O -m scripts.replay_role_full52_root_trusted_admission_study
+
+Both saved independent reconstructions ran to exit zero with empty stderr. The 390,514-byte replay reports match exactly (SHA-256 `d17ac8e55376c05ad57e3efd06e16eff5cbfb0189cfb76a8978bccb847f37579`). [Original saved replay receipts](../benchmarks/results/role-full52-root-trusted-admission-study-replay-v1/manifest.json).
