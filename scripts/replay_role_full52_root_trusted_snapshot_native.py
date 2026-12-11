@@ -25,6 +25,10 @@ ORIGIN='9f6dce9cdc475a5c8ce5e1c4b94af212890d3586'
 REPORT='d36ed972bb578ec4b02aa70cabcf3015700d118eaaf2acac996099f0daa731bb'
 BUILD='root-trusted-snapshot-build1'
 SOURCE_COUNT=235
+# The archived compiler inputs remain authenticated against ORIGIN. These
+# shared owners gained an opt-in trainer after the saved read-only snapshot.
+EVOLVED_NATIVE={'native/virtual_sparse_strategy_epoch.hpp','native/virtual_opponent_role_epoch.hpp'}
+ADDED_NATIVE={'native/virtual_role_paged_epoch_backing.hpp'}
 
 
 def digest(raw):
@@ -75,10 +79,10 @@ def replay():
     capture=sources(files,'normal',SOURCE_COUNT,0)
     need(sources(files,'optimized',SOURCE_COUNT,1)==capture,'root-trusted snapshot exact paired source')
     native=builder.native_sources()
-    built=sources(builds,BUILD,len(native))
+    built=sources(builds,BUILD,len(native)-len(ADDED_NATIVE))
     build_raw=builds[BUILD+'/native-exact-build-manifest.json']
     build=reader.decode(build_raw)
-    need(set(built)==set(native) and build['target']==builder.TARGET and
+    need(set(native)==set(built)|ADDED_NATIVE and EVOLVED_NATIVE<=set(built) and build['target']==builder.TARGET and
          build['source_sha256']=={name:digest(raw) for name,raw in built.items()} and
          all(capture[name]==raw for name,raw in built.items()) and
          all(files[m+'/native-build.json']==build_raw for m in ('normal','optimized')) and
@@ -88,11 +92,13 @@ def replay():
          'root-trusted snapshot exact original strict native build')
 
     def current():
-        names=closure(('scripts/run_role_full52_root_trusted_snapshot.py',))|builder.native_sources()
-        need(set(names)==set(capture) and not base.git('status','--porcelain','--untracked-files=all','--',*names) and
+        mathematics=closure(('scripts/run_role_full52_root_trusted_snapshot.py',))
+        names=mathematics|builder.native_sources()
+        need(set(names)==set(capture)|ADDED_NATIVE and not base.git('status','--porcelain','--untracked-files=all','--',*names) and
              all((raw==capture[name] if name.endswith('.zip') else
-                  raw.replace(b'\r\n',b'\n')==capture[name].replace(b'\r\n',b'\n')) for name,raw in names.items()),
-             'root-trusted snapshot committed current native and mathematical source closure')
+                  raw.replace(b'\r\n',b'\n')==capture[name].replace(b'\r\n',b'\n')) for name,raw in names.items()
+                 if name in mathematics or name not in EVOLVED_NATIVE|ADDED_NATIVE),
+             'root-trusted snapshot committed mathematical and read-only native source closure')
         return {name:digest(raw) for name,raw in names.items()}
 
     math=current()

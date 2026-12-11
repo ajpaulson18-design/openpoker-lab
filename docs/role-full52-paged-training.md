@@ -1,0 +1,23 @@
+# Native authenticated paged training continuation
+
+The named full-deck, common-suit role trainer can resume its bounded T32 checkpoint and run 16 additional sampled four-street worlds using the authenticated packed page log. The shared numerical Store, sampled walk, chance stream, exact Q52 quantizer, and Stage arithmetic are used directly. The native owner authenticates the external generation and issuer certificate before opening a fresh suffix, then reads one root page at admission. It checks the whole-game History of the touched Stage shapes on demand while preserving global seats, physical blockers, action menus, and exact full visible history.
+
+The paged backing retains an eight-page cache and bounded per-epoch lookup and mutation buffers. It checks each proposed aggregate against the numerical Store census before writing and reconciles the committed root with the exact expected aggregate. The reference T32+16 numerical, cumulative inventory, and arithmetic caps still apply. The separate page and row logs each retain their existing 8 MiB cap, and the per-epoch page mutation retains its 64-key cap. No complete restored descriptor map or numerical policy image is created during admission.
+
+The first strict Windows build that ran the full continuation reproduced the literal independently verified walk transcript and all 16 generation frames for each seed. Its page and row suffixes reconstruction matched both full ending logs byte for byte.
+
+| Seed | Stage keys | Prior live records read | Page reads | Page bytes read | Page bytes appended | Compact row bytes appended |
+|---|---:|---:|---:|---:|---:|---:|
+| Zero | 330 | 20 | 72 | 194,304 | 240,032 | 36,826 |
+| Ascending | 317 | 9 | 72 | 183,896 | 228,472 | 34,730 |
+| FF | 293 | 20 | 85 | 219,896 | 259,768 | 31,813 |
+
+The exact reproduction checks the ordered raw training transcript, ticket stream receipt, complete T48 suffixes and 48 successor frames. It also checks refusal of a wrong external certificate before staging. The historical checkpoint and walk remain independently verified by the existing literal model. The native paged outputs are isolated candidates. This experiment ends after committing the local T48 candidate data. Issuing successor certificates, switching the authoritative envelope, and exporting a terminal policy are separate operations.
+
+The page traffic includes lookup, structural authentication, and copy-on-write commit at every epoch. These counts establish the amount of physical page traffic and an admission improvement. A matched timing is needed to determine the whole-training cost of the added page work. The experiment inherits the original T48 policy quality findings.
+
+    python -B -m scripts.run_role_full52_paged_training build ../paged-training-build
+    python -B -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-normal
+    python -B -O -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-optimized
+
+Append `.exe` to the executable name on Windows. Build and check from the same committed checkout.

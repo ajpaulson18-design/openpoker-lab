@@ -82,7 +82,7 @@ inline constexpr std::array<std::uint64_t,2> normalizers{1624350,25908876};
 template<class Callback>
 void with_checkpoint_owners(const f::Forecast& model,std::uint64_t profile,Callback&& callback
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-        ,std::unique_ptr<r::e::cold::Owner> backing={}
+        ,std::unique_ptr<r::e::ColdBacking> backing={}
 #endif
 #ifdef OPENPOKER_ROLE_FULL52_SAMPLED
         ,bool inject_wrong_deck=false

@@ -1,0 +1,41 @@
+name: Native paged role training
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  paged-role-training:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Reproduce the exact authenticated native training continuation
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.run_role_full52_paged_training build ../paged-ci-build
+          python -B -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-normal
+          python -B -O -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-optimized
+          cmp ../paged-ci-normal/result.json ../paged-ci-optimized/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paged-role-training-${{ matrix.os }}
+          path: |
+            ../paged-ci-normal
+            ../paged-ci-optimized
+            ../paged-ci-build/build.log
+            ../paged-ci-build/compiler-version.log
+            ../paged-ci-build/source-identity.json
+            ../paged-ci-build/native-exact-build-manifest.json
+          if-no-files-found: warn

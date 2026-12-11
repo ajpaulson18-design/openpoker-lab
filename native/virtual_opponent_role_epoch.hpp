@@ -388,7 +388,7 @@ private:
         return {canonical,bits};
     }
 #endif
-#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+#if defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) && !defined(OPENPOKER_ROLE_PAGED_COLD_TRAINING)
     // The cold owner verified the digest and exact compact record extents.
     // Rebind every authenticated descriptor to this fresh whole-game History
     // without allocating prior Catalog rows or loading a numerical hot policy.
@@ -427,7 +427,7 @@ private:
 public:
     Store(c::Catalog& catalog,h::History& history,p::PreparedPublicChance& chance,std::array<std::size_t,2> hands,Limits limits={}
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-          ,std::unique_ptr<e::cold::Owner> backing={}
+          ,std::unique_ptr<e::ColdBacking> backing={}
 #endif
           )
         :limits_(admit(catalog,history,chance,hands,limits)),forecast_(forecast(limits_)),history_(history),chance_(chance),hands_(hands),
@@ -438,7 +438,9 @@ public:
 #endif
          ) {
         charge(512);
-#ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+        storage_.bind_paged_history(durable_key_history_work*limits_.durable.prior_indexed);
+#elif defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING)
         if(limits_.durable.enabled)validate_restored_shapes();
 #endif
     }
@@ -657,6 +659,13 @@ public:
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
     [[nodiscard]] const e::cold::Receipt& cold_receipt() const{return storage_.cold_receipt();}
     [[nodiscard]] const e::ColdMetrics& cold_metrics() const{return storage_.cold_metrics();}
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+    [[nodiscard]] const e::ColdBacking& paged_backing() const noexcept {return storage_.paged_backing();}
+    template<class Callback> void visit_committed_cold(Callback&&) {
+        failed_=true;
+        require(false,"paged role training has no terminal export contract");
+    }
+#else
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     [[nodiscard]] const e::cold::AppendReceipt& append_receipt() const{return storage_.append_receipt();}
 #endif
@@ -676,6 +685,7 @@ public:
             return storage_.close_cold_batch();
         }catch(...){failed_=true;throw;}
     }
+#endif
 #endif
 #endif
     template<bool ObserveFamilies=false,class Callback> void visit_committed(Callback&& callback) {

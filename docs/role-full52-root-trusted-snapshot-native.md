@@ -12,7 +12,7 @@ Every Stage query checks its named source occurrence, global seat, legal visible
 
 Both strict Windows runs at `9f6dce9cdc475a5c8ce5e1c4b94af212890d3586` observed 57 real process exits and produced identical reports (SHA-256 `d36ed972bb578ec4b02aa70cabcf3015700d118eaaf2acac996099f0daa731bb`). Each ran 51 actual admission and lookup processes and six refusal controls, including a valid-range wrong History source, wrong semantic authority, wrong trusted generation or certificate, wrong transition binding, and physically altered root bytes. The original compile refusal and the subsequent History setup budget refusal are preserved. The latter accounted for per-key work before reserving the existing bounded setup charge, which was added explicitly to the probe ledger. No solver resource ceiling was raised.
 
-These page totals include repeated isolated process opens. A matched native training comparison must charge the actual shared cache, all Stage reads and writes, certificate issuance, publication, and final policy export. This reader verifies an isolated read-only envelope. Epoch publication of the combined envelope and native Role/State integration are separate requirements.
+These page totals include repeated isolated process opens. The [paged training continuation](role-full52-paged-training.md) exercises the shared cache and real Stage and commit path. The read-only evidence here covers snapshot authentication and Stage queries. Publication of the combined envelope and final policy export remain separate requirements.
 
 [Original strict matrices and failure evidence](../benchmarks/results/role-full52-root-trusted-snapshot-native-v1/manifest.json).
 

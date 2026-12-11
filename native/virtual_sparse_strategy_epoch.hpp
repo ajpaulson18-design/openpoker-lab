@@ -1,4 +1,7 @@
 #pragma once
+#if defined(OPENPOKER_ROLE_PAGED_COLD_TRAINING) && (!defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING) || !defined(OPENPOKER_ROLE_DURABLE_INTERMEDIATE_CONTINUATION))
+#error "paged backing requires the named durable intermediate continuation trainer"
+#endif
 #if defined(OPENPOKER_ROLE_COLD_FRESH_AVERAGE_FAST) && (!defined(OPENPOKER_ROLE_COLD_SEQUENTIAL_REOPEN) || !defined(OPENPOKER_ROLE_COLD_DURABLE_TRAINING))
 #error "fresh average Stage requires the named sequential durable trainer"
 #endif
@@ -15,6 +18,9 @@
 #endif
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 #include "virtual_role_cold_rows.hpp"
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+#include "virtual_role_paged_epoch_backing.hpp"
+#endif
 #ifdef OPENPOKER_ROLE_COLD_LIMB_KERNEL
 #include "virtual_role_cold_limb_codec.hpp"
 #endif
@@ -42,6 +48,11 @@ namespace history = virtual_dyadic_history;
 namespace catalog = virtual_strategy_catalog;
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
 namespace cold = virtual_role_cold_rows;
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+using ColdBacking = virtual_role_paged_epoch_backing::Owner;
+#else
+using ColdBacking = cold::Owner;
+#endif
 #endif
 using Integer = policy::Integer;
 using RowId = catalog::RowId;
@@ -625,7 +636,7 @@ private:
     using Observed=ColdObserved;
     static_assert(sizeof(RowId)+sizeof(Observed)+64<=cold_cache_node_bytes);
     struct ColdProjection {std::size_t rows=0,slots=0,payload=0;TypedCells cells{};};
-    std::unique_ptr<cold::Owner> cold_;
+    std::unique_ptr<ColdBacking> cold_;
     ColdProjection cold_projection_{};
     ColdMetrics cold_metrics_{};
     std::size_t cold_pending_rows_=0;
@@ -1150,7 +1161,7 @@ public:
     Store(Catalog& catalog_owner, History& history_owner, std::array<std::size_t, 2> declared_hand_counts,
           Limits limits = {},ArithmeticContract arithmetic=ArithmeticContract::uniform_public_proof9
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-          ,std::unique_ptr<cold::Owner> backing={}
+          ,std::unique_ptr<ColdBacking> backing={}
 #endif
           )
         :
@@ -1183,6 +1194,27 @@ public:
             forecast_.catalog_read_work > catalog_limits.max_work - catalog_receipt.work)
             throw Error(ErrorKind::invalid_limits, "sparse strategy epoch declared catalog contract mismatch");
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+        const auto& d=limits_.durable;
+        if(!cold_ || !limits_.cold_backing || !durable_batch(limits_) ||
+            arithmetic_!=ArithmeticContract::weighted_joint_role_continuous ||
+            declared_hand_counts!=std::array{limits_.catalog_max_holding_count,limits_.catalog_max_holding_count} ||
+            d.absolute_start!=32 || d.terminal_export || limits_.max_epochs!=16 ||
+            limits_.max_rows_touched>virtual_role_authenticated_pages::query_cap ||
+            cold_->failed() || cold_->receipt().commits ||
+            sizeof(ColdBacking)>forecast_.backing_bytes)
+            throw Error(ErrorKind::invalid_limits,"paged cold backing named T32+16 admission");
+        const auto& generation=cold_->generation();
+        const auto& census=generation.root.base.aggregate;
+        const TypedCells cells{census[4],census[5],census[6]};
+        if(generation.epoch!=d.absolute_start || generation.rows!=d.prior_extent ||
+            census[0]!=d.prior_indexed || census[1]!=d.prior_live || census[2]!=d.prior_slots ||
+            census[3]>forecast_.payload_bits || !cells.fits(typed_committed_limit()))
+            throw Error(ErrorKind::invalid_limits,"paged cold backing exact authenticated predecessor census");
+        current_slots_=census[2];current_payload_bits_=census[3];
+        receipt_.committed_cells=cells;receipt_.requested_peak_cells.include_peak(cells);
+        refresh_receipt();
+#else
         if(limits_.cold_backing!=bool(cold_) || (cold_ &&
             (arithmetic_!=ArithmeticContract::weighted_joint_role_continuous ||
              declared_hand_counts!=std::array{limits_.catalog_max_holding_count,limits_.catalog_max_holding_count} ||
@@ -1227,6 +1259,7 @@ public:
             receipt_.committed_cells=cells;receipt_.requested_peak_cells.include_peak(cells);
             refresh_receipt();
         }
+#endif
 #endif
 #endif
         charge(forecast_.constructor_work);
@@ -1308,6 +1341,10 @@ public:
         return cold_->receipt();
     }
     [[nodiscard]] const ColdMetrics& cold_metrics() const noexcept{return cold_metrics_;}
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+    void bind_paged_history(std::uint64_t budget) {cold_->bind_history(*history_,budget);}
+    [[nodiscard]] const ColdBacking& paged_backing() const noexcept {return *cold_;}
+#else
 #ifdef OPENPOKER_ROLE_COLD_APPEND_LOG
     [[nodiscard]] const cold::AppendReceipt& append_receipt() const {
         if(!cold_)throw Error(ErrorKind::invalid_limits,"no cold append owner");
@@ -1368,6 +1405,7 @@ public:
         try{cold_->finish();}catch(...){poisoned_=true;throw;}
     }
 #endif
+#endif
     [[nodiscard]] EpochLease begin_epoch(ProposalLaw law) {
         healthy();
         const auto expected=arithmetic_==ArithmeticContract::uniform_public_proof9?
@@ -1390,8 +1428,10 @@ public:
                 cold_pending_rows_=0;cold_epoch_hits_=cold_->receipt().hits;
 #ifdef OPENPOKER_ROLE_COLD_DURABLE_TRAINING
                 if(durable_batch(limits_)) {
+#ifndef OPENPOKER_ROLE_PAGED_COLD_TRAINING
                     if(limits_.durable.prior_indexed && !cold_->restored_shapes_visited())
                         reject(ErrorKind::invalid_limits,"durable predecessor descriptors not validated");
+#endif
                     cold_->begin(limits_.durable.absolute_start+committed_epochs_+1);
                 }else
 #endif
@@ -1775,7 +1815,15 @@ inline void Store::commit_impl() {
             receipt_.work + receipt_.quantizer_work > forecast_.component_work)
             reject(ErrorKind::resource_limit, "sparse next image exceeds its admission before publication");
 #ifdef OPENPOKER_ROLE_COLD_STORE_BACKING
-        if(cold_) {cold_->commit(projected_rows);cold_pending_rows_=0;}
+        if(cold_) {
+#ifdef OPENPOKER_ROLE_PAGED_COLD_TRAINING
+            cold_->commit({projected_rows,projected_slots,projected_payload,
+                projected_cells.regrets,projected_cells.averages,projected_cells.policies});
+#else
+            cold_->commit(projected_rows);
+#endif
+            cold_pending_rows_=0;
+        }
         else
 #endif
         {
