@@ -46,3 +46,5 @@ The native store, carrier cache, and exact suit quotient address legitimate cost
 [Source-frozen study](../benchmarks/results/role-full52-coverage-ceiling-study-v1/manifest.json). Saved replay uses `python -B -m scripts.replay_role_full52_coverage_ceiling_study` and the optimized equivalent.
 
 Both [saved-only replays](../benchmarks/results/role-full52-coverage-ceiling-study-replay-v1/manifest.json) authenticate the committed sources and original paired reports, and reproduce the exact coverage counts, threshold inequalities and retained native carrier unions byte for byte.
+
+Complete public-board sampling could expose river carriers roughly a thousand times sooner by coupling all compatible own holdings, but the literal tabular action walk would require more than 300,000 river rows for one board. [Exact public-board sampling forecast](role-full52-public-board-sampling-forecast.md).
