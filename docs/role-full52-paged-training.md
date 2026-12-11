@@ -14,10 +14,23 @@ The first strict Windows build that ran the full continuation reproduced the lit
 
 The exact reproduction checks the ordered raw training transcript, ticket stream receipt, complete T48 suffixes and 48 successor frames. It also checks refusal of a wrong external certificate before staging. The historical checkpoint and walk remain independently verified by the existing literal model. The native paged outputs are isolated candidates. This experiment ends after committing the local T48 candidate data. Issuing successor certificates, switching the authoritative envelope, and exporting a terminal policy are separate operations.
 
-The page traffic includes lookup, structural authentication, and copy-on-write commit at every epoch. These counts establish the amount of physical page traffic and an admission improvement. A matched timing is needed to determine the whole-training cost of the added page work. The experiment inherits the original T48 policy quality findings.
+The matched Windows comparison rebuilt both paths using the same committed source, compiler, dependencies and flags. Eight measured pairs per seed alternated execution order. Every process reproduced the exact expected transcript and private candidate. The measurement covers the native process through streamed output and excludes input preparation and independent verification.
+
+| Seed | Paged median | Sequential reopen median | Median paired ratio |
+|---|---:|---:|---:|
+| Zero | 295.1 ms | 110.1 ms | 2.73× |
+| Ascending | 182.6 ms | 126.8 ms | 1.42× |
+| FF | 240.6 ms | 180.7 ms | 1.63× |
+
+The isolated paged continuation reduced the admission scan and was slower over the full native process on this host. An instrumented diagnostic run preserved the same output and attributed 62–64% of the native walk time to the backing commit. That inclusive interval covers page reconstruction, validation, appends, flushes and writing each generation frame. Lookup and Stage preparation were smaller. The native train path still inherits the original T48 policy-quality misses.
+
+[Independent exact reproduction](../benchmarks/results/role-full52-paged-training-v1/validation.json), [all paired Windows measurements](../benchmarks/results/role-full52-paged-training-v1/paired-windows.json), and [process, build, and diagnostic evidence](../benchmarks/results/role-full52-paged-training-v1/process-evidence.zip).
 
     python -B -m scripts.run_role_full52_paged_training build ../paged-training-build
     python -B -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-normal
     python -B -O -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-optimized
 
 Append `.exe` to the executable name on Windows. Build and check from the same committed checkout.
+
+    python -B -m scripts.build_role_full52_durable_sequential --output-dir ../sequential-training-build
+    python -B -m scripts.benchmark_role_full52_paged_training ../paged-training-build/native-role-full52-paged-training ../sequential-training-build/native-role-full52-durable-sequential ../paged-training-normal ../paired-training-run

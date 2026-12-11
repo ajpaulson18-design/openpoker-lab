@@ -35,16 +35,20 @@ jobs:
           python -B -m scripts.run_role_full52_root_trusted_snapshot ../snapshot-ci-build/native-role-root-trusted-snapshot$suffix ../snapshot-ci-model ../snapshot-ci-normal
           python -B -O -m scripts.run_role_full52_root_trusted_snapshot ../snapshot-ci-build/native-role-root-trusted-snapshot$suffix ../snapshot-ci-model ../snapshot-ci-optimized
           cmp ../snapshot-ci-normal/result.json ../snapshot-ci-optimized/result.json
+      - name: Collect native output and validation logs
+        if: always()
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/root-trusted-snapshot"
+          mkdir -p "$archive"
+          for path in snapshot-ci-normal snapshot-ci-optimized snapshot-ci-build/{build.log,compiler-version.log,source-identity.json,native-exact-build-manifest.json}; do
+            if [ -e "../$path" ]; then cp -R "../$path" "$archive/"; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: root-trusted-snapshot-${{ matrix.os }}
           path: |
             ${{ runner.temp }}/snapshot-*.json
-            ../snapshot-ci-normal
-            ../snapshot-ci-optimized
-            ../snapshot-ci-build/build.log
-            ../snapshot-ci-build/compiler-version.log
-            ../snapshot-ci-build/source-identity.json
-            ../snapshot-ci-build/native-exact-build-manifest.json
+            ${{ runner.temp }}/root-trusted-snapshot
           if-no-files-found: warn

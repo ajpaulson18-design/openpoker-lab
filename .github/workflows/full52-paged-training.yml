@@ -27,15 +27,18 @@ jobs:
           python -B -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-normal
           python -B -O -m scripts.run_role_full52_paged_training run ../paged-ci-build/native-role-full52-paged-training$suffix ../paged-ci-optimized
           cmp ../paged-ci-normal/result.json ../paged-ci-optimized/result.json
+      - name: Collect native output and validation logs
+        if: always()
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/paged-role-training"
+          mkdir -p "$archive"
+          for path in paged-ci-normal paged-ci-optimized paged-ci-build/{build.log,compiler-version.log,source-identity.json,native-exact-build-manifest.json}; do
+            if [ -e "../$path" ]; then cp -R "../$path" "$archive/"; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: paged-role-training-${{ matrix.os }}
-          path: |
-            ../paged-ci-normal
-            ../paged-ci-optimized
-            ../paged-ci-build/build.log
-            ../paged-ci-build/compiler-version.log
-            ../paged-ci-build/source-identity.json
-            ../paged-ci-build/native-exact-build-manifest.json
+          path: ${{ runner.temp }}/paged-role-training
           if-no-files-found: warn
