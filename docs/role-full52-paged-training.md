@@ -12,7 +12,7 @@ The first strict Windows build that ran the full continuation reproduced the lit
 | Ascending | 317 | 9 | 72 | 183,896 | 228,472 | 34,730 |
 | FF | 293 | 20 | 85 | 219,896 | 259,768 | 31,813 |
 
-The exact reproduction checks the ordered raw training transcript, ticket stream receipt, complete T48 suffixes and 48 successor frames. It also checks refusal of a wrong external certificate before staging. The historical checkpoint and walk remain independently verified by the existing literal model. The native paged outputs are isolated candidates. This experiment ends after committing the local T48 candidate data. Issuing successor certificates, switching the authoritative envelope, and exporting a terminal policy are separate operations.
+The exact reproduction checks the ordered raw training transcript, ticket stream receipt, complete T48 suffixes and 48 successor frames. It also checks refusal of a wrong external certificate before staging. The historical checkpoint and walk remain independently verified by the existing literal model.
 
 The initial matched Windows comparison rebuilt both paths using the same committed source, compiler, dependencies and flags. Eight measured pairs per seed alternated execution order. Every process reproduced the exact expected transcript and private candidate. The measurement covers the native process through streamed output and excludes input preparation and independent verification.
 
@@ -33,6 +33,10 @@ The committed packed-frame build passed the full independent reproduction in bot
 [All packed-frame profile pairs](../benchmarks/results/role-full52-paged-training-v1/packed-frame-profile-windows.json) and [both diagnostic trials, exact source and process evidence](../benchmarks/results/role-full52-paged-training-v1/frame-diagnostics.zip).
 
 [Independent exact reproduction](../benchmarks/results/role-full52-paged-training-v1/validation.json), [all paired Windows measurements](../benchmarks/results/role-full52-paged-training-v1/paired-windows.json), and [process, build, and diagnostic evidence](../benchmarks/results/role-full52-paged-training-v1/process-evidence.zip).
+
+The trainer now issues a private certificate after each successful Stage commit. Each 352-byte certificate binds the same game, profile and seed to the previous certificate, the new generation and the exact ordered Stage queries, changed descriptors and compact row suffix. The checker reconstructs all 48 successor certificates with the independent four-street reference. The performance measurements above predate certificate issuance.
+
+The local publisher accepts independently supplied trust for both generations and validates the new records and their exact Q52 policies. It flushes the appended logs before replacing the current pointer with one 712-byte envelope containing both the generation and its certificate. A writer holding only the earlier trust must reauthenticate the current pointer before recovering physical tails. The reproduction publishes all 16 generations for each seed, reopens each root with the read-only snapshot, and exercises eight abrupt process exits on the first successor of each seed. It checks complete prior or successor envelopes after these exits and preserves the exact rejection evidence for invalid inputs. This is local process-crash evidence. Terminal policy export and independent quality evaluation of a published snapshot remain separate milestones.
 
     python -B -m scripts.run_role_full52_paged_training build ../paged-training-build
     python -B -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-normal

@@ -15,6 +15,8 @@
 #define OPENPOKER_ROLE_PAGED_COLD_TRAINING
 #define OPENPOKER_ROLE_RESUME_ENTRY openpoker_preserved_paged_resume_main
 #include "virtual_role_checkpoint_resume_probe.cpp"
+#include "../../native/virtual_role_root_trusted_publish.hpp"
+#include <charconv>
 
 namespace {
 namespace paged = openpoker::virtual_role_paged_epoch_backing;
@@ -22,6 +24,8 @@ namespace a = openpoker::virtual_role_addressed_page_log;
 namespace page = openpoker::virtual_role_authenticated_pages;
 namespace snap = openpoker::virtual_role_root_trusted_snapshot;
 namespace cow = openpoker::virtual_role_authenticated_page_cow;
+namespace publish = openpoker::virtual_role_root_trusted_publish;
+namespace pub = openpoker::virtual_role_addressed_page_publish;
 
 page::Hash hash_argument(std::string_view hex) {
     const auto words=expected_digest(hex);
@@ -84,9 +88,64 @@ void train(const std::filesystem::path& prior,const std::filesystem::path& stagi
         publish_four_epochs(out,model,owner,history,catalog,chance,parent,"OPLRPF01");
     },std::move(backing));
 }
+
+unsigned number(std::string_view text, unsigned low, unsigned high) {
+    unsigned value=0;
+    const auto parsed=std::from_chars(text.data(),text.data()+text.size(),value);
+    t::require(parsed.ec==std::errc{} && parsed.ptr==text.data()+text.size() && value>=low && value<=high,
+        "paged role publication bounded numeric argument");
+    return value;
+}
+
+std::vector<unsigned char> candidate_bytes(const std::filesystem::path& path, std::size_t cap) {
+    pub::File file(path,pub::File::Mode::read);
+    const auto size=file.size();
+    t::require(size<=cap,"paged role publication bounded exact candidate artifact");
+    std::vector<unsigned char> bytes(static_cast<std::size_t>(size));
+    file.read(0,bytes);
+    return bytes;
+}
+
+int publish_or_recover(int argc,char** argv,std::string_view mode) {
+    const bool promote=mode=="publish";
+    t::require(argc==(promote?14:8),"paged role publication requires explicit current and successor trust");
+    const std::filesystem::path state=argv[2];
+    const auto identity=named_game_identity(expected_digest(argv[3]));
+    const auto epoch=number(argv[4],32,48);
+    const snap::Trust current{identity,epoch,hash_argument(argv[5]),hash_argument(argv[6]),
+        hash_argument(argv[7]),std::nullopt,std::nullopt};
+    auto read_trust=current;
+    a::Generation committed;
+    {
+        publish::Publisher writer(state,current);
+        if(promote) {
+            const std::filesystem::path input=argv[8];
+            const snap::Trust next{identity,epoch+1,hash_argument(argv[9]),hash_argument(argv[10]),
+                hash_argument(argv[11]),std::nullopt,hash_argument(argv[12])};
+            const auto candidate=candidate_bytes(input/"envelope.bin",snap::envelope_size);
+            const auto pages=candidate_bytes(input/"pages.delta",pub::page_delta_cap);
+            const auto rows=candidate_bytes(input/"rows.delta",pub::row_delta_cap);
+            const auto crash=number(argv[13],0,8);
+            writer.publish(candidate,next,pages,rows,crash);
+            read_trust=next;
+        } else {
+            writer.recover();
+        }
+        committed=writer.current();
+        const auto receipt=writer.receipt().values();
+        for(const auto value:receipt) std::cout << value << ' ';
+    }
+    snap::Snapshot reader(state,read_trust);
+    t::require(reader.aggregate()==committed.root.base.aggregate && reader.receipt().page_reads==1,
+        "paged role publication exact read-only root reopen");
+    std::cout << reader.receipt().page_reads << '\n';
+    return 0;
+}
 }
 
 int main(int argc,char** argv) try {
+    if(argc>1 && (std::string_view(argv[1])=="publish" || std::string_view(argv[1])=="recover"))
+        return publish_or_recover(argc,argv,argv[1]);
     t::require(argc==6,"paged role training requires prior, isolated staging, seed and two external trust hashes");
     const auto seed=expected_digest(argv[3]);
     const snap::Trust trust{named_game_identity(seed),32,hash_argument(argv[4]),hash_argument(argv[5]),

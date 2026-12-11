@@ -12,8 +12,9 @@ from scripts.run_role_checkpoint_resume_matrix import encode, sha
 from tests.role_addressed_page_log_native_reference import pinned as packed_cases
 from tests.role_checkpoint_continuous_reference import take_world
 from tests.role_full52_durable_intermediate_reference import pinned as independent_walks
+from tests.role_full52_paged_publication_reference import verify_publication
 from tests.role_full52_root_trusted_admission_reference import (
-    CERT_DOMAIN, authority, genesis_certificate, page,
+    CERT_BYTES, CERT_DOMAIN, Certificate, authority, authorize_updates, genesis_certificate, group_mark, page,
 )
 from tests.test_native_exact_reach import authenticate
 from tests.virtual_frozen_run_control import run_bounded_child
@@ -184,27 +185,49 @@ def run(executable, output):
         frame_stream = (staged / 'generations.delta').read_bytes()
         need(len(frame_stream) == 16 * FRAME_BYTES and not tuple(staged.glob('generation*.bin')),
              'paged trainer exact packed private generation stream')
+        certificate_stream = (staged / 'certificates.delta').read_bytes()
+        need(len(certificate_stream) == 16 * CERT_BYTES, 'paged trainer exact private certificate stream extent')
+        parent_frame, parent_certificate = frame, certificate
+        trusted = {32: (frame, certificate)}
         generations = {}
-        for epoch in range(33, 49):
+        certificates = {}
+        for epoch, keys, updates, segment in case['groups']:
             name = f'generation{epoch}.bin'
             offset = (epoch - 33) * FRAME_BYTES
             candidate = frame_stream[offset:offset + FRAME_BYTES]
             need(candidate == items[name], 'paged trainer exact independent generation ' + name)
             generations[str(epoch)] = sha(candidate)
+            successor = page.Generation.read(candidate, page.digest(candidate, page.FRAME_DOMAIN),
+                case['identity'], epoch, len(items['rows48.bin']), len(items['pages48.bin']))
+            live = authorize_updates(fixture, parent_frame, epoch, updates, segment)
+            transition = group_mark(epoch, keys, updates, segment)
+            expected = Certificate(epoch, 0, len(updates), live, successor.pages, successor.rows,
+                successor.root.agg, case['identity'], authority_mark, successor.mark, parent_certificate.mark, transition)
+            offset = (epoch - 33) * CERT_BYTES
+            issued = certificate_stream[offset:offset + CERT_BYTES]
+            need(issued == expected.raw(), 'paged trainer independently reconstructed issued certificate ' + str(epoch))
+            certificates[str(epoch)] = expected.mark.hex()
+            trusted[epoch] = (successor, expected)
+            parent_frame, parent_certificate = successor, expected
         refused = directory / 'refused'
         trust = bytes([certificate.mark[0] ^ 1]) + certificate.mark[1:]
         need(observe('wrong-certificate', refused, trust, 2,
                      b'root-trusted exact externally authenticated certificate') == b'' and not refused.exists(),
              'paged trainer rejects wrong external certificate before any staging')
+        publication = verify_publication(executable, directory, case['seed'], trusted, staged)
         result.append({'seed': case['seed'], 'worlds_sha256': sha(worlds), 'native_wire_sha256': sha(raw),
             'rows': rows, 'slots': slots, 'quantized': quantized, 'root_aggregate': aggregate,
             'physical': physical, 'backing_owner_bytes': owner_bytes, 'history_work': history_work,
             'suffixes': suffixes, 'generations': generations, 'negative_process_exits': 1,
-            'generation_stream': {'bytes': len(frame_stream), 'sha256': sha(frame_stream)}})
+            'generation_stream': {'bytes': len(frame_stream), 'sha256': sha(frame_stream)},
+            'certificate_stream': {'bytes': len(certificate_stream), 'sha256': sha(certificate_stream)},
+            'certificates': certificates, 'publication': publication})
     need(native == sources() and math == closure((MODULE,)) and identity == source_identity(math | native),
          'paged trainer fixed terminal source closure')
     report = {'status': 'verified-native-paged-T32+16-role-training', 'parent_packed_sha256': packed_pin,
-              'parent_independent_walk_sha256': walk_pin, 'actual_process_exits': 2 * len(result), 'seeds': result}
+              'parent_independent_walk_sha256': walk_pin,
+              'actual_process_exits': sum(2+seed['publication']['actual_process_exits'] for seed in result),
+              'seeds': result}
     (output / 'result.json').write_bytes(encode(report))
     return report
 

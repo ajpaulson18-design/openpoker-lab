@@ -202,8 +202,8 @@ public:
 #endif
     }
 };
-inline void replace_current(const fs::path& state) {
-    const auto temp=state/"current.next",current=state/"current.bin";
+inline void replace_current(const fs::path& temp,const fs::path& current) {
+    require(temp.parent_path()==current.parent_path(),"addressed publisher same-directory pointer paths");
     require(fs::is_regular_file(temp) && plain_path(temp) && fs::is_regular_file(current) && plain_path(current),
         "addressed publisher named pointer files");
 #ifdef _WIN32
@@ -239,12 +239,27 @@ struct Receipt {
             exact_quantized_rows,quantizer_work};
     }
 };
-class Publisher final {
+struct GenerationPointer {
+    using Trust=Hash;
+    static constexpr auto current="current.bin", pending="current.next";
+    static constexpr auto other_current="current.root.bin", other_pending="current.root.next";
+    static constexpr auto size=a::frame_bytes;
+
+    static const Hash& generation(const Trust& trust) {return trust;}
+    static a::Generation admit(Bytes raw,const a::Identity& identity,const Trust& trust,Word epoch,Word rows,Word pages) {
+        return a::parse_frame(raw,trust,identity,epoch,rows,pages);
+    }
+    static void require_successor(const Trust&,const Trust&,Bytes) {}
+};
+
+template<class Pointer>
+class BasicPublisher final {
+    using Trust=typename Pointer::Trust;
     fs::path state_;
     Lock lock_;
     File pages_,rows_;
     a::Generation current_{};
-    Hash trust_{};
+    Trust trust_{};
     Receipt receipt_{};
 
     a::Page old_page(const a::Ref& ref,Word row_extent) {
@@ -253,10 +268,10 @@ class Publisher final {
         pages_.read(ref.offset(),std::span(page.raw).first(page.size));
         a::validate_page(page,ref,row_extent);return page;
     }
-    std::array<unsigned char,a::frame_bytes> current_wire() {
-        File input(state_/"current.bin",File::Mode::read);
-        require(input.size()==a::frame_bytes,"addressed publisher exact current frame extent");
-        std::array<unsigned char,a::frame_bytes> raw{};input.read(0,raw);return raw;
+    std::array<unsigned char,Pointer::size> current_wire() {
+        File input(state_/Pointer::current,File::Mode::read);
+        require(input.size()==Pointer::size,"addressed publisher exact current frame extent");
+        std::array<unsigned char,Pointer::size> raw{};input.read(0,raw);return raw;
     }
     static policy::Limits publication_quantizer_limits() {
         policy::Limits limits;
@@ -364,12 +379,16 @@ class Publisher final {
         receipt_.exact_quantized_rows=quantizer.receipt().rows;receipt_.quantizer_work=quantizer.receipt().work;
     }
 public:
-    Publisher(const fs::path& state,const a::Identity& identity,const Hash& trust,Word epoch)
+    BasicPublisher(const fs::path& state,const a::Identity& identity,const Trust& trust,Word epoch)
         :state_(directory(state)),lock_(state_/"writer.lock"),pages_(state_/"pages.bin",File::Mode::existing_write),
          rows_(state_/"rows.bin",File::Mode::existing_write),trust_(trust) {
+        for(const auto name:{Pointer::other_current,Pointer::other_pending}) {
+            const auto other=state_/name;
+            require(!fs::exists(other) && !fs::is_symlink(other),"addressed publisher exclusive current pointer format");
+        }
         require(pages_.size()<=a::page_log_cap && rows_.size()<=a::row_log_cap,"addressed publisher bounded physical extents");
         const auto raw=current_wire();
-        current_=a::parse_frame(raw,trust,identity,epoch,rows_.size(),pages_.size());
+        current_=Pointer::admit(raw,identity,trust,epoch,rows_.size(),pages_.size());
         (void)old_page(current_.root,current_.rows);
         receipt_.old_epoch=current_.epoch;receipt_.new_epoch=current_.epoch;
     }
@@ -378,10 +397,14 @@ public:
     void recover() {
         require(rows_.size()>=current_.rows && pages_.size()>=current_.pages,
             "addressed publisher cannot recover missing committed bytes");
-        const auto temp=state_/"current.next";
+        // A late failure after replacement must never let this old owner truncate the new state.
+        const auto raw=current_wire();
+        require(Pointer::admit(raw,current_.identity,trust_,current_.epoch,rows_.size(),pages_.size())==current_,
+            "addressed publisher unchanged authoritative pointer during recovery");
+        const auto temp=state_/Pointer::pending;
         // Validate the named stale artifact before mutating any tail.
         if(fs::exists(temp)||fs::is_symlink(temp))
-            require(fs::is_regular_file(temp) && plain_path(temp) && fs::file_size(temp)<=a::frame_bytes,
+            require(fs::is_regular_file(temp) && plain_path(temp) && fs::file_size(temp)<=Pointer::size,
                 "addressed publisher bounded regular stale pointer candidate");
         receipt_.truncated_rows=rows_.size()-current_.rows;receipt_.truncated_pages=pages_.size()-current_.pages;
         if(receipt_.truncated_rows){rows_.truncate(current_.rows);rows_.flush();++receipt_.row_flushes;}
@@ -391,12 +414,13 @@ public:
             receipt_.removed_temp=1;
         }
     }
-    void publish(Bytes candidate,const Hash& next_trust,Bytes page_delta,Bytes row_delta,unsigned failpoint) {
+    void publish(Bytes candidate,const Trust& next_trust,Bytes page_delta,Bytes row_delta,unsigned failpoint) {
         require(failpoint<=8 && current_.epoch<48 && page_delta.size()<=a::page_log_cap-current_.pages &&
             row_delta.size()<=a::row_log_cap-current_.rows,"addressed publisher named bounded publication request");
         const Word next_pages=current_.pages+page_delta.size(),next_rows=current_.rows+row_delta.size();
-        const auto next=a::parse_frame(candidate,next_trust,current_.identity,current_.epoch+1,next_rows,next_pages);
-        require(next.prior_mark==trust_ && next.prior_pages==current_.pages && next.prior_rows==current_.rows &&
+        const auto next=Pointer::admit(candidate,current_.identity,next_trust,current_.epoch+1,next_rows,next_pages);
+        Pointer::require_successor(trust_,next_trust,candidate);
+        require(next.prior_mark==Pointer::generation(trust_) && next.prior_pages==current_.pages && next.prior_rows==current_.rows &&
             next.pages==next_pages && next.rows==next_rows && next.page_mark==p::hash(page_delta,a::page_delta_domain) &&
             next.row_mark==p::hash(row_delta,a::row_delta_domain),"addressed publisher exact predecessor and candidate delta digests");
         validate_delta(next,page_delta,row_delta);
@@ -409,15 +433,16 @@ public:
         pages_.append(page_delta.first(page_half),current_.pages,a::page_log_cap);crash(failpoint,4);
         pages_.append(page_delta.subspan(page_half),current_.pages+page_half,a::page_log_cap);
         pages_.flush();++receipt_.page_flushes;crash(failpoint,5);
+        const auto pending=state_/Pointer::pending;
         {
-            File temp(state_/"current.next",File::Mode::new_file);
-            temp.append(candidate,0,a::frame_bytes);
+            File temp(pending,File::Mode::new_file);
+            temp.append(candidate,0,Pointer::size);
             temp.flush();++receipt_.frame_flushes;
         }
         crash(failpoint,6);
-        replace_current(state_);++receipt_.pointer_replacements;crash(failpoint,7);
+        replace_current(pending,state_/Pointer::current);++receipt_.pointer_replacements;crash(failpoint,7);
         flush_pointer_directory(state_);crash(failpoint,8);
-        require(pages_.size()==next.pages && rows_.size()==next.rows && !fs::exists(state_/"current.next"),
+        require(pages_.size()==next.pages && rows_.size()==next.rows && !fs::exists(pending),
             "addressed publisher exact published physical extents");
         const auto committed=current_wire();
         require(std::equal(committed.begin(),committed.end(),candidate.begin()),"addressed publisher exact promoted current bytes");
@@ -425,4 +450,5 @@ public:
         current_=next;trust_=next_trust;
     }
 };
+using Publisher=BasicPublisher<GenerationPointer>;
 }

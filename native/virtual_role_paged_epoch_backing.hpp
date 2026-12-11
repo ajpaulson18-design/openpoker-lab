@@ -16,12 +16,15 @@ class Owner final {
     struct Observation {
         cold::Shape shape{};
         p::Aggregate prior{};
+        Word packed = 0;
         bool staged = false;
     };
 
     static constexpr auto epoch_capacity = cow::changes_cap;
     static constexpr auto record_capacity = std::tuple_size_v<decltype(a::Result::record)>;
     a::Owner pages_;
+    std::ofstream certificates_;
+    p::Hash certificate_{}, authority_{};
     virtual_dyadic_history::History* history_ = nullptr;
     std::array<Observation, epoch_capacity> observed_{};
     std::array<p::Entry, epoch_capacity> changes_{};
@@ -36,8 +39,10 @@ public:
     class Admission final {
         friend class Owner;
         a::Generation generation_;
-        p::Hash digest_;
-        Admission(a::Generation generation, p::Hash digest) : generation_(generation), digest_(digest) {}
+        p::Hash digest_, certificate_, authority_;
+        Admission(a::Generation generation, const snap::Trust& trust)
+            : generation_(generation), digest_(trust.generation), certificate_(trust.certificate),
+              authority_(trust.authority) {}
     public:
         [[nodiscard]] const a::Generation& generation() const noexcept { return generation_; }
     };
@@ -50,7 +55,7 @@ public:
         const auto generation = a::parse_frame(p::Bytes(raw).first(a::frame_bytes), trust.generation,
             trust.identity, trust.epoch, a::row_log_cap, a::page_log_cap);
         snap::verify_certificate(p::Bytes(raw).subspan(a::frame_bytes), generation, trust);
-        return Admission(generation, trust.generation);
+        return Admission(generation, trust);
     }
 
 private:
@@ -64,11 +69,52 @@ private:
         });
     }
 
+    void issue_certificate(const a::Generation& next, std::span<const p::Entry> changes, p::Bytes segment) {
+        // Bind the original lookup order, sorted Stage writes and exact row suffix.
+        a::DeltaHash stage("OPL-ROOT-TRUST-EXACT-STAGE-TRANSITION-V1");
+        std::array<unsigned char, 40 + epoch_capacity * sizeof(Word)> prefix{};
+        cow::set_magic(prefix, 0, "OPLMST01");
+        cow::set_word(prefix, 8, epoch_);
+        cow::set_word(prefix, 16, observations_);
+        cow::set_word(prefix, 24, changes.size());
+        cow::set_word(prefix, 32, segment.size());
+        for (std::size_t i = 0; i < observations_; ++i) cow::set_word(prefix, 40 + 8 * i, observed_[i].packed);
+        stage.add(p::Bytes(prefix).first(40 + 8 * observations_));
+        Word live = 0;
+        for (const auto& entry : changes) {
+            live += entry.present;
+            stage.add(entry.wire);
+        }
+        stage.add(segment);
+        const auto transition = stage.finish();
+        const auto generation = p::hash(a::frame_wire(next), a::frame_domain);
+
+        std::array<unsigned char, snap::certificate_size> raw{};
+        cow::set_magic(raw, 0, "OPLMRC01");
+        const std::array<Word, 7> header{1, next.epoch, 0, changes.size(), live, next.pages, next.rows};
+        for (std::size_t i = 0; i < header.size(); ++i) cow::set_word(raw, 8 + 8 * i, header[i]);
+        for (std::size_t i = 0; i < projected_.size(); ++i) cow::set_word(raw, 64 + 8 * i, projected_[i]);
+        cow::set_bytes(raw, 128, next.identity);
+        cow::set_bytes(raw, 224, authority_);
+        cow::set_bytes(raw, 256, generation);
+        cow::set_bytes(raw, 288, certificate_);
+        cow::set_bytes(raw, 320, transition);
+        const auto mark = p::hash(raw, snap::certificate_domain);
+        snap::verify_certificate(raw, next, {next.identity, next.epoch, generation, mark, authority_, certificate_, transition});
+        certificates_.write(reinterpret_cast<const char*>(raw.data()), static_cast<std::streamsize>(raw.size()));
+        certificates_.flush();
+        require(bool(certificates_), "paged role training exact private successor certificate append");
+        certificate_ = mark;
+    }
+
 public:
     Owner(const std::filesystem::path& prior, const std::filesystem::path& staging, const Admission& admitted)
-        : pages_(prior, staging, admitted.generation_.identity, admitted.digest_, a::FrameStorage::packed_suffix) {
+        : pages_(prior, staging, admitted.generation_.identity, admitted.digest_, a::FrameStorage::packed_suffix),
+          certificates_(staging / "certificates.delta", std::ios::binary),
+          certificate_(admitted.certificate_), authority_(admitted.authority_) {
         const auto& initial = pages_.generation();
-        require(initial == admitted.generation_, "paged role training exact certificate-admitted generation");
+        require(initial == admitted.generation_ && bool(certificates_),
+            "paged role training exact certificate-admitted generation and fresh candidate stream");
         receipt_.visible = initial.root.base.aggregate[1];
         receipt_.directory = receipt_.peak_directory = initial.root.base.aggregate[0];
         receipt_.file_extent = initial.rows;
@@ -109,9 +155,10 @@ public:
             info.actor == shape.actor && info.source == shape.source && info.actions == shape.actions,
             "paged role training admitted exact Stage History identity");
         history_work_ += work;
-        const auto prior = pages_.lookup(p::key(shape));
+        const auto packed = p::key(shape);
+        const auto prior = pages_.lookup(packed);
         require(!prior.entry || prior.entry->shape == shape, "paged role training exact touched descriptor");
-        observed_[observations_++] = {shape, prior.entry ? prior.entry->aggregate() : p::Aggregate{}, false};
+        observed_[observations_++] = {shape, prior.entry ? prior.entry->aggregate() : p::Aggregate{}, packed, false};
         ++receipt_.lookups;
         if (!prior.size) {
             ++receipt_.misses;
@@ -182,9 +229,11 @@ public:
         std::sort(changes.begin(), changes.end(), [](const auto& left, const auto& right) {
             return left.packed < right.packed;
         });
-        pages_.advance(epoch_, changes, p::Bytes(records_).first(record_bytes_));
+        const auto segment = p::Bytes(records_).first(record_bytes_);
+        pages_.advance(epoch_, changes, segment);
         const auto& next = pages_.generation();
         require(next.root.base.aggregate == projected_, "paged role training exact successor root census");
+        issue_certificate(next, changes, segment);
         receipt_.directory = projected_[0];
         receipt_.peak_directory = std::max(receipt_.peak_directory, receipt_.directory);
         receipt_.visible = projected_[1];

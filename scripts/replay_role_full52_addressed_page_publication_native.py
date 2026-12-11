@@ -84,10 +84,10 @@ def replay():
     def current():
         names=closure(('scripts/run_role_addressed_page_publish.py',))
         names.update({n:(ROOT/n).read_bytes() for n in (*builder.SOURCES,*builder.DEPENDENCIES)})
-        # The saved page owner was authenticated above. The current owner
-        # adds the packed-frame mode and its saved replay separates that change
-        # from the historical build. The parent packet pins remain enforced.
-        evolved={'native/virtual_role_addressed_page_log.hpp','scripts/replay_role_full52_addressed_page_log_native.py'}
+        # The archived compiler inputs were authenticated above. The current
+        # owners support packed staging and the separate certified pointer.
+        evolved={'native/virtual_role_addressed_page_log.hpp','native/virtual_role_addressed_page_publish.hpp',
+                 'scripts/replay_role_full52_addressed_page_log_native.py'}
         need(set(names)==set(capture) and not base.git('status','--porcelain','--untracked-files=all','--',*names) and
              all((v==capture[n] if n.endswith('.zip') else v.replace(b'\r\n',b'\n')==capture[n].replace(b'\r\n',b'\n'))
                  for n,v in names.items() if n not in evolved),
