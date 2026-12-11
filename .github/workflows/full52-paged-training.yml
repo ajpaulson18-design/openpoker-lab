@@ -19,6 +19,12 @@ jobs:
           python-version: '3.13'
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
+      - name: Rebuild archived native timing results
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_paged_cow_measurements > "$RUNNER_TEMP/paged-cow-normal.json"
+          python -B -O -m scripts.replay_role_full52_paged_cow_measurements > "$RUNNER_TEMP/paged-cow-optimized.json"
+          cmp "$RUNNER_TEMP/paged-cow-normal.json" "$RUNNER_TEMP/paged-cow-optimized.json"
       - name: Reproduce the exact authenticated native training continuation
         shell: bash
         run: |
@@ -35,6 +41,9 @@ jobs:
           mkdir -p "$archive"
           for path in paged-ci-normal paged-ci-optimized paged-ci-build/{build.log,compiler-version.log,source-identity.json,native-exact-build-manifest.json}; do
             if [ -e "../$path" ]; then cp -R "../$path" "$archive/"; fi
+          done
+          for path in "$RUNNER_TEMP"/paged-cow-{normal,optimized}.json; do
+            if [ -f "$path" ]; then cp "$path" "$archive/"; fi
           done
       - uses: actions/upload-artifact@v4
         if: always()

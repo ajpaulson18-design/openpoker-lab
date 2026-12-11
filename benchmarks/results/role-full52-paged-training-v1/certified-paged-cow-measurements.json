@@ -1,0 +1,161 @@
+{
+  "phase": {
+    "status": "measured-certified-paged-training-phases",
+    "source": "a3b033e5b627f0f51af892a2f6ec82883cc30ae6",
+    "validation_sha256": "f03d76fece5874a3d9657b0b8af9afef47a30f4ffef1910bcc67111161483304",
+    "actual_process_exits": 117,
+    "qualified": false,
+    "gates": {
+      "disabled_over_direct": {
+        "pooled": 0.9543929774526985,
+        "per_seed": [
+          0.942038367608086,
+          0.9829746421649777,
+          0.9403391439709233
+        ],
+        "gate": [
+          1.05,
+          1.1
+        ],
+        "passed": true
+      },
+      "active_over_disabled": {
+        "pooled": 1.0263397413991295,
+        "per_seed": [
+          1.1152426034166132,
+          1.0478112561395898,
+          0.9485993532738894
+        ],
+        "gate": [
+          1.05,
+          1.1
+        ],
+        "passed": false
+      },
+      "active_over_direct": {
+        "pooled": 0.9969618592411724,
+        "per_seed": [
+          1.0621807197385413,
+          1.037052679796219,
+          0.9191977445434599
+        ],
+        "gate": [
+          1.1,
+          1.15
+        ],
+        "passed": true
+      }
+    },
+    "per_seed_phase_shares": [
+      {
+        "world_prepare": 0.003496922613893342,
+        "walk_setup": 0.0035294380355569152,
+        "traversal": 0.2399138963966353,
+        "seal": 6.773420440080028e-05,
+        "stage": 0.12561378960722258,
+        "raw_serialization": 0.05790529450196372,
+        "pre_commit": 0.009512962391145414,
+        "store_commit_entry": 0.0001501383172224612,
+        "project_and_sort": 0.0015933656060576665,
+        "validate_segment": 0.04496495627413347,
+        "copy_on_write": 0.40686574077363036,
+        "append_rows_and_build_frame": 0.019477868981812554,
+        "flush_logs": 0.014453430201350842,
+        "write_frame": 0.014018399542544406,
+        "verify_successor_root": 0.00037326246639232517,
+        "build_certificate": 0.03985646558832709,
+        "write_certificate": 0.011223061681885207,
+        "backing_commit_exit": 2.8646629845141547e-05,
+        "store_commit_exit": 0.0012714469010414312,
+        "world_cleanup": 5.551929675911436e-05,
+        "inter_epoch_residual": 0.00016191983707892962
+      },
+      {
+        "world_prepare": 0.0038770580224100487,
+        "walk_setup": 0.004266744745153518,
+        "traversal": 0.23006928044311026,
+        "seal": 6.398386581787113e-05,
+        "stage": 0.1223424796006641,
+        "raw_serialization": 0.06083625427993279,
+        "pre_commit": 0.01150678123733255,
+        "store_commit_entry": 0.0001500611389134916,
+        "project_and_sort": 0.0015071115365470269,
+        "validate_segment": 0.04478350820721494,
+        "copy_on_write": 0.4157378389653163,
+        "append_rows_and_build_frame": 0.019206738481148705,
+        "flush_logs": 0.014955027370404533,
+        "write_frame": 0.015182230482976573,
+        "verify_successor_root": 0.0003989210984755109,
+        "build_certificate": 0.04033312303416058,
+        "write_certificate": 0.012320443496769353,
+        "backing_commit_exit": 3.120710964253801e-05,
+        "store_commit_exit": 0.001352247540001739,
+        "world_cleanup": 6.0333012491166745e-05,
+        "inter_epoch_residual": 0.0001758964877505204
+      },
+      {
+        "world_prepare": 0.003355947324524921,
+        "walk_setup": 0.003161834683266825,
+        "traversal": 0.24136578286630384,
+        "seal": 6.878877380795778e-05,
+        "stage": 0.10822118257673263,
+        "raw_serialization": 0.050096668427484954,
+        "pre_commit": 0.0106246960358737,
+        "store_commit_entry": 0.00015005471963789268,
+        "project_and_sort": 0.0013339746392181755,
+        "validate_segment": 0.03893675263539094,
+        "copy_on_write": 0.44212304330686575,
+        "append_rows_and_build_frame": 0.016929692786333786,
+        "flush_logs": 0.02198488128015709,
+        "write_frame": 0.011746306661578602,
+        "verify_successor_root": 0.0003591652705585771,
+        "build_certificate": 0.03615898043202857,
+        "write_certificate": 0.01070771447731099,
+        "backing_commit_exit": 3.186351600450532e-05,
+        "store_commit_exit": 0.0012365303425241662,
+        "world_cleanup": 5.592592971613309e-05,
+        "inter_epoch_residual": 0.00017528377954415848
+      }
+    ]
+  },
+  "candidates": {
+    "status": "measured-paged-copy-on-write-candidates",
+    "source": "424801e489944cfc9b5b6dacd8c31a191df9a684",
+    "validation_sha256": "f03d76fece5874a3d9657b0b8af9afef47a30f4ffef1910bcc67111161483304",
+    "actual_process_exits": 120,
+    "benchmarks": {
+      "one-digest": {
+        "walk_median": 0.9191271750081036,
+        "per_seed_walk_medians": [
+          0.9153748728696707,
+          0.988127770346044,
+          0.8955483366860469
+        ],
+        "wall_median": 1.0066284813193493,
+        "faster_walk_pairs": 25,
+        "passed": true
+      },
+      "append-cursor": {
+        "walk_median": 0.9686995053191947,
+        "per_seed_walk_medians": [
+          1.0714793403405398,
+          0.9686995053191947,
+          0.9341321103805147
+        ],
+        "wall_median": 0.976278311238189,
+        "faster_walk_pairs": 21,
+        "passed": false
+      }
+    },
+    "gates": {
+      "walk_median": 0.95,
+      "max_seed_walk_median": 1.05,
+      "wall_median": 1.02,
+      "minimum_faster_pairs": 24
+    }
+  },
+  "archive": {
+    "sha256": "1ecabe7846a9f26a43c90991ab0e0dc2e81e7e3cea3efec69d8f8cdeca616170",
+    "files": 1298
+  }
+}

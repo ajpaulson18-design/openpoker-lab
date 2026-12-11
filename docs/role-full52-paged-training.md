@@ -44,6 +44,8 @@ The local publisher accepts independently supplied trust for both generations an
 
 The [independent published-policy replay](../benchmarks/results/role-full52-paged-training-v1/certified-published-policy-quality.json) reads the committed T48 envelopes and authenticated logs. It reproduces every retained numerical row and the exact canonical policy bytes, then recomputes both seats' legal response certificates for the current and average policies. The reconstructed responses match the [original coupled-response study](role-full52-coupled-response-study.md). The three average-policy exploitability lower bounds remain 1.075724731, 1.016767756 and 1.022438963 BB, each above the 0.1 BB target. The replay produces the same report under both Python modes. It uses a separate bounded audit of the published snapshot. A native streaming policy export remains open.
 
+The [certified paged walk profile and matched page changes](role-full52-paged-commit-profile.md) separate Stage, page reconstruction and certificate issuance. The matched study qualified the removal of one redundant digest per constructed page. The integrated trainer uses that path while retaining the original page and certificate formats.
+
     python -B -m scripts.run_role_full52_paged_training build ../paged-training-build
     python -B -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-normal
     python -B -O -m scripts.run_role_full52_paged_training run ../paged-training-build/native-role-full52-paged-training ../paged-training-optimized
