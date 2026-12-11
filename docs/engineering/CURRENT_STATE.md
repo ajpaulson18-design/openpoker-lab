@@ -12,10 +12,17 @@ generation bytes, same prior numeric records, nineteen exact refusals,
 and the explicit off-path and dedup success controls. Stream-level
 receipts count two page and two row stream opens per main process,
 including actual prefix and suffix reads. This is a native staged
-storage primitive, not an integrated trainer or speed claim. The next
-gate is exclusive current-generation publication with real process
-crash/restart tests, followed by a versioned root-trusted admission
-path that retains the legacy full History/record census contract.
+storage primitive, not an integrated trainer or speed claim.
+
+The [native exclusive publication matrix](../role-full52-addressed-page-publication-native.md)
+verified 98 actual process exits in each strict source-frozen Windows mode.
+For each historical seed, eight deliberate process crashes were followed by
+fresh recovery and continuation in the same directory. Publication preserves
+exact state, validates the durable average mass and Q52 policy, and refuses
+a competing writer while the first holds an OS-exclusive lock. It requires
+an externally trusted current generation. Versioned root-trusted trainer
+admission must still preserve the legacy full History and record census
+contract for the authenticated prior and the rows it accesses or changes.
 
 The [address-bound packed page-log model](../role-full52-addressed-page-log-study.md)
 keeps the same actual Stage keys, complete numeric state, 4 KiB page

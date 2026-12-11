@@ -1,0 +1,65 @@
+name: Native exclusive addressed page publication and process crash recovery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  addressed-page-publisher:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Verify exact byte-preserving Git packet transport
+        run: python -B -m scripts.validate_paged_evidence_transport
+      - name: Independently reconstruct archived native exclusive publication and crash recovery evidence
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_addressed_page_publication_native > "$RUNNER_TEMP/addressed-page-publisher-saved-normal.json"
+          python -B -O -m scripts.replay_role_full52_addressed_page_publication_native > "$RUNNER_TEMP/addressed-page-publisher-saved-optimized.json"
+          cmp "$RUNNER_TEMP/addressed-page-publisher-saved-normal.json" "$RUNNER_TEMP/addressed-page-publisher-saved-optimized.json"
+      - name: Build and reproduce exact historical actual native process crash, recovery, lock and refusal matrix
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; else suffix=; fi
+          python -B -m scripts.build_role_addressed_page_publish --output-dir "$RUNNER_TEMP/addressed-page-publisher"
+          python -B -m scripts.run_role_addressed_page_publish "$RUNNER_TEMP/addressed-page-publisher/native-role-addressed-page-publish$suffix" ../addressed-page-publisher-current-normal > "$RUNNER_TEMP/addressed-page-publisher-current-normal.log"
+          python -B -O -m scripts.run_role_addressed_page_publish "$RUNNER_TEMP/addressed-page-publisher/native-role-addressed-page-publish$suffix" ../addressed-page-publisher-current-optimized > "$RUNNER_TEMP/addressed-page-publisher-current-optimized.log"
+          cmp ../addressed-page-publisher-current-normal/result.json ../addressed-page-publisher-current-optimized/result.json
+      - name: Retain exact native artifacts and failure receipts
+        if: always()
+        shell: python
+        run: |
+          import os
+          import shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          out=temp/'addressed-page-publisher-evidence'
+          out.mkdir(exist_ok=True)
+          for mode in ('normal','optimized'):
+              study=Path.cwd().parent/f'addressed-page-publisher-current-{mode}'
+              if study.is_dir(): shutil.copytree(study,out/study.name)
+          build=temp/'addressed-page-publisher'
+          if build.is_dir():
+              target=out/'build'
+              target.mkdir()
+              for name in ('source-identity.json','build.log','compiler-version.log','build-failure.json','native-exact-build-manifest.json'):
+                  if (build/name).is_file(): shutil.copyfile(build/name,target/name)
+              if (build/'source').is_dir(): shutil.copytree(build/'source',target/'source')
+          for pattern in ('addressed-page-publisher-*.json','addressed-page-publisher-*.log'):
+              for path in temp.glob(pattern): shutil.copyfile(path,out/path.name)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: addressed-page-publisher-${{ matrix.os }}
+          path: ${{ runner.temp }}/addressed-page-publisher-evidence
+          if-no-files-found: warn

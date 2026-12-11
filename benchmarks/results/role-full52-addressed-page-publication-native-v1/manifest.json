@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 4623486,
+      "expanded_bytes": 8469452,
+      "file": "observations.zip",
+      "manifest_sha256": "265317f6ec6ffbb425f2799b4f9ab711c7c92a1b2bcabaed1a71dbbcf64c3b5c",
+      "members": 6301,
+      "sha256": "b44b602282111f0755f574583bbd3665469990570378b15a2c490ecf8f7dd04e"
+    },
+    {
+      "bytes": 22848,
+      "expanded_bytes": 44470,
+      "file": "builds.zip",
+      "manifest_sha256": "7210758e95ca77f45dc4976eeaefb6f417ad4bcd6330c30f3282b7c34cbcafa6",
+      "members": 27,
+      "sha256": "fc5f567d405f1e68d9ccd4d1828c0f4ccdf7bd55ff6c31722728fb8588a254a0"
+    },
+    {
+      "bytes": 2104293,
+      "expanded_bytes": 6007972,
+      "file": "objects.zip",
+      "manifest_sha256": "5d4e6188a48b606c0643637f80b2a64585d68ebe8d2e9953b205077409a468d6",
+      "members": 313,
+      "sha256": "197228f37ed0a801b59c487b076a8ffa292f2a71f110b7486c8cf339d312c9bb"
+    }
+  ],
+  "exact_shared_objects": 312,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "de68f734dbd4a61fdf389a59f45f2105cf44faa6918378ea20fe3af266f847ba",
+  "scope": "Two strict source-frozen native 98-process addressed page publication matrices. Three historical seed transitions, eight actual process crash points per seed, same-directory fresh restart and exact continuation, live holder/contender exclusive writer proof, sixteen exact refusal cases, complete durable numeric census and exact Q52 quantizer reconstruction and immutable prefix/current-pointer result. No power-loss, automatic trust discovery, hostile publisher or native solver admission claim.",
+  "stored_expanded_bytes": 14521894,
+  "version": "role-full52-addressed-page-publication-native-package-v1"
+}
