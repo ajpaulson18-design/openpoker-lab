@@ -92,8 +92,8 @@ def verify_publication(executable, directory, seed, trusted, staged):
         generation, cert = trusted[epoch]
         need(receipt[2:5] == (0, 0, 0) and receipt[5:7] ==
              (generation.rows-generation.prior_rows, generation.pages-generation.prior_pages) and
-             receipt[8] == receipt[14] == cert.changed and receipt[10:14] == (1, 1, 1, 1),
-             'certified publication exact new-row quantization, appended bytes and atomic replacement')
+             receipt[8] == receipt[14] == cert.new_live and receipt[10:14] == (1, 1, 1, 1),
+             'certified publication exact new-row quantization, appended bytes and atomic replacement at ' + str(epoch))
         verify_files(state, published[epoch])
         receipts[str(epoch)] = receipt
 
@@ -107,11 +107,25 @@ def verify_publication(executable, directory, seed, trusted, staged):
         npages = len(future['pages.bin'])-len(initial['pages.bin'])
         tails = (0 if point < 2 else nrows//2 if point == 2 else nrows,
                  0 if point < 4 else npages//2 if point == 4 else npages)
-        need((state / 'current.root.bin').read_bytes() == published[visible]['current.root.bin'] and
-             (state / 'current.root.next').exists() == (point == 6) and all(
-                 (state / name).read_bytes() == future[name][:len(initial[name])+tail]
-                 for name, tail in zip(('rows.bin', 'pages.bin'), tails, strict=True)),
+        interrupted = output / f'interrupted{point}'
+        interrupted.mkdir()
+        pointer = (state / 'current.root.bin').read_bytes()
+        (interrupted / 'current.root.bin').write_bytes(pointer)
+        pending_file = state / 'current.root.next'
+        pending = pending_file.read_bytes() if pending_file.exists() else None
+        if pending is not None:
+            (interrupted / 'current.root.next').write_bytes(pending)
+        need(pointer == published[visible]['current.root.bin'] and
+             pending == (future['current.root.bin'] if point == 6 else None),
              'certified publication exact old or new envelope and interrupted append bytes')
+        for name, tail in zip(('rows.bin', 'pages.bin'), tails, strict=True):
+            raw = (state / name).read_bytes()
+            need(raw == future[name][:len(initial[name])+tail], 'certified publication exact interrupted log bytes')
+            (interrupted / (name + '.tail')).write_bytes(raw[len(initial[name]):])
+        if visible == 33:
+            observe(f'stale-recover{point}', state, 32,
+                    error=b'addressed page exact externally authenticated generation')
+            verify_files(state, published[33])
         receipt = observe(f'recover{point}', state, visible)
         need(receipt[2:5] == ((*tails, int(point == 6)) if visible == 32 else (0, 0, 0)),
              'certified publication exact interrupted tail recovery')
@@ -153,4 +167,5 @@ def verify_publication(executable, directory, seed, trusted, staged):
     verify_files(state, initial)
 
     return {'actual_process_exits': calls, 'successful_publications': receipts, 'crash_recovery': recovery,
-            'negative_process_exits': 4, 'terminal_envelope_sha256': sha(published[48]['current.root.bin'])}
+            'negative_process_exits': 4 + sum(item['visible_epoch'] == 33 for item in recovery),
+            'terminal_envelope_sha256': sha(published[48]['current.root.bin'])}
