@@ -33,6 +33,21 @@ page under caller-supplied issuer trust. The older native path scanned
 The study measures the structural change. Native trainer integration and
 a matched end-to-end profile remain open.
 
+The [native read-only snapshot](../role-full52-root-trusted-snapshot-native.md)
+now verifies the same authenticated predecessor contract against the
+compiled whole-game History. Both strict local Windows matrices reproduce
+all 940 historical Stage queries and 49 accessed live records. The input
+binds the generation and certificate in one bounded envelope and reads
+one root page before any Stage query. The reader does not yet own epoch
+writes or the shared trainer's numeric state.
+
+The [public-board sampling forecast](../role-full52-public-board-sampling-forecast.md)
+quantifies the exposure gain and the cost of coupling all compatible
+holdings. Ideal distinct river coverage at 90% takes 2,102,984 complete
+public boards with full holding exposure. One complete literal tabular
+multi-holding river walk already needs 302,680 rows and 704,812 action
+slots on the board with trivial suit stabilizer.
+
 The [address-bound packed page-log model](../role-full52-addressed-page-log-study.md)
 keeps the same actual Stage keys, complete numeric state, 4 KiB page
 geometry and eight-page cache. Physical child references bind the

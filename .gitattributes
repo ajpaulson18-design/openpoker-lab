@@ -501,3 +501,5 @@ benchmarks/results/opponent-role-walk-v1/** -text
 /benchmarks/results/role-full52-addressed-page-publication-native-replay-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-root-trusted-admission-study-v1/** -text whitespace=cr-at-eol
 /benchmarks/results/role-full52-root-trusted-admission-study-replay-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-full52-root-trusted-snapshot-native-v1/** -text whitespace=cr-at-eol
+/benchmarks/results/role-full52-root-trusted-snapshot-native-replay-v1/** -text whitespace=cr-at-eol
