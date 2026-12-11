@@ -46,8 +46,11 @@ raw walk, successor frame and page/row byte. The first matched Windows
 run found higher process cost than sequential reopen. The next profile
 identified per-epoch generation file writes inside commit. Packing all
 sixteen frames into one stream preserved the exact frames and reduced
-walk time in the instrumented comparison. Issuing successor certificates,
-atomic envelope publication and terminal export remain separate gates.
+median paired whole-process time by 22–26% in the uninstrumented Windows
+comparison. The packed continuation still cost 1.36–1.95 times as much
+as sequential reopen for these same three seeds. Issuing successor
+certificates, atomic envelope publication and terminal export remain
+separate gates.
 
 The [public-board sampling forecast](../role-full52-public-board-sampling-forecast.md)
 quantifies the exposure gain and the cost of coupling all compatible
