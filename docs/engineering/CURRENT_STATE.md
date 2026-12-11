@@ -30,16 +30,24 @@ audited each of the 48 resulting complete generations. Root admission
 checks the exact current generation, certificate, aggregate and one root
 page under caller-supplied issuer trust. The older native path scanned
 794 to 1,001 prior descriptors in the three measured initial reopen receipts.
-The study measures the structural change. Native trainer integration and
-a matched end-to-end profile remain open.
+The study measures the structural change. The integrated continuation now
+also has a matched native training profile.
 
 The [native read-only snapshot](../role-full52-root-trusted-snapshot-native.md)
 now verifies the same authenticated predecessor contract against the
 compiled whole-game History. Both strict local Windows matrices reproduce
 all 940 historical Stage queries and 49 accessed live records. The input
 binds the generation and certificate in one bounded envelope and reads
-one root page before any Stage query. The reader does not yet own epoch
-writes or the shared trainer's numeric state.
+one root page before any Stage query.
+
+The [native paged continuation](../role-full52-paged-training.md) uses this
+admission in the shared trainer. All three T32-to-T48 runs preserve every
+raw walk, successor frame and page/row byte. The first matched Windows
+run found higher process cost than sequential reopen. The next profile
+identified per-epoch generation file writes inside commit. Packing all
+sixteen frames into one stream preserved the exact frames and reduced
+walk time in the instrumented comparison. Issuing successor certificates,
+atomic envelope publication and terminal export remain separate gates.
 
 The [public-board sampling forecast](../role-full52-public-board-sampling-forecast.md)
 quantifies the exposure gain and the cost of coupling all compatible

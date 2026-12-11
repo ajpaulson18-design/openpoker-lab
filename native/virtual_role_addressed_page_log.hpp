@@ -226,10 +226,13 @@ struct Result {
     std::size_t size=0;
 };
 
+enum class FrameStorage { separate_files, packed_suffix };
+
 class Owner final {
     struct Slot {Page page{};Word age=0;bool used=false;};
     std::filesystem::path staging_;
     std::optional<PrefixSuffix> pages_,rows_;
+    std::optional<std::ofstream> frames_;
     std::array<Slot,p::cache_pages> cache_{};
     Word clock_=0;
     Generation generation_{};
@@ -373,7 +376,8 @@ class Owner final {
         throw std::runtime_error("addressed page bounded lookup depth");
     }
 public:
-    Owner(const std::filesystem::path& prior,const std::filesystem::path& staging,const Identity& identity,const Hash& trust)
+    Owner(const std::filesystem::path& prior,const std::filesystem::path& staging,const Identity& identity,
+        const Hash& trust,FrameStorage frame_storage=FrameStorage::separate_files)
         :staging_(staging) {
         require(std::filesystem::is_directory(prior) && !std::filesystem::is_symlink(prior) &&
             std::filesystem::equivalent(prior.parent_path(),staging.parent_path()) &&
@@ -393,6 +397,10 @@ public:
         rows_.emplace(rp,staging/"rows.delta",row_log_cap);
         receipt_.page_stream_opens=pages_->opens();receipt_.row_stream_opens=rows_->opens();receipt_.frame_read_calls=1;
         open(generation_.root);
+        if(frame_storage==FrameStorage::packed_suffix) {
+            frames_.emplace(staging/"generations.delta",std::ios::binary);
+            require(bool(*frames_),"addressed page isolated generation suffix open");
+        }
     }
     Result lookup(Word key) {
         require(receipt_.lookup_queries<p::query_cap,"addressed page bounded query inventory");
@@ -442,7 +450,13 @@ public:
             p::hash(frame_wire(generation_),frame_domain),p::hash(segment,row_delta_domain),delta.finish(),roots.front()};
         const auto frame=frame_wire(successor);successor.check();
         pages_->flush();rows_->flush();
-        cow::write_fresh(staging_/("generation"+std::to_string(epoch)+".bin"),frame);
+        if(frames_) {
+            frames_->write(reinterpret_cast<const char*>(frame.data()),static_cast<std::streamsize>(frame.size()));
+            frames_->flush();
+            require(bool(*frames_),"addressed page exact isolated generation suffix append");
+        } else {
+            cow::write_fresh(staging_/("generation"+std::to_string(epoch)+".bin"),frame);
+        }
         generation_=successor;++receipt_.epochs;receipt_.changes+=changes.size();receipt_.appended_records+=used;
         receipt_.row_append_bytes+=segment.size();receipt_.row_segment_writes=rows_->append_calls();++receipt_.frame_write_calls;
     }

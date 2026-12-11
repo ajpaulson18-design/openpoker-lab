@@ -66,7 +66,7 @@ private:
 
 public:
     Owner(const std::filesystem::path& prior, const std::filesystem::path& staging, const Admission& admitted)
-        : pages_(prior, staging, admitted.generation_.identity, admitted.digest_) {
+        : pages_(prior, staging, admitted.generation_.identity, admitted.digest_, a::FrameStorage::packed_suffix) {
         const auto& initial = pages_.generation();
         require(initial == admitted.generation_, "paged role training exact certificate-admitted generation");
         receipt_.visible = initial.root.base.aggregate[1];

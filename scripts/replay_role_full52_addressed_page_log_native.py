@@ -84,8 +84,11 @@ def replay():
     def current():
         names=closure(('scripts/run_role_addressed_page_log_native.py',))
         names.update({n:(ROOT/n).read_bytes() for n in (*builder.SOURCES,*builder.DEPENDENCIES)})
+        # The saved build's exact page owner was authenticated above.
+        # The current owner additionally supports a separate packed-frame mode.
         need(set(names)==set(capture) and not base.git('status','--porcelain','--untracked-files=all','--',*names) and
-             all((v==capture[n] if n.endswith('.zip') else v.replace(b'\r\n',b'\n')==capture[n].replace(b'\r\n',b'\n')) for n,v in names.items()),
+             all((v==capture[n] if n.endswith('.zip') else v.replace(b'\r\n',b'\n')==capture[n].replace(b'\r\n',b'\n'))
+                 for n,v in names.items() if n!='native/virtual_role_addressed_page_log.hpp'),
              'addressed page log exact committed current math and native closure')
         return {n:digest(v) for n,v in names.items()}
 

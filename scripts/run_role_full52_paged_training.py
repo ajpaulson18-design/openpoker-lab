@@ -23,6 +23,7 @@ TARGET = 'role-full52-paged-training'
 MODULE = 'scripts/run_role_full52_paged_training.py'
 PROBE = 'tests/native/virtual_role_paged_training_probe.cpp'
 OUTPUT_CAP = 180 << 10
+FRAME_BYTES = 360
 PHYSICAL_FIELDS = (
     'page_reads', 'page_read_bytes', 'page_hits', 'peak_cached_pages', 'page_writes', 'page_write_bytes',
     'deduplicated_pages', 'record_reads', 'record_bytes', 'lookup_queries', 'max_lookup_depth',
@@ -180,10 +181,14 @@ def run(executable, output):
             extra = (staged / f'{family}.delta').read_bytes()
             need(prefix + extra == final, 'paged trainer exact independent full ' + family + ' log')
             suffixes[family] = {'bytes': len(extra), 'sha256': sha(extra)}
+        frame_stream = (staged / 'generations.delta').read_bytes()
+        need(len(frame_stream) == 16 * FRAME_BYTES and not tuple(staged.glob('generation*.bin')),
+             'paged trainer exact packed private generation stream')
         generations = {}
         for epoch in range(33, 49):
             name = f'generation{epoch}.bin'
-            candidate = (staged / name).read_bytes()
+            offset = (epoch - 33) * FRAME_BYTES
+            candidate = frame_stream[offset:offset + FRAME_BYTES]
             need(candidate == items[name], 'paged trainer exact independent generation ' + name)
             generations[str(epoch)] = sha(candidate)
         refused = directory / 'refused'
@@ -194,7 +199,8 @@ def run(executable, output):
         result.append({'seed': case['seed'], 'worlds_sha256': sha(worlds), 'native_wire_sha256': sha(raw),
             'rows': rows, 'slots': slots, 'quantized': quantized, 'root_aggregate': aggregate,
             'physical': physical, 'backing_owner_bytes': owner_bytes, 'history_work': history_work,
-            'suffixes': suffixes, 'generations': generations, 'negative_process_exits': 1})
+            'suffixes': suffixes, 'generations': generations, 'negative_process_exits': 1,
+            'generation_stream': {'bytes': len(frame_stream), 'sha256': sha(frame_stream)}})
     need(native == sources() and math == closure((MODULE,)) and identity == source_identity(math | native),
          'paged trainer fixed terminal source closure')
     report = {'status': 'verified-native-paged-T32+16-role-training', 'parent_packed_sha256': packed_pin,

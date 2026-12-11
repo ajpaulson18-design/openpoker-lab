@@ -27,7 +27,8 @@ BUILD='root-trusted-snapshot-build1'
 SOURCE_COUNT=235
 # The archived compiler inputs remain authenticated against ORIGIN. These
 # shared owners gained an opt-in trainer after the saved read-only snapshot.
-EVOLVED_NATIVE={'native/virtual_sparse_strategy_epoch.hpp','native/virtual_opponent_role_epoch.hpp'}
+EVOLVED_NATIVE={'native/virtual_sparse_strategy_epoch.hpp','native/virtual_opponent_role_epoch.hpp',
+                'native/virtual_role_addressed_page_log.hpp'}
 ADDED_NATIVE={'native/virtual_role_paged_epoch_backing.hpp'}
 
 

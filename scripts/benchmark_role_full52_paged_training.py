@@ -93,9 +93,10 @@ def run(paged_exe, legacy_exe, proof_dir, output):
                     path = staged / f'{family}.delta'
                     need(path.stat().st_size == receipt['bytes'] and sha(path.read_bytes()) == receipt['sha256'],
                          'paired training exact paged backing suffix')
-                for epoch, digest in want['generations'].items():
-                    need(sha((staged / f'generation{epoch}.bin').read_bytes()) == digest,
-                         'paired training exact paged generation')
+                stream = (staged / 'generations.delta').read_bytes()
+                receipt = want['generation_stream']
+                need(len(stream) == receipt['bytes'] and sha(stream) == receipt['sha256'],
+                     'paired training exact paged generation stream')
             else:
                 after = {name: (state / name).read_bytes() for name in expected}
                 verify(case, raw, err, case['before'], after, observation['returncode'])

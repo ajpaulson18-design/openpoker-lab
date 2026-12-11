@@ -14,7 +14,7 @@ The first strict Windows build that ran the full continuation reproduced the lit
 
 The exact reproduction checks the ordered raw training transcript, ticket stream receipt, complete T48 suffixes and 48 successor frames. It also checks refusal of a wrong external certificate before staging. The historical checkpoint and walk remain independently verified by the existing literal model. The native paged outputs are isolated candidates. This experiment ends after committing the local T48 candidate data. Issuing successor certificates, switching the authoritative envelope, and exporting a terminal policy are separate operations.
 
-The matched Windows comparison rebuilt both paths using the same committed source, compiler, dependencies and flags. Eight measured pairs per seed alternated execution order. Every process reproduced the exact expected transcript and private candidate. The measurement covers the native process through streamed output and excludes input preparation and independent verification.
+The initial matched Windows comparison rebuilt both paths using the same committed source, compiler, dependencies and flags. Eight measured pairs per seed alternated execution order. Every process reproduced the exact expected transcript and private candidate. The measurement covers the native process through streamed output and excludes input preparation and independent verification.
 
 | Seed | Paged median | Sequential reopen median | Median paired ratio |
 |---|---:|---:|---:|
@@ -22,7 +22,11 @@ The matched Windows comparison rebuilt both paths using the same committed sourc
 | Ascending | 182.6 ms | 126.8 ms | 1.42× |
 | FF | 240.6 ms | 180.7 ms | 1.63× |
 
-The isolated paged continuation reduced the admission scan and was slower over the full native process on this host. An instrumented diagnostic run preserved the same output and attributed 62–64% of the native walk time to the backing commit. That inclusive interval covers page reconstruction, validation, appends, flushes and writing each generation frame. Lookup and Stage preparation were smaller. The native train path still inherits the original T48 policy-quality misses.
+The original paged continuation reduced the admission scan and was slower over the full native process on this host. An instrumented diagnostic run preserved the same output and attributed 62–64% of the native walk time to the backing commit. That inclusive interval covers page reconstruction, validation, appends, flushes and writing each generation frame. Lookup and Stage preparation were smaller.
+
+The trainer now appends the same 16 generation frames in epoch order to one 5,760-byte private stream. Each frame is appended and flushed after the page and row suffixes and before the numerical owner can advance. The standalone page proof keeps its separate generation files. A Windows prototype with six measured alternating pairs per seed reproduced the raw walk, both backing logs and each frame, and measured median paired walk ratios of 0.57, 0.69 and 0.53 for the packed stream versus individual files. The whole-process ratios were 0.74, 0.73 and 0.67 within the instrumented prototype. The native train path still inherits the original T48 policy-quality misses.
+
+[All packed-frame profile pairs](../benchmarks/results/role-full52-paged-training-v1/packed-frame-profile-windows.json) and [both diagnostic trials, exact source and process evidence](../benchmarks/results/role-full52-paged-training-v1/frame-diagnostics.zip).
 
 [Independent exact reproduction](../benchmarks/results/role-full52-paged-training-v1/validation.json), [all paired Windows measurements](../benchmarks/results/role-full52-paged-training-v1/paired-windows.json), and [process, build, and diagnostic evidence](../benchmarks/results/role-full52-paged-training-v1/process-evidence.zip).
 
