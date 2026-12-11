@@ -24,6 +24,15 @@ an externally trusted current generation. Versioned root-trusted trainer
 admission must still preserve the legacy full History and record census
 contract for the authenticated prior and the rows it accesses or changes.
 
+The [root-trusted admission study](../role-full52-root-trusted-admission-study.md)
+verified all 940 historical Stage lookups and upserts and independently
+audited each of the 48 resulting complete generations. Root admission
+checks the exact current generation, certificate, aggregate and one root
+page under caller-supplied issuer trust. The older native path scanned
+794 to 1,001 prior descriptors in the three measured initial reopen receipts.
+The study measures the structural change. Native trainer integration and
+a matched end-to-end profile remain open.
+
 The [address-bound packed page-log model](../role-full52-addressed-page-log-study.md)
 keeps the same actual Stage keys, complete numeric state, 4 KiB page
 geometry and eight-page cache. Physical child references bind the

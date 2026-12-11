@@ -1,0 +1,33 @@
+name: Exact root-trusted whole-game admission
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  root-trusted-admission:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify exact Git evidence transport
+        run: python -B -m scripts.validate_paged_evidence_transport
+      - name: Independently reconstruct the original audited admission and complete successors
+        shell: bash
+        run: |
+          python -B -m scripts.replay_role_full52_root_trusted_admission_study > "$RUNNER_TEMP/root-admission-normal.json"
+          python -B -O -m scripts.replay_role_full52_root_trusted_admission_study > "$RUNNER_TEMP/root-admission-optimized.json"
+          cmp "$RUNNER_TEMP/root-admission-normal.json" "$RUNNER_TEMP/root-admission-optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: root-trusted-admission-${{ matrix.os }}
+          path: ${{ runner.temp }}/root-admission-*.json
+          if-no-files-found: warn

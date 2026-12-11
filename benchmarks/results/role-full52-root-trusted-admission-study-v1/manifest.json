@@ -1,0 +1,40 @@
+{
+  "archived_source_executed": false,
+  "archives": [
+    {
+      "bytes": 351898,
+      "expanded_bytes": 1184298,
+      "file": "observations.zip",
+      "manifest_sha256": "0827ca6e9c70461d151f2d24d6f39417b2c3c05b7963d21f39ffa23e9171d455",
+      "members": 518,
+      "sha256": "b13089c2b7798685ff42b9aa7bbfee854b78728c8b75091f7a3bbb0023a13596"
+    },
+    {
+      "bytes": 5756,
+      "expanded_bytes": 12384,
+      "file": "builds.zip",
+      "manifest_sha256": "63f228ee7ab0a39be45c30ff7d4d70b8600c19f9f4b73d08bd61ee60969d61c5",
+      "members": 4,
+      "sha256": "bd0e572a141abef95f6ff7d44804da00f462fc2edb7c7c525bf964e28b8b8970"
+    },
+    {
+      "bytes": 767629,
+      "expanded_bytes": 2582039,
+      "file": "objects.zip",
+      "manifest_sha256": "665382437569b65ed5392e1947a9713c18ba2902d791ff522c8b3b1aebd24455",
+      "members": 249,
+      "sha256": "e3382b067e892fa68c8caf86714f3d0992039be77577db798c55587339cf04cd"
+    }
+  ],
+  "exact_shared_objects": 248,
+  "limits": {
+    "archive_bytes": 8388608,
+    "expanded_bytes": 83886080,
+    "member_bytes": 8388608
+  },
+  "native_calls_during_packaging": 0,
+  "packager_sha256": "39251c40fa7d82ff67d0217d7a28ec349eb009e5c94ad9657a4524e447f57c35",
+  "scope": "Exact prospective root-trusted whole-game prior admission over three actual historical T32+16 Stage traces. Externally audited predecessor, exact accessed and changed descriptors and numeric state, independently audited complete successors, certificates, real legacy census receipts and adverse controls. No new native training, elapsed-throughput or larger-game admission.",
+  "stored_expanded_bytes": 3778721,
+  "version": "role-full52-root-trusted-admission-study-package-v1"
+}

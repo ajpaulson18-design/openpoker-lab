@@ -12,6 +12,7 @@ PACKETS=(
     'scripts.replay_role_full52_addressed_page_log_study',
     'scripts.replay_role_full52_addressed_page_log_native',
     'scripts.replay_role_full52_addressed_page_publication_native',
+    'scripts.replay_role_full52_root_trusted_admission_study',
 )
 
 
