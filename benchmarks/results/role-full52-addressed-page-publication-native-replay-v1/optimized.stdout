@@ -1,0 +1,1695 @@
+{
+  "status": "saved-exact-native-addressed-page-publication-replay-pass",
+  "original_native_exits": 196,
+  "native_calls_during_replay": 0,
+  "stored_expanded_bytes": 14521894,
+  "correctness": {
+    "source_head": "96ea89de43c7feeb6e59dbc9ae4afa6173c7b4b2",
+    "source_files": 210,
+    "status": "verified-local-process-crash-exclusive-addressed-page-publication",
+    "native_calls": 98,
+    "parent_page_model_report_sha256": "77d6d43d60bbd65fc0a5800ac2903dbe7f785fa43fd83e6d58317104fdcf194b",
+    "parent_actual_native_report_sha256": "e8ae5841b4c0774efc014bb53a256e24b7fd3abcea7418fb1a017f663ff1499a",
+    "historical_seed_transitions": 3,
+    "actual_process_crash_points": 24,
+    "actual_restart_recoveries": 24,
+    "actual_continued_publications_after_crash": 24,
+    "ordinary_and_crash": [
+      {
+        "label": "seed0-normal",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "published",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash1",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 91,
+        "point": 1,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash2",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 92,
+        "point": 2,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 195083,
+          "inventory_sha256": "a09a9cc313e75f95fa83d7f812a6c89c748059c47a9ba1efe44f4ce71df7af1b"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          2034,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash3",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 93,
+        "point": 3,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 197118,
+          "inventory_sha256": "e8a7d3d24262d53f70b35e6252e6ee0bd937a5780868c39987c8f6dfc5b0158c"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          4069,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash4",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 94,
+        "point": 4,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 205262,
+          "inventory_sha256": "04b460227c311465b08c01f8b452a664b5d52a514cc29d18c40dc946632ca876"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          4069,
+          8144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash5",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 95,
+        "point": 5,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "671b21fc3166e2acca97c15bdc9b6ca63369f36072d939d1dbc25c6eb53f85ba"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          4069,
+          16288,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash6",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 96,
+        "point": 6,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 5,
+          "bytes": 213766,
+          "inventory_sha256": "b67c234f17b886dff9a8fdc5b927e9ec8f9cf913499f9a9d0f692a54854d55de"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          4069,
+          16288,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "seed0-crash7",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 97,
+        "point": 7,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2356,
+          13968,
+          5,
+          20,
+          27,
+          1,
+          1,
+          1,
+          1,
+          20,
+          9512
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 229730,
+          "inventory_sha256": "183abc708956eaed19e5c229db7c04ec7f5030a979dac7f246e4d3a734390dc7"
+        }
+      },
+      {
+        "label": "seed0-crash8",
+        "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 98,
+        "point": 8,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2356,
+          13968,
+          5,
+          20,
+          27,
+          1,
+          1,
+          1,
+          1,
+          20,
+          9512
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 229730,
+          "inventory_sha256": "183abc708956eaed19e5c229db7c04ec7f5030a979dac7f246e4d3a734390dc7"
+        }
+      },
+      {
+        "label": "seed1-normal",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "published",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash1",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 91,
+        "point": 1,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 196314,
+          "inventory_sha256": "e12dfffd9884e71b57e2e6ae46b240639525ff3c8f022e33ecf77a794ab100c7"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash2",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 92,
+        "point": 2,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 197887,
+          "inventory_sha256": "4ad9f80b95f2a38ea2c0fa270d94d8bb01b6393c7477017835bed47d3ea90304"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          1573,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash3",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 93,
+        "point": 3,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 199461,
+          "inventory_sha256": "d64a401cc17ed9c5493883c45623742bca24a76180402ad5dcbfb37dd11d4da3"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          3147,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash4",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 94,
+        "point": 4,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 206901,
+          "inventory_sha256": "69812731896004cfb0bf10903665d5c831bafe50e30ea7f9b76ed6396c5854e3"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          3147,
+          7440,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash5",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 95,
+        "point": 5,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "ae6b42a1da78038d13c0be9d8db0730dee210a86957e8d037890f13446ae3a7a"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          3147,
+          14880,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash6",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 96,
+        "point": 6,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 5,
+          "bytes": 214701,
+          "inventory_sha256": "4ebc87d32089803e195a748ee60f5f69630042764460ff883dca697e2aa37aca"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          3147,
+          14880,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          3147,
+          14880,
+          5,
+          27,
+          25,
+          1,
+          1,
+          1,
+          1,
+          27,
+          15032
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        }
+      },
+      {
+        "label": "seed1-crash7",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 97,
+        "point": 7,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2631,
+          14736,
+          5,
+          23,
+          27,
+          1,
+          1,
+          1,
+          1,
+          23,
+          11200
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 231708,
+          "inventory_sha256": "d01c1d666e3bfc2c8298218f54ed2ec5576c1dd7d227f505f1bfa9b9e88d84e4"
+        }
+      },
+      {
+        "label": "seed1-crash8",
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 98,
+        "point": 8,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 214341,
+          "inventory_sha256": "29d6468209a31b839729b0d9a07041d9a3de1006a05f3a090001af215d555487"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2631,
+          14736,
+          5,
+          23,
+          27,
+          1,
+          1,
+          1,
+          1,
+          23,
+          11200
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 231708,
+          "inventory_sha256": "d01c1d666e3bfc2c8298218f54ed2ec5576c1dd7d227f505f1bfa9b9e88d84e4"
+        }
+      },
+      {
+        "label": "seed2-normal",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "published",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash1",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 91,
+        "point": 1,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 243665,
+          "inventory_sha256": "ad0ac0ec451c6f5703f0c51e5a90f4a548a9160d34aa82f021054af91524148e"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash2",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 92,
+        "point": 2,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 243959,
+          "inventory_sha256": "eb5aa7ec629ea07f24d659f7083ac4b513fd8cc113d596ff7c890b414e7110d6"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          294,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash3",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 93,
+        "point": 3,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 244254,
+          "inventory_sha256": "00ff1af6743d53ee90eca0d1db66675dc26d5a661fe2f42ba68de93b6a383cb0"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash4",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 94,
+        "point": 4,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 250994,
+          "inventory_sha256": "3a36acc4232040b206507fa680ace1bd8b162eeafd784afc75ac0421c39816ea"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          589,
+          6740,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash5",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 95,
+        "point": 5,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "94162247f49fa3eb1a954305d047e81f2e76b4ed0c1b6d070db2804f33141edf"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          589,
+          13480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash6",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 96,
+        "point": 6,
+        "authoritative_epoch_after_crash": 32,
+        "post_crash": {
+          "files": 5,
+          "bytes": 258094,
+          "inventory_sha256": "039e43f6c56fe366c9bc2b7822df0a6b899eff1c081d97bd5a7d2d65d0fbc651"
+        },
+        "recovery_receipt": [
+          32,
+          32,
+          589,
+          13480,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          589,
+          13480,
+          7,
+          5,
+          32,
+          1,
+          1,
+          1,
+          1,
+          5,
+          2632
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        }
+      },
+      {
+        "label": "seed2-crash7",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 97,
+        "point": 7,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2214,
+          15896,
+          7,
+          22,
+          34,
+          1,
+          1,
+          1,
+          1,
+          22,
+          11608
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 275844,
+          "inventory_sha256": "2fde1a05b283623bb59bd13be6a26acfb0a0d21387714f785466caf16b521846"
+        }
+      },
+      {
+        "label": "seed2-crash8",
+        "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "crash-recovered-and-continued",
+        "crash_exit": 98,
+        "point": 8,
+        "authoritative_epoch_after_crash": 33,
+        "post_crash": {
+          "files": 4,
+          "bytes": 257734,
+          "inventory_sha256": "b10f7f7800e3d5c9e52c1e0607ae422db97868d4f2fa3014726951d84b46fa89"
+        },
+        "recovery_receipt": [
+          33,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          33,
+          34,
+          0,
+          0,
+          0,
+          2214,
+          15896,
+          7,
+          22,
+          34,
+          1,
+          1,
+          1,
+          1,
+          22,
+          11608
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 275844,
+          "inventory_sha256": "2fde1a05b283623bb59bd13be6a26acfb0a0d21387714f785466caf16b521846"
+        }
+      }
+    ],
+    "refusals": [
+      {
+        "label": "old-request-magic",
+        "exit": 2,
+        "reason": "addressed publisher named request magic/version",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "wrong-prior-trust",
+        "exit": 2,
+        "reason": "addressed page exact externally authenticated generation",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "wrong-prior-identity",
+        "exit": 2,
+        "reason": "addressed page exact expected game/profile/seed, epoch and available prefix",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "stale-prior-after-publication",
+        "exit": 2,
+        "reason": "addressed page exact externally authenticated generation",
+        "artifacts": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "missing-committed-row-byte",
+        "exit": 2,
+        "reason": "addressed page exact expected game/profile/seed, epoch and available prefix",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193048,
+          "inventory_sha256": "0bd399a1ef7b67741193a8d11db671a2765ebf6125a0a65b52652085aafdb8f4"
+        }
+      },
+      {
+        "label": "corrupt-current-root",
+        "exit": 2,
+        "reason": "addressed page exact bytes at authenticated physical address",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "d85ae644e1c61a1b0a4b0944c100e0848ea87834916228bca4d2c1f6fa9169ff"
+        }
+      },
+      {
+        "label": "corrupt-current-pointer",
+        "exit": 2,
+        "reason": "addressed page exact externally authenticated generation",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "ac168755fa31892e6954a23a039b53b0bde1c687ca6ba0aa0d88da6d0fec98bb"
+        }
+      },
+      {
+        "label": "wrong-candidate-trust",
+        "exit": 2,
+        "reason": "addressed page exact externally authenticated generation",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "reauthenticated-wrong-predecessor",
+        "exit": 2,
+        "reason": "addressed publisher exact predecessor and candidate delta digests",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "bad-delta-must-not-recover-existing-tail",
+        "exit": 2,
+        "reason": "addressed publisher exact predecessor and candidate delta digests",
+        "artifacts": {
+          "files": 5,
+          "bytes": 193174,
+          "inventory_sha256": "8025015576519281c0c1a35dca20e88108053411212c3a3f7ec146716d157e2d"
+        }
+      },
+      {
+        "label": "reauthenticated-invalid-new-page",
+        "exit": 2,
+        "reason": "addressed publisher exact new page kind and count",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "reauthenticated-unreachable-new-page",
+        "exit": 2,
+        "reason": "addressed publisher exact last new page successor root",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "reauthenticated-unreferenced-new-row-byte",
+        "exit": 2,
+        "reason": "addressed publisher all appended new rows exactly referenced",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "reauthenticated-nonintegral-average-mass",
+        "exit": 2,
+        "reason": "durable training restored average mass or neutral policy",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "reauthenticated-wrong-exact-Q52-policy",
+        "exit": 2,
+        "reason": "addressed publisher exact Q52 regret quantization",
+        "artifacts": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "a530b7fa751fb2dbba8f81761f663bab6b9cc38ffd0f5273112e9aa5b9375894"
+        }
+      },
+      {
+        "label": "oversized-stale-pointer-preserves-tails",
+        "exit": 2,
+        "reason": "addressed publisher bounded regular stale pointer candidate",
+        "artifacts": {
+          "files": 5,
+          "bytes": 193438,
+          "inventory_sha256": "51b165b9d3921577f9bd3fef7fb88a242361671de34769e5b4fac1d3d6bf42d4"
+        }
+      }
+    ],
+    "additional_successes": [
+      {
+        "label": "recover-preexisting-uncommitted-suffix",
+        "recovery_receipt": [
+          32,
+          32,
+          11,
+          17,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuation_receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        }
+      },
+      {
+        "label": "zero-delta-identity-generation",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "d9d5dab9962933604ff8a21934534c1d94eed412e01b0c71f605401c9b331e16"
+        }
+      },
+      {
+        "label": "unread-old-child-scope",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 193049,
+          "inventory_sha256": "18c650b5162409d1975f5a9c820dabf05ba3d2c1e81c6f7c82728d3b5830eab4"
+        },
+        "full_prior_audit_refused": true
+      },
+      {
+        "label": "actual-exclusive-writer-contention",
+        "receipt": [
+          32,
+          33,
+          0,
+          0,
+          0,
+          4069,
+          16288,
+          5,
+          37,
+          25,
+          1,
+          1,
+          1,
+          1,
+          37,
+          20796
+        ],
+        "final": {
+          "files": 4,
+          "bytes": 213406,
+          "inventory_sha256": "83a39c7dcd88d3398290b624eb889011705e1278e9b215fe69b3357e5024fc23"
+        },
+        "actual_simultaneous_contender_exit": 2,
+        "actual_holder_exit": 0
+      }
+    ],
+    "os_exclusive_writer_process_control_verified": true,
+    "process_crash_old_or_new_pointer_recovery_verified": true,
+    "power_loss_recovery_verified": false,
+    "full_predecessor_authentication_at_reopen": false,
+    "native_training_admission_verified": false,
+    "untrusted_publisher_or_rollback_resistance_verified": false
+  }
+}
